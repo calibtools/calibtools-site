@@ -86,7 +86,8 @@ const faqLd = {
           <span class="text-[20px] font-semibold leading-none">{software.name}</span>
           {beta && <span class="badge text-brand-dark">Beta</span>}
         </div>
-        <span class="font-mono text-[13px] text-ink-muted">Version {RELEASE.version} · {RELEASE.released} · <a href="#new">What is new</a></span>
+        <span class="font-mono text-[13px] text-ink-muted">Version {RELEASE.version} · {RELEASE.released}</span>
+        <a href="#new" class="self-start text-[13px]">What is new in this version</a>
       </div>
       <ul class="m-0 flex list-none flex-col gap-4 p-0">
         {downloads.map((d) => (
