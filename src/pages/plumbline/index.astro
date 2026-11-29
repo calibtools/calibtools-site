@@ -39,7 +39,8 @@ const faqs = [
   { q: 'Is Plumbline free?', a: 'Yes. It costs nothing, for commercial work too.' },
   { q: 'Are my images uploaded?', a: 'No. Plumbline runs on your computer and works offline. Your images and results stay there.' },
   { q: 'Which lenses does it handle?', a: 'Standard lenses, with the OpenCV camera model and its optional k3, tangential, rational and thin-prism terms, and fisheye lenses.' },
-  { q: 'Which boards can I use?', a: 'ChArUco boards, checkerboards, circle grids, asymmetric circle grids, AprilGrids in the Kalibr layout and ArUco grids, printed yourself or bought. You enter the counts, the sizes and the dictionary.' },
+  { q: 'Which boards can I use?', a: 'ChArUco boards, checkerboards, circle grids, asymmetric circle grids, AprilGrids in the Kalibr layout and ArUco grids, printed yourself or bought. You enter the counts, the sizes and the dictionary, or let Plumbline work the pattern out from your images.' },
+  { q: 'Can I use more than one board at a time?', a: 'Yes. Up to four ChArUco boards, AprilGrids or ArUco grids can be in every image, with one camera or several. Each board is found by its own marker numbers, so the numbers of one board continue where the board before it stops.' },
   { q: 'Will the result work with OpenCV and ROS?', a: 'Yes. The calibration runs on OpenCV, and the export is an OpenCV YAML or JSON file or a ROS camera_info file.' },
   { q: 'Is the beta safe to rely on?', a: `Version ${RELEASE.version} is a public beta. Its results have been checked with rendered images whose true camera is known; checks with photographs of real boards are under way. For work that matters, compare the result with a method you already trust.` },
   { q: 'Why does my computer warn me when I open it?', a: 'The installers of the beta are not signed, so Windows and macOS ask before the first start. The steps are under "The first time you open it" on this page.' },
@@ -203,7 +204,8 @@ const faqLd = {
         <span class="section-no">Target</span>
         <span class="section-rule"></span>
         <h2 class="m-0 text-[24px] font-semibold md:text-[28px]">Describe your board once</h2>
-        <p class="m-0 text-[17px] leading-[1.65] text-ink-muted">{software.name} works with ChArUco boards, checkerboards, circle grids, AprilGrids and ArUco grids, printed or bought. Enter the squares across and down, the square size, and for ChArUco the marker size and dictionary.</p>
+        <p class="m-0 text-[17px] leading-[1.65] text-ink-muted">{software.name} works with ChArUco boards, checkerboards, circle grids, AprilGrids and ArUco grids, printed or bought. Pick a Calib.Tools board by its part number, or enter the squares across and down, the square size, and for ChArUco the marker size and dictionary.</p>
+        <p class="m-0 text-[17px] leading-[1.65] text-ink-muted">If the settings do not match your images, {software.name} looks at a few of them and sets the pattern it sees. The sizes in millimeters stay yours to enter, because an image cannot show how large the board is.</p>
         <p class="m-0 text-[17px] leading-[1.65] text-ink-muted">It then states the corner count and marker IDs it expects, so a wrong entry shows before you calibrate.</p>
         <p class="m-0 text-[15px] text-ink-muted">No board yet? <a href="/tools/generator/charuco/">Print one with the pattern generator</a>.</p>
       </div>
