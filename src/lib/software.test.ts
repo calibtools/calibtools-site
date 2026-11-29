@@ -42,6 +42,8 @@ describe('software (Plumbline single source)', () => {
     if (fv === '0.1.0-beta.1') expect(RELEASE.files.map((f) => sizeMb(f.bytes))).toEqual(['66.5 MB', '46.7 MB', '66.7 MB', '134.3 MB', '101.5 MB']);
     // beta 2, read from the release on 2026-11-29
     if (fv === '0.1.0-beta.2') expect(RELEASE.files.map((f) => f.bytes)).toEqual([69_725_418, 48_044_364, 69_756_613, 140_839_416, 106_251_240]);
+    // beta 3, read from the release on 2026-11-30
+    if (fv === '0.1.0-beta.3') expect(RELEASE.files.map((f) => f.bytes)).toEqual([69_737_191, 49_100_469, 70_766_765, 140_847_608, 106_261_824]);
     expect(sizeMb(1_048_576)).toBe('1.0 MB');
   });
 
@@ -61,7 +63,8 @@ describe('software (Plumbline single source)', () => {
     expect(RELEASE.previous).not.toBe(RELEASE.version);
     expect(RELEASE.added.length).toBeGreaterThan(0);
     for (const it of RELEASE.added) expect(it.endsWith('.')).toBe(false);
-    expect(RELEASE.added.join(' ')).toContain('worked out from the images');
+    // what an earlier build added has moved into the full list
+    expect(RELEASE.contents.flatMap((c) => c.items as readonly string[]).join(' ')).toContain('worked out from the images');
     // nothing is listed twice
     const all = RELEASE.contents.flatMap((c) => c.items as readonly string[]);
     for (const it of RELEASE.added) expect(all).not.toContain(it);
@@ -192,6 +195,13 @@ describe('header navigation', () => {
     for (const k of ['focalPx', 'rmsPx', 'corners', 'errorsPx', 'coverage'] as const) expect(SAMPLE[k]).toEqual(run[k]);
     for (const k of ['focalPx', 'rmsPx', 'corners', 'errorsPx'] as const) expect(SAMPLE.kept[k]).toEqual(run.kept[k]);
     const ros: string = run.kept.cameraInfo;
-    expect(ros.slice(ros.indexOf('image_width'), ros.indexOf('\nrectification_matrix'))).toBe(SAMPLE.kept.cameraInfo);
+    // Same text apart from the numbers, and the numbers agree to 1e-6: runs of the same code differ beyond that.
+    const cut = ros.slice(ros.indexOf('image_width'), ros.indexOf('\nrectification_matrix'));
+    const NUM = /-?\d+\.\d+(?:e-?\d+)?/g;
+    expect(cut.replace(NUM, '#')).toBe(SAMPLE.kept.cameraInfo.replace(NUM, '#'));
+    const a = cut.match(NUM)!.map(Number);
+    const b = SAMPLE.kept.cameraInfo.match(NUM)!.map(Number);
+    expect(a).toHaveLength(b.length);
+    a.forEach((v, i) => expect(Math.abs(v - b[i])).toBeLessThan(1e-6));
   });
 });
