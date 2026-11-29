@@ -28,7 +28,7 @@
   "terms": {
     "deliveryPayment": [
       ["Incoterms", "DAP named place · Incoterms 2020. Import duties and taxes are paid by the customer."],
-      ["Payment", "to be confirmed"],
+      ["Payment", "Bank transfer: ACH from the United States, wire transfer from other countries. Bank details are on the order confirmation and the invoice. Bank charges are paid by the payer. Production starts when the payment is received."],
       ["Warranty", "12 months from delivery against manufacturing defects. Custom targets cannot be returned."],
       ["Lead time", "to be confirmed, counted from order confirmation"]
     ],
