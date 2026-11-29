@@ -24,3 +24,22 @@ export const PAID_REPAIR =
  */
 export const PAYMENT_ACCEPTS_QUOTATION =
   'Paying the order confirms that you have checked this quotation and accept the specification in it.';
+
+/**
+ * Custom orders are paid by bank transfer, not by card (owner decision 2026-11-30). The value of the
+ * "Payment" row in a quotation's delivery and payment terms starts with this sentence; terms that belong
+ * to one offer (a deposit, a due date) follow it. Bank details are never written here or anywhere in the
+ * repository: the customer reads them on the order confirmation and the invoice.
+ */
+export const PAYMENT_BANK_TRANSFER =
+  'Bank transfer: ACH from the United States, wire transfer from other countries. Bank details are on the order confirmation and the invoice. Bank charges are paid by the payer. Production starts when the payment is received.';
+
+/** What is wrong with the "Payment" row of a quotation's terms, or null. Used by scripts/offer.ts for new offers only. */
+export function paymentRowProblem(pairs: readonly (readonly [string, string])[]): string | null {
+  const rows = pairs.filter(([label]) => label.trim().toLowerCase() === 'payment');
+  if (rows.length !== 1) return 'terms.deliveryPayment needs exactly one "Payment" row';
+  const value = rows[0][1];
+  if (!value.startsWith(PAYMENT_BANK_TRANSFER)) return 'the "Payment" row has to start with PAYMENT_BANK_TRANSFER from src/lib/orderTerms.ts';
+  if (/\d{6,}/.test(value)) return 'the "Payment" row must not carry an account or routing number';
+  return null;
+}

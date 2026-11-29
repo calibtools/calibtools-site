@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { encryptOffer, newOfferId } from '../src/lib/offerCrypto';
 import { offerPdf, offerProblem } from '../src/lib/offerPdf';
+import { paymentRowProblem } from '../src/lib/orderTerms';
 
 const [cmd, input, output] = process.argv.slice(2);
 if (!cmd || !input) {
@@ -25,6 +26,15 @@ const problem = offerProblem(data);
 if (problem) {
   console.error(`offer data is incomplete: ${problem}`);
   process.exit(1);
+}
+
+// New offers are paid by bank transfer. `pdf` stays open so an older offer can still be drawn locally.
+if (cmd === 'check' || cmd === 'encrypt') {
+  const payment = paymentRowProblem(data.terms.deliveryPayment);
+  if (payment) {
+    console.error(`offer data: ${payment}`);
+    process.exit(1);
+  }
 }
 
 if (cmd === 'check') {
