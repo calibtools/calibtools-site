@@ -87,6 +87,7 @@ const faqLd = {
           {beta && <span class="badge text-brand-dark">Beta</span>}
         </div>
         <span class="font-mono text-[13px] text-ink-muted">Version {RELEASE.version} · {RELEASE.released}</span>
+        <a href="#new" class="self-start text-[13px]">What is new in this version</a>
       </div>
       <ul class="m-0 flex list-none flex-col gap-4 p-0">
         {downloads.map((d) => (
@@ -261,10 +262,17 @@ const faqLd = {
 
   {/* ── In this version ── */}
   <section class="border-t border-line">
-    <div class="container-x flex flex-col gap-5 py-[var(--section-y)]">
+    <div id="new" class="container-x flex scroll-mt-24 flex-col gap-5 py-[var(--section-y)]">
       <span class="section-no">Version {RELEASE.version}</span>
       <span class="section-rule"></span>
       <h2 class="m-0 text-[24px] font-semibold md:text-[28px]">What is in this version</h2>
+      <div class="card flex max-w-[760px] flex-col gap-3 p-5">
+        <h3 class="m-0 text-[17px] font-semibold">New since version {RELEASE.previous}</h3>
+        <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-ink">
+          {RELEASE.added.map((it) => <li>{it}</li>)}
+        </ul>
+        <p class="m-0 text-[13px] text-ink-muted">Released {RELEASE.released}. Everything listed below was already in version {RELEASE.previous}.</p>
+      </div>
       <dl class="m-0 flex max-w-[760px] flex-col border-t border-line">
         {RELEASE.contents.map((c) => (
           <div class="flex flex-col gap-2 border-b border-line py-4">
