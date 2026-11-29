@@ -4,7 +4,8 @@
  * (beta 2, rc 1, the release) change RELEASE below and nothing else: the page, the file links and the
  * structured data are all built from it.
  *
- * Status 2026-11-29: 0.1.0 beta 2 is out as a public beta (beta 1: 2026-11-23). Installers are not signed.
+ * Status 2026-11-30: 0.1.0 beta 3 is out as a public beta (beta 1: 2026-11-23, beta 2 and 3: 2026-11-29).
+ * Installers are not signed.
  */
 export type SoftwareStatus = 'beta' | 'released';
 
@@ -32,14 +33,14 @@ export interface ReleaseFile {
   primary: boolean;
 }
 
-const VERSION = '0.1.0 beta 2';
-const FILE_VERSION = '0.1.0-beta.2';
+const VERSION = '0.1.0 beta 3';
+const FILE_VERSION = '0.1.0-beta.3';
 const TAG = `v${FILE_VERSION}`;
 const REPO = 'https://github.com/calibtools/plumbline';
 
 /**
  * The current build. File names, sizes in bytes and SHA-256 values are those of the GitHub release
- * (calibtools/plumbline, tag v0.1.0-beta.2, commit 15073af), read back on 2026-11-29.
+ * (calibtools/plumbline, tag v0.1.0-beta.3, commit 1c6e771), read back on 2026-11-30.
  */
 export const RELEASE = {
   version: VERSION,
@@ -48,27 +49,28 @@ export const RELEASE = {
   stage: 'beta',
   released: '2026-11-29',
   /** The build this one replaces on the page. */
-  previous: '0.1.0 beta 1',
+  previous: '0.1.0 beta 2',
   /**
-   * What this build adds to the previous one: the "New in beta 2" entry of CHANGELOG.md at the tag, one
-   * sentence per item, US spelling. Shown on the page above the full list.
+   * What this build adds to the previous one: the newest "New in beta N" entry of CHANGELOG.md at the tag, one
+   * sentence per item, US spelling. Shown on the page above the full list. With the next build these items
+   * move into `contents`.
    */
   added: [
-    'The board is worked out from the images. When detection finds nothing with the target as set, Plumbline looks at a few images, sets the pattern it sees (kind, counts, marker family, first ID) and carries on',
-    '"Find the board in the images" on the Target tab does the same on request',
-    'An image cannot tell how large the board is: the millimeters come from the Calib.Tools board with that pattern, or stay as set and are flagged for a look',
+    'Several boards per image now work with two or more cameras as well. Each board in each set of images counts for the fit; the window shows one row per pair or set, with every board of an image together',
+    'Solving the boards as one fixed object stays for one camera',
+    'Every build is now checked by letting the installed app calibrate a set of rendered images on Windows, macOS and Linux',
   ],
   base: `${REPO}/releases/download/${TAG}/`,
   notes: `${REPO}/blob/main/CHANGELOG.md`,
   checksums: 'SHA256SUMS.txt',
-  /** Systems the installers were built and started on. Older systems were not tried. */
+  /** Systems the installers were built on; since beta 3 the installed app also calibrates a rendered set there. Older systems were not tried. */
   builtOn: 'Windows 11, macOS 15 and Ubuntu 22.04',
   files: [
-    { platform: 'Windows', label: 'Windows', fits: '64-bit installer', file: `Plumbline-${FILE_VERSION}-windows-x64-setup.exe`, bytes: 69_725_418, sha256: 'f766e9061d934bc9cae79815cec6e8d24643cdff2b1978258992256280176884', primary: true },
-    { platform: 'macOS', label: 'macOS', fits: 'Apple silicon', file: `Plumbline-${FILE_VERSION}-macos-arm64.dmg`, bytes: 48_044_364, sha256: '41205d134c3d367c745285efabbe4c18ff4036854c897ffc265c79b1f8b8093f', primary: true },
-    { platform: 'macOS', label: 'Intel Mac', fits: 'Intel', file: `Plumbline-${FILE_VERSION}-macos-x64.dmg`, bytes: 69_756_613, sha256: 'e8293be01fdcc8dd44a82754279fcfa58fcf333b53c28bd1a91dfe94503e2e3e', primary: false },
-    { platform: 'Linux', label: 'Linux', fits: 'AppImage, 64-bit x86', file: `Plumbline-${FILE_VERSION}-linux-x86_64.AppImage`, bytes: 140_839_416, sha256: '94aa08847dd53d60605e3e7d12242a61fc7c5e789b817daf9e099e2dab41b532', primary: true },
-    { platform: 'Linux', label: '.tar.xz', fits: 'archive, 64-bit x86', file: `Plumbline-${FILE_VERSION}-linux-x86_64.tar.xz`, bytes: 106_251_240, sha256: 'a5eace25cf5cc16c76b3f96b688d7d75582065c5f5907d7e8a2222ad8b7adf6d', primary: false },
+    { platform: 'Windows', label: 'Windows', fits: '64-bit installer', file: `Plumbline-${FILE_VERSION}-windows-x64-setup.exe`, bytes: 69_737_191, sha256: '6c175cc2e9c66ce84f8c24e241fc77250ed0b4dda87148c44c4b7eeb10ca700a', primary: true },
+    { platform: 'macOS', label: 'macOS', fits: 'Apple silicon', file: `Plumbline-${FILE_VERSION}-macos-arm64.dmg`, bytes: 49_100_469, sha256: 'bcaa731bee3dc74cc342d5bdf940582b603e72dddffddcf80833bf1cbb25fec3', primary: true },
+    { platform: 'macOS', label: 'Intel Mac', fits: 'Intel', file: `Plumbline-${FILE_VERSION}-macos-x64.dmg`, bytes: 70_766_765, sha256: 'f61340c144837c07f952c19b77eb0ff7e242d38c7caaf117ef4fd6072ae5bc00', primary: false },
+    { platform: 'Linux', label: 'Linux', fits: 'AppImage, 64-bit x86', file: `Plumbline-${FILE_VERSION}-linux-x86_64.AppImage`, bytes: 140_847_608, sha256: 'a1a175ceab6aca40db9c8f06f615660c20a5e2f4d5e4ff38499f3af36bbd2292', primary: true },
+    { platform: 'Linux', label: '.tar.xz', fits: 'archive, 64-bit x86', file: `Plumbline-${FILE_VERSION}-linux-x86_64.tar.xz`, bytes: 106_261_824, sha256: '183afdd8c58d4778efec1ddd4f48ee276f99bb76f1164b5fb5ec26262e48942b', primary: false },
   ] as readonly ReleaseFile[],
   /** The 0.1.0 section of CHANGELOG.md at the tag (what was already in the previous build), in its own wording. Not rewritten for the page. */
   contents: [
@@ -92,6 +94,11 @@ export const RELEASE = {
     { group: 'Several boards', items: [
       'Up to four boards of the same kind in every image, each found by its own marker numbers',
       'Boards fixed to each other can be solved as one object',
+    ] },
+    { group: 'Finding the board', items: [
+      'The board is worked out from the images. When detection finds nothing with the target as set, Plumbline looks at a few images, sets the pattern it sees (kind, counts, marker family, first ID) and carries on',
+      '"Find the board in the images" on the Target tab does the same on request',
+      'An image cannot tell how large the board is: the millimeters come from the Calib.Tools board with that pattern, or stay as set and are flagged for a look',
     ] },
     { group: 'Files', items: [
       'OpenCV YAML and XML, JSON, ROS camera_info, Excel, PDF report, lookup tables, Python example, project file',
@@ -139,9 +146,9 @@ export const NOTIFY_TAG = 'notify:plumbline';
  * Images 07 and 18 are spoiled on purpose: the board moves 2 mm while the rows of the image are read
  * out. The top-level values are the first calibration, with all 24 images; `kept` is the calibration
  * after those two are left out.
- * Worked out with the released code (calibtools/plumbline v0.1.0-beta.2, OpenCV 5.0.0, the version in
+ * Worked out with the released code (calibtools/plumbline, OpenCV 5.0.0, the version in
  * the installers) by docs/plumbline/sample-figures/sample_figures.py; its output is saved beside it and
- * software.test.ts checks these values against it. Beta 2 gives the same figures as beta 1; only the last digits of the camera_info numbers differ. cameraInfo is the ROS export up to the distortion
+ * software.test.ts checks these values against it. Every beta so far gives the same figures. The camera_info numbers repeat to about seven decimal places only: two runs of the same code differ beyond that. cameraInfo is the ROS export up to the distortion
  * coefficients. The figures on /plumbline/ are drawn from these values; do not edit them by hand.
  */
 export const SAMPLE = {
