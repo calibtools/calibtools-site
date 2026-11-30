@@ -42,7 +42,7 @@ relatedGuides:
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per square." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix, step by step." }
-  - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Measured limits for blur, tilt and resolution." }
+  - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Simulated limits for blur, tilt and resolution." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "Squares or corners, and why one side should be odd." }
 ---
 
@@ -114,7 +114,7 @@ Remember that OpenCV counts inner corners, not squares: a 9 × 14 board is `(13,
 
 To try a grid before you order, print it with the [checkerboard generator](/tools/generator/checkerboard/). A paper print is good for testing detection; the [printed target guide](/calibacademy/printed-target-costs-half-a-pixel/) shows what it costs in accuracy.
 
-If detection fails, the [troubleshooting guide](/calibacademy/corner-detection-troubleshooting/) lists the usual causes with measured limits.
+If detection fails, the [troubleshooting guide](/calibacademy/corner-detection-troubleshooting/) lists the usual causes with limits from simulated images.
 
 ## Care and storage
 

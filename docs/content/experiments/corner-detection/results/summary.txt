@@ -1,0 +1,70 @@
+OpenCV 5.1.0, 100 views per row
+
+corners found, by cell size and tilt
+  1.5 px 0 % 0 % 0 % 0 % | complete views 0 0 0 0
+  2.0 px 2 % 0 % 0 % 0 % | complete views 0 0 0 0
+  2.5 px 81 % 63 % 21 % 1 % | complete views 14 2 0 0
+  3.0 px 100 % 98 % 78 % 29 % | complete views 94 76 20 1
+  4.0 px 100 % 100 % 99 % 67 % | complete views 100 100 92 42
+  5.5 px 100 % 100 % 100 % 85 % | complete views 100 100 100 73
+wrong corners in the size table: 11 of 66149
+sharper lens (blur 0.4 px) against the usual 0.8 px, tilt 0 to 35
+  1.5 px  usual 0 %  sharp 0 %
+  2.0 px  usual 2 %  sharp 14 %
+  2.5 px  usual 70 %  sharp 88 %
+  3.0 px  usual 99 %  sharp 100 %
+blur
+  3.0 px s0.8 99 % s1.5 2 % s2.0 0 % s3.0 0 % s4.0 0 % s6.0 0 %
+  5.5 px s0.8 100 % s1.5 100 % s2.0 94 % s3.0 3 % s4.0 0 % s6.0 0 %
+  checker s0.8: classic 100 (off 0), SB 100 (off 0)
+  checker s3.0: classic 100 (off 0), SB 100 (off 0)
+  checker s6.0: classic 100 (off 89), SB 100 (off 0)
+  checker s9.0: classic 91 (off 90), SB 99 (off 0)
+  checker s12.0: classic 78 (off 77), SB 94 (off 7)
+flat contrast
+  30-200: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  100-140: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  110-130: charuco 6 %, classic 100 (off 0), SB 100 (off 0)
+  115-125: charuco 0 %, classic 57 (off 2), SB 100 (off 0)
+  118-122: charuco 0 %, classic 0 (off 0), SB 100 (off 2)
+exposure
+  x0.1: charuco 0 %, classic 100 (off 0), SB 100 (off 0)
+  x0.2: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  x0.5: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  x1.0: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  x1.5: charuco 100 %, classic 100 (off 0), SB 100 (off 0)
+  x2.0: charuco 87 %, classic 100 (off 0), SB 100 (off 0)
+  x4.0: charuco 0 %, classic 100 (off 0), SB 100 (off 0)
+  x7.0: charuco 0 %, classic 100 (off 100), SB 100 (off 5)
+glare spot
+  r0: charuco 100 % wrong 0 of 5400, classic 100 (off 0), SB 100 (off 0)
+  r20: charuco 91 % wrong 9 of 4921, classic 31 (off 25), SB 28 (off 18)
+  r40: charuco 81 % wrong 5 of 4354, classic 0 (off 0), SB 0 (off 0)
+  r80: charuco 58 % wrong 0 of 3155, classic 0 (off 0), SB 0 (off 0)
+  r120: charuco 34 % wrong 0 of 1841, classic 0 (off 0), SB 0 (off 0)
+off the edge: charuco 78 % of the corners in the image, views with a third of the board 91 | classic 0 SB 0
+margin white: classic 100 (off 0), SB 85 (off 1)
+margin none-dark: classic 0 (off 0), SB 100 (off 0)
+margin none-gray: classic 2 (off 2), SB 100 (off 0)
+settings
+  1.2 px default 0 % perimeter 0 % relaxed 0 % upscale 0 % refine 0 %
+  1.5 px default 0 % perimeter 0 % relaxed 0 % upscale 0 % refine 0 %
+  2.0 px default 2 % perimeter 6 % relaxed 48 % upscale 5 % refine 12 %
+  2.5 px default 68 % perimeter 74 % relaxed 99 % upscale 91 % refine 91 %
+  2.0 px one at a time window 2 % cell 3 % ecc 4 %
+  wrong corners with relaxed settings: 0
+dictionary, same squares
+  16 px squares 6x6 0 % 5x5 0 % 4x4 0 %
+  20 px squares 6x6 0 % 5x5 0 % 4x4 0 %
+  24 px squares 6x6 12 % 5x5 27 % 4x4 31 %
+  28 px squares 6x6 73 % 5x5 78 % 4x4 85 %
+  34 px squares 6x6 99 % 5x5 97 % 4x4 99 %
+checkerboard alone
+  6 px: classic 43 (off 43), SB 69 (off 0)
+  8 px: classic 90 (off 2), SB 99 (off 1)
+  10 px: classic 97 (off 0), SB 100 (off 0)
+  12 px: classic 100 (off 0), SB 100 (off 0)
+  16 px: classic 100 (off 0), SB 100 (off 0)
+  24 px: classic 100 (off 0), SB 100 (off 0)
+AprilTag 36h11 1.5 px 0 % 2.0 px 8 % 2.5 px 82 % 3.0 px 98 % 4.0 px 100 %
+markers at the same sizes 1.5 px 0 % 2.0 px 5 % 2.5 px 80 % 3.0 px 99 %

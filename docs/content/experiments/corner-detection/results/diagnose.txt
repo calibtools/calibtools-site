@@ -1,0 +1,25 @@
+--- a good view (4 px per bit, tilt 20 to 30 degrees)
+image 1920 x 1440
+markers 35 of 35, corners 54 of 54
+marker side 29.1 px, shortest 26.1 px, 3.6 px per bit (shortest 3.3)
+gray levels: dark 28, bright 200, span 172
+pixels at 255: 0.0 %, at 0: 0.0 %
+--- the same board further away
+image 1920 x 1440
+markers 1 of 35, corners 0 of 54
+marker side 17.2 px, shortest 15.8 px, 2.1 px per bit (shortest 2.0)
+gray levels: dark 33, bright 199, span 166
+pixels at 255: 0.0 %, at 0: 0.0 %
+--- overexposed twice over
+image 1920 x 1440
+markers 32 of 35, corners 46 of 54
+marker side 28.1 px, shortest 26.0 px, 3.5 px per bit (shortest 3.3)
+gray levels: dark 58, bright 255, span 197
+pixels at 255: 31.3 %, at 0: 0.0 %
+--- the good view, detector told 9 columns
+image 1920 x 1440
+markers 35 of 31, corners 0 of 48
+marker side 29.1 px, shortest 26.1 px, 3.6 px per bit (shortest 3.3)
+gray levels: dark 28, bright 200, span 172
+pixels at 255: 0.0 %, at 0: 0.0 %
+more markers than this board has: the column or row count in this script is too small

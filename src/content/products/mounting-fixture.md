@@ -18,7 +18,7 @@ relatedTargets:
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "For a board on a robot flange instead of a tripod." }
 relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix, step by step." }
-  - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Measured limits for blur, tilt and resolution." }
+  - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Simulated limits for blur, tilt and resolution." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule." }
 ---
 

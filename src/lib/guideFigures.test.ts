@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PARTIAL_VIEW_CASES, PARTIAL_VIEW_VISIBLE, partialViewFigureSvg, usafFigureSvg, kalibrFrameFigureSvg, multiBoardFigureSvg, KALIBR_FIGURE_SPEC, MULTI_BOARD_SPECS, printDefectFigureSvg, printDefectRowsFromGuide, PRINT_DEFECT_SCALE, detectionLimitsFigureSvg, detectionLimitsFromGuide, lidarCameraFigureSvg, LIDAR_SKETCH, hiddenErrorFigureSvg, reprojectionRows, HIDDEN_ERROR_SCALE, coverageFigureSvg, COVERAGE_VIEWS, handEyeFigureSvg, HAND_EYE_PANELS, type PartialViewData } from './guideFigures';
+import { PARTIAL_VIEW_CASES, PARTIAL_VIEW_VISIBLE, partialViewFigureSvg, usafFigureSvg, kalibrFrameFigureSvg, multiBoardFigureSvg, KALIBR_FIGURE_SPEC, MULTI_BOARD_SPECS, printDefectFigureSvg, printDefectRowsFromGuide, PRINT_DEFECT_SCALE, cornerSizeTiltRows, cornerSizeTiltFigureSvg, CORNER_FIGURE_BITS, CORNER_FIGURE_TILTS, lidarCameraFigureSvg, LIDAR_SKETCH, hiddenErrorFigureSvg, reprojectionRows, HIDDEN_ERROR_SCALE, coverageFigureSvg, COVERAGE_VIEWS, handEyeFigureSvg, HAND_EYE_PANELS, type PartialViewData } from './guideFigures';
 import { idRange } from './idRange';
 import { patternExtent } from './pageLayout';
 import { charucoMarkers } from './renderCharuco';
@@ -210,34 +210,25 @@ describe('hand-eye figure', () => {
   });
 });
 
-describe('ChArUco detection limits figure', () => {
+describe('corners by marker size and tilt figure', () => {
   const md = readFileSync('src/content/guides/corner-detection-troubleshooting.md', 'utf8');
-  const d = detectionLimitsFromGuide(md);
+  const rows = JSON.parse(readFileSync('docs/content/experiments/corner-detection/results/rows.json', 'utf8')).rows;
+  const d = cornerSizeTiltRows(rows);
 
-  it('reads the pixel and blur tables and nothing else', () => {
-    expect(d.total).toBe(54);
-    expect(d.pixels.map((r) => [r.pxPerSquare, r.pxPerBit, r.corners])).toEqual([[30, 2.7, 54], [24, 2.2, 54], [20, 1.8, 52], [16, 1.4, 3], [12, 1.1, 0], [8, 0.7, 0]]);
-    expect([d.smallBit, d.largeBit]).toEqual([2.7, 5.4]);
-    expect(d.blur.map((r) => [r.sigma, r.small, r.large])).toEqual([[0, 54, 54], [1, 46, 54], [2, 0, 50], [3, 0, 1], [6, 0, 0], [8, 0, 0]]);
+  it('has six sizes and four tilts, every share between 0 and 100', () => {
+    expect(d.map((r) => r.bit)).toEqual(CORNER_FIGURE_BITS);
+    for (const r of d) { expect(r.pct).toHaveLength(CORNER_FIGURE_TILTS.length); for (const v of r.pct) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(100); } }
   });
 
-  it('the committed SVG is what the generator produces from the tables', () => {
-    expect(readFileSync('src/assets/guides/charuco-detection-limits.svg', 'utf8')).toBe(detectionLimitsFigureSvg(d));
+  it('the committed SVG is what the generator produces from the saved results', () => {
+    expect(readFileSync('src/assets/guides/charuco-corners-by-size-and-tilt.svg', 'utf8')).toBe(cornerSizeTiltFigureSvg(d));
   });
 
-  it('no count exceeds the total, so no bar leaves its track', () => {
-    for (const r of d.pixels) expect(r.corners).toBeLessThanOrEqual(d.total);
-    for (const r of d.blur) { expect(r.small).toBeLessThanOrEqual(d.total); expect(r.large).toBeLessThanOrEqual(d.total); }
-  });
-
-  it('the checkerboard sentence is only drawn because every row of the first table says found', () => {
-    expect(d.pixels.every((r) => r.checkerboard === 'found')).toBe(true);
-    expect(detectionLimitsFigureSvg(d)).toContain('down to 8 px per square');
-  });
-
-  it('the alt text quotes numbers from the tables', () => {
-    const alt = md.match(/!\[([^\]]+)\]\(\.\.\/\.\.\/assets\/guides\/charuco-detection-limits/)![1];
-    for (const t of ['out of 54', 'All 54 at 2.2 px per bit', '3 at 1.4 px', 'With 2.7 px bits a blur of sigma 2 px leaves none', 'with 5.4 px bits it leaves 50']) expect(alt).toContain(t);
+  it('the alt text quotes numbers from the results', () => {
+    const alt = md.match(/!\[([^\]]+)\]\(\.\.\/\.\.\/assets\/guides\/charuco-corners-by-size-and-tilt/)![1];
+    const at = (bit: number, j: number) => `${d.find((r) => r.bit === bit)!.pct[j].toFixed(0)} %`;
+    expect(alt).toContain(`At 3 px per bit: ${at(3, 0)} square-on, ${at(3, 3)} at 55 to 65°`);
+    expect(alt).toContain(`At 2 px per bit: ${at(2, 0)} and ${at(2, 3)}`);
   });
 });
 
@@ -278,7 +269,7 @@ describe('LiDAR-camera figure', () => {
 
 describe('guide figures stay readable on a phone', () => {
   // A guide column on a phone is about 340 px wide; text below 6.5 px there is hard to read.
-  const narrow = ['partial-view-detection', 'board-middle-vs-moved', 'print-defects-rms-vs-model-error', 'rms-vs-true-error', 'view-coverage', 'hand-eye-arrangements', 'charuco-detection-limits', 'lidar-camera-target-two-views'];
+  const narrow = ['partial-view-detection', 'board-middle-vs-moved', 'print-defects-rms-vs-model-error', 'rms-vs-true-error', 'view-coverage', 'hand-eye-arrangements', 'charuco-corners-by-size-and-tilt', 'lidar-camera-target-two-views'];
   for (const name of narrow) {
     it(name, () => {
       const svg = readFileSync(`src/assets/guides/${name}.svg`, 'utf8');
