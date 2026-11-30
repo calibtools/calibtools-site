@@ -442,6 +442,57 @@ export function cornerSizeTiltFigureSvg(data: { bit: number; pct: number[] }[]):
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
 
+/* ---- Thermal guide: model error by where the points come from ---- */
+
+export const THERMAL_FIGURE_METHODS: { key: string; label: string }[] = [
+  { key: 'sb', label: 'SB corners as returned' },
+  { key: 'sb_subpix9', label: 'SB, then cornerSubPix 9 × 9' },
+  { key: 'sb_2x', label: 'SB on the image enlarged 2 ×' },
+  { key: 'dots20', label: 'Grid of 20 mm dots' },
+];
+export const THERMAL_FIGURE_CONDITIONS: { key: string; label: string }[] = [
+  { key: 'base', label: 'Blur 1.5 px, 60 levels' },
+  { key: 'blur3', label: 'Blur 3 px' },
+  { key: 'contrast15', label: '15 levels' },
+];
+export const THERMAL_FIGURE_LIMIT = 1.5;
+
+type ThermalRun = { as_returned: { model_px: number } | null };
+/** Median model error (px) of the runs of each method in each condition, from results.json of the thermal experiment. */
+export function thermalModelErrorRows(calibration: Record<string, Record<string, ThermalRun[]>>): { label: string; px: number[] }[] {
+  const median = (v: number[]) => { const a = [...v].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  return THERMAL_FIGURE_METHODS.map((m) => ({
+    label: m.label,
+    px: THERMAL_FIGURE_CONDITIONS.map((c) => median(calibration[c.key][m.key].map((r) => r.as_returned!.model_px))),
+  }));
+}
+
+export function thermalModelErrorFigureSvg(data: { label: string; px: number[] }[]): string {
+  const W = 640, x0 = 222, colW = 142, barW = 72, rowH = 36, top = 104, full = 6;
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">How far the solved thermal camera is from the true one</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">Model error in pixels, simulated 640 × 512 camera, by where the points come from</text>`;
+  o += `<text x="20" y="${top - 18}" font-size="13" fill="${MUTED}">Points from</text>`;
+  THERMAL_FIGURE_CONDITIONS.forEach((c, j) => {
+    o += `<text x="${x0 + j * colW}" y="${top - 18}" font-size="13" fill="${MUTED}">${c.label}</text>`;
+  });
+  o += `<line x1="20" y1="${top - 8}" x2="${W - 20}" y2="${top - 8}" stroke="${LINE}" stroke-width="0.8"/>`;
+  data.forEach((r, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 17}" font-size="13.5" fill="${INK}">${r.label}</text>`;
+    r.px.forEach((v, j) => {
+      const x = x0 + j * colW, w = +(Math.min(v, full) / full * barW).toFixed(1);
+      o += `<rect x="${x}" y="${y + 3}" width="${barW}" height="18" fill="#F4F3EF"/>`;
+      o += `<rect x="${x}" y="${y + 3}" width="${w}" height="18" fill="${v <= THERMAL_FIGURE_LIMIT ? INK : RED}"/>`;
+      o += `<text x="${x + barW + 6}" y="${y + 17}" font-size="13" fill="${INK}" ${MONO}>${v.toFixed(2)}</text>`;
+    });
+  });
+  const yl = top + data.length * rowH + 14;
+  o += `<rect x="20" y="${yl - 11}" width="12" height="12" fill="${INK}"/><text x="38" y="${yl}" font-size="13" fill="${INK}">${THERMAL_FIGURE_LIMIT} px or less</text>`;
+  o += `<rect x="150" y="${yl - 11}" width="12" height="12" fill="${RED}"/><text x="168" y="${yl}" font-size="13" fill="${INK}">more; a full bar is ${full} px or more</text>`;
+  const H = yl + 14;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}
+
 /* ---- LiDAR-camera guide: one target, two views of it ---- */
 
 /** Panel of the sketch, in figure pixels: four holes (one offset, so the layout is not symmetric) and a marker in each corner. */

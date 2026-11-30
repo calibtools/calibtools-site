@@ -330,7 +330,7 @@ Before you trust a depth table:
 
 - [How big should your target be?](/calibacademy/calibration-target-size/): square and marker size for a given sensor, lens and distance.
 
-- [Thermal camera geometric calibration](/calibacademy/thermal-camera-geometric-calibration/): the same stereoCalibrate step aligns a ToF camera with a color camera: detect the board in both, fix the intrinsics, solve R and T.
+- [How do you calibrate a thermal camera?](/calibacademy/thermal-camera-geometric-calibration/): the same stereoCalibrate step aligns a ToF camera with a color camera: detect the board in both, fix the intrinsics, solve R and T.
 
 - Our [depth camera targets](/targets/depth-camera-target/) pair a ChArUco board with an NIR-uniform finish and a step block with known heights; tell us the sensor, lens and working range and we size the markers for the far end.
 
