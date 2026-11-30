@@ -24,6 +24,7 @@ relatedGuides:
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "How to give each board its own ID range." }
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Intrinsics first, then extrinsics." }
+  - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "How many pairs, and what costs depth." }
 ---
 
 ## The problem with one flat board

@@ -5,7 +5,7 @@ date: 2026-10-24
 updated: 2026-11-26
 readingTime: "8 min"
 keyRule: "No. In OpenCV 4.8 and later an image with a repeated marker ID gives no ChArUco corners at all; 4.7 and earlier return corners on the wrong board. Start each board where the last one ended: a 10 × 7 board has 35 markers, so board 2 starts at 35."
-related: ["charuco-vs-checkerboard-vs-aprilgrid", "calibration-software-target-compatibility", "calibration-target-size", "kalibr-camera-imu-calibration"]
+related: ["charuco-vs-checkerboard-vs-aprilgrid", "calibration-software-target-compatibility", "calibration-target-size", "kalibr-camera-imu-calibration", "stereo-camera-calibration"]
 products: ["charuco-composite", "multi-camera-target"]
 sampleFiles: []
 faq:
