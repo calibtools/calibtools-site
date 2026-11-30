@@ -34,6 +34,7 @@ relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Load the board file and run the calibration." }
   - { label: "Hand-eye calibration with OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/", note: "Camera on a robot arm, step by step." }
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "Several boards in one scene." }
+  - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "Pairs, synchronisation and the depth they give." }
 ---
 
 ## How a ChArUco board works

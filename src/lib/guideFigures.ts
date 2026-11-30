@@ -778,3 +778,52 @@ export function opencvStepsFigureSvg(results: Record<string, OpencvStepsSession[
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- Stereo guide: worst depth error 1 m away for a few ways of calibrating the same pair ---- */
+
+export interface StereoSession { failed?: boolean; range_worst_1000: number }
+export interface StereoCase { name: string; sessions: StereoSession[] }
+export const STEREO_FIGURE_CASES: [string, string][] = [
+  ['pairs_5', '5 pairs'],
+  ['pairs_10', '10 pairs'],
+  ['pairs_20', '20 pairs'],
+  ['pairs_40', '40 pairs'],
+  ['partial', '20 pairs, board partly out of frame'],
+  ['middle', '20 pairs, board held in the middle'],
+  ['moved_1mm', '20 pairs, board moved 1 mm between shots'],
+  ['square_1pct_large', '20 pairs, squares entered 1 % too large'],
+];
+export interface StereoFigureRow { label: string; depthMm: number }
+
+/** Median over the saved sessions of the worst depth error 1 m away, for the cases the figure shows. */
+export function stereoFigureRows(cases: StereoCase[]): StereoFigureRow[] {
+  const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  return STEREO_FIGURE_CASES.map(([name, label]) => {
+    const c = cases.find((x) => x.name === name);
+    if (!c) throw new Error(`stereo case ${name} missing`);
+    return { label, depthMm: median(c.sessions.filter((s) => !s.failed).map((s) => s.range_worst_1000)) };
+  });
+}
+
+/** Millimeters as the stereo guide prints them: whole from 100 mm, one decimal below. */
+export const fmtDepthMm = (v: number) => (v >= 100 ? v.toFixed(0) : v.toFixed(1));
+
+/** Horizontal bars on a logarithmic scale from 0.5 to 200 mm; bars of 5 mm and more are red. */
+export function stereoDepthFigureSvg(rows: StereoFigureRow[]): string {
+  const W = 640, left = 300, right = 80, top = 46, rowH = 34, lo = 0.5, hi = 200;
+  const barMax = W - left - right, H = top + rows.length * rowH + 40;
+  const x = (mm: number) => (Math.log(mm / lo) / Math.log(hi / lo)) * barMax;
+  const r = (v: number) => +v.toFixed(1);
+  let o = `<text x="20" y="24" font-size="15.5" font-weight="600" fill="${INK}">How the pair was calibrated</text><text x="${left}" y="24" font-size="15.5" font-weight="600" fill="${INK}">Worst depth error 1 m away</text>`;
+  for (const tick of [1, 10, 100]) {
+    const tx = r(left + x(tick));
+    o += `<line x1="${tx}" y1="${top - 8}" x2="${tx}" y2="${top + rows.length * rowH}" stroke="${LINE}" stroke-width="1" stroke-dasharray="3 3"/><text x="${tx}" y="${top + rows.length * rowH + 18}" text-anchor="middle" font-size="12.5" fill="${MUTED}" ${MONO}>${tick} mm</text>`;
+  }
+  rows.forEach((row, i) => {
+    const y = top + i * rowH, bad = row.depthMm >= 5, w = r(Math.max(2, x(row.depthMm)));
+    o += `<text x="20" y="${y + 19}" font-size="14" fill="${INK}">${row.label}</text>`;
+    o += `<rect x="${left}" y="${y + 4}" width="${w}" height="20" fill="${bad ? RED : INK}"/>`;
+    o += `<text x="${r(left + w + 8)}" y="${y + 19}" font-size="14.5" font-weight="${bad ? 600 : 400}" fill="${bad ? RED_TEXT : INK}" ${MONO}>${fmtDepthMm(row.depthMm)} mm</text>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}

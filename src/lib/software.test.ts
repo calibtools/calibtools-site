@@ -37,8 +37,13 @@ describe('software (Plumbline single source)', () => {
     for (const x of d) expect(RELEASE.files.filter((f) => f.platform === x.platform && f.primary)).toHaveLength(1);
     expect(d.map((x) => x.main.file.split('-').slice(3).join('-'))).toEqual(['windows-x64-setup.exe', 'macos-arm64.dmg', 'linux-x86_64.AppImage']);
     expect(d.map((x) => x.other?.label)).toEqual([undefined, 'Intel Mac', '.tar.xz']);
+    const fv: string = RELEASE.fileVersion;
     // beta 1, as listed in the handover of 2026-11-23
-    if (RELEASE.fileVersion === '0.1.0-beta.1') expect(RELEASE.files.map((f) => sizeMb(f.bytes))).toEqual(['66.5 MB', '46.7 MB', '66.7 MB', '134.3 MB', '101.5 MB']);
+    if (fv === '0.1.0-beta.1') expect(RELEASE.files.map((f) => sizeMb(f.bytes))).toEqual(['66.5 MB', '46.7 MB', '66.7 MB', '134.3 MB', '101.5 MB']);
+    // beta 2, read from the release on 2026-11-29
+    if (fv === '0.1.0-beta.2') expect(RELEASE.files.map((f) => f.bytes)).toEqual([69_725_418, 48_044_364, 69_756_613, 140_839_416, 106_251_240]);
+    // beta 3, read from the release on 2026-11-30
+    if (fv === '0.1.0-beta.3') expect(RELEASE.files.map((f) => f.bytes)).toEqual([69_737_191, 49_100_469, 70_766_765, 140_847_608, 106_261_824]);
     expect(sizeMb(1_048_576)).toBe('1.0 MB');
   });
 
@@ -50,6 +55,24 @@ describe('software (Plumbline single source)', () => {
     for (const key of ['SAMPLE.errorsPx', 'SAMPLE.coverage', 'SAMPLE.rmsPx', 'SAMPLE.focalPx', 'SAMPLE.spoiledImages', 'SAMPLE.kept.errorsPx', 'kept.rmsPx', 'kept.focalPx', 'SAMPLE.kept.cameraInfo']) expect(src).toContain(key);
     // numbers are not typed into the page
     expect(src).not.toMatch(/0\.048|0\.116|149[89]\.\d|77\s*(&nbsp;)?%|\b0?7 and 18\b/);
+  });
+
+  it('says what this build adds to the one before it, above the full list', () => {
+    const src = readFileSync(page, 'utf-8');
+    expect(RELEASE.previous).toMatch(/^\d+\.\d+\.\d+( (beta|rc) \d+)?$/);
+    expect(RELEASE.previous).not.toBe(RELEASE.version);
+    expect(RELEASE.added.length).toBeGreaterThan(0);
+    for (const it of RELEASE.added) expect(it.endsWith('.')).toBe(false);
+    // what an earlier build added has moved into the full list
+    expect(RELEASE.contents.flatMap((c) => c.items as readonly string[]).join(' ')).toContain('worked out from the images');
+    // nothing is listed twice
+    const all = RELEASE.contents.flatMap((c) => c.items as readonly string[]);
+    for (const it of RELEASE.added) expect(all).not.toContain(it);
+    expect(src).toContain('RELEASE.added.map');
+    expect(src).toContain('New since version {RELEASE.previous}');
+    expect(src.indexOf('RELEASE.added.map')).toBeLessThan(src.indexOf('RELEASE.contents.map'));
+    expect(src).toContain('href="#new"');
+    expect(src).toContain('id="new"');
   });
 
   it('every installer link is counted: platform, file and version on the link, one plumbline_download event per click', () => {
@@ -163,12 +186,22 @@ describe('header navigation', () => {
     expect(footerGroups.flatMap((g) => g.items).some((i) => i.label === 'Guides')).toBe(false);
   });
 
-  it('sample figures are those of the released build (v0.1.0-beta.1, OpenCV 5.0.0)', () => {
-    const run = JSON.parse(readFileSync('docs/plumbline/sample-figures/v0.1.0-beta.1-opencv-5.0.0.json', 'utf-8'));
+  it('sample figures are those of the released build (OpenCV 5.0.0), the same as those of the first beta', () => {
+    const read = (tag: string) => JSON.parse(readFileSync(`docs/plumbline/sample-figures/${tag}-opencv-5.0.0.json`, 'utf-8'));
+    const run = read(RELEASE.tag);
+    const first = read('v0.1.0-beta.1');
+    for (const k of ['focalPx', 'rmsPx', 'corners', 'errorsPx', 'coverage'] as const) expect(run[k]).toEqual(first[k]);
     expect(run.opencv).toBe('5.0.0');
     for (const k of ['focalPx', 'rmsPx', 'corners', 'errorsPx', 'coverage'] as const) expect(SAMPLE[k]).toEqual(run[k]);
     for (const k of ['focalPx', 'rmsPx', 'corners', 'errorsPx'] as const) expect(SAMPLE.kept[k]).toEqual(run.kept[k]);
     const ros: string = run.kept.cameraInfo;
-    expect(ros.slice(ros.indexOf('image_width'), ros.indexOf('\nrectification_matrix'))).toBe(SAMPLE.kept.cameraInfo);
+    // Same text apart from the numbers, and the numbers agree to 1e-6: runs of the same code differ beyond that.
+    const cut = ros.slice(ros.indexOf('image_width'), ros.indexOf('\nrectification_matrix'));
+    const NUM = /-?\d+\.\d+(?:e-?\d+)?/g;
+    expect(cut.replace(NUM, '#')).toBe(SAMPLE.kept.cameraInfo.replace(NUM, '#'));
+    const a = cut.match(NUM)!.map(Number);
+    const b = SAMPLE.kept.cameraInfo.match(NUM)!.map(Number);
+    expect(a).toHaveLength(b.length);
+    a.forEach((v, i) => expect(Math.abs(v - b[i])).toBeLessThan(1e-6));
   });
 });

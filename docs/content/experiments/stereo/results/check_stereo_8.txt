@@ -1,0 +1,6 @@
+8 pairs with corners in both images
+all 8 pairs: RMS 0.142 px, baseline 120.24 mm, cameras turned 1.38 deg to each other, fx 1502.1 / 1485.4
+rectified rows: worst 0.50 px (pair 7), median over pairs 0.27 px
+10 random halves: baseline 120.04 to 120.78 mm
+points 1 m away move by 4.6 mm over most of the image, and by up to 130 mm at pixel (1240, 920)
+If the halves disagree by more than your depth budget, take more pairs; put the board where the worst pixel is.

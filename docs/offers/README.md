@@ -39,6 +39,15 @@ checks the returns page, the terms and the order page use the same words.
 
 The first page also carries `MISSION_LINE` from `src/lib/brand.ts` next to the logo (`letterheadLine`).
 
+## Payment row
+Custom orders are paid by card or by bank transfer, as the customer chooses at checkout (owner decision
+2026-11-30). The "Payment" row of `terms.deliveryPayment` starts with `PAYMENT_CARD_OR_TRANSFER` from
+`src/lib/orderTerms.ts`; a deposit or a due date for one offer follows that sentence. `offer.ts check` and
+`offer.ts encrypt` refuse an offer whose row is missing, worded differently or carries a number that looks
+like an account. Bank details are not kept in this repository: the customer reads them on the Shopify order
+confirmation (manual payment method "Bank transfer (custom orders and quotations)", set in the Shopify admin).
+`offer.ts pdf` does not apply the rule, so an older offer can still be drawn.
+
 ## Signature
 The signature line shows Kevin Lee's handwritten signature, stored as vector outlines in `src/lib/signature.ts`
 and drawn by `offerPdf.ts` on the Signature line, at most 10.5 mm high. To change it, photograph a pen signature on
