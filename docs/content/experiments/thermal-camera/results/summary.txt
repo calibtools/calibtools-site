@@ -1,0 +1,91 @@
+OpenCV 5.1.0, 40 views per row; cell = boards found, median corner error px, w = wrong grids returned
+conversion, pattern contrast after conversion: {'top8': 5.0, 'top8_stretch': 183.0, 'stretch16': 188.0}
+conversion
+  row            | classic      | sb          
+  top8           | 40  0.40     |  0     -    
+  top8_stretch   | 39  0.40     | 40  0.11    
+  stretch16      | 38  0.15     | 38  0.10    
+contrast, frame as it is
+  row            | classic      | sb           | dots_default | dots_tuned  
+  60             | 40  0.14     | 38  0.11     | 39  0.11     | 39  0.12 w1 
+  30             | 40  0.28     | 32  0.13     |  0     -     |  0     -    
+  15             | 32  0.58     |  0     -     |  0     -     |  0     -    
+  8              |  3  1.10 w24 |  0     -     |  0     -     |  0     -    
+  5              |  0     - w1  |  0     -     |  0     -     |  0     -    
+  3              |  0     -     |  0     -     |  0     -     |  0     -    
+contrast, after stretch
+  row            | classic      | sb           | sb_subpix    | sb_2x        | dots_default | dots_tuned  
+  60             | 40  0.14     | 38  0.10     | 38  0.13     | 36  0.05     | 39  0.10 w1  | 39  0.10 w1 
+  30             | 40  0.28     | 40  0.11     | 40  0.27     | 39  0.07     | 39  0.11 w1  | 39  0.11 w1 
+  15             | 33  0.58 w2  | 38  0.14     | 38  0.58     | 39  0.13     |  0     -     | 39  0.14 w1 
+  8              |  7  1.08 w17 |  0     -     |  0     -     |  0     -     |  0     -     | 38  0.23    
+  5              |  0     -     |  0     -     |  0     -     |  0     -     |  0     -     |  1  0.38    
+  3              |  0     -     |  0     -     |  0     -     |  0     -     |  0     -     |  0     -    
+blur
+  row            | classic      | sb           | sb_subpix    | sb_2x        | dots_tuned  
+  0.7            | 40  0.07     | 39  0.11     | 39  0.07     | 38  0.04     | 40  0.11    
+  1.5            | 40  0.14     | 39  0.13     | 39  0.14     | 38  0.05     | 40  0.11    
+  2.5            | 40  0.56     | 39  0.17     | 39  0.55     | 38  0.10     | 40  0.11    
+  4.0            | 21  0.81 w16 | 37  0.22     | 24  0.26 w13 |  0     -     | 19  0.13    
+spread
+  row            | classic      | sb           | sb_subpix    | sb_2x        | dots_tuned  
+  0.0            | 40  0.12     | 40  0.13     | 40  0.12     | 39  0.05     | 40  0.12    
+  1.0            | 40  0.13     | 40  0.13     | 40  0.13     | 39  0.05     | 40  0.11    
+  2.0            | 40  0.19     | 39  0.13     | 39  0.18     | 40  0.07     | 40  0.11    
+  4.0            | 24  0.50 w16 | 40  0.16     | 24  0.49 w16 | 40  0.14     | 40  0.11    
+  6.0            |  8  0.91 w32 | 40  0.20     | 18  0.23 w22 | 16  0.18     | 39  0.12    
+polarity
+  row            | classic      | sb           | dots_dark    | dots_light  
+  as_built       | 40  0.14     | 39  0.12     | 40  0.11     |  0     -    
+  swapped        | 21  0.14 w2  | 40  0.11     |  0     -     | 40  0.12    
+room
+  row            | sb           | sb_normalize
+  -80            | 38  0.09     |  0     -    
+  -20            | 40  0.10     |  0     -    
+  0              | 39  0.10     | 30  0.32 w1 
+  30             | 40  0.10     | 40  0.10    
+  60             | 40  0.10     | 36  0.34    
+  120            | 40  0.09     |  0     -    
+calibration, 8 runs of 20 views: median views used, wrong views in all runs, then median RMS px, median focal error %, median and worst camera error px
+  base       classic      views   20 wrong  0 | as_returned n8: rms 0.149 f +0.04 absf 0.13 cam 0.99 worst 3.52 pp 1.70 | wrong_removed n8: rms 0.149 f +0.04 absf 0.13 cam 0.99 worst 3.52 pp 1.70
+  base       sb           views   20 wrong  0 | as_returned n8: rms 0.106 f +0.64 absf 0.64 cam 3.04 worst 9.86 pp 1.30 | wrong_removed n8: rms 0.106 f +0.64 absf 0.64 cam 3.04 worst 9.86 pp 1.30
+  base       sb_subpix9   views   20 wrong  0 | as_returned n8: rms 0.147 f +0.07 absf 0.14 cam 0.91 worst 3.52 pp 1.82 | wrong_removed n8: rms 0.147 f +0.07 absf 0.14 cam 0.91 worst 3.52 pp 1.82
+  base       sb_subpix17  views   20 wrong  0 | as_returned n8: rms 0.069 f +0.10 absf 0.11 cam 0.86 worst 1.17 pp 0.84 | wrong_removed n8: rms 0.069 f +0.10 absf 0.11 cam 0.86 worst 1.17 pp 0.84
+  base       sb_2x        views   20 wrong  0 | as_returned n8: rms 0.047 f -0.02 absf 0.10 cam 0.66 worst 1.23 pp 0.60 | wrong_removed n8: rms 0.047 f -0.02 absf 0.10 cam 0.66 worst 1.23 pp 0.60
+  base       dots20       views   20 wrong  0 | as_returned n8: rms 0.070 f +0.07 absf 0.15 cam 0.73 worst 1.08 pp 1.04 | wrong_removed n8: rms 0.070 f +0.07 absf 0.15 cam 0.73 worst 1.08 pp 1.04
+  base       dots30       views   18 wrong 54 | as_returned n8: rms 1.266 f -0.92 absf 0.92 cam 13.97 worst 106.49 pp 14.26 | wrong_removed n7: rms 0.056 f -0.11 absf 0.11 cam 0.45 worst 1.86 pp 1.01
+  blur3      classic      views   19 wrong 142 | as_returned n8: rms 1.541 f -1.93 absf 1.96 cam 18.38 worst 43.58 pp 18.79 | wrong_removed: none
+  blur3      sb           views   20 wrong  0 | as_returned n8: rms 0.145 f +0.75 absf 0.75 cam 4.10 worst 11.55 pp 1.64 | wrong_removed n8: rms 0.145 f +0.75 absf 0.75 cam 4.10 worst 11.55 pp 1.64
+  blur3      sb_subpix9   views   20 wrong 149 | as_returned n8: rms 1.477 f -0.52 absf 1.06 cam 25.02 worst 59.58 pp 21.03 | wrong_removed: none
+  blur3      sb_subpix17  views   20 wrong  0 | as_returned n8: rms 0.158 f +0.15 absf 0.26 cam 1.73 worst 3.37 pp 1.60 | wrong_removed n8: rms 0.158 f +0.15 absf 0.26 cam 1.73 worst 3.37 pp 1.60
+  blur3      sb_2x        views   19 wrong  0 | as_returned n8: rms 0.091 f +0.04 absf 0.14 cam 1.03 worst 2.33 pp 1.97 | wrong_removed n8: rms 0.091 f +0.04 absf 0.14 cam 1.03 worst 2.33 pp 1.97
+  blur3      dots20       views   18 wrong  1 | as_returned n8: rms 0.068 f -0.17 absf 0.17 cam 0.95 worst 34.69 pp 1.07 | wrong_removed n8: rms 0.067 f -0.12 absf 0.12 cam 0.86 worst 2.26 pp 0.98
+  blur3      dots30       views   18 wrong  2 | as_returned n8: rms 0.070 f -0.23 absf 0.23 cam 1.47 worst 23.74 pp 1.05 | wrong_removed n8: rms 0.068 f -0.22 absf 0.22 cam 1.05 worst 2.63 pp 0.77
+  contrast15 classic      views   15 wrong  7 | as_returned n8: rms 0.647 f +0.04 absf 1.07 cam 8.26 worst 15.87 pp 7.29 | wrong_removed n8: rms 0.644 f -0.28 absf 0.75 cam 8.26 worst 131.18 pp 6.71
+  contrast15 sb           views   20 wrong  0 | as_returned n8: rms 0.126 f +0.31 absf 0.31 cam 1.85 worst 3.79 pp 1.30 | wrong_removed n8: rms 0.126 f +0.31 absf 0.31 cam 1.85 worst 3.79 pp 1.30
+  contrast15 sb_subpix9   views   20 wrong  0 | as_returned n8: rms 0.631 f -0.26 absf 0.51 cam 5.92 worst 15.90 pp 7.78 | wrong_removed n8: rms 0.631 f -0.26 absf 0.51 cam 5.92 worst 15.90 pp 7.78
+  contrast15 sb_subpix17  views   20 wrong  0 | as_returned n8: rms 0.351 f +0.18 absf 0.37 cam 3.40 worst 7.14 pp 5.38 | wrong_removed n8: rms 0.351 f +0.18 absf 0.37 cam 3.40 worst 7.14 pp 5.38
+  contrast15 sb_2x        views   20 wrong  0 | as_returned n8: rms 0.140 f +0.09 absf 0.30 cam 1.44 worst 4.14 pp 2.34 | wrong_removed n8: rms 0.140 f +0.09 absf 0.30 cam 1.44 worst 4.14 pp 2.34
+  contrast15 dots20       views   20 wrong  0 | as_returned n8: rms 0.105 f +0.00 absf 0.06 cam 0.79 worst 1.96 pp 1.21 | wrong_removed n8: rms 0.105 f +0.00 absf 0.06 cam 0.79 worst 1.96 pp 1.21
+  contrast15 dots30       views   20 wrong  8 | as_returned n8: rms 0.333 f -0.56 absf 0.62 cam 4.23 worst 11.74 pp 1.62 | wrong_removed n8: rms 0.210 f -0.21 absf 0.31 cam 2.89 worst 10.41 pp 2.80
+  contrast8  classic      views   13 wrong 81 | as_returned n8: rms 1.416 f +1.08 absf 1.80 cam 36.67 worst 79.81 pp 24.67 | wrong_removed: none
+  contrast8  sb           views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast8  sb_subpix9   views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast8  sb_subpix17  views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast8  sb_2x        views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast8  dots20       views   20 wrong  2 | as_returned n8: rms 0.251 f -0.12 absf 0.21 cam 3.30 worst 7.22 pp 5.02 | wrong_removed n8: rms 0.251 f -0.09 absf 0.17 cam 2.35 worst 4.72 pp 3.44
+  contrast8  dots30       views   20 wrong  5 | as_returned n8: rms 0.376 f -0.38 absf 0.78 cam 6.15 worst 26.79 pp 5.63 | wrong_removed n8: rms 0.360 f -0.00 absf 0.64 cam 6.05 worst 10.38 pp 5.75
+  contrast5  classic      views    0 wrong  1 | as_returned: none | wrong_removed: none
+  contrast5  sb           views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast5  sb_subpix9   views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast5  sb_subpix17  views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast5  sb_2x        views    0 wrong  0 | as_returned: none | wrong_removed: none
+  contrast5  dots20       views    0 wrong  1 | as_returned: none | wrong_removed: none
+  contrast5  dots30       views    0 wrong  3 | as_returned: none | wrong_removed: none
+extrinsics, 6 runs of 20 pairs
+  rms 0.043  translation 0.20 mm  baseline 0.001 mm  rotation 0.051 deg  overlay worst px at 1, 3, 10 m: 0.20 0.25 0.29
+  rms 0.052  translation 0.19 mm  baseline 0.043 mm  rotation 0.030 deg  overlay worst px at 1, 3, 10 m: 0.61 0.44 0.43
+  rms 0.049  translation 0.16 mm  baseline 0.005 mm  rotation 0.020 deg  overlay worst px at 1, 3, 10 m: 0.18 0.14 0.19
+  rms 0.045  translation 1.72 mm  baseline 0.076 mm  rotation 0.069 deg  overlay worst px at 1, 3, 10 m: 0.67 0.87 1.12
+  rms 0.048  translation 0.99 mm  baseline 0.049 mm  rotation 0.026 deg  overlay worst px at 1, 3, 10 m: 0.61 0.76 0.86
+  rms 0.051  translation 0.68 mm  baseline 0.002 mm  rotation 0.130 deg  overlay worst px at 1, 3, 10 m: 0.67 0.82 0.89

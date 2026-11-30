@@ -1,0 +1,6 @@
+checkerboard: top 8 bits found False, stretched found True
+  contrast 5 gray levels in the top 8 bits, 187 after the stretch
+  mean distance from the true points 0.04 px, worst 0.09 px
+dot grid: top 8 bits found False, stretched found True
+  contrast 4 gray levels in the top 8 bits, 164 after the stretch
+  mean distance from the true points 0.10 px, worst 0.16 px

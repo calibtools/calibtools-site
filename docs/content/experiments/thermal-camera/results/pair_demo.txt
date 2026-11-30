@@ -1,0 +1,4 @@
+RMS 0.043 px  baseline 60.00 mm (true 60.00)  rotation 2.05 deg (true 2.00)
+scene at  1 m: thermal pixels land within 0.20 px of the right place on the visible image
+scene at  3 m: thermal pixels land within 0.25 px of the right place on the visible image
+scene at 10 m: thermal pixels land within 0.29 px of the right place on the visible image
