@@ -344,7 +344,7 @@ Before the intrinsics go into the product:
 
 - [How big should your target be?](/calibacademy/calibration-target-size/): square and marker size for a given sensor, lens and distance.
 
-- [ToF depth camera calibration](/calibacademy/tof-depth-camera-calibration/): the same NIR illumination and the same marker-size limit, with a depth channel on top.
+- [How do you calibrate a ToF depth camera?](/calibacademy/tof-depth-camera-calibration/): the same NIR illumination and the same marker-size limit, with a depth channel on top.
 
 - Our [NIR calibration targets](/targets/nir-calibration-target/) keep their contrast at 850 and 940 nm on a matte surface; tell us the wavelength, lens and working distance and we size the markers for the far end of your cabin.
 

@@ -1,0 +1,10 @@
+19 views  RMS 0.066 px  fx 460.2  fy 460.2  cx 319.9  cy 240.0  (true 460.0 460.0 320.0 240.0)
+board at 817 mm: depth error +15.4 mm, noise 4.1 mm (1 sigma), 104928 px   [put into the simulation: +15.9 mm]
+board at 1069 mm: depth error +11.2 mm, noise 4.4 mm (1 sigma), 69534 px   [put into the simulation: +11.3 mm]
+board at 1317 mm: depth error +11.3 mm, noise 5.0 mm (1 sigma), 48356 px   [put into the simulation: +11.3 mm]
+board at 1558 mm: depth error +15.8 mm, noise 5.8 mm (1 sigma), 34956 px   [put into the simulation: +16.1 mm]
+board at 1800 mm: depth error +22.6 mm, noise 6.5 mm (1 sigma), 26232 px   [put into the simulation: +23.1 mm]
+board at 2044 mm: depth error +27.9 mm, noise 7.2 mm (1 sigma), 20224 px   [put into the simulation: +28.5 mm]
+board at 2285 mm: depth error +28.7 mm, noise 8.2 mm (1 sigma), 16028 px   [put into the simulation: +29.2 mm]
+board at 2535 mm: depth error +24.6 mm, noise 8.9 mm (1 sigma), 13004 px   [put into the simulation: +25.2 mm]
+a new capture at 1625 mm, tilted: +19.6 mm before the table, +0.3 mm after
