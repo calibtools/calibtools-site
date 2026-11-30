@@ -1,0 +1,166 @@
+{
+ "opencv": "5.1.0",
+ "rows": [
+  {
+   "name": "10 x 7, DICT_6X6_250 (what was printed)",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "DICT_6X6_1000",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "DICT_6X6_50",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "DICT_5X5_250",
+   "markers": 0,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "DICT_4X4_250",
+   "markers": 1,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "DICT_7X7_250",
+   "markers": 0,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "(7, 10): columns and rows swapped",
+   "markers": 35,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "9 x 7: one column too few",
+   "markers": 35,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "11 x 7: one column too many",
+   "markers": 35,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "10 x 6: one row too few",
+   "markers": 35,
+   "corners": 45,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "10 x 8: one row too many",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "square 30 mm, marker 18 mm",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "square 25 mm, marker 15 mm",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "image mirrored",
+   "markers": 0,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "image mirrored, then flipped back",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "image inverted (white markers on black)",
+   "markers": 0,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "image inverted, detectInvertedMarker = True",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "print has 2 border cells, detector expects 1",
+   "markers": 0,
+   "corners": 0,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "print has 2 border cells, markerBorderBits = 2",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  },
+  {
+   "name": "10 x 8 legacy print, detector not told",
+   "markers": 40,
+   "corners": 0,
+   "markers_on_print": 40,
+   "corners_on_print": 63
+  },
+  {
+   "name": "10 x 8 legacy print, setLegacyPattern(True)",
+   "markers": 40,
+   "corners": 63,
+   "markers_on_print": 40,
+   "corners_on_print": 63
+  },
+  {
+   "name": "10 x 8 current print, setLegacyPattern(True) by mistake",
+   "markers": 40,
+   "corners": 0,
+   "markers_on_print": 40,
+   "corners_on_print": 63
+  },
+  {
+   "name": "10 x 7 legacy print, detector not told (odd rows)",
+   "markers": 35,
+   "corners": 54,
+   "markers_on_print": 35,
+   "corners_on_print": 54
+  }
+ ]
+}

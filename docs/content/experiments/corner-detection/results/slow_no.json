@@ -1,0 +1,37 @@
+{
+ "opencv": "5.1.0",
+ "rows": {
+  "full frame": {
+   "found": false,
+   "seconds": 74.8,
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  "full frame, CALIB_CB_FAST_CHECK": {
+   "found": false,
+   "seconds": 72.9,
+   "size": [
+    1920,
+    1440
+   ]
+  },
+  "crop around the board": {
+   "found": false,
+   "seconds": 0.1,
+   "size": [
+    589,
+    461
+   ]
+  },
+  "SB, full frame": {
+   "found": false,
+   "seconds": 0.3,
+   "size": [
+    1920,
+    1440
+   ]
+  }
+ }
+}

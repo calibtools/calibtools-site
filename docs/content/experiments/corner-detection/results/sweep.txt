@@ -1,0 +1,4 @@
+DICT_6X6_100: 35 markers, ids 0 to 34
+DICT_6X6_1000: 35 markers, ids 0 to 34
+DICT_6X6_250: 35 markers, ids 0 to 34
+DICT_6X6_50: 35 markers, ids 0 to 34

@@ -395,48 +395,50 @@ export function handEyeFigureSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
 
-/* ---- Corner detection guide: where ChArUco stops being found ---- */
+/* ---- Corner detection guide: corners found by marker size and tilt ---- */
 
-export interface PixelRow { pxPerSquare: number; pxPerBit: number; corners: number; checkerboard: string }
-export interface BlurRow { sigma: number; small: number; large: number; checkerboard: string }
+export interface DetectionRow { name: string; corners?: number; corners_in_image?: number }
+export const CORNER_FIGURE_BITS = [1.5, 2, 2.5, 3, 4, 5.5];
+export const CORNER_FIGURE_TILTS = ['0-5', '20-30', '40-50', '55-65'];
+const bitKey = (b: number) => (Number.isInteger(b) ? b.toFixed(1) : String(b));
 
-/** The "Too few pixels" and "Blur" tables of the corner detection guide. */
-export function detectionLimitsFromGuide(markdown: string): { total: number; pixels: PixelRow[]; blur: BlurRow[]; smallBit: number; largeBit: number } {
-  const total = +markdown.match(/ChArUco corners \(of (\d+)\)/)![1];
-  const pixels = [...markdown.slice(markdown.indexOf('### Too few pixels'), markdown.indexOf('### Blur')).matchAll(/^\| (\d+) \| ([\d.]+) \| (\d+) \| \d+ \| ([^|]+?) \|$/gm)].map((m) => ({ pxPerSquare: +m[1], pxPerBit: +m[2], corners: +m[3], checkerboard: m[4] }));
-  const head = markdown.match(/\| Blur sigma \(px\) \| ([\d.]+) px\/bit: corners \| ([\d.]+) px\/bit: corners \|/)!;
-  const part = markdown.slice(markdown.indexOf('### Blur'), markdown.indexOf('### Tilt'));
-  const blur = [...part.matchAll(/^\| (\d+) \| (\d+) \| (\d+) \| ([^|]+?) \|$/gm)].map((m) => ({ sigma: +m[1], small: +m[2], large: +m[3], checkerboard: m[4] }));
-  return { total, pixels, blur, smallBit: +head[1], largeBit: +head[2] };
+/** Share of corners found, in percent, for each marker size (rows) and tilt band (columns) of the size test. */
+export function cornerSizeTiltRows(rows: DetectionRow[]): { bit: number; pct: number[] }[] {
+  const by = new Map(rows.map((r) => [r.name, r]));
+  return CORNER_FIGURE_BITS.map((bit) => ({
+    bit,
+    pct: CORNER_FIGURE_TILTS.map((t) => {
+      const r = by.get(`size/bit${bitKey(bit)}/tilt${t}`);
+      if (!r || !r.corners_in_image) throw new Error(`no row for ${bit} px, tilt ${t}`);
+      return (100 * (r.corners ?? 0)) / r.corners_in_image;
+    }),
+  }));
 }
 
-export function detectionLimitsFigureSvg(d: ReturnType<typeof detectionLimitsFromGuide>): string {
-  const W = 640, x0 = 200, barMax = 360, rowH = 30;
-  const bw = (v: number) => +(v / d.total * barMax).toFixed(1);
-  let o = '', y = 0;
-  const heading = (t: string, sub: string) => {
-    o += `<text x="20" y="${y + 28}" font-size="16" font-weight="600" fill="${INK}">${t}</text><text x="20" y="${y + 49}" font-size="13.5" fill="${INK}">${sub}</text>`;
-    y += 64;
-  };
-  const bar = (yy: number, v: number, color: string, h: number) => `<rect x="${x0}" y="${yy}" width="${barMax}" height="${h}" fill="#F4F3EF"/><rect x="${x0}" y="${yy}" width="${bw(v)}" height="${h}" fill="${color}"/><text x="${x0 + barMax + 8}" y="${yy + h / 2 + 5}" font-size="14" fill="${INK}" ${MONO}>${v}</text>`;
-  heading('Fewer pixels per marker bit', `ChArUco corners found, of ${d.total}`);
-  for (const r of d.pixels) {
-    o += `<text x="20" y="${y + 15}" font-size="14" fill="${INK}" ${MONO}>${r.pxPerBit.toFixed(1)} px per bit</text>` + bar(y, r.corners, INK, 18);
-    y += rowH;
-  }
-  y += 14;
-  o += `<line x1="20" y1="${y}" x2="${W - 20}" y2="${y}" stroke="${LINE}" stroke-width="0.8"/>`;
-  heading('More blur', `ChArUco corners found, of ${d.total}, at two bit sizes`);
-  y += 14;
-  o += `<rect x="${x0}" y="${y - 12}" width="12" height="12" fill="${INK}"/><text x="${x0 + 18}" y="${y - 1}" font-size="13" fill="${INK}" ${MONO}>${d.smallBit} px per bit</text><rect x="${x0 + 150}" y="${y - 12}" width="12" height="12" fill="${RED}"/><text x="${x0 + 168}" y="${y - 1}" font-size="13" fill="${INK}" ${MONO}>${d.largeBit} px per bit</text>`;
-  y += 12;
-  for (const r of d.blur) {
-    o += `<text x="20" y="${y + 20}" font-size="14" fill="${INK}" ${MONO}>blur sigma ${r.sigma} px</text>` + bar(y, r.small, INK, 13) + bar(y + 15, r.large, RED, 13);
-    y += 40;
-  }
-  const allFound = d.pixels.every((r) => r.checkerboard === 'found');
-  if (allFound) { o += `<text x="20" y="${y + 18}" font-size="13.5" fill="${INK}">The checkerboard was found in every row of the first test, down to ${Math.min(...d.pixels.map((r) => r.pxPerSquare))} px per square.</text>`; y += 30; }
-  const H = y + 6;
+/** Six marker sizes by four tilts: one bar per cell, filled to the share of corners found. */
+export function cornerSizeTiltFigureSvg(data: { bit: number; pct: number[] }[]): string {
+  const W = 640, x0 = 132, colW = 124, barW = 70, rowH = 36, top = 104;
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">ChArUco corners found</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">By marker size and by tilt, 100 views in each cell</text>`;
+  o += `<text x="20" y="${top - 18}" font-size="13" fill="${MUTED}">Marker bit</text>`;
+  CORNER_FIGURE_TILTS.forEach((t, j) => {
+    o += `<text x="${x0 + j * colW}" y="${top - 18}" font-size="13" fill="${MUTED}">Tilt ${t.replace('-', ' to ')}°</text>`;
+  });
+  o += `<line x1="20" y1="${top - 8}" x2="${W - 20}" y2="${top - 8}" stroke="${LINE}" stroke-width="0.8"/>`;
+  data.forEach((r, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 17}" font-size="14" fill="${INK}" ${MONO}>${r.bit.toFixed(1)} px</text>`;
+    r.pct.forEach((v, j) => {
+      const x = x0 + j * colW, w = +(Math.min(v, 100) / 100 * barW).toFixed(1);
+      o += `<rect x="${x}" y="${y + 3}" width="${barW}" height="18" fill="#F4F3EF"/>`;
+      if (w > 0) o += `<rect x="${x}" y="${y + 3}" width="${w}" height="18" fill="${v >= 95 ? INK : RED}"/>`;
+      o += `<text x="${x + barW + 6}" y="${y + 17}" font-size="13" fill="${INK}" ${MONO}>${v.toFixed(0)} %</text>`;
+    });
+  });
+  const yl = top + data.length * rowH + 14;
+  o += `<rect x="20" y="${yl - 11}" width="12" height="12" fill="${INK}"/><text x="38" y="${yl}" font-size="13" fill="${INK}">95 % or more</text>`;
+  o += `<rect x="150" y="${yl - 11}" width="12" height="12" fill="${RED}"/><text x="168" y="${yl}" font-size="13" fill="${INK}">less than 95 %</text>`;
+  const H = yl + 14;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
 
