@@ -1,0 +1,29 @@
+{
+ "opencv": "4.14.0",
+ "pairs": {
+  "both": 300,
+  "middle": 60,
+  "partial": 200,
+  "near": 100
+ },
+ "mono_views": {
+  "left": 100,
+  "right": 100
+ },
+ "worst_corner_px": 0.6802345295607043,
+ "share_of_pairs_within_0_3": 0.843939393939394,
+ "common_corners": {
+  "both": [
+   45,
+   54,
+   54
+  ],
+  "partial": [
+   11,
+   30,
+   50
+  ]
+ },
+ "baseline_mm": 120.02083152519815,
+ "toe_in_deg": 1.5
+}
