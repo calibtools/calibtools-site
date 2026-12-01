@@ -3,6 +3,8 @@ import Base from '@/layouts/Base.astro';
 import ToolCard from '@/components/ToolCard.astro';
 import { tools } from '@/lib/tools';
 import { breadcrumbLd } from '@/lib/seo';
+/* The order of a calibration job, for the step list; the cards above keep the order of tools.ts */
+const ORDER = ['fov', 'wizard', 'generator', 'capture', 'check', 'quality', 'convert'];
 const bcLd = breadcrumbLd([{ name: 'Home', url: '/' }, { name: 'Free tools' }]);
 ---
 <Base title="Free calibration tools" section="tools" description="Free browser tools for camera calibration: pattern generator, FOV calculator, selection wizard, format converter, detection check and quality analyzer." jsonLd={bcLd}>
@@ -15,6 +17,40 @@ const bcLd = breadcrumbLd([{ name: 'Home', url: '/' }, { name: 'Free tools' }]);
       {tools.map((t) => (
         <ToolCard href={t.href} title={t.title} body={t.body} cta={t.cta} />
       ))}
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h2 class="m-0 text-2xl font-semibold">Which tool for which step</h2>
+      <p class="m-0 max-w-[720px] text-[15px] leading-relaxed text-ink-muted">A calibration job runs in about this order. Each tool covers one step and works on its own; none of them needs an account.</p>
+      <ol class="m-0 flex list-none flex-col p-0">
+        {ORDER.map((key, i) => {
+          const t = tools.find((x) => x.key === key)!;
+          return (
+            <li class="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-line py-4 last:border-b md:grid-cols-[220px_1fr]">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-xs text-ink-muted">Step {i + 1}</span>
+                <strong class="text-[15px]">{t.step}</strong>
+                <a href={t.href} class="text-[15px] font-semibold">{t.title}</a>
+              </div>
+              <dl class="m-0 grid grid-cols-[72px_1fr] gap-x-3 gap-y-1 text-[15px] leading-relaxed">
+                <dt class="text-ink-muted">You give</dt><dd class="m-0">{t.input}</dd>
+                <dt class="text-ink-muted">You get</dt><dd class="m-0">{t.output}</dd>
+              </dl>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <h2 class="m-0 text-2xl font-semibold">What they do not do</h2>
+      <ul class="m-0 flex max-w-[720px] list-disc flex-col gap-2 pl-5 text-[15px] leading-relaxed text-ink-muted">
+        <li>None of them calibrates a camera. They prepare the board, the images and the files, and they read a result. The calibration itself runs in OpenCV, Kalibr, ROS, HALCON or <a href="/plumbline/">Plumbline</a>, our desktop app.</li>
+        <li>The detection check reads boards with markers. Checkerboards and circle grids are not read in the browser.</li>
+        <li>The format converter converts the description of a board, not camera matrices or distortion coefficients.</li>
+        <li>The capture assistant needs a camera the browser can open. Industrial cameras with their own SDK are captured with their own software.</li>
+        <li>Nothing is uploaded. Images and calibration files stay on your computer.</li>
+      </ul>
     </div>
   </section>
 </Base>
