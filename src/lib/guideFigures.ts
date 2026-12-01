@@ -493,6 +493,37 @@ export function thermalModelErrorFigureSvg(data: { label: string; px: number[] }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
 
+/* ---- ToF guide: depth error over distance, measured with a flat board ---- */
+
+type TofSweepCapture = { measured_mm: number; model_mm: number } | null;
+/** Per distance: median measured depth error and the error put into the simulation, from results.json of the ToF experiment. */
+export function tofSweepRows(sweep: Record<string, { solved: TofSweepCapture[] }>): { mm: number; measured: number; model: number; found: number }[] {
+  const median = (v: number[]) => { const a = [...v].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  return Object.entries(sweep).map(([k, r]) => {
+    const ok = r.solved.filter((c): c is { measured_mm: number; model_mm: number } => c !== null);
+    return { mm: +k, measured: median(ok.map((c) => c.measured_mm)), model: median(ok.map((c) => c.model_mm)), found: ok.length };
+  }).sort((a, b) => a.mm - b.mm);
+}
+
+export function tofSweepFigureSvg(rows: { mm: number; measured: number; model: number }[]): string {
+  const W = 640, H = 356, x0 = 70, x1 = 610, y0 = 270, y1 = 80, yMax = 35;
+  const X = (mm: number) => x0 + (mm - 500) / 2500 * (x1 - x0), Y = (v: number) => y0 - v / yMax * (y0 - y1);
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">Depth error of the simulated ToF camera</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">Read from a flat board whose position comes from the amplitude image</text>`;
+  for (const v of [0, 10, 20, 30]) {
+    o += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="${LINE}" stroke-width="0.8"/>`;
+    o += `<text x="${x0 - 8}" y="${Y(v) + 4}" font-size="12" text-anchor="end" fill="${MUTED}" ${MONO}>${v}</text>`;
+  }
+  for (const mm of [500, 1000, 1500, 2000, 2500, 3000]) o += `<text x="${X(mm)}" y="${y0 + 18}" font-size="12" text-anchor="middle" fill="${MUTED}" ${MONO}>${(mm / 1000).toFixed(1)}</text>`;
+  o += `<text x="${x0 - 8}" y="${y1 - 14}" font-size="12" text-anchor="end" fill="${MUTED}">mm</text>`;
+  o += `<text x="${x1}" y="${y0 + 38}" font-size="12" text-anchor="end" fill="${MUTED}">Distance to the board, m</text>`;
+  o += `<polyline fill="none" stroke="${INK}" stroke-width="1.5" points="${rows.map((r) => `${X(r.mm).toFixed(1)},${Y(r.model).toFixed(1)}`).join(' ')}"/>`;
+  for (const r of rows) o += `<circle cx="${X(r.mm).toFixed(1)}" cy="${Y(r.measured).toFixed(1)}" r="4.5" fill="${RED}"/>`;
+  o += `<line x1="20" y1="${H - 14}" x2="44" y2="${H - 14}" stroke="${INK}" stroke-width="1.5"/><text x="50" y="${H - 10}" font-size="13" fill="${INK}">error put into the simulation</text>`;
+  o += `<circle cx="262" cy="${H - 14}" r="4.5" fill="${RED}"/><text x="272" y="${H - 10}" font-size="13" fill="${INK}">read from the board, median of 8 calibrations</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}
+
 /* ---- LiDAR-camera guide: one target, two views of it ---- */
 
 /** Panel of the sketch, in figure pixels: four holes (one offset, so the layout is not symmetric) and a marker in each corner. */

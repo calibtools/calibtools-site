@@ -25,7 +25,7 @@ relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix." }
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which accuracy." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
-  - { label: "ToF depth camera calibration", href: "/calibacademy/tof-depth-camera-calibration/", note: "Intrinsics from the amplitude image and a flat-board depth check." }
+  - { label: "How do you calibrate a ToF depth camera?", href: "/calibacademy/tof-depth-camera-calibration/", note: "Simulated: intrinsics from the amplitude image and a flat-board depth check." }
 ---
 
 ## Two different questions

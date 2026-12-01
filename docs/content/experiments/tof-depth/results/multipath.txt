@@ -1,0 +1,10 @@
+20 MHz, direct return at 1 m; extra path  0.2 m   0.5 m   1.0 m   2.0 m   4.0 m
+    2 % indirect light           +2      +5     +10     +18     +24  mm
+    5 % indirect light           +5     +12     +23     +43     +60  mm
+   10 % indirect light           +9     +23     +44     +83    +119  mm
+   20 % indirect light          +17     +41     +82    +156    +239  mm
+100 MHz, direct return at 1 m; extra path  0.2 m   0.5 m   1.0 m   2.0 m   4.0 m
+    2 % indirect light           +2      +4      +4      -4      +4  mm
+    5 % indirect light           +5     +10     +11     -11     +11  mm
+   10 % indirect light           +9     +20     +22     -22     +22  mm
+   20 % indirect light          +16     +37     +45     -45     +45  mm

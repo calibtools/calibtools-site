@@ -1,0 +1,45 @@
+OpenCV 5.1.0; 8 calibrations of 20 views; 40 views per reach row
+intrinsics: views used (median), RMS px, corner error px, focal error % (median, largest), model error px (median, worst)
+  top8                    runs 8 views 12 rms 0.073 corner 0.061 f -0.01 max|f| 0.42 model 1.74 worst 12.67 fy/fx 0.0004
+  minmax                  runs 8 views 19 rms 0.073 corner 0.060 f -0.00 max|f| 0.22 model 0.57 worst 1.73 fy/fx 0.0002
+  stretch                 runs 8 views 20 rms 0.076 corner 0.061 f -0.02 max|f| 0.14 model 0.59 worst 1.07 fy/fx 0.0001
+  stretch_no_refine       runs 8 views 20 rms 0.088 corner 0.075 f -0.01 max|f| 0.28 model 0.51 worst 1.27 fy/fx 0.0001
+  stretch_near_middle     runs 8 views 20 rms 0.061 corner 0.047 f +0.02 max|f| 0.12 model 1.69 worst 5.20 fy/fx 0.0001
+  stretch_quarter_light   runs 8 views 19 rms 0.084 corner 0.067 f -0.03 max|f| 0.20 model 0.39 worst 1.30 fy/fx 0.0002
+  stretch_blur2           runs 3 views 7 rms 0.149 corner 0.146 f -0.49 max|f| 0.58 model 3.70 worst 6.60 fy/fx 0.0002
+reach: marker px, px per bit; default found/markers/corner px; relaxed found/markers
+    500 mm  55.0 px  9.2/bit | 40 17.0 0.049 | 40 17.0
+    750 mm  36.7 px  6.1/bit | 40 17.0 0.031 | 40 17.0
+   1000 mm  27.5 px  4.6/bit | 40 16.9 0.038 | 40 17.0
+   1250 mm  22.0 px  3.7/bit | 40 15.8 0.048 | 40 17.0
+   1500 mm  18.3 px  3.1/bit | 32 11.2 0.077 | 40 14.3
+   1750 mm  15.7 px  2.6/bit |  0 5.8 None |  5 8.2
+   2000 mm  13.7 px  2.3/bit |  0 1.4 None |  0 2.2
+   2500 mm  11.0 px  1.8/bit |  0 0.0 None |  0 0.0
+sweep: distance, marker px, found of 8; median pose error mm, measured depth error, model error, |measured - true| median and worst, noise; with the true camera: |measured - true| median
+    500  108.6 px  found 7  pose 0.6  measured +22.0  model +21.7  gap 0.4 worst 0.8  noise 2.8 | true cam gap 0.1
+    750  73.1 px  found 8  pose 1.0  measured +15.8  model +15.8  gap 0.7 worst 1.1  noise 4.1 | true cam gap 0.1
+   1000  54.7 px  found 8  pose 1.3  measured +11.6  model +11.3  gap 1.0 worst 1.5  noise 4.3 | true cam gap 0.0
+   1250  44.1 px  found 8  pose 1.5  measured +11.7  model +11.3  gap 1.3 worst 1.8  noise 5.0 | true cam gap 0.0
+   1500  36.7 px  found 8  pose 1.8  measured +16.6  model +16.0  gap 1.5 worst 2.1  noise 5.8 | true cam gap 0.1
+   1750  31.5 px  found 8  pose 2.0  measured +23.6  model +23.1  gap 1.7 worst 2.6  noise 6.5 | true cam gap 0.1
+   2000  27.6 px  found 8  pose 2.5  measured +28.7  model +28.4  gap 2.0 worst 3.0  noise 7.2 | true cam gap 0.1
+   2250  24.5 px  found 8  pose 3.2  measured +29.6  model +29.2  gap 2.5 worst 3.2  noise 8.1 | true cam gap 0.3
+   2500  22.1 px  found 8  pose 2.9  measured +26.3  model +25.3  gap 2.2 worst 4.2  noise 9.1 | true cam gap 0.6
+   2750  20.0 px  found 8  pose 2.8  measured +18.9  model +19.6  gap 2.5 worst 5.1  noise 10.3 | true cam gap 0.5
+   3000  18.4 px  found 6  pose 4.2  measured +16.2  model +16.3  gap 3.3 worst 8.2  noise 12.1 | true cam gap 1.9
+mask (median over 8): extra mm on black; white-only error, whole-board error; noise white, whole, dark
+  extra  0.0: white +12.2 whole +12.2 | noise white 3.6 whole 6.5 dark 13.2
+  extra 10.0: white +13.0 whole +15.6 | noise white 3.7 whole 7.7 dark 13.2
+correction (median over 8, and worst): largest remaining error mm, RMS mm
+  none   worst 29.5 (max 29.7)  rms 21.2
+  line   worst 8.6 (max 9.6)  rms 5.0
+  table  worst 3.0 (max 3.4)  rms 1.9
+  line: offset +12.2 mm scale 1.0050
+  per calibration: focal error %, scale: -0.10/1.0053 +0.09/1.0036 -0.12/1.0061 +0.12/1.0036 -0.01/1.0049 -0.03/1.0051 +0.11/1.0037 -0.14/1.0059
+point cloud bow of a flat board at 1 m, mm (median over 8)
+  true_camera      4.0  (max 4.5)
+  calibrated       4.3  (max 4.6)
+  no_distortion    33.8  (max 36.9)
+  datasheet_focal  44.9  (max 48.6)
+  radial_as_z      217.9  (max 228.4)

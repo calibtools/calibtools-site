@@ -14,7 +14,7 @@ products:
   - "nir-calibration-target"
 links:
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
-  - { label: "ToF depth camera calibration", href: "/calibacademy/tof-depth-camera-calibration/" }
+  - { label: "How do you calibrate a ToF depth camera?", href: "/calibacademy/tof-depth-camera-calibration/" }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
