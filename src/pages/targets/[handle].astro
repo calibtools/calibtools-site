@@ -876,6 +876,11 @@ const quickLinks = hasLongform
           <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
         </details>
       )}
+      {faqItems.length === 0 && (
+        <p class="m-0 py-5 text-[15px] leading-relaxed text-ink-muted" id="faq">
+          Tolerances, checks before shipping, custom sizes and delivery are answered in the <a href="/faq/" class="font-semibold">FAQ</a>.
+        </p>
+      )}
     </div>
 
     {/* Right column: sidebar cards */}
