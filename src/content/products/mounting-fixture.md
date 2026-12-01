@@ -20,6 +20,19 @@ relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix, step by step." }
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Simulated limits for blur, tilt and resolution." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule." }
+faq:
+  - q: "Which boards does the fixture hold?"
+    a: "Every board we make. The jaws open from 2 to 16 mm and are 120 mm wide: a 3 mm ceramic plate, a 6 mm aluminum composite board, and honeycomb panels up to 15 mm."
+  - q: "Is it safe for ceramic and glass?"
+    a: "The jaw faces are soft TPU and grip ceramic and glass without chipping the edge. Tighten the thumb screw by hand only, and do not carry a ceramic or glass plate by the fixture."
+  - q: "How large a board can one fixture carry?"
+    a: "Clamped on its long edge, a composite board up to 800 × 600 mm, about 3.2 kg; the static load rating is 5 kg with the board vertical. From 600 mm up the far edge can sway when touched, so use two fixtures on a cross-bar or rest the lower edge on a support."
+  - q: "Does it fit my tripod?"
+    a: "The base has a ¼″-20 UNC thread, the screw on photo tripods, light stands and most articulated arms. A 3/8″-16 adapter bushing for larger tripod heads is in the box. On an optical table a ¼″-20 post screws straight in."
+  - q: "The board turns in the jaws. What should I do?"
+    a: "Seat it deeper, at least 15 mm to the stop, and center the clamp on the edge. Do not tighten harder, and never clamp across the printed face."
+  - q: "Can I mount a board on a robot with it?"
+    a: "No. For a robot flange, the hand-eye calibration kit has an adapter plate. For a fixed installation with a threaded insert in the back of the board, ask for a quote and tell us the thread and its position."
 ---
 
 ## Why mount the board at all

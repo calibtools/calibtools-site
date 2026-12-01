@@ -11,7 +11,6 @@ describe('pages that were near-copies of each other', () => {
   it('product pages do not repeat the general FAQ; they link to /faq/', () => {
     for (const handle of ['nir-calibration-target', 'thermal-calibration-target', 'charuco-composite', 'charuco-ceramic']) expect(getProductFaq(handle)).toEqual([]);
     const page = readFileSync('src/pages/targets/[handle].astro', 'utf8');
-    expect(page).toContain('faqItems.length === 0');
     expect(page).toContain('<a href="/faq/"');
     const general = readFileSync('src/lib/faq-groups.ts', 'utf8');
     for (const q of ['What tolerances can I expect?', 'Can I order a custom pattern or size?', 'Is it compatible with OpenCV?']) expect(general).toContain(q);

@@ -23,6 +23,17 @@ relatedTargets:
 relatedGuides:
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/", note: "Reading resolution from line pairs." }
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "What blur does to detection." }
+faq:
+  - q: "How do I read focus from a Siemens star?"
+    a: "Toward the center the wedges get too fine for the camera, and the center turns into an even gray disc. Turn the focus and watch that disc on the live image: it shrinks as focus improves and grows again past the best point. For autofocus, the contrast along a circle of fixed radius peaks at best focus."
+  - q: "The gray disc is oval. What does that mean?"
+    a: "Detail in one direction is softer than in the other. That is astigmatism, or a tilted lens or sensor. First make sure the chart is square to the optical axis, because a tilted chart looks like a tilted lens."
+  - q: "One star or a field of stars?"
+    a: "One star in the center tells you about the center only. With stars at the center and toward the corners you see the whole field in one image: corners that reach best focus at a different setting show field curvature, one sharp side and one soft side show tilt."
+  - q: "Chrome on glass or printed?"
+    a: "Glass keeps the wedges clean right into the center; use it for high-resolution lenses, macro work and small fields. A printed A3 chart is larger and inexpensive to replace, and suits module lines and autofocus development. The star has to be finer than your camera at the working distance, or the disc you see belongs to the chart."
+  - q: "Bright and dark wedges swap places near the center. Is the chart faulty?"
+    a: "No. Swapped wedges inside the disc show that the image is out of focus, not merely at its resolution limit. Refocus and they return to their places."
 ---
 
 ## What a Siemens star shows

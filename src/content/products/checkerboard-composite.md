@@ -44,6 +44,19 @@ relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix, step by step." }
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Simulated limits for blur, tilt and resolution." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "Squares or corners, and why one side should be odd." }
+faq:
+  - q: "Fine or Coarse grid?"
+    a: "Fine has smaller squares and more corners per image, which constrains the distortion model better. Coarse has larger squares that stay detectable from further away or on a low-resolution sensor. Take Fine if its squares still reach 25 px in your image, and Coarse if they do not."
+  - q: "Which grids can I use for a stereo pair?"
+    a: "A checkerboard has no IDs, so both cameras must agree on which corner is the first. That works when one square count is odd and the other even: 200 × 150 Fine, 300 × 200 Fine and Coarse, 400 × 300 Coarse, 600 × 400 Coarse and 800 × 600 Fine. The other grids look the same after a half turn and are for a single camera."
+  - q: "What numbers do I pass to OpenCV?"
+    a: "The inner corners, not the squares. A board of 9 × 14 squares is (13, 8) to findChessboardCornersSB. The inner-corner count of every grid is in the size table and in the board's .opencv.json file."
+  - q: "When is a checkerboard the wrong pattern?"
+    a: "When the board cannot stay fully in view. The detector needs the whole grid; if one row leaves the image or a gripper covers a corner, the view is lost. For points at the very edge of the image or a partly hidden board, use a ChArUco board."
+  - q: "Does Kalibr read this board?"
+    a: "Yes. Each board comes with a .kalibr.yaml file, next to .opencv.json, .ros2.yaml, a HALCON point tuple and a .dxf of the pattern. For camera-IMU sequences with fast motion, where the board keeps leaving the image, an AprilGrid is the better fit."
+  - q: "How flat and how accurate is the board?"
+    a: "The 6 mm aluminum composite is flat to 0.5 mm per meter on three-point support. Corner positions are held to ±0.3 mm + 0.2 mm per meter of the nominal grid at 20 °C, with the mean square pitch within ±0.05 mm. Every board is measured before it ships."
 ---
 
 ## When a checkerboard is the right pattern

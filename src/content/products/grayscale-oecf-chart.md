@@ -23,6 +23,17 @@ relatedTargets:
 relatedGuides:
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which job." }
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "How exposure and contrast affect detection." }
+faq:
+  - q: "Reflective or transmissive gray scale?"
+    a: "Reflective for tone-curve and noise measurements under even front light. Transmissive, on a light box in a dark room, for dynamic-range and HDR work. A print lit from the front cannot go much beyond about 2 D, a range of 100 to 1; a transparent chart reaches about 3 D, 1000 to 1."
+  - q: "11 steps or 20?"
+    a: "More steps give more points on the curve. Fewer, larger patches give more pixels per patch for the noise measurement. Tell us which test you run and which patch layout your software expects."
+  - q: "Why does each chart come with its own density file?"
+    a: "The analysis needs the true density of every patch, and print and film vary from batch to batch. Each chart is measured after it is made, and the measured densities come with it as a data file to feed to your software."
+  - q: "My dynamic range comes out lower than expected. Why?"
+    a: "Usually stray light. Light from the bright patches, the surround or the room scatters inside the lens and lifts the dark values, so the curve looks flatter than the sensor is. Work in a dark room, mask everything around the chart in black, keep bright objects out of the field and keep the lens clean."
+  - q: "Which standards do the layouts follow?"
+    a: "The patch arrangements of ISO 14524 for the OECF and ISO 15739 for noise. Tell us the layout your analysis software reads and we match it."
 ---
 
 ## What the steps measure

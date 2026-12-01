@@ -391,7 +391,9 @@ for (const p of pairsWith) {
 }
 
 // FAQ
-const faqItems = getProductFaq(handle!);
+const faqItems = productContent?.data.faq?.length
+  ? productContent.data.faq.map((f) => ({ question: f.q, answer: f.a }))
+  : getProductFaq(handle!);
 const faqJsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) };
 
 // Ordering tables as written in the datasheet, each row with its price
@@ -862,7 +864,7 @@ const quickLinks = hasLongform
       {faqItems.length > 0 && (
         <details class="group" id="faq">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[20px] font-semibold [&::-webkit-details-marker]:hidden">
-            <span>Frequently asked questions</span>
+            <span>Questions about this product</span>
             <Plus size={22} stroke-width={1.6} class="shrink-0 text-ink-soft transition-transform group-open:rotate-45" aria-hidden="true" />
           </summary>
           <div class="flex flex-col divide-y divide-line pb-6">
@@ -876,11 +878,9 @@ const quickLinks = hasLongform
           <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
         </details>
       )}
-      {faqItems.length === 0 && (
-        <p class="m-0 py-5 text-[15px] leading-relaxed text-ink-muted" id="faq">
-          Tolerances, checks before shipping, custom sizes and delivery are answered in the <a href="/faq/" class="font-semibold">FAQ</a>.
-        </p>
-      )}
+      <p class="m-0 py-5 text-[15px] leading-relaxed text-ink-muted" id={faqItems.length === 0 ? 'faq' : undefined}>
+        Payment, delivery, duties, returns and certificates are answered in the <a href="/faq/" class="font-semibold">general FAQ</a>.
+      </p>
     </div>
 
     {/* Right column: sidebar cards */}

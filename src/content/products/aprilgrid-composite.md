@@ -33,6 +33,19 @@ relatedGuides:
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per marker bit." }
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "Several boards in one scene." }
+faq:
+  - q: "What goes into the Kalibr target file?"
+    a: "tagSize is the outer edge of the black square of one tag, in meters; tagSpacing is the gap divided by the tag size, 0.3 on all sizes. For the 400 × 300 mm board: tagCols 8, tagRows 6, tagSize 0.035. Every board comes with this file filled in for its own grid."
+  - q: "How are the tag IDs numbered?"
+    a: "IDs start at 0 at the bottom-left tag and run left to right, then upward, the way Kalibr numbers them. The tags are AprilTag 36h11."
+  - q: "Which size for camera-IMU calibration?"
+    a: "Choose it by the distance at which you can move the rig freely and still read the tags, not by the closest distance you can reach. A tag is 10 cells wide with its border, so it should be at least 30 px across. The 400 × 300 mm board is the usual size for a drone or handheld unit at arm's length."
+  - q: "Why not print the grid and measure the tags with a ruler?"
+    a: "Because tagSize is the number that matters most: an error of 1 % in it is an error of 1 % in every distance Kalibr estimates. A print is fine for rehearsing the motion; the AprilGrid generator prints the same grid."
+  - q: "How should the board be mounted for a recording?"
+    a: "So that it does not move at all. Fix it to a wall or a heavy stand; a board that sways on a light tripod shows up as noise in the result. Boards from 300 × 200 mm up have four M4 inserts on the rear."
+  - q: "Can I use the board without Kalibr?"
+    a: "Yes. OpenCV reads the tags with cv2.aruco.DICT_APRILTAG_36h11, and robotics stacks that already use AprilTag can detect it with their own detector. For a stereo or hand-eye calibration in OpenCV on the same rig, a ChArUco board is the better fit for that step."
 ---
 
 ## What an AprilGrid is

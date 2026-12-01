@@ -34,6 +34,19 @@ facts:
   - { label: "Delivered with", value: "Marker and hole-center positions in one coordinate frame, as a table" }
   - { label: "Software", value: "Your own pipeline, Autoware, MATLAB LiDAR-camera calibrator" }
   - { label: "Ordering", value: "Made to order; layout, price and delivery time confirmed with the quote" }
+faq:
+  - q: "Why does the panel have holes?"
+    a: "A LiDAR does not see print; a flat board is just a flat patch of points. A beam that hits the panel returns from the panel, a beam through a hole returns from whatever is behind it, and that jump in distance marks the hole's edge in the point cloud. The hole centers sit at known positions relative to the ArUco markers the camera reads."
+  - q: "How large do the holes have to be for my LiDAR?"
+    a: "A hole has to be crossed by several scan lines for its center to be found. The diameter follows from your LiDAR's vertical resolution and the distance you work at: fewer channels or longer range means larger holes and a larger panel. In our simulation a 16-line scanner missed 120 mm holes in a quarter of the placements at 2.5 to 4 m."
+  - q: "How much space do I need behind the panel?"
+    a: "Open space. Place the panel well in front of the background; a wall directly behind the holes leaves too small a jump in distance for the hole edges to show."
+  - q: "Do I calibrate the camera first?"
+    a: "Yes. Calibrate the camera intrinsics with a ChArUco board and keep them fixed. In our simulation the result depended mostly on the camera side: marker corners accurate to 0.1 px gave 7 mm at 20 m, corners at 1 px gave 35 mm."
+  - q: "Which software takes the target?"
+    a: "You receive the positions of the markers and the hole centers in one coordinate frame, as a table. Your own pipeline, or tools such as Autoware and MATLAB's LiDAR-camera calibrator, take those as the target geometry."
+  - q: "How many captures does it take?"
+    a: "Capture the panel at several positions and angles across the field both sensors share, not only in the center. In our simulation, 3 placements left 32 mm at 20 m, 6 left 14 mm and 20 left 9 mm."
 ---
 
 ## Why a camera board is not enough

@@ -44,6 +44,19 @@ relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix, step by step." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "Symmetric or asymmetric, and what each program counts." }
+faq:
+  - q: "Symmetric or asymmetric circle grid?"
+    a: "Asymmetric for stereo pairs and multi-camera rigs: its rows are shifted against each other, so the pattern looks different after a half turn and two cameras agree on which dot is the first. Symmetric grids look the same after a half turn and suit a single camera."
+  - q: "How large should the circles be in the image?"
+    a: "Between 10 and 75 px across with OpenCV's default settings. findCirclesGrid uses the blob detector, which by default only accepts blobs of 25 to 5000 px² in area. In our test both layouts were found from 10 to 75 px and missed at 80 px and above."
+  - q: "OpenCV does not find the grid when I move closer. Why?"
+    a: "The circles have grown past the blob detector's default maximum area of 5000 px². Create a SimpleBlobDetector with a higher maxArea and pass it to findCirclesGrid as blobDetector. The board is not at fault."
+  - q: "Which pattern size do I pass for an asymmetric grid?"
+    a: "Take it from the board's .opencv.json file. The convention for asymmetric grids is easy to get backwards, and the wrong order makes the detector fail or number the dots wrongly."
+  - q: "When is a circle grid better than a checkerboard?"
+    a: "When the image is slightly out of focus, dim or noisy: structured-light scanners, long lenses with shallow depth of field, low light. A dot's center comes from its whole outline, so even blur moves it little. A tilted circle images as an ellipse whose center is slightly off, so for the last tenth of a pixel in a sharp image a checkerboard is the better target."
+  - q: "Does it work with HALCON and Kalibr?"
+    a: "In HALCON, use the circle centers as a point-based calibration object; a plate that find_caltab locates needs the frame and triangle of our HALCON plate. Symmetric boards also come with a .kalibr.yaml file."
 ---
 
 ## Why circles instead of corners

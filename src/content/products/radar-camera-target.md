@@ -24,6 +24,17 @@ relatedGuides:
   - { label: "LiDAR-camera calibration", href: "/calibacademy/lidar-camera-calibration/", note: "The same idea for another sensor pair." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Intrinsics first." }
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "Several targets in one scene." }
+faq:
+  - q: "Why can a radar not use a normal calibration board?"
+    a: "A flat board reflects the radar signal away like a mirror unless it faces the radar exactly. A trihedral corner reflector, three metal plates at right angles, sends the signal straight back over a wide range of directions. To the radar it is a bright, compact point."
+  - q: "100 mm or 150 mm reflector?"
+    a: "The return grows very quickly with the size of the reflector and depends on the wavelength of your radar. A larger one stands out further away and above more clutter. At short range it can saturate the radar and is harder to place precisely. Tell us your band and range and we choose with you."
+  - q: "Single reflector or joint panel with markers?"
+    a: "The joint panel fixes the reflector at a known position in a marker frame, so the camera can compute where its inner corner is while the radar measures the same point. A single reflector on a stand is the simpler tool when you only need to check alignment."
+  - q: "Where should I put the reflector?"
+    a: "On a non-metal stand, off the ground, away from fences, vehicles and other metal. Reflections from the floor arrive with the direct signal and shift the measured position, and the radar cannot tell your reflector from a guard rail at the same distance."
+  - q: "How many positions do I need?"
+    a: "Many, and spread out: left, right, near and far. A radar measures distance well and direction less well, so the spread of the positions matters more than their number."
 ---
 
 ## What a radar sees
