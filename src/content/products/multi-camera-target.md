@@ -25,6 +25,19 @@ relatedGuides:
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Intrinsics first, then extrinsics." }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "How many pairs, and what costs depth." }
+faq:
+  - q: "When do I need a multi-face target and not several flat boards?"
+    a: "When no flat board can be seen by all cameras: turntable scanners, capture domes, inward-facing inspection cells. If your cameras all look roughly the same way, a set of flat boards with consecutive ID ranges placed through the shared volume is enough."
+  - q: "How does a camera know which face it sees?"
+    a: "Every face uses its own range of marker IDs, and no ID appears twice on the target. One decoded marker tells the software which face it is on and where on that face, so a camera does not need to see the whole target."
+  - q: "Three faces or five?"
+    a: "The standard builds have 3 or 5 faces, each 300 mm across. Three suit cameras on one side of the scene, five suit cameras that stand all the way round it. The number of faces, their size and their angles are set for your rig and confirmed before production."
+  - q: "What files come with it?"
+    a: "One board file per face for OpenCV, with its ID range, and the pose of every face relative to the first one as a table of rotations and translations. The face poses are what turns separate boards into one target."
+  - q: "Should I calibrate the intrinsics with it too?"
+    a: "Calibrate the intrinsics of each camera first, with a single ChArUco board moved close to each camera. That does it better than a target in the middle of the rig. Then use the multi-face target for the positions of the cameras."
+  - q: "Why not chain camera pairs with one flat board?"
+    a: "It works, but every link adds its own error, and the last camera ends up a long way from the first. With a rigid multi-face target, each capture ties every camera that sees any face to the same reference."
 ---
 
 ## The problem with one flat board

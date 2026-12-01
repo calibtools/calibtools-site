@@ -22,6 +22,19 @@ relatedGuides:
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "HALCON plates, point objects and the other programs." }
+faq:
+  - q: "Will find_caltab find this plate?"
+    a: "Yes. It has the layout gen_caltab describes: equal black circular marks in a regular grid on a white field, a black frame around the grid, and a black triangle in one corner that tells HALCON which way round the plate is. A plain dot grid without frame and triangle is not found."
+  - q: "Can you make the plate to my existing .descr file?"
+    a: "Yes. Send us the .descr file your program loads and we print the plate exactly as it describes: mark positions, mark size, frame and triangle. We confirm the layout with you before printing, and a .descr file in the format gen_caltab writes comes back with the plate."
+  - q: "I am starting fresh. Which layout should I take?"
+    a: "Tell us the board size and how many marks you want; we set the mark distance so the plate fills the board and send you the drawing to confirm. As an example, the 400 × 300 mm board takes 9 × 7 marks 30 mm apart, 15 mm in diameter. The mark diameter is half the mark distance, the usual ratio."
+  - q: "Do you make plates with hexagonally arranged marks?"
+    a: "As a custom order. The newer HALCON layout with a .cpd file is not a standard item; tell us which one you use when you ask for a quote."
+  - q: "Which operators do I use with it?"
+    a: "Load the description file with set_calib_data_calib_object and call find_calib_object for every image, then calibrate_cameras. For a camera on a robot the same observations feed calibrate_hand_eye. Older programs with find_caltab and find_marks_and_pose work with the same plate and file."
+  - q: "When is a printed composite plate not accurate enough?"
+    a: "When your field of view is so small that a few tenths of a millimeter cover more than a pixel. On aluminum composite the marks are within ±0.3 mm + 0.2 mm/m of the nominal grid at 20 °C, and HALCON takes the mark positions from the description file as exact."
 ---
 
 ## What makes a plate a HALCON plate

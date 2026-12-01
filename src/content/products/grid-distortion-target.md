@@ -25,6 +25,19 @@ relatedGuides:
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "Reading residuals." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "When you need the full camera model." }
+faq:
+  - q: "Grid target or ChArUco plate for distortion?"
+    a: "A grid target is for a correction map: one image, square to the lens, in the plane where you measure, as on telecentric lenses and fixed measuring stations. To fit distortion coefficients together with the other camera parameters, as OpenCV and HALCON do, a ChArUco plate at several tilts is the better target."
+  - q: "Cross grid or dot grid?"
+    a: "Choose the one your software reads. Line-fitting software locates the intersections of a cross grid very precisely, and you can see curvature by eye. Point detectors such as OpenCV's circle-grid finder and HALCON's operators expect dots, and a dot's center is found reliably even in a slightly soft image."
+  - q: "Which pitch do I need?"
+    a: "Work from the pixel size on the object: field of view divided by the number of pixels. Each line or dot has to cover several pixels, and you want a few dozen points across the field. The planned pitches run from 0.5 to 10 mm."
+  - q: "Does the plate have to cover the whole field of view?"
+    a: "Yes, with a margin. Distortion is largest in the corners, and that is where you most need points."
+  - q: "When do I have to repeat the distortion map?"
+    a: "After any change to the lens or its mount. Distortion also changes with focus, so make the map with the lighting, aperture and focus you use in production."
+  - q: "Can I use it on a back light?"
+    a: "Yes. Chrome on glass works in transmitted light on a light box, which is how most telecentric measuring stations are lit, and also in reflection."
 ---
 
 ## What distortion is, and how a grid shows it

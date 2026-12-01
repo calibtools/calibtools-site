@@ -26,13 +26,26 @@ relatedGuides:
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which accuracy." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "How do you calibrate a ToF depth camera?", href: "/calibacademy/tof-depth-camera-calibration/", note: "Simulated: intrinsics from the amplitude image and a flat-board depth check." }
+faq:
+  - q: "Step block or ToF board: which one do I need?"
+    a: "They answer different questions. The ToF board is a ChArUco pattern for the infrared image: intrinsics, distortion and the alignment to a color camera. The step block has flat surfaces at known height differences and checks the distances the camera reports. Many setups need both."
+  - q: "How do I check depth accuracy with a step block?"
+    a: "Fit a plane to each step in the point cloud and measure the distance between neighboring planes, then compare it with the step height. The result does not depend on where the camera is. Use the central part of each step, because pixels on an edge mix near and far, and repeat at the near and far ends of your range."
+  - q: "Does it work with structured light and stereo depth cameras?"
+    a: "Yes. With structured light and active stereo the projector gives the surface its texture, so plain steps work. Passive stereo has nothing to match on a plain surface; tell us, and the steps get a fine texture."
+  - q: "Why is the depth of a black-and-white board not flat on my ToF camera?"
+    a: "Many ToF cameras report slightly different distances for dark and bright surfaces, and pixels on an edge mix two returns. Detect the pattern in the amplitude or IR image and use it for the geometry. For depth, measure on the uniform areas."
+  - q: "How many steps, and how high?"
+    a: "Planned versions have three or five steps, in metal or ceramic. Step heights and surface finish are set to your camera's range and resolution, and confirmed with the quote."
 ---
 
 ## Two different questions
 
 A depth camera can be wrong in two ways. Its image geometry can be off, like any camera: focal length, distortion, and where it sits relative to a color camera. And the distances it reports can be off.
 
-A flat calibration board answers the first question. It says little about the second, because a board at an unknown distance gives you nothing to compare the reported depth with. For that you need known distances built into the target.
+A flat calibration board answers the first question. It can also check the reported depth, once the intrinsics are known and the board's position is solved from the image; the [ToF guide](/calibacademy/tof-depth-camera-calibration/) shows how. That check is only as good as those intrinsics.
+
+A target with known distances built in does not depend on them.
 
 ## Step block: checking depth
 

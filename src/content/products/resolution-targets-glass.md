@@ -23,6 +23,19 @@ relatedTargets:
 relatedGuides:
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/", note: "Every group and element in lp/mm and µm." }
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Why small fields need glass." }
+faq:
+  - q: "How do I read lp/mm from a USAF 1951 target?"
+    a: "Find the smallest element in which you can still count three separate bars, horizontal and vertical. Its group and element numbers give the resolution in line pairs per millimeter. In our simulation the reading was steady when the bars were more than about 1.3 px wide on the sensor, and varied by three to four elements when they were about 1 px."
+  - q: "Positive or negative pattern?"
+    a: "Positive, chrome bars on clear glass, is the usual choice with light from behind. Negative, clear bars in a chrome field, lets less light reach the lens, which reduces stray light and suits fluorescence and dark-field setups. In reflected light the roles swap. Tell us how you light the target."
+  - q: "USAF target or Ronchi ruling?"
+    a: "The USAF target has many frequencies in a small area and answers how fine a detail is resolved. A Ronchi ruling has one frequency over the whole field: use it to compare center and edge at a fixed level of detail, and to measure pixel size by counting pixels over a known number of lines."
+  - q: "What is a glass scale used for?"
+    a: "To set the scale of a measuring system in millimeters per pixel and to check that it stays the same along an axis. For a stage or a line-scan system a long scale is also the reference for travel. Planned lengths go up to 1000 mm."
+  - q: "Why glass and not a printed target at high magnification?"
+    a: "When the field of view is a few millimeters across, the dots and fibers of a print are as large as the features you want to image. These targets are a thin chrome layer on glass, made like photomasks, with edges sharp enough for the optics to be the limit."
+  - q: "How do I clean a chrome-on-glass target?"
+    a: "Hold the plate by its edges and keep it in its case. Clean only with lens tissue and a suitable solvent, and never wipe it dry. The chrome layer is thin and scratches."
 ---
 
 ## What these targets are for

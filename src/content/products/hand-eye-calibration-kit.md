@@ -25,6 +25,19 @@ relatedGuides:
   - { label: "Hand-eye calibration with OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/", note: "Poses, code and how to check the result." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per marker bit." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
+faq:
+  - q: "Does the kit work for eye-in-hand and eye-to-hand?"
+    a: "Both. Eye-in-hand: the camera rides on the arm and the plate stands still on the table or a post. Eye-to-hand: the plate is bolted to the robot flange with the adapter and moves in front of a fixed camera. For eye-to-hand the robot poses have to be inverted before they go to the solver."
+  - q: "Which robot flanges does the adapter fit?"
+    a: "ISO 9409-1-50: four M6 screws on a 50 mm circle, the pattern many collaborative arms use. If your flange is different, tell us the pattern and we confirm it with the quote."
+  - q: "Why ChArUco and not a checkerboard for hand-eye?"
+    a: "The solver only learns from rotation, and at steep angles the board is often cut off by the image edge or the gripper. A ChArUco board still returns identified corners when part of it is hidden, so those poses count. With a checkerboard they are lost."
+  - q: "How many robot poses do I need?"
+    a: "15 to 20 poses with 30° or more of rotation between them, about more than one axis. In our simulation, rotations of about 5° left 2.1 mm of error and about 31° left 0.16 mm; poses that only translate, or turn about one axis, gave no usable result."
+  - q: "Which plate size for a wrist camera?"
+    a: "A camera on a robot wrist usually works at 0.2 to 0.6 m, where a ceramic plate of 110 to 230 mm fits the field. For a camera that watches the whole cell from further away, tell us the distance; a larger composite board on the same adapter may be the better choice."
+  - q: "How is the ceramic plate held?"
+    a: "By its edges. Ceramic has no mounting holes, so the adapter and the mounting fixture clamp the plate and do not screw into it."
 ---
 
 ## What hand-eye calibration needs from a target

@@ -30,6 +30,19 @@ facts:
   - { label: "Versions", value: "Reflective, A3 to A1; transmissive on glass or film for small fields" }
   - { label: "Software", value: "Imatest / iQ-Analyzer, OpenCV / sfrmat" }
   - { label: "Ordering", value: "Made to order; layout, price and delivery time confirmed with the quote" }
+faq:
+  - q: "What does an ISO 12233 chart measure?"
+    a: "How well the whole system, lens, sensor and processing together, reproduces fine detail. The result is the spatial frequency response: a curve of how contrast falls as detail gets finer, in line pairs per picture height so that different sensor sizes can be compared."
+  - q: "Why are the edges slanted?"
+    a: "Because the edge is tilted against the pixel grid, each row of pixels crosses it at a slightly different position. Software combines the rows into one finely sampled profile of the edge and computes the response curve from it. A small patch of image gives a full curve."
+  - q: "How large does the chart have to be for my camera?"
+    a: "Large enough that its edges cover many pixels at your working distance; otherwise you measure the grain and softness of the print. Planned sizes run from A3 to A1. For small fields of view, the transmissive version on glass has a far sharper edge than print."
+  - q: "Should sharpening be on or off for the test?"
+    a: "Off if you want to know what the lens and sensor do. On if you want to know what the customer sees. Say which it was when you report the number."
+  - q: "Can one chart cover sharpness, tone and color?"
+    a: "Yes. eSFR layouts after ISO 12233:2017 combine slanted edges with color and gray patches, so a module line reads all three from one image. Tell us the layout your analysis software expects."
+  - q: "Why do center and corner results differ?"
+    a: "Lenses are rarely equal across the field. Measure at the center and in the corners, with the chart square to the camera and evenly lit; a brightness gradient across an edge changes the curve."
 ---
 
 ## What the chart measures

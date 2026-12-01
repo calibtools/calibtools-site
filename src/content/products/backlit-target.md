@@ -24,6 +24,17 @@ relatedGuides:
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Contrast, blur and exposure limits." }
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix." }
+faq:
+  - q: "When is a backlit target the better choice?"
+    a: "When front lighting is the problem: a camera behind a narrow infrared filter that sees almost no room light, a dark test cell or end-of-line station with no room for lamps, glare from lamps near the lens, or exposure times so long that vibration blurs the corners. A backlit target is its own light source."
+  - q: "White, 850 nm or 940 nm backlight?"
+    a: "Match the light to the camera. White for a visible-light camera. For a camera with an 850 or 940 nm filter, a panel that emits in that band, so the image is as bright as it will be in operation."
+  - q: "Can one station serve visible and infrared cameras?"
+    a: "Tell us if it has to. A light that covers both bands can be considered, and we confirm it with the quote."
+  - q: "How bright should I set it?"
+    a: "So that the clear areas are just below saturation. Overexposed bright areas spread into the dark ones and move the edges, which moves the corners. Let the panel warm up for a few minutes first; its brightness settles."
+  - q: "Which patterns and sizes are planned?"
+    a: "Checkerboard or ChArUco, chrome on glass, in sizes from A4 to A2. Choose the pattern as for a front-lit board: ChArUco if the target is sometimes cut off by the image edge, checkerboard if it is always fully in view."
 ---
 
 ## When front lighting is the problem

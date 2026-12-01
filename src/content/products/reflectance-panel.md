@@ -23,6 +23,19 @@ relatedTargets:
 relatedGuides:
   - { label: "LiDAR-camera calibration", href: "/calibacademy/lidar-camera-calibration/", note: "Where intensity and geometry meet." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "Size against field of view." }
+faq:
+  - q: "10 %, 50 % or 90 % reflectance: which do I need?"
+    a: "A dark panel near 10 % is for detection range tests, because dark objects are the hard case. Dark and bright together give a two-point check of the intensity scale. Dark, middle and bright in one scan give a three-point intensity calibration."
+  - q: "Is the reflectance stated at my LiDAR's wavelength?"
+    a: "Yes, at 905 or 1550 nm, whichever your LiDAR uses. A surface that reflects half the visible light may reflect much more or much less in the infrared, so a visible gray level tells you little about what the LiDAR sees."
+  - q: "How large does the panel have to be?"
+    a: "Large enough for the whole laser spot at your longest test distance. The spot grows with distance, and if part of it misses the panel, the reading mixes panel and background. Tell us the beam divergence and the distance. The planned standard size is 300 × 300 mm."
+  - q: "What does Lambertian mean for my measurement?"
+    a: "A Lambertian surface scatters light evenly, so the amount that returns depends on the angle in a simple, known way and not on small changes in how the panel is aimed. A change in the reading then means a change in the sensor, the distance or the angle."
+  - q: "What is the step panel for?"
+    a: "It puts 5 or 9 reflectances side by side on one 200 × 150 mm target, for range and detection tests on the bench at short range."
+  - q: "How do I keep the panel accurate in use?"
+    a: "Keep the face clean and dry and do not touch it; dust, fingerprints and water change the reflectance. Handle it by the edges or the frame. Outdoors, note the sunlight: it adds background light the sensor has to work against."
 ---
 
 ## What the panel is for
