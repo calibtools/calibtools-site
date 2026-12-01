@@ -1,0 +1,6 @@
+strip: 101 lines, 0.09825 mm/px at center, keystone c -0.0519, residual RMS 0.0032 mm
+       pixels per pitch: 40.9 at one end, 37.8 at the other
+scan:  192 corners, RMS 0.0025 mm, largest 0.0062 mm
+       0.09825 mm/px at center, 0.10000 mm per line, line skewed +1.50 deg
+metric image 4077 x 3942 px: squares 20.000 mm across (spread 0.002), 20.000 mm along the motion (spread 0.002), board axes at 90.00 deg
+true values: 0.09824 mm/px at center, 0.10000 mm per line, skew +1.50 deg

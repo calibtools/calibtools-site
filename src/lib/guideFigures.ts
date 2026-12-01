@@ -524,6 +524,34 @@ export function tofSweepFigureSvg(rows: { mm: number; measured: number; model: n
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
 
+/* ---- Line-scan guide: what each term of the along-line model leaves, on a strip ---- */
+
+export type LineScanStripResiduals = { px: number[]; linear: number[]; projective: number[]; full: number[] };
+
+export function lineScanStripFigureSvg(r: LineScanStripResiduals): string {
+  const W = 640, H = 380, x0 = 70, x1 = 610, y0 = 190, half = 110, yMax = 4;
+  const X = (px: number) => x0 + px / 4096 * (x1 - x0), Y = (v: number) => y0 - v / yMax * half;
+  const path = (v: number[]) => v.map((y, i) => `${X(r.px[i]).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+  const worst = (v: number[]) => Math.max(...v.map(Math.abs));
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">What each term of the model leaves along the line</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">Position error of the lines of a strip, simulated 4096-pixel line-scan camera</text>`;
+  for (const v of [-4, -2, 0, 2, 4]) {
+    o += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="${LINE}" stroke-width="${v === 0 ? 1.2 : 0.8}"/>`;
+    o += `<text x="${x0 - 8}" y="${Y(v) + 4}" font-size="12" text-anchor="end" fill="${MUTED}" ${MONO}>${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</text>`;
+  }
+  o += `<text x="${x0 - 8}" y="${Y(4) - 14}" font-size="12" text-anchor="end" fill="${MUTED}">mm</text>`;
+  for (const px of [0, 1024, 2048, 3072, 4096]) o += `<text x="${X(px)}" y="${y0 + half + 18}" font-size="12" text-anchor="middle" fill="${MUTED}" ${MONO}>${px}</text>`;
+  o += `<text x="${x1}" y="${y0 + half + 36}" font-size="12" text-anchor="end" fill="${MUTED}">Pixel along the line</text>`;
+  o += `<polyline fill="none" stroke="${RED}" stroke-width="1.6" points="${path(r.linear)}"/>`;
+  o += `<polyline fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="5 3" points="${path(r.projective)}"/>`;
+  o += `<polyline fill="none" stroke="${INK}" stroke-width="2" points="${path(r.full)}"/>`;
+  const yl = H - 12;
+  o += `<line x1="20" y1="${yl - 4}" x2="44" y2="${yl - 4}" stroke="${RED}" stroke-width="1.6"/><text x="50" y="${yl}" font-size="13" fill="${INK}">one scale: ${worst(r.linear).toFixed(2)} mm</text>`;
+  o += `<line x1="212" y1="${yl - 4}" x2="236" y2="${yl - 4}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="5 3"/><text x="242" y="${yl}" font-size="13" fill="${INK}">with keystone: ${worst(r.projective).toFixed(2)} mm</text>`;
+  o += `<line x1="430" y1="${yl - 4}" x2="454" y2="${yl - 4}" stroke="${INK}" stroke-width="2"/><text x="460" y="${yl}" font-size="13" fill="${INK}">and distortion: ${worst(r.full).toFixed(3)} mm</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}
+
 /* ---- LiDAR-camera guide: one target, two views of it ---- */
 
 /** Panel of the sketch, in figure pixels: four holes (one offset, so the layout is not symmetric) and a marker in each corner. */
