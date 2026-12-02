@@ -1,0 +1,11 @@
+0-5 20 default 10s solved 20 median worst 14.86 fx 1517.7
+5-15 20 default 19s solved 20 median worst 1.55 fx 1502.1
+15-30 20 default 28s solved 20 median worst 0.66 fx 1500.0
+30-45 20 default 37s solved 20 median worst 0.73 fx 1500.3
+45-60 20 default 46s solved 20 median worst 0.76 fx 1499.7
+60-70 20 default 56s solved 20 median worst 3.17 fx 1503.4
+one-axis-20-40 20 default 65s solved 20 median worst 1.07 fx 1502.1
+0-5 60 default 77s solved 20 median worst 4.27 fx 1502.1
+5-15 60 default 90s solved 20 median worst 1.05 fx 1501.8
+mixed-5-45 20 default 99s solved 20 median worst 0.50 fx 1499.8
+0-5 20 fixed_k3_no_tangential 108s solved 20 median worst 9.45 fx 1508.0

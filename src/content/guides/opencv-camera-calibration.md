@@ -5,7 +5,7 @@ date: 2026-11-07
 updated: 2026-11-28
 readingTime: "12 min"
 keyRule: "Put the board in every part of the frame and tilt it 15 to 25°. In simulation that gave a lens model within 0.2 px. Twenty views with the board always in the middle were 2.9 px off at the corners, with the same RMS."
-related: ["calibration-target-size", "reprojection-error", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "thermal-camera-geometric-calibration", "tof-depth-camera-calibration", "line-scan-camera-calibration", "in-cabin-850-940nm-camera-calibration", "calibration-software-target-compatibility", "how-many-calibration-images", "stereo-camera-calibration"]
+related: ["calibration-target-size", "reprojection-error", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "thermal-camera-geometric-calibration", "tof-depth-camera-calibration", "line-scan-camera-calibration", "in-cabin-850-940nm-camera-calibration", "calibration-software-target-compatibility", "how-many-calibration-images", "stereo-camera-calibration", "calibration-board-tilt-angle"]
 products: ["charuco-composite", "charuco-ceramic", "checkerboard-composite"]
 sampleFiles: []
 faq:
