@@ -911,3 +911,26 @@ export function stereoDepthFigureSvg(rows: StereoFigureRow[]): string {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- Board-tilt guide: the report beside the model error for six bands of tilt ---- */
+
+export interface BoardTiltRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+/** The six tilt bands of the first table of calibration-board-tilt-angle.md; the mixed row is left out of the figure. */
+export function boardTiltRowsFromGuide(markdown: string): BoardTiltRow[] {
+  const from = markdown.indexOf('## The numbers');
+  const section = markdown.slice(from, markdown.indexOf('\n## ', from + 1));
+  const rows: BoardTiltRow[] = [];
+  for (const line of section.split('\n')) {
+    const r = line.match(/^\| (\d+ to \d+°) \| ([\d.]+) \| [\d.]+ \| [\d.]+ \| ([\d.]+) \| /);
+    if (r) rows.push({ label: `Tilted ${r[1]}`, rms: +r[2], lensMax: +r[3], rmsText: r[2], lensText: r[3] });
+  }
+  return rows;
+}
+
+export const BOARD_TILT_SCALE = { rmsMax: 0.3, lensMax: 4, barMax: 232 };
+
+/** The under-5° row runs off the scale on purpose; its bar is clipped and the number says how far. */
+export function boardTiltFigureSvg(rows: BoardTiltRow[]): string {
+  return rmsBesideLensErrorSvg(rows, BOARD_TILT_SCALE);
+}

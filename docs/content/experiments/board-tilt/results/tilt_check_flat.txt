@@ -1,0 +1,6 @@
+24 images with corners
+all images: RMS 0.091 px, fx 1684.7, fy 1684.7
+tilt per image: min 0, median 3, max 5 degrees
+images under 10 degrees: 24, 10 to 50 degrees: 0, over 50 degrees: 0
+10 random halves: fx 1439.5 to 1720.5
+Fewer than ten images are tilted 10 degrees or more. The focal length is not pinned down; retake with the board tilted 15 to 45 degrees.

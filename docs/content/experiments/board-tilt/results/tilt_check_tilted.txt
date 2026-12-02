@@ -1,0 +1,6 @@
+24 images with corners
+all images: RMS 0.106 px, fx 1498.0, fy 1498.0
+tilt per image: min 16, median 24, max 29 degrees
+images under 10 degrees: 0, 10 to 50 degrees: 24, over 50 degrees: 0
+10 random halves: fx 1497.5 to 1500.3
+Enough tilted images. If the halves still disagree on fx by more than you can accept, add views in the parts of the image the board has not reached.
