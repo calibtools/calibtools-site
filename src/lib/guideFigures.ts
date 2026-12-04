@@ -934,3 +934,39 @@ export const BOARD_TILT_SCALE = { rmsMax: 0.3, lensMax: 4, barMax: 232 };
 export function boardTiltFigureSvg(rows: BoardTiltRow[]): string {
   return rmsBesideLensErrorSvg(rows, BOARD_TILT_SCALE);
 }
+
+/* ---- Distortion-model guide: the report beside the model error for three lenses and the models fitted to them ---- */
+
+export interface DistortionModelSession { failed?: boolean; rms: number; model_worst: number }
+export interface DistortionModelCase { lens: string; placement: string; model: string; terms: number; sessions: DistortionModelSession[] }
+export interface DistortionModelRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const DISTORTION_MODEL_FIGURE_ROWS: readonly { lens: string; model: string; label: string }[] = [
+  { lens: 'standard', model: 'default5', label: 'Standard lens, 5 terms' },
+  { lens: 'standard', model: 'tilted14', label: 'Standard lens, 14 terms' },
+  { lens: 'wide', model: 'default5', label: 'Wide lens, 5 terms' },
+  { lens: 'wide', model: 'rational8', label: 'Wide lens, 8 terms' },
+  { lens: 'fisheye', model: 'default5', label: 'Fisheye lens, 5 terms' },
+  { lens: 'fisheye', model: 'rational8', label: 'Fisheye lens, 8 terms' },
+  { lens: 'fisheye', model: 'fisheye4', label: 'Fisheye lens, fisheye model' },
+];
+
+const medianOf = (v: number[]) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/** Medians over the sessions of docs/content/experiments/distortion-model/results/sessions.json, board everywhere in the frame. */
+export function distortionModelRows(cases: DistortionModelCase[]): DistortionModelRow[] {
+  return DISTORTION_MODEL_FIGURE_ROWS.map(({ lens, model, label }) => {
+    const c = cases.find((x) => x.lens === lens && x.placement === 'everywhere' && x.model === model);
+    if (!c) throw new Error(`no case ${lens} ${model}`);
+    const ok = c.sessions.filter((s) => !s.failed);
+    const rms = medianOf(ok.map((s) => s.rms)), lensMax = medianOf(ok.map((s) => s.model_worst));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax > 1000 ? 'over 1000' : lensMax.toFixed(2) };
+  });
+}
+
+export const DISTORTION_MODEL_SCALE = { rmsMax: 1.0, lensMax: 6, barMax: 232 };
+
+/** The fisheye lens through 5 terms runs off both scales on purpose; its bars are clipped and the text says how far. */
+export function distortionModelFigureSvg(rows: DistortionModelRow[]): string {
+  return rmsBesideLensErrorSvg(rows, DISTORTION_MODEL_SCALE);
+}
