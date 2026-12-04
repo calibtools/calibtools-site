@@ -5,7 +5,7 @@ date: 2026-11-23
 updated: 2026-11-23
 readingTime: "13 min"
 keyRule: "Calibrate the camera as it will run: its own illuminator on, the band-pass filter in place, the cabin light off, and a board that is still dark at your wavelength. In our test a pattern that kept 0.87 contrast in the NIR gave the focal length within 0.03 %; the same board faded to 0.13 contrast lost two thirds of its corners and the edge error grew tenfold."
-related: ["opencv-camera-calibration", "corner-detection-troubleshooting", "calibration-target-size", "charuco-vs-checkerboard-vs-aprilgrid", "tof-depth-camera-calibration", "thermal-camera-geometric-calibration", "reprojection-error"]
+related: ["opencv-camera-calibration", "corner-detection-troubleshooting", "calibration-target-size", "charuco-vs-checkerboard-vs-aprilgrid", "tof-depth-camera-calibration", "thermal-camera-geometric-calibration", "reprojection-error", "opencv-distortion-model"]
 products: ["nir-calibration-target", "charuco-composite", "mounting-fixture"]
 sampleFiles: []
 faq:

@@ -5,7 +5,7 @@ date: 2026-12-02
 updated: 2026-12-02
 readingTime: "8 min"
 keyRule: "Tilt the board 15 to 45° in most views, about both axes. Views under 5° cannot separate the focal length from the distance: twenty of them put the focal length anywhere from 1462 to 3465 px, with the lowest RMS of the whole test. Two tilted views among twenty flat ones pin the focal length; six bring the lens model under 1 px. Past 60° the corners get worse and so does the model."
-related: ["how-many-calibration-images", "opencv-camera-calibration", "reprojection-error", "how-still-calibration-board", "calibration-target-size", "corner-detection-troubleshooting"]
+related: ["how-many-calibration-images", "opencv-camera-calibration", "reprojection-error", "how-still-calibration-board", "calibration-target-size", "corner-detection-troubleshooting", "opencv-distortion-model"]
 products: ["charuco-composite"]
 sampleFiles: []
 faq:

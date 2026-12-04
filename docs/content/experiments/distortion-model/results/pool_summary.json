@@ -1,0 +1,66 @@
+{
+ "opencv": "4.14.0",
+ "lenses": {
+  "standard": {
+   "label": "standard lens, one radial term, 47\u00b0 across",
+   "f_px": 1500.0,
+   "fov_h_deg": 47.2,
+   "z_range_mm": [
+    700,
+    1250
+   ]
+  },
+  "wide": {
+   "label": "wide-angle lens, division model, 108\u00b0 across",
+   "f_px": 600.0,
+   "fov_h_deg": 108.2,
+   "z_range_mm": [
+    330,
+    600
+   ]
+  },
+  "fisheye": {
+   "label": "fisheye lens, equisolid-angle, 167\u00b0 across",
+   "f_px": 480.0,
+   "fov_h_deg": 167.2,
+   "z_range_mm": [
+    260,
+    480
+   ]
+  }
+ },
+ "pools": {
+  "standard/everywhere": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.09005832867562984,
+   "corner_worst_px": 0.4232313791756563,
+   "theta_max_deg": 25.610703062360482
+  },
+  "wide/everywhere": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.13610227367528543,
+   "corner_worst_px": 1.143886620821563,
+   "theta_max_deg": 60.73527750203449
+  },
+  "fisheye/everywhere": {
+   "tried": 219,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.17084880641357889,
+   "corner_worst_px": 1.5036107047034268,
+   "theta_max_deg": 74.95154606602176
+  },
+  "wide/middle": {
+   "tried": 100,
+   "detected": 100,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.10521526151699721,
+   "corner_worst_px": 0.6461736512070801,
+   "theta_max_deg": 35.51315878474558
+  }
+ }
+}

@@ -1,0 +1,12 @@
+recompute+skew, no guess                      failed  9  rms   0.160 to   0.189  fx  479.4 to  480.9
+skew only, no guess                           failed  0  rms  86.531 to 438.957  fx  529.2 to  657.9
+no flags                                      failed  0  rms 122.001 to 456.335  fx  416.9 to  657.2
+recompute+skew+check_cond, no guess           failed 15  rms   0.170 to   0.180  fx  479.9 to  480.9
+guess f=380, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=407, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=440, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=480, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=520, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=560, recompute+skew                   failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=480 centre (630, 470), recompute+skew failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
+guess f=480 centre (650, 490), recompute+skew failed  0  rms   0.157 to   0.199  fx  479.4 to  480.9
