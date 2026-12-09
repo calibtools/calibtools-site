@@ -9,6 +9,7 @@ describe('GET /api/geo', () => {
     const res = await call({ country: 'DE', city: 'Munich' });
     expect(await res.json()).toEqual({ country: 'DE' });
     expect(res.headers.get('Cache-Control')).toBe('private, no-store');
+    expect(res.headers.get('X-Robots-Tag')).toBe('noindex');
   });
   it('returns an empty code when Cloudflare has none', async () => {
     expect(await (await call()).json()).toEqual({ country: '' });

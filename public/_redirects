@@ -5,3 +5,12 @@
 # Guides moved to Calib Academy (owner decision 2026-11-22)
 /guides /calibacademy/ 301
 /guides/* /calibacademy/:splat 301
+# Collection pages moved under /targets/collection/ (old addresses still requested by search engines, 2026-12)
+/targets/ceramic-glass/ /targets/collection/ceramic-glass/ 301
+/targets/ceramic-glass /targets/collection/ceramic-glass/ 301
+/targets/lidar-image-quality/ /targets/collection/lidar-image-quality/ 301
+/targets/lidar-image-quality /targets/collection/lidar-image-quality/ 301
+/targets/composite/ /targets/collection/composite-boards/ 301
+/targets/composite /targets/collection/composite-boards/ 301
+/targets/mounts/ /targets/collection/mounts-accessories/ 301
+/targets/mounts /targets/collection/mounts-accessories/ 301
