@@ -6,7 +6,7 @@ import { exportPdf, exportTiledPdf } from '@/lib/exportPdf';
 import { exportPng } from '@/lib/exportPng';
 import { exportDxf } from '@/lib/exportDxf';
 import { matchCatalog, productUrlFor, specFromEntry, quoteSummary } from '@/lib/catalogPatterns';
-import { kalibrYaml, kalibrSupported, kalibrUnsupported, ros2Yaml, ros2Supported, halconCode, halconSupported, opencvJson } from '@/lib/exportConfig';
+import { kalibrYaml, kalibrSupported, kalibrUnsupported, ros2Yaml, ros2Supported, halconCode, halconSupported, opencvJson, acirclesHalfTurn } from '@/lib/exportConfig';
 import { exportZip } from '@/lib/exportZip';
 import { patternSummary } from '@/lib/brand';
 import { computeSetBoards, buildSetManifest, setBoardFilename, setOverlaps } from '@/lib/exportSet';
@@ -617,6 +617,18 @@ export default function Generator({ initialSpec, heading = 'Pattern generator' }
             {largerDict && (
               <button type="button" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-semibold underline md:min-h-[24px]" onClick={() => set('dict', largerDict)}>Switch to {largerDict}</button>
             )}
+          </div>
+        )}
+        {acirclesHalfTurn(spec) && (
+          <div role="alert" data-testid="acircles-even-rows" className="rounded border border-brand bg-brand-tint px-4 py-3 text-sm text-brand-dark">
+            <p className="m-0 font-semibold">OpenCV will not read this grid correctly: it has {spec.rows} rows, an even number.</p>
+            <p className="m-0 mt-1 text-[13px]">
+              With an even number of rows the grid looks the same after a half turn, and cv.findCirclesGrid returns the circles in an order that does not match the board. In our test with rendered images the calibration came out wrong. An odd number of rows works.
+            </p>
+            <div className="flex flex-wrap gap-x-5">
+              <button type="button" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-semibold underline md:min-h-[24px]" onClick={() => set('rows', spec.rows + 1)}>Use {spec.rows + 1} rows</button>
+              {spec.rows > 3 && <button type="button" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-semibold underline md:min-h-[24px]" onClick={() => set('rows', spec.rows - 1)}>Use {spec.rows - 1} rows</button>}
+            </div>
           </div>
         )}
         {!fits && (

@@ -1,0 +1,7 @@
+OpenCV 5.0.0
+a_7x10: size 5x7  {'found': 60, 'canonical': 60, 'rot180': 0, 'other': 0}  rms 0.021 px  f 1699.8/1699.7 (true 1700)  roll->order {0:cccc, 90:cccc, 180:cccc, 270:cccc}
+a_9x8: size 4x9  {'found': 60, 'canonical': 60, 'rot180': 0, 'other': 0}  rms 0.021 px  f 1700.0/1700.0 (true 1700)  roll->order {0:cccc, 90:cccc, 180:cccc, 270:cccc}
+a_11x8: size 4x11  {'found': 60, 'canonical': 60, 'rot180': 0, 'other': 0}  rms 0.021 px  f 1699.8/1699.8 (true 1700)  roll->order {0:cccc, 90:cccc, 180:cccc, 270:cccc}
+a_8x10: size 5x8  {'found': 60, 'canonical': 13, 'rot180': 16, 'other': 31}  rms 52.647 px  f 2367.9/2349.6 (true 1700)  roll->order {0:oooo, 90:cccc, 180:oooo, 270:rrrr}
+a_10x8: size 4x10  {'found': 60, 'canonical': 14, 'rot180': 12, 'other': 34}  rms 54.704 px  f 2246.1/2183.7 (true 1700)  roll->order {0:oooo, 90:cccc, 180:oooo, 270:rrrr}
+a_10x10: size 5x10  {'found': 60, 'canonical': 16, 'rot180': 14, 'other': 30}  rms 52.280 px  f 2018.9/2101.2 (true 1700)  roll->order {0:oooo, 90:cccc, 180:oooo, 270:rrrr}

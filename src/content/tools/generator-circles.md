@@ -48,6 +48,8 @@ found, centers = cv2.findCirclesGrid(gray, (4, 11), flags=cv2.CALIB_CB_ASYMMETRI
 
 For the symmetric 10 × 7 grid, pass `(10, 7)` and `cv2.CALIB_CB_SYMMETRIC_GRID`.
 
+Give an asymmetric grid an odd number of rows. With an even number the grid looks the same after a half turn, and in our test with rendered images `findCirclesGrid` returned the circles in the wrong order. The generator warns you when that happens.
+
 ## Free for commercial use
 
 Patterns from this generator are free to use for any purpose: internal, educational or commercial. No sign-up and no attribution needed.

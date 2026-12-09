@@ -113,6 +113,18 @@ export function rosArucoDict(dict: string): string | null {
  * marker IDs from 0 in the current OpenCV layout, so a start ID or the legacy layout on an
  * even-row board describes a board it will not find.
  */
+/**
+ * An asymmetric circle grid with an even number of rows looks the same after a half turn, and
+ * cv.findCirclesGrid then returns its circles in an order that does not match the board's object
+ * points (docs/content/experiments/acircles-even-rows, OpenCV 5.0.0: with 8 and 10 rows, 30 to 34
+ * of 60 views came back in an order that fits neither the board nor the board turned half a turn,
+ * and the focal length came out 19 to 39 % too long; 7, 9 and 11 rows were right in all 60).
+ */
+export function acirclesHalfTurn(s: PatternSpec): boolean {
+  return s.type === 'Asymmetric circles' && s.cols % 2 === 0 && s.rows % 2 === 0;
+}
+export const ACIRCLES_HALF_TURN_NOTE = 'This grid has an even number of rows, so it looks the same after a half turn. cv.findCirclesGrid then returns the circles in an order that does not match the board. Use an odd number of rows.';
+
 export function ros2Unsupported(s: PatternSpec): string | null {
   const sx = s.circleSpacingX ?? s.square, sy = s.circleSpacingY ?? s.square;
   switch (s.type) {
@@ -127,7 +139,8 @@ export function ros2Unsupported(s: PatternSpec): string | null {
       return sx === sy ? null : 'ROS camera_calibration takes one spacing for both directions.';
     case 'Asymmetric circles':
       if (sx !== sy) return 'ROS camera_calibration takes one spacing for both directions.';
-      return s.cols % 2 === 0 ? null : 'An asymmetric grid needs the same number of circles in every row.';
+      if (s.cols % 2 !== 0) return 'An asymmetric grid needs the same number of circles in every row.';
+      return s.rows % 2 === 0 ? 'ROS camera_calibration finds the grid with findCirclesGrid, which does not order the circles of a grid with an even number of rows correctly. Use an odd number of rows.' : null;
     default:
       return `ROS camera_calibration has no pattern for ${s.type}. It supports chessboard, circles, acircles and charuco.`;
   }
@@ -305,6 +318,7 @@ export function opencvJson(s: PatternSpec): string {
   // circle at every other position, so a row has cols / 2 circles.
   if (s.type === 'Symmetric circles') obj.opencv_pattern_size = [s.cols, s.rows];
   if (s.type === 'Asymmetric circles' && s.cols % 2 === 0) obj.opencv_pattern_size = [s.cols / 2, s.rows];
+  if (acirclesHalfTurn(s)) obj.opencv_note = ACIRCLES_HALF_TURN_NOTE;
   if (circles) {
     if (sy !== sx) obj.spacing_y_mm = sy;
     obj.circle_diameter_mm = +(s.circleDiameter ?? s.square * 0.56).toFixed(4); // 18 × 0.56 is 10.08, not 10.080000000000002

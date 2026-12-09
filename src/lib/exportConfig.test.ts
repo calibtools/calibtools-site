@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { kalibrYaml, kalibrSupported, ros2Yaml, ros2Supported, ros2Unsupported, rosArucoDict, halconCode, halconSupported, opencvJson } from './exportConfig';
+import { kalibrYaml, kalibrSupported, ros2Yaml, ros2Supported, ros2Unsupported, rosArucoDict, halconCode, halconSupported, opencvJson, acirclesHalfTurn, ACIRCLES_HALF_TURN_NOTE } from './exportConfig';
+import { CATALOG } from './catalogPatterns';
+import { PAGE_SPECS } from './readyMade';
 import { innerCorners } from './patterns';
 import type { PatternSpec } from './patterns';
 import { markerForSquare } from './boardSizes';
@@ -308,3 +310,27 @@ describe('opencvJson for circle grids', () => {
   });
 });
 
+
+describe('asymmetric circle grid with an even number of rows', () => {
+  const base = { type: 'Asymmetric circles', rows: 10, cols: 8, square: 20, marker: 0, dict: '', paper: 'A4', startId: 0, scaleBar: true } as PatternSpec;
+  it('is flagged only when rows are even and every row has the same number of circles', () => {
+    expect(acirclesHalfTurn(base)).toBe(true);
+    expect(acirclesHalfTurn({ ...base, rows: 11 })).toBe(false);
+    expect(acirclesHalfTurn({ ...base, cols: 7 })).toBe(false);
+    expect(acirclesHalfTurn({ ...base, type: 'Symmetric circles' })).toBe(false);
+  });
+  it('opencv.json says so, and only then', () => {
+    expect(JSON.parse(opencvJson(base)).opencv_note).toBe(ACIRCLES_HALF_TURN_NOTE);
+    expect(JSON.parse(opencvJson({ ...base, rows: 11 })).opencv_note).toBeUndefined();
+    expect(JSON.parse(opencvJson({ ...base, type: 'Symmetric circles' })).opencv_note).toBeUndefined();
+  });
+  it('no ros2.yaml for it', () => {
+    expect(ros2Supported(base)).toBe(false);
+    expect(ros2Unsupported(base)).toContain('odd number of rows');
+    expect(ros2Supported({ ...base, rows: 11 })).toBe(true);
+  });
+  it('no stock board and no generator page default is such a grid', () => {
+    for (const e of CATALOG) expect(acirclesHalfTurn(e.spec as PatternSpec), e.partNumber).toBe(false);
+    for (const s of Object.values(PAGE_SPECS)) expect(acirclesHalfTurn(s as PatternSpec)).toBe(false);
+  });
+});
