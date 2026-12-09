@@ -1,0 +1,20 @@
+hand formula vs cv2.fisheye.projectPoints, 2000 rays out to 84 deg: largest difference 4.55e-13 px
+solved k1..k4 -0.04013 -0.002085 0.0017675 -0.00035251; equisolid series -1/24 = -0.04167, 1/1920 = 0.000521, -1/322560 = -0.0000031
+cam0:
+  camera_model: pinhole
+  intrinsics:
+  - 479.5469261301515
+  - 479.5469261301515
+  - 639.9594099681025
+  - 479.9412568735275
+  distortion_model: equidistant
+  distortion_coeffs:
+  - -0.04013242444133661
+  - -0.002084649909924582
+  - 0.0017674718387335707
+  - -0.0003525064518819912
+  resolution:
+  - 1280
+  - 960
+  rostopic: /cam0/image_raw
+

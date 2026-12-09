@@ -1,0 +1,9 @@
+24 images with 12 or more corners: 18 to calibrate, 6 held out
+RMS 0.224 px   fx 477.0  fy 476.9  cx 639.6  cy 479.9   D [-0.02401, -0.02332, 0.01394, -0.00293]
+held-out RMS 0.228 px on 6 images
+corners reached 70.4 deg off axis; the middle of the left edge is at 83.7 deg
+   0 to 30 deg:     0 corners   <- none here: the model is a guess in this band
+  30 to 60 deg:   650 corners
+  60 to 75 deg:    69 corners
+  75 to 90 deg:     0 corners   <- none here: the model is a guess in this band
+wrote camchain-fisheye.yaml (Kalibr pinhole-equi layout; the same four numbers go in a ROS CameraInfo with distortion_model equidistant)

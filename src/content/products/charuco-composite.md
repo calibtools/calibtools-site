@@ -37,6 +37,7 @@ relatedGuides:
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "Pairs, synchronisation and the depth they give." }
   - { label: "How much tilt does a board need?", href: "/calibacademy/calibration-board-tilt-angle/", note: "15 to 45°; flat views lose the focal length." }
   - { label: "Which distortion model?", href: "/calibacademy/opencv-distortion-model/", note: "Default to 60°, rational from 90°, cv2.fisheye beyond." }
+  - { label: "Calibrating a fisheye", href: "/calibacademy/fisheye-camera-calibration-opencv/", note: "cv2.fisheye flags, board out to the edge, balance, Kalibr yaml." }
 faq:
   - q: "Which board size fits my camera?"
     a: "The one that fills about 60 % of the image at your working distance, with each square at least 25 px across and each marker bit at least 3 px. The 300 × 200 mm board suits a field about 500 mm wide, the 600 × 400 mm board a field about 1 m wide. The FOV calculator gives the field for your sensor, lens and distance."

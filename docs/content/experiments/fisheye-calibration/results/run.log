@@ -1,0 +1,6 @@
+middle   4 terms       failed  0  rms 0.151  corners 1074  held whole 0.317 partial 0.875  fx 480.0  reach 47.5  0-30 0.10  30-60 1.80  60-75 31.29  75-84 115.02  all 115.02 2s
+whole    4 terms       failed  0  rms 0.167  corners 924  held whole 0.178 partial 0.177  fx 479.8  reach 72.6  0-30 0.15  30-60 0.24  60-75 0.33  75-84 1.13  all 1.13 4s
+partial  4 terms       failed  0  rms 0.196  corners 580  held whole 0.183 partial 0.177  fx 479.3  reach 71.4  0-30 0.36  30-60 0.46  60-75 0.63  75-84 2.75  all 2.75 6s
+mixed    4 terms       failed  0  rms 0.183  corners 749  held whole 0.178 partial 0.176  fx 480.1  reach 71.7  0-30 0.19  30-60 0.27  60-75 0.43  75-84 1.20  all 1.20 7s
+whole    2 terms       failed  0  rms 0.167  corners 924  held whole 0.178 partial 0.176  fx 480.0  reach 72.6  0-30 0.14  30-60 0.20  60-75 0.29  75-84 0.34  all 0.34 9s
+whole    no recompute  failed  0  rms 38.441  corners 924  held whole 0.282 partial 0.314  fx 474.8  reach 72.6  0-30 3.40  30-60 7.20  60-75 7.59  75-84 9.79  all 9.79 10s
