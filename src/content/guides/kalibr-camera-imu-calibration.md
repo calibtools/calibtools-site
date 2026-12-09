@@ -5,7 +5,7 @@ date: 2026-11-07
 updated: 2026-11-27
 readingTime: "13 min"
 keyRule: "Move the rig, not the grid, and turn it about all three axes while you move it: without rotation the IMU's position cannot be found. Stamp both sensors from one clock, and let the time offset be estimated."
-related: ["opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "hand-eye-calibration-opencv", "calibration-software-target-compatibility"]
+related: ["opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "hand-eye-calibration-opencv", "calibration-software-target-compatibility", "fisheye-camera-calibration-opencv"]
 products: ["aprilgrid-composite", "charuco-composite"]
 sampleFiles: []
 faq:

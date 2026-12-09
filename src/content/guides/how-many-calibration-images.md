@@ -5,7 +5,7 @@ date: 2026-11-27
 updated: 2026-11-27
 readingTime: "8 min"
 keyRule: "Twenty well-spread images gave a lens model within 0.5 px everywhere; ten gave about 1 px; beyond thirty, more images did not help. Sixty images of the board in the middle of the frame were worse than three spread out. The RMS in the report was 0.10 px in every case, so it cannot tell you when to stop."
-related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "stereo-camera-calibration"]
+related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "stereo-camera-calibration", "calibration-board-tilt-angle", "opencv-distortion-model"]
 products: ["charuco-composite"]
 sampleFiles: []
 faq:

@@ -25,6 +25,19 @@ relatedGuides:
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/", note: "Reading resolution from line pairs." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "Size against field of view." }
+faq:
+  - q: "Why not use an ordinary calibration board for a line-scan camera?"
+    a: "A line-scan camera has one row of pixels; the second image dimension comes from motion. Across the line the lens sets the scale, along the motion the transport speed and line rate do. What you need first is a row of sharp features at known positions along the whole line, which is what a strip target is."
+  - q: "How does the strip show that the sensor is tilted?"
+    a: "Lay the strip across the field so the scan line runs along it. The line edges should be equally sharp from one end to the other. If one end is soft, the sensor is tilted relative to the object plane."
+  - q: "How do I get millimeters per pixel from it?"
+    a: "Count the pixels between features of known spacing, at the center and toward the ends of the line. If the spacing in pixels changes along the line, that change is the lens distortion. With the strip moving at production speed, the same features show whether the scale along the motion matches the scale across the line."
+  - q: "Lines or dots, and which pitch?"
+    a: "Choose the pitch so that each line or dot covers several pixels and there are many features along the line. A few pixels per feature is too few to place an edge well; too coarse a pitch leaves gaps in the distortion curve. Tell us your field width and pixel count and we propose one."
+  - q: "My field of view is wider than the longest strip. What then?"
+    a: "Planned lengths run from 300 to 800 mm. A shorter strip can be stepped across a wider field, at the cost of more captures."
+  - q: "Can it be used on a back light?"
+    a: "Yes. Chrome on glass works in transmission, which is how many web and glass inspection lines are lit. Tell us whether you use reflected or transmitted light."
 ---
 
 ## What is different about a line-scan camera

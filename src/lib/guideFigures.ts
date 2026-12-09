@@ -939,3 +939,95 @@ export function stereoDepthFigureSvg(rows: StereoFigureRow[]): string {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- Board-tilt guide: the report beside the model error for six bands of tilt ---- */
+
+export interface BoardTiltRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+/** The six tilt bands of the first table of calibration-board-tilt-angle.md; the mixed row is left out of the figure. */
+export function boardTiltRowsFromGuide(markdown: string): BoardTiltRow[] {
+  const from = markdown.indexOf('## The numbers');
+  const section = markdown.slice(from, markdown.indexOf('\n## ', from + 1));
+  const rows: BoardTiltRow[] = [];
+  for (const line of section.split('\n')) {
+    const r = line.match(/^\| (\d+ to \d+°) \| ([\d.]+) \| [\d.]+ \| [\d.]+ \| ([\d.]+) \| /);
+    if (r) rows.push({ label: `Tilted ${r[1]}`, rms: +r[2], lensMax: +r[3], rmsText: r[2], lensText: r[3] });
+  }
+  return rows;
+}
+
+export const BOARD_TILT_SCALE = { rmsMax: 0.3, lensMax: 4, barMax: 232 };
+
+/** The under-5° row runs off the scale on purpose; its bar is clipped and the number says how far. */
+export function boardTiltFigureSvg(rows: BoardTiltRow[]): string {
+  return rmsBesideLensErrorSvg(rows, BOARD_TILT_SCALE);
+}
+
+/* ---- Distortion-model guide: the report beside the model error for three lenses and the models fitted to them ---- */
+
+export interface DistortionModelSession { failed?: boolean; rms: number; model_worst: number }
+export interface DistortionModelCase { lens: string; placement: string; model: string; terms: number; sessions: DistortionModelSession[] }
+export interface DistortionModelRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const DISTORTION_MODEL_FIGURE_ROWS: readonly { lens: string; model: string; label: string }[] = [
+  { lens: 'standard', model: 'default5', label: 'Standard lens, 5 terms' },
+  { lens: 'standard', model: 'tilted14', label: 'Standard lens, 14 terms' },
+  { lens: 'wide', model: 'default5', label: 'Wide lens, 5 terms' },
+  { lens: 'wide', model: 'rational8', label: 'Wide lens, 8 terms' },
+  { lens: 'fisheye', model: 'default5', label: 'Fisheye lens, 5 terms' },
+  { lens: 'fisheye', model: 'rational8', label: 'Fisheye lens, 8 terms' },
+  { lens: 'fisheye', model: 'fisheye4', label: 'Fisheye lens, fisheye model' },
+];
+
+const medianOf = (v: number[]) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/** Medians over the sessions of docs/content/experiments/distortion-model/results/sessions.json, board everywhere in the frame. */
+export function distortionModelRows(cases: DistortionModelCase[]): DistortionModelRow[] {
+  return DISTORTION_MODEL_FIGURE_ROWS.map(({ lens, model, label }) => {
+    const c = cases.find((x) => x.lens === lens && x.placement === 'everywhere' && x.model === model);
+    if (!c) throw new Error(`no case ${lens} ${model}`);
+    const ok = c.sessions.filter((s) => !s.failed);
+    const rms = medianOf(ok.map((s) => s.rms)), lensMax = medianOf(ok.map((s) => s.model_worst));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax > 1000 ? 'over 1000' : lensMax.toFixed(2) };
+  });
+}
+
+export const DISTORTION_MODEL_SCALE = { rmsMax: 1.0, lensMax: 6, barMax: 232 };
+
+/** The fisheye lens through 5 terms runs off both scales on purpose; its bars are clipped and the text says how far. */
+export function distortionModelFigureSvg(rows: DistortionModelRow[]): string {
+  return rmsBesideLensErrorSvg(rows, DISTORTION_MODEL_SCALE);
+}
+
+/* ---- Fisheye guide: the report beside the model error for six ways of calibrating the same fisheye ---- */
+
+export interface FisheyeSession { failed?: boolean; rms: number; band_worst: Record<string, number> }
+export interface FisheyeCase { placement: string; model: string; sessions: FisheyeSession[] }
+export interface FisheyeRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const FISHEYE_FIGURE_ROWS: readonly { placement: string; model: string; label: string }[] = [
+  { placement: 'middle', model: '4 terms', label: 'Board in the middle' },
+  { placement: 'whole', model: '4 terms', label: 'Whole board, anywhere' },
+  { placement: 'partial', model: '4 terms', label: 'Board partly out of frame' },
+  { placement: 'mixed', model: '4 terms', label: 'Half whole, half partial' },
+  { placement: 'whole', model: '2 terms', label: 'Whole board, 2 coefficients' },
+  { placement: 'whole', model: 'no recompute', label: 'Whole board, no RECOMPUTE_EXTRINSIC' },
+];
+
+/** Medians over the sessions of docs/content/experiments/fisheye-calibration/results/sessions.json, judged out to 84° off axis. */
+export function fisheyeRows(cases: FisheyeCase[]): FisheyeRow[] {
+  return FISHEYE_FIGURE_ROWS.map(({ placement, model, label }) => {
+    const c = cases.find((x) => x.placement === placement && x.model === model);
+    if (!c) throw new Error(`no case ${placement} ${model}`);
+    const ok = c.sessions.filter((s) => !s.failed);
+    const rms = medianOf(ok.map((s) => s.rms)), lensMax = medianOf(ok.map((s) => s.band_worst.all));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax.toFixed(2) };
+  });
+}
+
+export const FISHEYE_SCALE = { rmsMax: 0.3, lensMax: 3, barMax: 232 };
+
+/** The board-in-the-middle and no-RECOMPUTE rows run off the scales on purpose; their bars are clipped and the text says how far. */
+export function fisheyeFigureSvg(rows: FisheyeRow[]): string {
+  return rmsBesideLensErrorSvg(rows, FISHEYE_SCALE);
+}

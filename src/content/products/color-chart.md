@@ -24,6 +24,19 @@ relatedTargets:
 relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Geometry, the other half of calibration." }
   - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which job." }
+faq:
+  - q: "Why use measured values and not the published values of the chart design?"
+    a: "Published values for a chart design are averages. Every print run differs a little, and prints change with age. This chart comes with the measured reflectance and L*a*b* values of its own patches, so your color-correction matrix is fitted to the chart that is in front of the camera."
+  - q: "Can I use the chart under my own light source?"
+    a: "Yes. The patch data includes reflectance over wavelength, so you can compute the patch colors under your own illuminant. Tune under the light you tune for and note what it is: a correction fitted under daylight does not hold under warm LED light."
+  - q: "How should I light the chart?"
+    a: "Evenly, typically with two lamps at about 45° from either side. Keep lamps away from the camera axis, because even on matte patches a reflection lifts the dark ones. Expose so that the white patch is not clipped, and keep colored walls and clothing away from the chart."
+  - q: "What are the 24 patches for?"
+    a: "Six neutral patches from white to black set the white balance and check the tone curve. Eighteen colored patches, with skin tones, foliage, sky and saturated primaries, are what the color-correction matrix is fitted to. The same shot then shows how far each patch still is from its true value."
+  - q: "How long does a color chart stay valid?"
+    a: "Pigments fade in light. Store the chart in its sleeve in the dark, do not leave it under the lamps between sessions, and do not touch the patches. If it is used daily, re-measure it from time to time or replace it."
+  - q: "Is there a backlit version?"
+    a: "A reflective A3 chart is the planned standard. A backlit version for darkroom benches is possible; say so in your request and we confirm it with the quote."
 ---
 
 ## What a color chart is for

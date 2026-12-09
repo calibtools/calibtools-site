@@ -1,0 +1,6 @@
+24 images with corners: 18 to calibrate, 6 held out
+5 terms (default)    RMS 0.907 px   held-out RMS 1.323 px   fx 521.8
+8 terms (rational)   RMS 0.192 px   held-out RMS 1.773 px   fx 480.3
+fisheye (4 terms)    RMS 0.192 px   held-out RMS 0.161 px   fx 480.2
+worst disagreement inside the covered area: 5 vs 8 terms 297.83 px, 8 terms vs fisheye 118.17 px
+The models disagree. Prefer the one with the lowest held-out RMS, and add views near the edges and corners of the image.

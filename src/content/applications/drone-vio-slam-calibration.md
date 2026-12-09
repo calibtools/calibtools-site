@@ -17,6 +17,8 @@ links:
   - { label: "AprilTag generator", href: "/tools/generator/apriltag/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
+  - { label: "Which OpenCV distortion model should you use?", href: "/calibacademy/opencv-distortion-model/" }
+  - { label: "How to calibrate a fisheye camera in OpenCV", href: "/calibacademy/fisheye-camera-calibration-opencv/" }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/" }
 selection:
   - { scenario: "Camera–IMU with Kalibr", pattern: "AprilGrid 36h11", size: "400 × 300 to 600 × 400 mm", material: "Aluminum composite" }

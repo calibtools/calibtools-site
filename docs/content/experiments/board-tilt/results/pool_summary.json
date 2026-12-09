@@ -1,0 +1,54 @@
+{
+ "opencv": "4.14.0",
+ "bands": {
+  "0-5": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.0719543159089379,
+   "corner_worst_px": 0.3615572123162722
+  },
+  "5-15": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.07673884262600428,
+   "corner_worst_px": 0.4278208179384112
+  },
+  "15-30": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.07905071285530453,
+   "corner_worst_px": 0.4381079232730172
+  },
+  "30-45": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.10462464075851167,
+   "corner_worst_px": 0.7650585568740201
+  },
+  "45-60": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.13408376641844072,
+   "corner_worst_px": 1.6354765232792248
+  },
+  "60-70": {
+   "tried": 183,
+   "detected": 150,
+   "corners_median": 53.0,
+   "corner_rms_median_px": 0.19920983524968533,
+   "corner_worst_px": 3.7702770927453715
+  },
+  "one-axis-20-40": {
+   "tried": 150,
+   "detected": 150,
+   "corners_median": 54.0,
+   "corner_rms_median_px": 0.0844184201450709,
+   "corner_worst_px": 0.5007019752310943
+  }
+ }
+}

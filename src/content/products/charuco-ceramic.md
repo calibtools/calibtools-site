@@ -31,6 +31,21 @@ relatedGuides:
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per marker bit." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Load the board file and run the calibration." }
+faq:
+  - q: "When do I need ceramic and not a composite board?"
+    a: "Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, a composite board's tolerance spans more than one pixel and the target becomes part of your error."
+  - q: "How accurate is the pattern?"
+    a: "The pattern is lithographed in chrome on alumina with a ±2 µm target for the position of any feature at 20 °C. This is a target value; we will publish the measurement method with the first production plates. Flatness is 20 µm or better over the pattern area."
+  - q: "Can the plate be backlit?"
+    a: "No. Alumina is opaque, and the blue-black chrome pattern on the lapped white surface is meant for front lighting. For transmitted light use a glass target."
+  - q: "How do I mount a plate without holes?"
+    a: "Without bending it: in the soft jaws of the ¼″ mounting fixture, on three support points, or on a vacuum chuck. The plate is 3 mm thick and has no holes. A clamp that forces it against an uneven surface gives away its flatness."
+  - q: "Does temperature still matter with ceramic?"
+    a: "At this level, yes. Alumina expands about 7.2 µm per meter per °C, less than a third of aluminum composite, and takes up no moisture. Over the 230 mm plate 1 °C is about 1.7 µm, close to the target tolerance itself. Let the plate settle in the room and note the temperature with your calibration."
+  - q: "Which sizes and dictionaries are there?"
+    a: "Four plates from 110 × 85 to 230 × 140 mm, with 10 to 15 mm squares, in D6 (DICT_6X6_250, the default) or D5 (DICT_5X5_100). Larger plates up to 400 × 400 mm and other grids are made to order with a one-time setup charge."
+  - q: "How do I avoid reflections on the chrome?"
+    a: "The surface is low in gloss, but with a ring light or a flash close to the lens, tilt the plate a few degrees so the direct reflection misses the camera."
 ---
 
 ## When the board becomes the limit

@@ -1,0 +1,6 @@
+24 images with corners: 18 to calibrate, 6 held out
+5 terms (default)    RMS 0.136 px   held-out RMS 0.138 px   fx 599.3
+8 terms (rational)   RMS 0.133 px   held-out RMS 0.135 px   fx 600.4
+fisheye (4 terms)    RMS 0.133 px   held-out RMS 0.133 px   fx 600.1
+worst disagreement inside the covered area: 5 vs 8 terms 2.61 px, 8 terms vs fisheye 0.30 px
+5 terms are not enough; 8 terms and the fisheye model agree. Use CALIB_RATIONAL_MODEL, or cv2.fisheye if the lens is wider than about 100 degrees.

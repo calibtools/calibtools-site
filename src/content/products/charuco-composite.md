@@ -35,6 +35,24 @@ relatedGuides:
   - { label: "Hand-eye calibration with OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/", note: "Camera on a robot arm, step by step." }
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "Several boards in one scene." }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "Pairs, synchronisation and the depth they give." }
+  - { label: "How much tilt does a board need?", href: "/calibacademy/calibration-board-tilt-angle/", note: "15 to 45°; flat views lose the focal length." }
+  - { label: "Which distortion model?", href: "/calibacademy/opencv-distortion-model/", note: "Default to 60°, rational from 90°, cv2.fisheye beyond." }
+  - { label: "Calibrating a fisheye", href: "/calibacademy/fisheye-camera-calibration-opencv/", note: "cv2.fisheye flags, board out to the edge, balance, Kalibr yaml." }
+faq:
+  - q: "Which board size fits my camera?"
+    a: "The one that fills about 60 % of the image at your working distance, with each square at least 25 px across and each marker bit at least 3 px. The 300 × 200 mm board suits a field about 500 mm wide, the 600 × 400 mm board a field about 1 m wide. The FOV calculator gives the field for your sensor, lens and distance."
+  - q: "Which dictionary should I order: D6, D5, D4 or T36?"
+    a: "D6 (DICT_6X6_250) is the default and the most robust against false detections. D5 and D4 have fewer bits, so the markers decode at lower resolution, with fewer unique IDs; D4 is offered on the 200 × 150 and 300 × 200 mm boards. T36 puts AprilTag 36h11 markers in the white squares."
+  - q: "Does the board work with my OpenCV version?"
+    a: "The boards follow the marker placement of OpenCV 4.6 and later (legacy_pattern: false). IDs start at 0 and run row-major over the white squares, as cv2.aruco.CharucoBoard expects. Each board comes with an .opencv.json file that states its grid, sizes and dictionary."
+  - q: "Can I use two ChArUco boards in the same image?"
+    a: "Yes, if each board has its own ID range. In our simulation with OpenCV 4.8 and later, a single marker ID that appeared twice in an image made the detector return no corners for that image, without an error. Ask for a different start ID when you order a second board."
+  - q: "How do I mount it?"
+    a: "Boards from 300 × 200 mm up have four M4 threaded inserts on the rear. The ¼″ mounting fixture clamps any size, including the 200 × 150 mm board, onto a tripod or lab post. Tighten screws only until the board sits firmly; flatness is specified with the board resting on three points."
+  - q: "Does temperature change the board?"
+    a: "Aluminum expands about 24 µm per meter per °C. On the 800 × 600 mm board, a 10 °C change moves the outer corners by about 0.19 mm, so let the board settle to room temperature before a precise run. For near-zero expansion at close range, the ceramic ChArUco target carries the same pattern."
+  - q: "How do I know the parameters of a board years later?"
+    a: "They are printed on it. A label line under the pattern carries the part number, the batch number, grid size, square size, marker size and dictionary, with a 100 mm scale bar above it."
 ---
 
 ## How a ChArUco board works

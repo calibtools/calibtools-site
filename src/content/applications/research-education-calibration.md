@@ -17,6 +17,7 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "Detection check", href: "/tools/check/" }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/" }
+  - { label: "How much tilt does a calibration board need?", href: "/calibacademy/calibration-board-tilt-angle/" }
 selection:
   - { scenario: "First experiments", pattern: "Printed ChArUco from the generator", size: "A4 / A3", material: "Paper on a flat board" }
   - { scenario: "Repeatable lab results", pattern: "ChArUco or checkerboard", size: "300 × 200 mm", material: "Aluminum composite" }

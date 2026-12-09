@@ -17,6 +17,7 @@ links:
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
   - { label: "Hand-eye calibration in OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/" }
   - { label: "Kalibr camera–IMU calibration", href: "/calibacademy/kalibr-camera-imu-calibration/" }
+  - { label: "How to calibrate a fisheye camera in OpenCV", href: "/calibacademy/fisheye-camera-calibration-opencv/" }
   - { label: "ArUco marker generator", href: "/tools/generator/aruco/" }
   - { label: "AprilTag generator", href: "/tools/generator/apriltag/" }
   - { label: "Multiple boards in one rig", href: "/calibacademy/multi-board-marker-ids/" }

@@ -17,6 +17,8 @@ links:
   - { label: "LiDAR–camera extrinsic calibration", href: "/calibacademy/lidar-camera-calibration/" }
   - { label: "In-cabin NIR camera calibration (850/940 nm)", href: "/calibacademy/in-cabin-850-940nm-camera-calibration/" }
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
+  - { label: "Which OpenCV distortion model should you use?", href: "/calibacademy/opencv-distortion-model/" }
+  - { label: "How to calibrate a fisheye camera in OpenCV", href: "/calibacademy/fisheye-camera-calibration-opencv/" }
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }

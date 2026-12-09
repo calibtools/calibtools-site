@@ -5,7 +5,7 @@ date: 2026-11-07
 updated: 2026-11-28
 readingTime: "11 min"
 keyRule: "RMS says how well the corners were found and fitted, not how good the camera model is. In simulation a board bowed by 1 mm gave an RMS of 0.22 px and a model 19 px off; a board kept in the middle gave 0.02 px and 3.7 px off."
-related: ["calibration-target-size", "opencv-camera-calibration", "printed-target-costs-half-a-pixel", "how-still-calibration-board", "how-many-calibration-images", "stereo-camera-calibration"]
+related: ["calibration-target-size", "opencv-camera-calibration", "printed-target-costs-half-a-pixel", "how-still-calibration-board", "how-many-calibration-images", "stereo-camera-calibration", "calibration-board-tilt-angle", "opencv-distortion-model"]
 products: ["charuco-composite", "charuco-ceramic"]
 sampleFiles: []
 faq:

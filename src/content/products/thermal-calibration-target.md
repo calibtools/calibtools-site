@@ -36,6 +36,19 @@ facts:
   - { label: "Not for", value: "Calibrating temperature readings (it is not a blackbody)" }
   - { label: "Software", value: "OpenCV, Kalibr, MATLAB Camera Calibrator" }
   - { label: "Ordering", value: "Made to order; layout, price and delivery time confirmed with the quote" }
+faq:
+  - q: "Why does a printed checkerboard look blank to my thermal camera?"
+    a: "A long-wave infrared camera images the heat surfaces radiate, in the 8 to 14 µm band. Black ink and white board at the same temperature radiate almost the same amount, so the print is an even gray rectangle. This target is heated from behind and its pattern is made of two surfaces that radiate differently."
+  - q: "Does this target calibrate temperature readings?"
+    a: "No. It is a target for geometry: the intrinsics of the thermal camera and the extrinsics between a thermal camera and other cameras. It is not a blackbody source."
+  - q: "Checkerboard or circle grid for a thermal camera?"
+    a: "Edges in a thermal image are soft, because heat spreads in the plate and thermal lenses are less sharp. The center of a soft-edged dot is still in the right place, so a circle grid copes well. A checkerboard works in every toolchain if its squares are large enough in the image. In our simulated 640 × 512 calibration, a grid of dots was the steadier of the two."
+  - q: "Can a visible camera see the same pattern, for thermal-to-visible extrinsics?"
+    a: "Both cameras have to see the same features for that. Tell us it is your setup, and we confirm with the quote whether the pattern can be made visible to both."
+  - q: "What spoils the image of a heated target?"
+    a: "Three things. Capturing before the image has stopped changing after switch-on. Warm objects, lamps and people in front of the plate, because the poorly radiating areas act like a dull mirror and show them. And drafts, which cool the surface unevenly."
+  - q: "The pattern comes out inverted. Is that a problem?"
+    a: "No. Which areas look warm depends on the surfaces and the camera's palette. Invert the image before detection; the geometry is the same."
 ---
 
 ## Why a printed board looks blank

@@ -1,0 +1,3 @@
+middle {'tried': 150, 'detected': 150, 'corner_rms_median_px': 0.1359512039529202, 'theta_max_deg': 51.513143883625844, 'theta_max_median_deg': 36.087038300785736, 'corners_median': 54.0, 'corners_min': 45} 13s
+whole {'tried': 250, 'detected': 150, 'corner_rms_median_px': 0.16170487927007554, 'theta_max_deg': 74.53803508464138, 'theta_max_median_deg': 53.75308057995055, 'corners_median': 54.0, 'corners_min': 12} 33s
+partial {'tried': 658, 'detected': 150, 'corner_rms_median_px': 0.19963649010880996, 'theta_max_deg': 73.40907660495911, 'theta_max_median_deg': 61.32457845255788, 'corners_median': 29.0, 'corners_min': 12} 90s

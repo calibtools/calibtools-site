@@ -1,0 +1,6 @@
+24 images with corners: 18 to calibrate, 6 held out
+5 terms (default)    RMS 0.111 px   held-out RMS 0.122 px   fx 1499.7
+8 terms (rational)   RMS 0.111 px   held-out RMS 0.123 px   fx 1499.7
+fisheye (4 terms)    RMS 0.111 px   held-out RMS 0.122 px   fx 1499.8
+worst disagreement inside the covered area: 5 vs 8 terms 0.19 px, 8 terms vs fisheye 0.18 px
+The three models agree to half a pixel. The default 5 terms are enough for this lens.

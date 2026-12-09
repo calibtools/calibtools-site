@@ -68,6 +68,12 @@ const products = defineCollection({
      * be stated in the page text too.
      */
     facts: z.array(z.object({ label: z.string().max(40), value: z.string().max(120) })).default([]),
+    /**
+     * Questions buyers ask about this product, answered from this page and our guides. Written per product:
+     * the general questions (payment, delivery, returns) live on /faq/ only. Rendered on the page, in the
+     * FAQPage structured data and in the Markdown version.
+     */
+    faq: z.array(z.object({ q: z.string().min(15).max(110), a: z.string().min(80).max(520) })).max(7).default([]),
   }),
 });
 

@@ -34,6 +34,17 @@ facts:
   - { label: "Made for", value: "Driver and occupant monitoring cameras, ToF cameras, industrial NIR cameras" }
   - { label: "Software", value: "OpenCV, ROS 2, MATLAB" }
   - { label: "Ordering", value: "Made to order; layout, price and delivery time confirmed with the quote" }
+faq:
+  - q: "Will the board I already have work at 850 or 940 nm?"
+    a: "It depends on its ink. Many black inks absorb visible light and let near-infrared light through, so the print turns pale under an infrared illuminator. You only see it in the infrared image: look at the board with your camera and your light. If the dark squares come out gray, the detector will start to lose corners."
+  - q: "Do I need one target for 850 nm and another for 940 nm?"
+    a: "Tell us which wavelengths you use. The dark areas use a pigment that absorbs across the near infrared, and we check the contrast at the wavelength you name before production. If you work at both, say so, and the quote states what the board was checked at."
+  - q: "Can I calibrate in room light and use the result under infrared?"
+    a: "Better not. Focus shifts between visible and infrared light, so intrinsics measured in room light may not hold at 940 nm. Calibrate under the illumination the camera will have in operation."
+  - q: "How do I keep the camera's own illuminator from washing out the pattern?"
+    a: "The surface is matte, because a glossy board sends the light of an illuminator next to the lens straight back as a bright patch. Tilt the board a little away from square-on in some captures as well. That moves any glare that is left, and the calibration needs tilted views anyway."
+  - q: "ChArUco or checkerboard for a wide-angle in-cabin camera?"
+    a: "ChArUco in most cases. Wide lenses at short distances often cut the board off at the image edge, and a ChArUco board still gives corners then; a checkerboard has to be fully in view. The board that fills a good part of the image at cabin distances is smaller than you might expect."
 ---
 
 ## Why a normal board fades in the near infrared
