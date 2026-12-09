@@ -22,7 +22,7 @@ links:
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/" }
   - { label: "Pattern generator", href: "/tools/generator/" }
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/" }
-  - { label: "Line-scan camera calibration", href: "/calibacademy/line-scan-camera-calibration/" }
+  - { label: "How do you calibrate a line-scan camera?", href: "/calibacademy/line-scan-camera-calibration/" }
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
 selection:
   - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Composite" }
