@@ -116,7 +116,7 @@ export function rosArucoDict(dict: string): string | null {
 /**
  * An asymmetric circle grid with an even number of rows looks the same after a half turn, and
  * cv.findCirclesGrid then returns its circles in an order that does not match the board's object
- * points (docs/content/experiments/acircles-even-rows, OpenCV 5.0.0: with 8 and 10 rows, 30 to 34
+ * points (docs/content/experiments/acircles-even-rows, OpenCV 4.8 to 5.0: with 8 and 10 rows, 30 to 34
  * of 60 views came back in an order that fits neither the board nor the board turned half a turn,
  * and the focal length came out 19 to 39 % too long; 7, 9 and 11 rows were right in all 60).
  */

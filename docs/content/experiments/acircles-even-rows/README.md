@@ -23,7 +23,10 @@ The grid is found in every view; only the order is wrong, so nothing fails until
 result is checked. A grid with an even number of rows looks the same after a half turn. The other
 views with an even number of rows came back in the order of the board turned half a turn.
 
-Not covered: other OpenCV versions, real photographs, `CALIB_CB_CLUSTERING`, other software.
+OpenCV 4.8.0, 4.10.0 and 4.12.0 give the same counts for every grid, and focal lengths within
+0.1 px of the ones above (`results/run-opencv-4.8.txt`, `-4.10.txt`, `-4.12.txt`).
+
+Not covered: OpenCV before 4.8, real photographs, `CALIB_CB_CLUSTERING`, other software.
 
     pnpm tsx docs/content/experiments/acircles-even-rows/render.ts /tmp/acircles
     python3 docs/content/experiments/acircles-even-rows/run.py /tmp/acircles
