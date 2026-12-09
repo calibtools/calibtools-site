@@ -380,7 +380,7 @@ const collectionEntry = collectionHandle ? await getEntry('collections', collect
 const collectionTitle = collectionEntry?.data.title ?? (collectionHandle ? collectionHandle.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '');
 
 // Pairs-with card data
-import { getEntry } from 'astro:content';
+import { getEntry, getCollection } from 'astro:content';
 const pairsWithCardData = new Map<string, { rating: number; count: number; summary?: string; chips?: string[] }>();
 for (const p of pairsWith) {
   if (!p) continue;
@@ -426,12 +426,17 @@ const hasLongform = !!longform && longform.headings.some((h) => h.depth === 2);
 const skuNotes = productContent?.data.skus ?? [];
 const relatedTargets = productContent?.data.relatedTargets ?? [];
 const relatedGuides = productContent?.data.relatedGuides ?? [];
+// Application pages that list this product, so each one is linked from the products it recommends
+const relatedApplications = (await getCollection('applications'))
+  .filter((app) => app.data.products.includes(handle!))
+  .sort((x, y) => x.data.order - y.data.order)
+  .map((app) => ({ label: app.data.title, href: `/applications/${app.slug}/`, note: '' }));
 const hasSkuTitles = orderingTables.some((t) => t.rows.some((r) => skuTitleFor(r.pn, skuNotes)));
 const quickLinks = hasLongform
   ? [
       ...(orderingTables.length > 0 ? [{ href: '#sizes', text: 'Sizes and part numbers' }] : []),
       ...longform!.headings.filter((h) => h.depth === 2).map((h) => ({ href: `#${h.slug}`, text: h.text })),
-      ...(relatedTargets.length + relatedGuides.length > 0 ? [{ href: '#related', text: 'Related targets' }] : []),
+      ...(relatedTargets.length + relatedGuides.length + relatedApplications.length > 0 ? [{ href: '#related', text: 'Related targets' }] : []),
       ...(specGroups.length > 0 ? [{ href: '#specifications', text: 'Specifications' }] : []),
       ...(faqItems.length > 0 ? [{ href: '#faq', text: 'FAQ' }] : []),
     ]
@@ -667,9 +672,9 @@ const quickLinks = hasLongform
       <article class="prose-calib flex min-w-0 max-w-[760px] flex-1 basis-[560px] flex-col gap-5 [&_h2]:scroll-mt-24">
         <LongformContent />
       </article>
-      {(relatedTargets.length > 0 || relatedGuides.length > 0) && (
+      {(relatedTargets.length > 0 || relatedGuides.length > 0 || relatedApplications.length > 0) && (
         <aside id="related" class="flex w-full scroll-mt-24 flex-col gap-8 lg:w-[360px] lg:shrink-0">
-          {[{ title: 'Related targets', items: relatedTargets }, { title: ACADEMY_NAME, items: relatedGuides }].filter((g) => g.items.length > 0).map((g) => (
+          {[{ title: 'Related targets', items: relatedTargets }, { title: ACADEMY_NAME, items: relatedGuides }, { title: 'Applications', items: relatedApplications }].filter((g) => g.items.length > 0).map((g) => (
             <div>
               <h2 class="m-0 pb-1 font-mono text-[12px] uppercase tracking-[0.16em] text-brand-dark">{g.title}</h2>
               <ul class="m-0 list-none p-0">
@@ -677,7 +682,7 @@ const quickLinks = hasLongform
                   <li class="border-b border-line">
                     <a href={it.href} class="flex flex-col gap-1 py-3.5 no-underline">
                       <span class="text-[16px] font-medium text-brand-dark">{it.label} →</span>
-                      <span class="text-[13px] text-ink-muted">{it.note}</span>
+                      {it.note && <span class="text-[13px] text-ink-muted">{it.note}</span>}
                     </a>
                   </li>
                 ))}

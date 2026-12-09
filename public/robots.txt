@@ -2,6 +2,8 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+# Cloudflare's own endpoints (email link decoding), not pages
+Disallow: /cdn-cgi/
 
 # Crawlers that collect training data only. Their search and live-fetch siblings
 # (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot, Bingbot) stay allowed.

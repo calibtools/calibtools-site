@@ -7,6 +7,6 @@ export const onRequestGet: PagesFunction = async (ctx) => {
   const raw = (ctx.request as Request & { cf?: { country?: string } }).cf?.country ?? '';
   const country = /^[A-Z]{2}$/.test(raw) ? raw : '';
   return new Response(JSON.stringify({ country }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' },
   });
 };
