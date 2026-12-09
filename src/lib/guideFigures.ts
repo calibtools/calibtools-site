@@ -970,3 +970,36 @@ export const DISTORTION_MODEL_SCALE = { rmsMax: 1.0, lensMax: 6, barMax: 232 };
 export function distortionModelFigureSvg(rows: DistortionModelRow[]): string {
   return rmsBesideLensErrorSvg(rows, DISTORTION_MODEL_SCALE);
 }
+
+/* ---- Fisheye guide: the report beside the model error for six ways of calibrating the same fisheye ---- */
+
+export interface FisheyeSession { failed?: boolean; rms: number; band_worst: Record<string, number> }
+export interface FisheyeCase { placement: string; model: string; sessions: FisheyeSession[] }
+export interface FisheyeRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const FISHEYE_FIGURE_ROWS: readonly { placement: string; model: string; label: string }[] = [
+  { placement: 'middle', model: '4 terms', label: 'Board in the middle' },
+  { placement: 'whole', model: '4 terms', label: 'Whole board, anywhere' },
+  { placement: 'partial', model: '4 terms', label: 'Board partly out of frame' },
+  { placement: 'mixed', model: '4 terms', label: 'Half whole, half partial' },
+  { placement: 'whole', model: '2 terms', label: 'Whole board, 2 coefficients' },
+  { placement: 'whole', model: 'no recompute', label: 'Whole board, no RECOMPUTE_EXTRINSIC' },
+];
+
+/** Medians over the sessions of docs/content/experiments/fisheye-calibration/results/sessions.json, judged out to 84° off axis. */
+export function fisheyeRows(cases: FisheyeCase[]): FisheyeRow[] {
+  return FISHEYE_FIGURE_ROWS.map(({ placement, model, label }) => {
+    const c = cases.find((x) => x.placement === placement && x.model === model);
+    if (!c) throw new Error(`no case ${placement} ${model}`);
+    const ok = c.sessions.filter((s) => !s.failed);
+    const rms = medianOf(ok.map((s) => s.rms)), lensMax = medianOf(ok.map((s) => s.band_worst.all));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax.toFixed(2) };
+  });
+}
+
+export const FISHEYE_SCALE = { rmsMax: 0.3, lensMax: 3, barMax: 232 };
+
+/** The board-in-the-middle and no-RECOMPUTE rows run off the scales on purpose; their bars are clipped and the text says how far. */
+export function fisheyeFigureSvg(rows: FisheyeRow[]): string {
+  return rmsBesideLensErrorSvg(rows, FISHEYE_SCALE);
+}

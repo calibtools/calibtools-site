@@ -5,7 +5,7 @@ date: 2026-12-04
 updated: 2026-12-04
 readingTime: "9 min"
 keyRule: "For a lens up to about 60° across, the default five terms are enough and extra terms only add noise. From about 90° on, pass CALIB_RATIONAL_MODEL: on our 108° lens the default model was 5.6 px off at the worst point and 8 terms were 0.9 px. For a fisheye use cv2.fisheye with CALIB_RECOMPUTE_EXTRINSIC: the default pinhole model was 1 px in RMS and 29 px wrong in the middle of the image. Whatever the model, it is only right where the board was; the choice does not rescue a session that kept the board in the middle."
-related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-many-calibration-images", "calibration-board-tilt-angle", "corner-detection-troubleshooting"]
+related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-many-calibration-images", "calibration-board-tilt-angle", "corner-detection-troubleshooting", "fisheye-camera-calibration-opencv"]
 products: ["charuco-composite"]
 sampleFiles: []
 faq:

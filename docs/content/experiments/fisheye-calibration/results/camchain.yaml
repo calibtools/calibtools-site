@@ -1,0 +1,17 @@
+cam0:
+  camera_model: pinhole
+  intrinsics:
+  - 479.5469261301515
+  - 479.5469261301515
+  - 639.9594099681025
+  - 479.9412568735275
+  distortion_model: equidistant
+  distortion_coeffs:
+  - -0.04013242444133661
+  - -0.002084649909924582
+  - 0.0017674718387335707
+  - -0.0003525064518819912
+  resolution:
+  - 1280
+  - 960
+  rostopic: /cam0/image_raw
