@@ -5,7 +5,7 @@ date: 2026-11-07
 updated: 2026-11-27
 readingTime: "10 min"
 keyRule: "Big enough that every marker bit is 3 px or more in the image, and about 60 % of the frame width as a starting point. Then move it: what decides the result is whether corners reach every part of the frame across the whole set."
-related: ["how-many-calibration-images", "opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "reprojection-error", "multi-board-marker-ids", "composite-ceramic-or-glass", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv"]
+related: ["how-many-calibration-images", "opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "reprojection-error", "multi-board-marker-ids", "composite-ceramic-or-glass", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv", "circle-grid-center-bias"]
 products: ["charuco-composite", "charuco-ceramic", "checkerboard-composite"]
 sampleFiles: []
 faq:

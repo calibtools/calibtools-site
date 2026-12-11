@@ -1,0 +1,22 @@
+pinhole/checkerboard: 150/150 views; vs truth mean 0.053 px, vs expected centroid 0.053 px  [14 s]
+pinhole/circles6: 149/150 views; vs truth mean 0.017 px, vs expected centroid 0.017 px  [33 s]
+pinhole/circles12: 149/150 views; vs truth mean 0.022 px, vs expected centroid 0.011 px  [54 s]
+pinhole/circles18: 149/150 views; vs truth mean 0.043 px, vs expected centroid 0.010 px  [73 s]
+pinhole/circles24: 149/150 views; vs truth mean 0.075 px, vs expected centroid 0.008 px  [93 s]
+pinhole/circles30: 149/150 views; vs truth mean 0.116 px, vs expected centroid 0.007 px  [112 s]
+standard/checkerboard: 150/150 views; vs truth mean 0.053 px, vs expected centroid 0.053 px  [125 s]
+standard/circles6: 149/150 views; vs truth mean 0.018 px, vs expected centroid 0.017 px  [142 s]
+standard/circles12: 149/150 views; vs truth mean 0.022 px, vs expected centroid 0.011 px  [161 s]
+standard/circles18: 149/150 views; vs truth mean 0.042 px, vs expected centroid 0.009 px  [180 s]
+standard/circles24: 149/150 views; vs truth mean 0.073 px, vs expected centroid 0.008 px  [198 s]
+standard/circles30: 149/150 views; vs truth mean 0.112 px, vs expected centroid 0.007 px  [215 s]
+pinhole/circles6: circles 6 to 14 px; offset median 0.004 max 0.020 px; detector median 0.015 max 0.078 px
+pinhole/circles12: circles 11 to 28 px; offset median 0.017 max 0.078 px; detector median 0.021 max 0.086 px
+pinhole/circles18: circles 17 to 42 px; offset median 0.038 max 0.177 px; detector median 0.040 max 0.174 px
+pinhole/circles24: circles 23 to 56 px; offset median 0.068 max 0.314 px; detector median 0.069 max 0.319 px
+pinhole/circles30: circles 28 to 70 px; offset median 0.106 max 0.491 px; detector median 0.107 max 0.495 px
+standard/circles6: circles 6 to 14 px; offset median 0.004 max 0.016 px; detector median 0.015 max 0.077 px
+standard/circles12: circles 11 to 27 px; offset median 0.016 max 0.064 px; detector median 0.020 max 0.072 px
+standard/circles18: circles 17 to 41 px; offset median 0.037 max 0.144 px; detector median 0.039 max 0.140 px
+standard/circles24: circles 23 to 55 px; offset median 0.066 max 0.255 px; detector median 0.067 max 0.261 px
+standard/circles30: circles 28 to 69 px; offset median 0.103 max 0.399 px; detector median 0.103 max 0.402 px
