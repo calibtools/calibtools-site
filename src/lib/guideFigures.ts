@@ -1031,3 +1031,35 @@ export const FISHEYE_SCALE = { rmsMax: 0.3, lensMax: 3, barMax: 232 };
 export function fisheyeFigureSvg(rows: FisheyeRow[]): string {
   return rmsBesideLensErrorSvg(rows, FISHEYE_SCALE);
 }
+
+/* ---- Circle-grid guide: the report beside the model error for a checkerboard and five circle sizes, raw and corrected ---- */
+
+export interface CircleBiasSession { rms: number; model_worst: number }
+export interface CircleBiasCase { lens: string; pattern: string; variant: string; sessions: CircleBiasSession[] }
+export interface CircleBiasRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const CIRCLE_BIAS_FIGURE_ROWS: readonly { pattern: string; variant: string; label: string }[] = [
+  { pattern: 'checkerboard', variant: 'raw', label: 'Checkerboard, cornerSubPix' },
+  { pattern: 'circles6', variant: 'raw', label: 'Circles 6 to 14 px across' },
+  { pattern: 'circles12', variant: 'raw', label: 'Circles 11 to 27 px' },
+  { pattern: 'circles18', variant: 'raw', label: 'Circles 17 to 41 px' },
+  { pattern: 'circles24', variant: 'raw', label: 'Circles 23 to 55 px' },
+  { pattern: 'circles30', variant: 'raw', label: 'Circles 28 to 69 px' },
+  { pattern: 'circles30', variant: 'corrected', label: 'Circles 28 to 69 px, offset taken out' },
+];
+
+/** Medians over the sessions of docs/content/experiments/circle-grid-bias/results/sessions.json on the standard lens. */
+export function circleBiasRows(cases: CircleBiasCase[]): CircleBiasRow[] {
+  return CIRCLE_BIAS_FIGURE_ROWS.map(({ pattern, variant, label }) => {
+    const c = cases.find((x) => x.lens === 'standard' && x.pattern === pattern && x.variant === variant);
+    if (!c) throw new Error(`no case ${pattern} ${variant}`);
+    const rms = medianOf(c.sessions.map((s) => s.rms)), lensMax = medianOf(c.sessions.map((s) => s.model_worst));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax.toFixed(2) };
+  });
+}
+
+export const CIRCLE_BIAS_SCALE = { rmsMax: 0.1, lensMax: 0.4, barMax: 232 };
+
+export function circleBiasFigureSvg(rows: CircleBiasRow[]): string {
+  return rmsBesideLensErrorSvg(rows, CIRCLE_BIAS_SCALE);
+}

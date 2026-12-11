@@ -1,0 +1,42 @@
+pinhole 0-15 px 0-10°: n 1254 median 0.001 max 0.006
+pinhole 0-15 px 10-20°: n 2417 median 0.003 max 0.013
+pinhole 0-15 px 20-30°: n 2104 median 0.006 max 0.018
+pinhole 0-15 px 30-45°: n 2480 median 0.008 max 0.026
+pinhole 15-25 px 0-10°: n 1264 median 0.006 max 0.016
+pinhole 15-25 px 10-20°: n 2524 median 0.017 max 0.034
+pinhole 15-25 px 20-30°: n 2034 median 0.028 max 0.052
+pinhole 15-25 px 30-45°: n 2176 median 0.040 max 0.073
+pinhole 25-35 px 0-10°: n 1095 median 0.016 max 0.029
+pinhole 25-35 px 10-20°: n 2389 median 0.040 max 0.069
+pinhole 25-35 px 20-30°: n 1999 median 0.062 max 0.101
+pinhole 25-35 px 30-45°: n 2237 median 0.089 max 0.143
+pinhole 35-60 px 0-10°: n 1227 median 0.029 max 0.069
+pinhole 35-60 px 10-20°: n 2740 median 0.074 max 0.167
+pinhole 35-60 px 20-30°: n 2423 median 0.122 max 0.275
+pinhole 35-60 px 30-45°: n 1886 median 0.163 max 0.362
+standard 0-15 px 0-10°: n 1216 median 0.002 max 0.009
+standard 0-15 px 10-20°: n 2349 median 0.003 max 0.015
+standard 0-15 px 20-30°: n 2173 median 0.006 max 0.018
+standard 0-15 px 30-45°: n 2501 median 0.007 max 0.024
+standard 15-25 px 0-10°: n 1244 median 0.007 max 0.020
+standard 15-25 px 10-20°: n 2376 median 0.015 max 0.039
+standard 15-25 px 20-30°: n 2157 median 0.028 max 0.055
+standard 15-25 px 30-45°: n 2113 median 0.039 max 0.071
+standard 25-35 px 0-10°: n 1059 median 0.019 max 0.048
+standard 25-35 px 10-20°: n 2332 median 0.038 max 0.088
+standard 25-35 px 20-30°: n 2074 median 0.060 max 0.118
+standard 25-35 px 30-45°: n 2221 median 0.084 max 0.134
+standard 35-60 px 0-10°: n 1321 median 0.035 max 0.096
+standard 35-60 px 10-20°: n 2621 median 0.073 max 0.171
+standard 35-60 px 20-30°: n 2596 median 0.119 max 0.291
+standard 35-60 px 30-45°: n 1728 median 0.152 max 0.337
+pinhole/circles6: circles 6 to 14 px; offset median 0.004 max 0.020 px; detector median 0.015 max 0.078 px
+pinhole/circles12: circles 11 to 28 px; offset median 0.017 max 0.078 px; detector median 0.021 max 0.086 px
+pinhole/circles18: circles 17 to 42 px; offset median 0.038 max 0.177 px; detector median 0.040 max 0.174 px
+pinhole/circles24: circles 23 to 56 px; offset median 0.068 max 0.314 px; detector median 0.069 max 0.319 px
+pinhole/circles30: circles 28 to 70 px; offset median 0.106 max 0.491 px; detector median 0.107 max 0.495 px
+standard/circles6: circles 6 to 14 px; offset median 0.004 max 0.016 px; detector median 0.015 max 0.077 px
+standard/circles12: circles 11 to 27 px; offset median 0.016 max 0.064 px; detector median 0.020 max 0.072 px
+standard/circles18: circles 17 to 41 px; offset median 0.037 max 0.144 px; detector median 0.039 max 0.140 px
+standard/circles24: circles 23 to 55 px; offset median 0.066 max 0.255 px; detector median 0.067 max 0.261 px
+standard/circles30: circles 28 to 69 px; offset median 0.103 max 0.399 px; detector median 0.103 max 0.402 px

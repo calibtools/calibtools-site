@@ -1,0 +1,63 @@
+OpenCV 4.14.0
+
+## Detector against the geometric centroid (all views, mean px)
+pinhole/checkerboard: detected 150/150  vs truth 0.053  vs expected centroid 0.053
+pinhole/circles6: detected 149/150  vs truth 0.017  vs expected centroid 0.017
+pinhole/circles12: detected 149/150  vs truth 0.022  vs expected centroid 0.011
+pinhole/circles18: detected 149/150  vs truth 0.043  vs expected centroid 0.010
+pinhole/circles24: detected 149/150  vs truth 0.075  vs expected centroid 0.008
+pinhole/circles30: detected 149/150  vs truth 0.116  vs expected centroid 0.007
+standard/checkerboard: detected 150/150  vs truth 0.053  vs expected centroid 0.053
+standard/circles6: detected 149/150  vs truth 0.018  vs expected centroid 0.017
+standard/circles12: detected 149/150  vs truth 0.022  vs expected centroid 0.011
+standard/circles18: detected 149/150  vs truth 0.042  vs expected centroid 0.009
+standard/circles24: detected 149/150  vs truth 0.073  vs expected centroid 0.008
+standard/circles30: detected 149/150  vs truth 0.112  vs expected centroid 0.007
+
+## Offset by circle size in the image and tilt, pinhole lens, median px (max, n)
+| Circle size in the image | 0 to 10° | 10 to 20° | 20 to 30° | 30 to 45° |
+| 0 to 15 px | 0.001 (max 0.01, n 1254) | 0.003 (max 0.01, n 2417) | 0.006 (max 0.02, n 2104) | 0.008 (max 0.03, n 2480) |
+| 15 to 25 px | 0.006 (max 0.02, n 1264) | 0.017 (max 0.03, n 2524) | 0.028 (max 0.05, n 2034) | 0.040 (max 0.07, n 2176) |
+| 25 to 35 px | 0.016 (max 0.03, n 1095) | 0.040 (max 0.07, n 2389) | 0.062 (max 0.10, n 1999) | 0.089 (max 0.14, n 2237) |
+| 35 to 60 px | 0.029 (max 0.07, n 1227) | 0.074 (max 0.17, n 2740) | 0.122 (max 0.28, n 2423) | 0.163 (max 0.36, n 1886) |
+
+## Overall offset per pattern
+pinhole/circles6: size 6-14 px (median 8); offset median 0.004 max 0.020; detector median 0.015 max 0.078
+pinhole/circles12: size 11-28 px (median 17); offset median 0.017 max 0.078; detector median 0.021 max 0.086
+pinhole/circles18: size 17-42 px (median 25); offset median 0.038 max 0.177; detector median 0.040 max 0.174
+pinhole/circles24: size 23-56 px (median 33); offset median 0.068 max 0.314; detector median 0.069 max 0.319
+pinhole/circles30: size 28-70 px (median 41); offset median 0.106 max 0.491; detector median 0.107 max 0.495
+standard/circles6: size 6-14 px (median 8); offset median 0.004 max 0.016; detector median 0.015 max 0.077
+standard/circles12: size 11-27 px (median 17); offset median 0.016 max 0.064; detector median 0.020 max 0.072
+standard/circles18: size 17-41 px (median 25); offset median 0.037 max 0.144; detector median 0.039 max 0.140
+standard/circles24: size 23-55 px (median 33); offset median 0.066 max 0.255; detector median 0.067 max 0.261
+standard/circles30: size 28-69 px (median 42); offset median 0.103 max 0.399; detector median 0.103 max 0.402
+
+## Sessions (medians of 20)
+| Lens | Pattern | Variant | RMS | Held out | fx - 1500 | Model mean | Model worst | Offset taken |
+| pinhole | checkerboard | raw | 0.070 | 0.070 | +0.30 | 0.177 | 0.483 | 0.000 |
+| pinhole | circles6 | raw | 0.019 | 0.020 | +0.03 | 0.036 | 0.143 | 0.000 |
+| pinhole | circles6 | corrected | 0.019 | 0.020 | +0.05 | 0.035 | 0.143 | 0.005 |
+| pinhole | circles12 | raw | 0.013 | 0.013 | -0.05 | 0.014 | 0.050 | 0.000 |
+| pinhole | circles12 | corrected | 0.013 | 0.013 | +0.02 | 0.017 | 0.061 | 0.018 |
+| pinhole | circles18 | raw | 0.011 | 0.011 | -0.17 | 0.055 | 0.121 | 0.000 |
+| pinhole | circles18 | corrected | 0.011 | 0.011 | +0.01 | 0.015 | 0.047 | 0.042 |
+| pinhole | circles24 | raw | 0.009 | 0.010 | -0.29 | 0.084 | 0.164 | 0.000 |
+| pinhole | circles24 | corrected | 0.009 | 0.010 | +0.01 | 0.012 | 0.062 | 0.074 |
+| pinhole | circles30 | raw | 0.008 | 0.009 | -0.45 | 0.132 | 0.274 | 0.000 |
+| pinhole | circles30 | corrected | 0.008 | 0.009 | -0.01 | 0.016 | 0.049 | 0.116 |
+| standard | checkerboard | raw | 0.069 | 0.073 | -0.27 | 0.085 | 0.312 | 0.000 |
+| standard | circles6 | raw | 0.018 | 0.021 | -0.09 | 0.023 | 0.084 | 0.000 |
+| standard | circles6 | corrected | 0.018 | 0.021 | -0.08 | 0.021 | 0.078 | 0.004 |
+| standard | circles12 | raw | 0.013 | 0.014 | +0.03 | 0.017 | 0.061 | 0.000 |
+| standard | circles12 | corrected | 0.013 | 0.014 | +0.07 | 0.021 | 0.072 | 0.017 |
+| standard | circles18 | raw | 0.010 | 0.011 | -0.13 | 0.035 | 0.094 | 0.000 |
+| standard | circles18 | corrected | 0.010 | 0.011 | -0.02 | 0.018 | 0.055 | 0.038 |
+| standard | circles24 | raw | 0.009 | 0.010 | -0.14 | 0.043 | 0.128 | 0.000 |
+| standard | circles24 | corrected | 0.009 | 0.010 | +0.02 | 0.019 | 0.057 | 0.068 |
+| standard | circles30 | raw | 0.008 | 0.009 | -0.26 | 0.078 | 0.130 | 0.000 |
+| standard | circles30 | corrected | 0.008 | 0.009 | -0.00 | 0.012 | 0.042 | 0.107 |
+
+## Steep boards, 40 to 60°
+pinhole {'tilt_median_deg': 47.145, 'offset_median_px': 0.133, 'offset_max_px': 0.369, 'measured_median_px': 0.135, 'measured_max_px': 0.373, 'detector_vs_expected_mean_px': 0.013} raw {'rms': 0.014, 'fx': 1499.56, 'model_mean': 0.125, 'model_worst': 0.332} corrected {'rms': 0.014, 'fx': 1499.973, 'model_mean': 0.007, 'model_worst': 0.107, 'offset_taken_px': 0.146}
+standard {'tilt_median_deg': 47.3, 'offset_median_px': 0.136, 'offset_max_px': 0.512, 'measured_median_px': 0.14, 'measured_max_px': 0.515, 'detector_vs_expected_mean_px': 0.013} raw {'rms': 0.014, 'fx': 1499.681, 'model_mean': 0.095, 'model_worst': 0.222} corrected {'rms': 0.014, 'fx': 1500.048, 'model_mean': 0.014, 'model_worst': 0.03, 'offset_taken_px': 0.156}

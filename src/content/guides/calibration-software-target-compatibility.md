@@ -5,7 +5,7 @@ date: 2026-11-25
 updated: 2026-11-25
 readingTime: "14 min"
 keyRule: "Describe the board the way the program counts it before you print or order: OpenCV, ROS and Kalibr count a checkerboard by its inner corners, so a 10 × 7 board is 9 × 6 to them, and a board with an even number of squares on both sides loses its orientation in every second view."
-related: ["charuco-vs-checkerboard-vs-aprilgrid", "opencv-camera-calibration", "kalibr-camera-imu-calibration", "corner-detection-troubleshooting", "multi-board-marker-ids", "calibration-target-size", "hand-eye-calibration-opencv"]
+related: ["charuco-vs-checkerboard-vs-aprilgrid", "opencv-camera-calibration", "kalibr-camera-imu-calibration", "corner-detection-troubleshooting", "multi-board-marker-ids", "calibration-target-size", "hand-eye-calibration-opencv", "circle-grid-center-bias"]
 products: ["checkerboard-composite", "charuco-composite", "aprilgrid-composite", "circlegrid-composite", "halcon-composite"]
 sampleFiles: []
 faq:

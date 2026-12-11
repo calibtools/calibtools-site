@@ -61,3 +61,4 @@ A paper print is fine for learning and quick checks. For results you rely on, th
 ## Related guides
 
 - [ChArUco vs checkerboard vs AprilGrid](/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/) — comparing pattern types
+- [Circle-grid center bias: how big is it?](/calibacademy/circle-grid-center-bias/) — the blob center is not the circle center; when to correct it

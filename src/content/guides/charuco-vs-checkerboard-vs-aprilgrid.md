@@ -5,7 +5,7 @@ date: 2026-10-22
 updated: 2026-11-26
 readingTime: "10 min"
 keyRule: "Kept inside the image, all five patterns gave a camera model within 0.11 px. Pick by what your software reads and by how often the board will be cut off. For tags, check how the corners are refined."
-related: ["calibration-software-target-compatibility", "corner-detection-troubleshooting", "calibration-target-size", "opencv-camera-calibration"]
+related: ["calibration-software-target-compatibility", "corner-detection-troubleshooting", "calibration-target-size", "opencv-camera-calibration", "circle-grid-center-bias"]
 products: ["charuco-composite", "checkerboard-composite", "aprilgrid-composite", "circlegrid-composite"]
 sampleFiles: []
 faq:
