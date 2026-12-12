@@ -1,0 +1,31 @@
+---
+/**
+ * Shell of the board-record pages (/b/<code>). As built it is the "no record for this board" page. The Pages
+ * Function functions/b/[[path]].ts reads it from the static assets and, for a code that has a record, puts
+ * that board's record in place of the slot. It is a page of its own, without
+ * the site navigation, cart or any analytics tag: the address of a board record is private to whoever
+ * holds the board, and a tag would send that address to a third party.
+ */
+import '@/styles/global.css';
+import { BOARD_SHELL_URL, BOARD_TITLE_SLOT, boardUnknownHtml } from '@/lib/boardPage';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{BOARD_TITLE_SLOT}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href={BOARD_SHELL_URL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-ground text-ink">
+    <main class="mx-auto flex min-h-screen w-full max-w-[560px] flex-col gap-5 px-5 py-5">
+      <a href="/" aria-label="Calib.Tools home" class="block w-[168px]">
+        <img src="/brand/wordmark-framed-light.svg" alt="Calib.Tools" width="168" height="32" class="block h-auto w-full" />
+      </a>
+      <div id="board-slot" class="flex flex-col gap-5" set:html={boardUnknownHtml()} /><span id="board-slot-end" hidden></span>
+    </main>
+  </body>
+</html>
