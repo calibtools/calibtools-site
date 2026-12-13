@@ -26,11 +26,17 @@ The rows file and the output folder hold or derive from real codes. Keep both ou
 
     npx tsx scripts/board-records.ts seal <rows.json> <batch.json> <out-folder>
 
-- `rows.json`: one entry per board with `token`, `sn`, `set`, `board`, `id_from`, `id_to` and, when measured,
-  `pitch_x_mm`, `pitch_y_mm`, `corner_rms_mm`. Other fields are ignored.
-- `batch.json`: what the boards share, for example
-  `{ "sets": 2, "boards": 16, "pattern": { "name": "ChArUco 12 × 9", "dict": "DICT_5X5_1000", "square_mm": 60,
-  "marker_mm": 45, "board_long_mm": 800, "board_short_mm": 600, "top_left": "black" }, "usage": "…" }`.
+- Rows (`.json`, or a plain `.csv` with a header line): one entry per board with `token`, `sn`, `set`, `board`,
+  `id_from`, `id_to` and, when measured, `pitch_x_mm`, `pitch_y_mm`, `corner_rms_mm`. Other fields are ignored.
+- `batch.json`: what the boards share. Three shapes are in use:
+  - a numbered run in sets: `{ "sets": 2, "boards": 16, "pattern": { "name": "ChArUco 12 × 9", "dict":
+    "DICT_5X5_1000", "square_mm": 60, "marker_mm": 45, "board_long_mm": 800, "board_short_mm": 600,
+    "top_left": "black" }, "usage": "…" }` gives "Board 03 / 16", "Set 1 / 2";
+  - boards named by a letter: `{ "sets": 2, "title": "Board {board}", "pattern": { … } }` gives "Board A";
+  - a target that is not a marker pattern on a board: `{ "title": "Glass checkerboard", "details":
+    [["Squares", "14 × 11"], ["Square", "3.000 mm"]] }`, without `pattern`.
+  `"portrait": true` in `pattern` writes the board size short side first, as on the label of a board that
+  stands on a short side. `details` may also follow a `pattern`; its lines are added to the pattern list.
 - The script checks every record and stops at the first problem; nothing is filled in from a sample.
 - Send each `upsert-N.graphql` to the Admin API (any client with `write_metaobjects`). The same board always
   gets the same handle, so sending again after a re-measurement replaces the stored record.

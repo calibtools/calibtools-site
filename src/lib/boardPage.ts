@@ -27,25 +27,37 @@ export function boardTitle(record: BoardRecord): string {
   return `Board ${record.sn}`;
 }
 
+const boardSize = (p: NonNullable<BoardRecord['pattern']>): string => {
+  const [a, b] = p.portrait ? [p.board_short_mm, p.board_long_mm] : [p.board_long_mm, p.board_short_mm];
+  return `${size(a)}${NBSP}×${NBSP}${size(b)}${NBSP}mm`;
+};
+
 /** The record of one board. */
 export function boardRecordHtml(record: BoardRecord): string {
-  const p = record.pattern;
-  const pattern = [row('Type', p.name)];
-  if (p.dict) pattern.push(row('Dictionary', p.dict));
-  pattern.push(row('Square', mm(p.square_mm, 1)));
-  if (p.marker_mm !== undefined) pattern.push(row('Marker', mm(p.marker_mm, 1)));
-  if (p.id_from !== undefined && p.id_to !== undefined) pattern.push(row('Marker IDs', `${p.id_from}–${p.id_to}`));
-  pattern.push(row('Board', `${size(p.board_long_mm)}${NBSP}×${NBSP}${size(p.board_short_mm)}${NBSP}mm`));
-  if (p.top_left) pattern.push(row('Top-left square', p.top_left));
-
+  const heading = record.title !== undefined ? esc(record.title) : `Board ${two(record.board!, record.boards!)}${NBSP}/${NBSP}${record.boards}`;
+  const numbered = record.title !== undefined && record.board !== undefined ? `Board ${two(record.board, record.boards!)}${NBSP}/${NBSP}${record.boards} · ` : '';
+  const inSet = record.set !== undefined ? `Set ${record.set}${NBSP}/${NBSP}${record.sets} · ` : '';
   const parts = [
     `<header class="flex flex-col gap-2"><p class="eyebrow m-0">Board record</p><span class="block h-[3px] w-10 bg-brand"></span>` +
-      `<h1 class="h-display m-0 text-[28px] leading-tight">Board ${two(record.board, record.boards)}${NBSP}/${NBSP}${record.boards}</h1>` +
-      `<p class="m-0 font-mono text-[15px] text-ink">Set ${record.set}${NBSP}/${NBSP}${record.sets} · S/N${NBSP}${esc(record.sn)}</p></header>`,
-    section('Pattern', pattern),
+      `<h1 class="h-display m-0 text-[28px] leading-tight">${heading}</h1>` +
+      `<p class="m-0 font-mono text-[15px] text-ink">${numbered}${inSet}S/N${NBSP}${esc(record.sn)}</p></header>`,
   ];
+  const p = record.pattern;
+  if (p) {
+    const pattern = [row('Type', p.name)];
+    if (p.dict) pattern.push(row('Dictionary', p.dict));
+    pattern.push(row('Square', mm(p.square_mm, 1)));
+    if (p.marker_mm !== undefined) pattern.push(row('Marker', mm(p.marker_mm, 1)));
+    if (p.id_from !== undefined && p.id_to !== undefined) pattern.push(row('Marker IDs', `${p.id_from}–${p.id_to}`));
+    pattern.push(row('Board', boardSize(p)));
+    if (p.top_left) pattern.push(row('Top-left square', p.top_left));
+    for (const [label, value] of record.details ?? []) pattern.push(row(label, value));
+    parts.push(section('Pattern', pattern));
+  } else {
+    parts.push(section('Specification', (record.details ?? []).map(([label, value]) => row(label, value))));
+  }
   const m = record.measured;
-  if (m) {
+  if (m && p) {
     parts.push(
       section('Measured on this board', [
         row('Square pitch X', mm(m.pitch_x_mm, 3), `along the ${size(p.board_long_mm)}${NBSP}mm side`),
