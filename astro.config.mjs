@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 import { rehypeFileLinks } from './scripts/file-links.mjs';
 
-const NOINDEX_PATHS = ['/cart/', '/quote/', '/review/', '/account/', '/pattern/'];
+const NOINDEX_PATHS = ['/cart/', '/quote/', '/review/', '/account/', '/pattern/', '/b/'];
 // draft guides are built with noindex; keep them out of the sitemap (and so out of llms.txt)
 const GUIDES = 'src/content/guides';
 const DRAFT_GUIDES = readdirSync(GUIDES).filter((f) => f.endsWith('.md') && /^draft:\s*true\s*$/m.test(readFileSync(`${GUIDES}/${f}`, 'utf8').split('\n---')[0])).map((f) => `/calibacademy/${f.slice(0, -3)}/`);

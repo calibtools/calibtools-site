@@ -20,10 +20,12 @@
  *
  * NOT stored: IP, User-Agent, cookies, visitor identifiers.
  */
+import { onRequestGet as boardRecord } from './b/[[path]]';
 
 const BOT_RE = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless/i;
 
-const SKIP_PREFIXES = ['/_astro/', '/fonts/', '/brand/', '/api/', '/files/', '/og/'];
+// /b/ and /B/: the address of a board record is private, so it is never counted or logged
+const SKIP_PREFIXES = ['/_astro/', '/fonts/', '/brand/', '/api/', '/files/', '/og/', '/b/', '/B/'];
 const FILE_EXT_RE = /\.[a-z0-9]{1,5}$/i;
 
 /** Classify a same-site referrer into a page category. */
@@ -97,6 +99,11 @@ export const onRequest: PagesFunction = async (context) => {
       headers: { Location: url.toString() },
     });
   }
+
+  // ── 1a. /B/<code>: the QR code on a board's back label is printed in capitals. Same page as /b/<code>;
+  //        answered here because a functions/B folder next to functions/b cannot exist on a file system
+  //        that ignores case.
+  if (url.pathname.startsWith('/B/') && context.request.method === 'GET') return boardRecord(context as any);
 
   // ── 2. Markdown version for agents that ask for it (built by scripts/markdown-pages.mjs) ──
   if (wantsMarkdown(context.request)) {

@@ -19,7 +19,7 @@ export type OfferDocResult =
 
 const QUERY = `query($handle: String!) { metaobject(handle: { type: "offer_doc", handle: $handle }) { field(key: "payload") { value } } }`;
 
-async function storefrontConfig(env: OfferDocEnv, origin: string): Promise<{ domain: string; token: string } | null> {
+export async function storefrontConfig(env: OfferDocEnv, origin: string): Promise<{ domain: string; token: string } | null> {
   if (env.PUBLIC_SHOPIFY_DOMAIN && env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN) {
     return { domain: env.PUBLIC_SHOPIFY_DOMAIN, token: env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN };
   }
