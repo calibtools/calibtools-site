@@ -66,10 +66,31 @@ describe('record check', () => {
     delete bare.usage;
     expect(boardRecordProblem(bare)).toBeNull();
   });
+  it('passes a board named by a letter, a board outside a set, and a target described by lines only', () => {
+    const lettered = sample();
+    delete lettered.board;
+    delete lettered.boards;
+    lettered.title = 'Board A';
+    expect(boardRecordProblem(lettered)).toBeNull();
+    const single = sample();
+    delete single.set;
+    delete single.sets;
+    expect(boardRecordProblem(single)).toBeNull();
+    expect(boardRecordProblem({ v: 1, sn: '0000-01', title: 'Glass checkerboard', details: [['Squares', '14 × 11'], ['Square', '3.000 mm']] })).toBeNull();
+  });
   it('names what is wrong', async () => {
     const cases: [string, (r: any) => void][] = [
       ['sn', (r) => { r.sn = '<b>'; }],
       ['board / boards', (r) => { r.board = 17; }],
+      ['board / boards', (r) => { delete r.boards; }],
+      ['title or board', (r) => { delete r.board; delete r.boards; }],
+      ['title', (r) => { r.title = '<b>'; }],
+      ['set / sets', (r) => { delete r.sets; }],
+      ['pattern or details', (r) => { delete r.pattern; delete r.measured; delete r.usage; }],
+      ['measured', (r) => { delete r.pattern; r.details = [['Squares', '14 × 11']]; }],
+      ['details', (r) => { r.details = [['Squares', '<i>']]; }],
+      ['details', (r) => { r.details = []; }],
+      ['pattern.portrait', (r) => { r.pattern.portrait = 'yes'; }],
       ['set / sets', (r) => { r.set = 0; }],
       ['pattern.dict', (r) => { r.pattern.dict = 'DICT 5X5'; }],
       ['pattern.marker_mm', (r) => { r.pattern.marker_mm = 60; }],

@@ -31,6 +31,8 @@ export interface BoardPattern {
   /** Board outline, long side first. */
   board_long_mm: number;
   board_short_mm: number;
+  /** The board is used standing on a short side; its size is then written short side first, as on its label. */
+  portrait?: boolean;
   top_left?: 'black' | 'white';
 }
 
@@ -45,11 +47,18 @@ export interface BoardMeasured {
 export interface BoardRecord {
   v: 1;
   sn: string;
-  board: number;
-  boards: number;
-  set: number;
-  sets: number;
-  pattern: BoardPattern;
+  /** Heading of the page when the board is not one of a numbered run, for example "Board A" or "Glass checkerboard". */
+  title?: string;
+  /** Number of the board in its run, with the size of the run. Left out together when `title` says what it is. */
+  board?: number;
+  boards?: number;
+  /** Left out together for a board that is not part of a set. */
+  set?: number;
+  sets?: number;
+  /** Left out for a target that is not a marker or square pattern on a board; `details` then describes it. */
+  pattern?: BoardPattern;
+  /** Further lines of the specification as [label, value], shown as they are. */
+  details?: [string, string][];
   /** Left out for a board that has no measurement yet; the page then shows no measured values. */
   measured?: BoardMeasured;
   /** One or two sentences on how to use the measured values, shown under them. */
@@ -65,21 +74,35 @@ const isText = (s: unknown, max: number): s is string => typeof s === 'string' &
 export function boardRecordProblem(r: any): string | null {
   if (!r || typeof r !== 'object' || r.v !== 1) return 'not a version 1 record';
   if (!isText(r.sn, 24) || !/^[0-9A-Z-]+$/.test(r.sn)) return 'sn';
-  if (!isCount(r.board) || !isCount(r.boards) || r.board > r.boards) return 'board / boards';
-  if (!isCount(r.set) || !isCount(r.sets) || r.set > r.sets) return 'set / sets';
+  if (r.title !== undefined && !isText(r.title, 40)) return 'title';
+  if ((r.board === undefined) !== (r.boards === undefined)) return 'board / boards';
+  if (r.board !== undefined && (!isCount(r.board) || !isCount(r.boards) || r.board > r.boards)) return 'board / boards';
+  if (r.board === undefined && r.title === undefined) return 'title or board';
+  if ((r.set === undefined) !== (r.sets === undefined)) return 'set / sets';
+  if (r.set !== undefined && (!isCount(r.set) || !isCount(r.sets) || r.set > r.sets)) return 'set / sets';
   const p = r.pattern;
-  if (!p || typeof p !== 'object') return 'pattern';
-  if (!isText(p.name, 40)) return 'pattern.name';
-  if (p.dict !== undefined && (!isText(p.dict, 40) || !/^[A-Za-z0-9_]+$/.test(p.dict))) return 'pattern.dict';
-  if (!isSize(p.square_mm)) return 'pattern.square_mm';
-  if (p.marker_mm !== undefined && (!isSize(p.marker_mm) || p.marker_mm >= p.square_mm)) return 'pattern.marker_mm';
-  if ((p.id_from === undefined) !== (p.id_to === undefined)) return 'pattern.id_from / id_to';
-  if (p.id_from !== undefined && (!isId(p.id_from) || !isId(p.id_to) || p.id_to < p.id_from)) return 'pattern.id_from / id_to';
-  if (!isSize(p.board_long_mm) || !isSize(p.board_short_mm) || p.board_short_mm > p.board_long_mm) return 'pattern.board size';
-  if (p.top_left !== undefined && p.top_left !== 'black' && p.top_left !== 'white') return 'pattern.top_left';
+  if (p === undefined && r.details === undefined) return 'pattern or details';
+  if (p !== undefined) {
+    if (!p || typeof p !== 'object') return 'pattern';
+    if (!isText(p.name, 40)) return 'pattern.name';
+    if (p.dict !== undefined && (!isText(p.dict, 40) || !/^[A-Za-z0-9_]+$/.test(p.dict))) return 'pattern.dict';
+    if (!isSize(p.square_mm)) return 'pattern.square_mm';
+    if (p.marker_mm !== undefined && (!isSize(p.marker_mm) || p.marker_mm >= p.square_mm)) return 'pattern.marker_mm';
+    if ((p.id_from === undefined) !== (p.id_to === undefined)) return 'pattern.id_from / id_to';
+    if (p.id_from !== undefined && (!isId(p.id_from) || !isId(p.id_to) || p.id_to < p.id_from)) return 'pattern.id_from / id_to';
+    if (!isSize(p.board_long_mm) || !isSize(p.board_short_mm) || p.board_short_mm > p.board_long_mm) return 'pattern.board size';
+    if (p.portrait !== undefined && typeof p.portrait !== 'boolean') return 'pattern.portrait';
+    if (p.top_left !== undefined && p.top_left !== 'black' && p.top_left !== 'white') return 'pattern.top_left';
+  }
+  if (r.details !== undefined) {
+    if (!Array.isArray(r.details) || r.details.length === 0 || r.details.length > 10) return 'details';
+    for (const line of r.details) {
+      if (!Array.isArray(line) || line.length !== 2 || !isText(line[0], 30) || !isText(line[1], 40)) return 'details';
+    }
+  }
   const m = r.measured;
   if (m !== undefined) {
-    if (!m || typeof m !== 'object') return 'measured';
+    if (!m || typeof m !== 'object' || p === undefined) return 'measured';
     // A measured pitch more than 2 % away from the nominal square is a mix-up, not a measurement.
     for (const k of ['pitch_x_mm', 'pitch_y_mm'] as const) {
       if (!isSize(m[k]) || Math.abs(m[k] / p.square_mm - 1) > 0.02) return `measured.${k}`;

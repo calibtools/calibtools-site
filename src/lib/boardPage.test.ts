@@ -39,8 +39,43 @@ describe('board record page', () => {
   });
   it('writes record text as text', () => {
     const r = sample();
-    r.pattern.name = 'A & B';
+    r.pattern!.name = 'A & B';
     expect(boardRecordHtml(r)).toContain('A &amp; B');
+  });
+});
+
+describe('other kinds of board', () => {
+  it('a board named by a letter keeps its set and serial number', () => {
+    const r = sample();
+    delete r.board;
+    delete r.boards;
+    r.title = 'Board A';
+    const page = text(boardRecordHtml(r));
+    expect(page).toContain('Board record Board A Set 1 / 2 · S/N 0000-1-03');
+    expect(page).not.toMatch(/Board \d+ \/ \d+/);
+  });
+  it('a board outside a set shows no set, and a portrait board gives its size short side first', () => {
+    const r = sample();
+    delete r.set;
+    delete r.sets;
+    r.boards = 3;
+    r.pattern!.portrait = true;
+    delete r.measured;
+    delete r.usage;
+    const page = text(boardRecordHtml(r));
+    expect(page).toContain('Board 03 / 3 S/N 0000-1-03');
+    expect(page).not.toContain('Set ');
+    expect(page).toContain('Board 600 × 800 mm');
+  });
+  it('a target described by lines only lists them under Specification', () => {
+    const page = text(boardRecordHtml({ v: 1, sn: '0000-01', title: 'Glass checkerboard', details: [['Squares', '14 × 11'], ['Square', '3.000 mm']] }));
+    expect(page).toContain('Board record Glass checkerboard S/N 0000-01 Specification Squares 14 × 11 Square 3.000 mm Questions');
+    expect(page).not.toContain('Pattern');
+  });
+  it('extra lines follow the pattern list', () => {
+    const r = sample();
+    r.details = [['Base', '5 mm aluminum']];
+    expect(text(boardRecordHtml(r))).toContain('Top-left square black Base 5 mm aluminum');
   });
 });
 
