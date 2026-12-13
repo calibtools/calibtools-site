@@ -3,14 +3,17 @@
  *
  * Shows the record of one custom board. The code is looked up on request (src/lib/boardRecord.ts); no code
  * and no record is part of the build. A code without a record gets this feature's own "no record" page
- * with status 404. Nothing is cached, nothing is indexed, and no address of a record leaves in a referrer.
+ * with status 404. Nothing is cached, nothing is indexed, no address of a record leaves in a referrer, and
+ * the page goes out without any script.
  */
 import { boardCode, lookupBoard, type BoardEnv } from '../../src/lib/boardRecord';
 import { boardRecordHtml, boardTitle, boardUnavailableHtml, fillBoardShell, servedShell } from '../../src/lib/boardPage';
 
 const HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
-  'Cache-Control': 'private, no-store',
+  // no-transform: Cloudflare then leaves the page as it is and does not add its Web Analytics beacon, which
+  // would report the address of the page, code included
+  'Cache-Control': 'private, no-store, no-transform',
   'X-Robots-Tag': 'noindex, nofollow',
   'Referrer-Policy': 'no-referrer',
 };

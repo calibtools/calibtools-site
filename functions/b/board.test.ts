@@ -41,7 +41,8 @@ describe('GET /b/<code>', () => {
     const res = await get(`/b/${CODE}`);
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('text/html; charset=utf-8');
-    expect(res.headers.get('Cache-Control')).toBe('private, no-store');
+    // no-transform keeps Cloudflare from adding its analytics beacon to the page
+    expect(res.headers.get('Cache-Control')).toBe('private, no-store, no-transform');
     expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     expect(res.headers.get('Referrer-Policy')).toBe('no-referrer');
     const html = await res.text();
@@ -72,6 +73,7 @@ describe('GET /b/<code>', () => {
     expect(html).toContain(CONTACT_EMAIL);
     expect(html).not.toContain('0000-1-03');
     expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(res.headers.get('Cache-Control')).toContain('no-transform');
     expect(calls).toHaveLength(1);
   });
   it('anything that is not a code is answered without asking the shop', async () => {

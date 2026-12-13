@@ -13,7 +13,8 @@ The page shows which board it is, its pattern and, when the board was measured, 
 - The page is drawn by `src/lib/boardPage.ts` into the shell `src/pages/b/shell.astro`, which as built is the
   "no record for this board" page. No navigation, cart or analytics tag: a tag would send the address away.
 - `/b/` is not counted by the page-view counter, is not in the sitemap, is disallowed in robots.txt, and is
-  sent with `noindex`, `no-store` and `no-referrer`.
+  sent with `noindex`, `no-store`, `no-transform` and `no-referrer`. `no-transform` is what keeps Cloudflare
+  from adding its Web Analytics beacon to the page; check after a change that the open page has no script.
 
 ## One-time setup in Shopify
 
