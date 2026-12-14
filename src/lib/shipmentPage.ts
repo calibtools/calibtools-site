@@ -89,44 +89,37 @@ const fact = (label: string, value: string): string =>
   `<tr><th scope="row" class="${cell} w-[32%] whitespace-nowrap pr-2 text-left text-[14px] font-normal text-ink-muted">${esc(label)}</th><td class="${cell} text-[15px] text-ink">${value}</td></tr>`;
 
 /**
- * The packages of a shipment as a table: how many of what, outer size, gross weight. Centimeters and kilograms
- * first, inches and pounds under them, since the receiver plans a lift gate or a forklift from these numbers.
+ * The packages of a shipment as rows of the facts table: how many of what, outer size, gross weight. Centimeters
+ * and kilograms first, inches and pounds under them, since the receiver plans a lift gate or a forklift from
+ * these numbers.
  */
-function packagesHtml(packages: ShipmentPackage[]): string {
-  const head = 'border-b border-line-strong pb-1.5 text-left font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-ink-soft';
+function packageFacts(packages: ShipmentPackage[]): string[] {
   const sub = (t: string): string => `<span class="block text-[13px] text-ink-muted">${t}</span>`;
-  const rows = packages
-    .map((p) => {
-      const about = p.approx ? 'about ' : '';
-      const cm = p.size_cm.map((n) => Math.round(n)).join(`${NBSP}×${NBSP}`);
-      const inch = p.size_cm.map((n) => Math.round(n / 2.54)).join(`${NBSP}×${NBSP}`);
-      const name = `${p.count}${NBSP}${esc(p.kind)}${p.count > 1 ? 's' : ''}`;
-      return (
-        `<tr><td class="${cell} pr-2 text-[15px] text-ink">${name}${p.contents !== undefined ? sub(esc(p.contents)) : ''}</td>` +
-        `<td class="${cell} whitespace-nowrap pr-2 text-[15px] tabular-nums text-ink">${about}${cm}${NBSP}cm${sub(`${inch}${NBSP}in`)}</td>` +
-        `<td class="${cell} whitespace-nowrap text-[15px] tabular-nums text-ink">${about}${Math.round(p.weight_kg)}${NBSP}kg${sub(`${Math.round(p.weight_kg * 2.20462)}${NBSP}lb`)}</td></tr>`
-      );
-    })
-    .join('');
-  const each = packages.some((p) => p.count > 1) ? ', each' : '';
-  return (
-    `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">Packages</caption>` +
-    `<thead><tr><th scope="col" class="${head} pr-2">Package</th><th scope="col" class="${head} pr-2">Size${each}</th><th scope="col" class="${head}">Gross weight${each}</th></tr></thead>` +
-    `<tbody>${rows}</tbody></table>`
-  );
+  return packages.flatMap((p) => {
+    const about = p.approx ? 'about ' : '';
+    const each = p.count > 1 ? ' each' : '';
+    const cm = p.size_cm.map((n) => Math.round(n)).join(`${NBSP}×${NBSP}`);
+    const inch = p.size_cm.map((n) => Math.round(n / 2.54)).join(`${NBSP}×${NBSP}`);
+    return [
+      fact('Packages', `${p.count}${NBSP}${esc(p.kind)}${p.count > 1 ? 's' : ''}${p.contents !== undefined ? sub(esc(p.contents)) : ''}`),
+      fact(`Size${each}`, `<span class="tabular-nums">${about}${cm}${NBSP}cm</span>${sub(`${inch}${NBSP}in`)}`),
+      fact(`Weight${each}`, `<span class="tabular-nums">${about}${Math.round(p.weight_kg)}${NBSP}kg</span>${sub(`${Math.round(p.weight_kg * 2.20462)}${NBSP}lb, gross`)}`),
+    ];
+  });
 }
 
 /**
  * One shipment of the order, as a card of its own: an order that leaves in several shipments (boards by air,
  * stands by sea) has to read as several things at a glance. The strip on top carries the icon of how it
- * travels, its number and the mode; under the title come the progress marks, a table of the facts, a table of
- * the packages and a table of what has happened, newest first.
+ * travels, its number and the mode; under the title come the progress marks, a table of the facts (the packages with size and gross
+ * weight among them) and a table of what has happened, newest first.
  */
 function shipmentHtml(s: Shipment, index: number, count: number): string {
   const facts = [fact('Status', `<strong class="font-semibold">${esc(s.status)}</strong>`)];
   if (s.eta_from !== undefined && s.eta_to !== undefined) facts.push(fact('Est. delivery', esc(`${shortRange(s.eta_from, s.eta_to)}, ${s.eta_to.slice(0, 4)}`)));
   if (s.destination !== undefined) facts.push(fact('Destination', esc(s.destination)));
   if (s.next_date !== undefined) facts.push(fact('Next update', `Around ${esc(shortDay(s.next_date))}${s.next_text !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(s.next_text)}</span>` : ''}`));
+  if (s.packages !== undefined) facts.push(...packageFacts(s.packages));
   if (s.carrier !== undefined && s.tracking !== undefined) {
     const number = `<span class="font-mono tabular-nums">${esc(s.tracking)}</span>`;
     const linked = s.tracking_url !== undefined ? `<a class="text-brand-text underline underline-offset-[3px]" rel="noopener noreferrer" href="${esc(s.tracking_url)}">${number}</a>` : number;
@@ -151,7 +144,6 @@ function shipmentHtml(s: Shipment, index: number, count: number): string {
     `<h2 class="h-display m-0 text-[22px] leading-tight">${esc(s.title)}</h2>` +
     (s.stage !== undefined ? stageTrack(s.stage) : '') +
     `<table class="m-0 w-full border-collapse border-t border-line-strong"><tbody>${facts.join('')}</tbody></table>` +
-    (s.packages !== undefined ? packagesHtml(s.packages) : '') +
     `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">History</caption><tbody class="border-t border-line-strong">${events}</tbody></table>` +
     `</div></section>`
   );
