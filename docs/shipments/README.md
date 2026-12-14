@@ -47,6 +47,7 @@ Built like the board records (docs/boards/README.md):
         {
           "title": "2 calibration boards, 1 crate",
           "status": "In transit",
+          "mode": "Air freight",
           "eta_from": "2026-01-12",
           "eta_to": "2026-01-14",
           "destination": "Springfield, USA",
@@ -67,6 +68,9 @@ Built like the board records (docs/boards/README.md):
   event dated after `updated` is refused. What is expected goes into `status` and the estimate.
 - `eta_from` and `eta_to` come together or not at all; so do `carrier` and `tracking`. `destination`,
   `place` and `tracking_url` are optional.
+- Each shipment is drawn as a card of its own, numbered "Shipment 1 of 2" when the order has more than one.
+  `mode` ("Air freight", "Sea freight", "Courier") is the tag on the card; set it whenever an order leaves in
+  more than one shipment, so the difference between them is plain.
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
   `next_text` under it saying what is expected then. It is not before `updated`. Set it at every update, and
   leave it out once a shipment is delivered.

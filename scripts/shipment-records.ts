@@ -127,6 +127,7 @@ if (cmd === 'new-code') {
       {
         title: '2 calibration boards, 1 crate',
         status: 'In transit',
+        mode: 'Air freight',
         eta_from: '2026-01-12',
         eta_to: '2026-01-14',
         destination: 'Springfield, USA',

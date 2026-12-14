@@ -20,36 +20,58 @@ describe('dates', () => {
 });
 
 describe('status page', () => {
-  const page = text(shipmentRecordHtml(sample()));
+  const html = shipmentRecordHtml(sample());
+  const page = text(html);
   it('names the order and the day it was last updated', () => {
     expect(page).toContain('Shipment status Order CT-0000 Last updated January 5, 2026');
     expect(shipmentTitle(sample())).toBe('Order CT-0000 shipment status');
   });
+  it('says how many shipments the order travels as, and numbers each one', () => {
+    expect(page).toContain('This order travels as 2 separate shipments. Each one has its own status and dates.');
+    expect(page).toContain('Shipment 1 of 2 Air freight 2 calibration boards, 1 crate');
+    expect(page).toContain('Shipment 2 of 2 4 board stands');
+  });
+  it('draws each shipment as a card of its own, with the title and the status as its largest lines', () => {
+    expect((html.match(/<section class="flex flex-col border border-ink bg-sheet">/g) ?? []).length).toBe(2);
+    expect((html.match(/<h2 class="h-display m-0 text-\[22px\]/g) ?? []).length).toBe(2);
+    expect((html.match(/<p class="m-0 text-\[19px\] font-semibold/g) ?? []).length).toBe(2);
+    // the two cards do not share a list: each closes before the next one opens
+    const first = html.indexOf('</section>');
+    expect(first).toBeLessThan(html.indexOf('Shipment 2 of 2'));
+  });
   it('gives each shipment its status, estimate and destination, and the newest event first', () => {
-    expect(page).toContain('2 calibration boards, 1 crate Status In transit Estimated delivery January 12 to 14, 2026 Destination Springfield, USA Next update Around January 7, 2026 Arrival at the destination airport');
-    expect(page).toContain("January 5, 2026 · Shenzhen Departed on the flight January 3, 2026 · Shenzhen Arrived at the forwarder's facility January 3, 2026 · Shenzhen Collected from our facility");
+    expect(page).toContain('2 calibration boards, 1 crate Status In transit Estimated delivery January 12 to 14, 2026 Destination Springfield, USA Next update Around January 7, 2026 Arrival at the destination airport History');
+    expect(page).toContain("History January 5, 2026 · Shenzhen Departed on the flight January 3, 2026 · Shenzhen Arrived at the forwarder's facility January 3, 2026 · Shenzhen Collected from our facility");
   });
   it('leaves out the lines a shipment has no value for', () => {
-    const second = page.slice(page.indexOf('4 board stands'));
-    expect(second).toContain('4 board stands Status At the forwarder (sea freight) January 2, 2026 Handed to the forwarder');
+    const second = page.slice(page.indexOf('Shipment 2 of 2'));
+    expect(second).toContain('Shipment 2 of 2 4 board stands Status At the forwarder (sea freight) History January 2, 2026 Handed to the forwarder');
     expect(second).not.toContain('Estimated delivery');
     expect(second).not.toContain('Destination');
     expect(second).not.toContain('Next update');
     expect(page).not.toContain('Carrier');
   });
+  it('an order with one shipment is not numbered and gets no line about several shipments', () => {
+    const r = sample();
+    r.shipments = [r.shipments[0]];
+    const one = text(shipmentRecordHtml(r));
+    expect(one).toContain('Last updated January 5, 2026 Shipment Air freight 2 calibration boards, 1 crate');
+    expect(one).not.toContain('separate shipments');
+    expect(one).not.toContain('1 of 1');
+  });
   it('shows the carrier and links the tracking number once there is one', () => {
     const r = sample();
     Object.assign(r.shipments[0], { carrier: 'UPS', tracking: '1Z0000000000000000', tracking_url: 'https://www.ups.com/track?tracknum=1Z0000000000000000' });
-    const html = shipmentRecordHtml(r);
-    expect(text(html)).toContain('Carrier UPS Tracking number 1Z0000000000000000');
-    expect(html).toContain('rel="noopener noreferrer" href="https://www.ups.com/track?tracknum=1Z0000000000000000"');
+    const withCarrier = shipmentRecordHtml(r);
+    expect(text(withCarrier)).toContain('Carrier UPS Tracking number 1Z0000000000000000');
+    expect(withCarrier).toContain('rel="noopener noreferrer" href="https://www.ups.com/track?tracknum=1Z0000000000000000"');
     delete r.shipments[0].tracking_url;
     expect(shipmentRecordHtml(r)).not.toContain('ups.com');
   });
   it('gives the next update without a text when there is none', () => {
     const r = sample();
     delete r.shipments[0].next_text;
-    expect(text(shipmentRecordHtml(r))).toContain('Next update Around January 7, 2026 January 5, 2026 · Shenzhen');
+    expect(text(shipmentRecordHtml(r))).toContain('Next update Around January 7, 2026 History January 5, 2026 · Shenzhen');
   });
   it('says that estimates can move and where to write', () => {
     expect(page).toContain('Estimated dates can move');
@@ -57,7 +79,6 @@ describe('status page', () => {
     expect(page).toContain(`Questions about this shipment: ${CONTACT_EMAIL}`);
   });
   it('escapes what it is given and carries no script', () => {
-    const html = shipmentRecordHtml(sample());
     expect(html).toContain('forwarder&#39;s');
     expect(html).not.toContain('<script');
   });

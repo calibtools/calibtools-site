@@ -13,6 +13,7 @@ export const sample = (): ShipmentRecord => ({
     {
       title: '2 calibration boards, 1 crate',
       status: 'In transit',
+      mode: 'Air freight',
       eta_from: '2026-01-12',
       eta_to: '2026-01-14',
       destination: 'Springfield, USA',
@@ -138,6 +139,7 @@ describe('record check', () => {
     ['half an estimate', (r) => delete r.shipments[0].eta_to],
     ['an estimate that ends before it starts', (r) => (r.shipments[0].eta_to = '2026-01-10')],
     ['no events', (r) => (r.shipments[0].events = [])],
+    ['a mode longer than a tag', (r) => (r.shipments[0].mode = 'Air freight, then by truck from the airport')],
     ['a next update before the day the record was written', (r) => (r.shipments[0].next_date = '2026-01-04')],
     ['a next update on a day that does not exist', (r) => (r.shipments[0].next_date = '2026-02-30')],
     ['what is expected next without a day for it', (r) => delete r.shipments[0].next_date],
