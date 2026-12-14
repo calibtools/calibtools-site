@@ -54,8 +54,13 @@ export interface Shipment {
   title: string;
   /** Where it is now, in a few words. */
   status: string;
-  /** How it travels, shown as a tag on the shipment: "Air freight", "Sea freight", "Courier". */
+  /** How it travels, shown as a tag and an icon on the shipment: "Air freight", "Sea freight", "Courier". */
   mode?: string;
+  /**
+   * How many of the five steps are done (shipmentPage STAGES: picked up, departed, arrived, customs, delivered),
+   * 1 to 5; drawn as the row of progress marks. Left out, the card has no marks.
+   */
+  stage?: number;
   /** Estimated delivery, a range of days. Left out together while there is no estimate. */
   eta_from?: string;
   eta_to?: string;
@@ -106,11 +111,12 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'mode', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'events', 'carrier', 'tracking', 'tracking_url']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
     if (s.mode !== undefined && !isText(s.mode, 20)) return `${at}.mode`;
+    if (s.stage !== undefined && !(Number.isInteger(s.stage) && s.stage >= 1 && s.stage <= 5)) return `${at}.stage: a whole number from 1 to 5`;
     if ((s.eta_from === undefined) !== (s.eta_to === undefined)) return `${at}.eta_from / eta_to`;
     if (s.eta_from !== undefined && (!isDay(s.eta_from) || !isDay(s.eta_to) || s.eta_to < s.eta_from)) return `${at}.eta_from / eta_to`;
     if (s.destination !== undefined && !isText(s.destination, 40)) return `${at}.destination`;
