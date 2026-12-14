@@ -1,0 +1,98 @@
+# Shipment status (/t/<code>)
+
+A customer gets one Calib.Tools tracking number per order: the 12-character code, written in three groups of
+four (`TEST-SH1P-MT01`). It opens the status page in two ways: typed into the field at `https://calib.tools/t/`
+(with or without the hyphens, in either case), or as the direct link `https://calib.tools/t/<code>`. The
+forwarder's own reference is never given to the customer. The page shows each shipment of the
+order: what it is, where it is now, the estimated delivery, and what has happened so far. We write the
+record by hand from what the forwarder reports; nothing is fetched from a carrier.
+
+## How it works
+
+Built like the board records (docs/boards/README.md):
+
+- `functions/t/[[path]].ts` answers `/t/<code>`; `functions/_middleware.ts` passes `/T/<code>` to it. Codes are
+  12 characters (digits and capitals without I, L, O, U) and are read in either case. `/t/` alone is the page
+  with the field (a plain form, no script); `/t/?n=<number>` answers with a redirect to `/t/<code>`.
+  `/track` and `/tracking` lead to `/t/` (public/_redirects).
+- A record is a Shopify metaobject of type `shipment_doc` with one field, `payload`. Its handle and the key
+  that opens the payload are both derived from the code (`src/lib/shipmentRecord.ts`). No code and no record
+  is in this repository or in the build.
+- The page is drawn by `src/lib/shipmentPage.ts` into the shell `src/pages/t/shell.astro`, which as built is
+  the "no record for this shipment" page. No navigation, cart or analytics tag.
+- `/t/` is not counted by the page-view counter, is not in the sitemap, is disallowed in robots.txt, and is
+  sent with `noindex`, `no-store`, `no-transform` and `no-referrer`. Check after a change that the open page
+  has no script.
+
+## What a record holds
+
+    {
+      "v": 1,
+      "order": "CT-0000",
+      "updated": "2026-01-05",
+      "shipments": [
+        {
+          "title": "2 calibration boards, 1 crate",
+          "status": "In transit",
+          "eta_from": "2026-01-12",
+          "eta_to": "2026-01-14",
+          "destination": "Springfield, USA",
+          "next_date": "2026-01-07",
+          "next_text": "Arrival at the destination airport",
+          "events": [
+            { "date": "2026-01-03", "place": "Shenzhen", "text": "Collected from our facility" },
+            { "date": "2026-01-05", "place": "Shenzhen", "text": "Departed on the flight" }
+          ],
+          "carrier": "UPS",
+          "tracking": "1Z0000000000000000",
+          "tracking_url": "https://www.ups.com/track?tracknum=1Z0000000000000000"
+        }
+      ]
+    }
+
+- `events` are listed oldest first (the page shows the newest first) and hold only what has happened: an
+  event dated after `updated` is refused. What is expected goes into `status` and the estimate.
+- `eta_from` and `eta_to` come together or not at all; so do `carrier` and `tracking`. `destination`,
+  `place` and `tracking_url` are optional.
+- `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
+  `next_text` under it saying what is expected then. It is not before `updated`. Set it at every update, and
+  leave it out once a shipment is delivered.
+- Any other field is refused. A record never holds the forwarder or its reference, a recipient, a street
+  address, a phone number or an amount.
+
+## One-time setup in Shopify
+
+Metaobject definition `shipment_doc`: one field `payload` (multi-line text), Storefront access "read".
+
+## Adding a status page, or updating one
+
+Everything with a real code in it stays outside the repository: the code, the record file, the output.
+
+1. A fresh copy of the repository is enough; no environment variable, key file or login is needed.
+
+        git clone --depth 1 https://github.com/calibtools/calibtools-site && cd calibtools-site
+        pnpm install --frozen-lockfile
+
+2. For a new order, make a code once and keep it with the order:
+
+        npx tsx scripts/shipment-records.ts new-code
+
+3. Write or edit the record file (format above), then seal it:
+
+        npx tsx scripts/shipment-records.ts seal TESTSH1PMT01 ../shipment.json ../shipment-out
+
+   The first argument is the code, or a file that holds nothing but the code. The script checks the record,
+   stops at the first problem, and prints the order, each shipment's latest event, and the length and hash of
+   the ciphertext. `customer.txt` in the output folder holds the tracking number and the two addresses as they
+   go into the email to the customer.
+
+4. Send `upsert.graphql` with `variables.json` to the Admin API (any client with `write_metaobjects`). The
+   same code always gives the same handle, so sending again replaces the stored record.
+
+5. Open `https://calib.tools/t/<code>` and read the page against the record file.
+
+## Testing without real codes
+
+    npx tsx scripts/shipment-records.ts demo TESTSH1PMT01 <out-folder>
+
+writes one made-up record for a made-up code.

@@ -1,0 +1,141 @@
+import { describe, it, expect } from 'vitest';
+import { boardLocator } from './boardRecord';
+import { isDay, newShipmentCode, openShipmentRecord, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
+
+// Made-up codes and values. Real codes are never written into this repository.
+const CODE = 'TESTSH1PMT01';
+const OTHER = 'TESTSH1PMT02';
+export const sample = (): ShipmentRecord => ({
+  v: 1,
+  order: 'CT-0000',
+  updated: '2026-01-05',
+  shipments: [
+    {
+      title: '2 calibration boards, 1 crate',
+      status: 'In transit',
+      eta_from: '2026-01-12',
+      eta_to: '2026-01-14',
+      destination: 'Springfield, USA',
+      next_date: '2026-01-07',
+      next_text: 'Arrival at the destination airport',
+      events: [
+        { date: '2026-01-03', place: 'Shenzhen', text: 'Collected from our facility' },
+        { date: '2026-01-03', place: 'Shenzhen', text: "Arrived at the forwarder's facility" },
+        { date: '2026-01-05', place: 'Shenzhen', text: 'Departed on the flight' },
+      ],
+    },
+    { title: '4 board stands', status: 'At the forwarder (sea freight)', events: [{ date: '2026-01-02', text: 'Handed to the forwarder' }] },
+  ],
+});
+
+describe('shipment code', () => {
+  it('is read like a board code', () => {
+    expect(shipmentCode('testsh1pmt01')).toBe(CODE);
+    for (const bad of ['', 'TESTSH1PMT0', 'TESTSHIPMT01', 'shell', '../../../etc']) expect(shipmentCode(bad), bad).toBeNull();
+  });
+  it('is written for a customer in three groups of four, and read back with hyphens or spaces', () => {
+    expect(trackingNumber(CODE)).toBe('TEST-SH1P-MT01');
+    for (const typed of ['TEST-SH1P-MT01', 'test-sh1p-mt01', ' TEST SH1P MT01 ', 'TESTSH1P-MT01']) expect(shipmentCode(typed), typed).toBe(CODE);
+    for (const bad of ['TEST-SH1P-MT0', 'TEST-SH1P-MT011', 'TEST_SH1P_MT01', 'TEST/SH1P/MT01']) expect(shipmentCode(bad), bad).toBeNull();
+  });
+  it('a new code is valid and not the one before', () => {
+    const codes = new Set(Array.from({ length: 50 }, () => newShipmentCode()));
+    expect(codes.size).toBe(50);
+    for (const code of codes) expect(shipmentCode(code)).toBe(code);
+  });
+});
+
+describe('day', () => {
+  it('takes days that exist and nothing else', () => {
+    for (const ok of ['2026-12-14', '2028-02-29']) expect(isDay(ok), ok).toBe(true);
+    for (const bad of ['2026-02-30', '2026-13-01', '26-12-14', '2026-12-14T00:00', '12/14/2026', '', 20261214, null]) expect(isDay(bad), String(bad)).toBe(false);
+  });
+});
+
+describe('record check', () => {
+  it('passes the sample', () => expect(shipmentRecordProblem(sample())).toBeNull());
+  const broken: [string, (r: any) => void][] = [
+    ['another version', (r) => (r.v = 2)],
+    ['order with small letters', (r) => (r.order = 'ct-0000')],
+    ['a day that does not exist', (r) => (r.updated = '2026-02-30')],
+    ['no shipment', (r) => (r.shipments = [])],
+    ['no title', (r) => delete r.shipments[0].title],
+    ['markup in a text', (r) => (r.shipments[0].status = '<b>In transit</b>')],
+    ['half an estimate', (r) => delete r.shipments[0].eta_to],
+    ['an estimate that ends before it starts', (r) => (r.shipments[0].eta_to = '2026-01-10')],
+    ['no events', (r) => (r.shipments[0].events = [])],
+    ['a next update before the day the record was written', (r) => (r.shipments[0].next_date = '2026-01-04')],
+    ['a next update on a day that does not exist', (r) => (r.shipments[0].next_date = '2026-02-30')],
+    ['what is expected next without a day for it', (r) => delete r.shipments[0].next_date],
+    ['events not oldest first', (r) => r.shipments[0].events.reverse()],
+    ['an event that has not happened', (r) => r.shipments[0].events.push({ date: '2026-01-06', text: 'Arrived' })],
+    ['a tracking number without its carrier', (r) => (r.shipments[0].tracking = '1Z0000000000000000')],
+    ['a tracking page that is not https', (r) => Object.assign(r.shipments[0], { carrier: 'UPS', tracking: '1Z0000000000000000', tracking_url: 'http://www.ups.com/track' })],
+    ['a tracking page with a script address', (r) => Object.assign(r.shipments[0], { carrier: 'UPS', tracking: '1Z0000000000000000', tracking_url: 'javascript:alert(1)' })],
+  ];
+  for (const [name, change] of broken) {
+    it(`refuses ${name}`, () => {
+      const r = sample();
+      change(r);
+      expect(shipmentRecordProblem(r)).not.toBeNull();
+    });
+  }
+  it('refuses any field the format does not know, so nothing private can be stored by accident', () => {
+    for (const key of ['forwarder', 'forwarder_ref', 'consignee', 'recipient', 'phone', 'address', 'amount', 'customer']) {
+      const top = { ...sample(), [key]: 'x' };
+      expect(shipmentRecordProblem(top), key).toContain(key);
+      const inShipment = sample();
+      (inShipment.shipments[0] as any)[key] = 'x';
+      expect(shipmentRecordProblem(inShipment), key).toContain(key);
+      const inEvent = sample();
+      (inEvent.shipments[0].events[0] as any)[key] = 'x';
+      expect(shipmentRecordProblem(inEvent), key).toContain(key);
+    }
+  });
+  it('takes a next update on the day the record was written, and one without a text', () => {
+    const r = sample();
+    r.shipments[0].next_date = r.updated;
+    delete r.shipments[0].next_text;
+    expect(shipmentRecordProblem(r)).toBeNull();
+  });
+  it('takes a carrier with its tracking number and page', () => {
+    const r = sample();
+    Object.assign(r.shipments[0], { carrier: 'UPS', tracking: '1Z0000000000000000', tracking_url: 'https://www.ups.com/track?tracknum=1Z0000000000000000' });
+    expect(shipmentRecordProblem(r)).toBeNull();
+  });
+});
+
+describe('sealed record', () => {
+  it('opens with its own code and gives the record back', async () => {
+    const { handle, payload } = await sealShipmentRecord(CODE, sample());
+    const { handle: again, key } = await shipmentLocator(CODE);
+    expect(again).toBe(handle);
+    expect(handle).toMatch(/^t[0-9a-f]{32}$/);
+    expect(payload).toMatch(/^t1\./);
+    expect(await openShipmentRecord(payload, key)).toEqual(sample());
+  });
+  it('shows neither the code nor the content', async () => {
+    const { handle, payload } = await sealShipmentRecord(CODE, sample());
+    for (const text of [handle, payload]) {
+      expect(text.toUpperCase()).not.toContain(CODE);
+      expect(text).not.toContain('CT-0000');
+      expect(text).not.toContain('Shenzhen');
+    }
+  });
+  it('does not open with another code, when altered, or with the key of a board code', async () => {
+    const { payload } = await sealShipmentRecord(CODE, sample());
+    expect(await openShipmentRecord(payload, (await shipmentLocator(OTHER)).key)).toBeNull();
+    expect(await openShipmentRecord(payload, (await boardLocator(CODE)).key)).toBeNull();
+    const cut = payload.slice(0, -4) + (payload.endsWith('AAAA') ? 'BBBB' : 'AAAA');
+    expect(await openShipmentRecord(cut, (await shipmentLocator(CODE)).key)).toBeNull();
+    expect(await openShipmentRecord('b1.x.y', (await shipmentLocator(CODE)).key)).toBeNull();
+  });
+  it('a board code and a shipment code that read the same lead to different records', async () => {
+    expect((await shipmentLocator(CODE)).handle.slice(1)).not.toBe((await boardLocator(CODE)).handle.slice(1));
+  });
+  it('a record with a problem is not sealed', async () => {
+    const r = sample();
+    (r as any).consignee = 'x';
+    await expect(sealShipmentRecord(CODE, r)).rejects.toThrow(/consignee/);
+  });
+});
