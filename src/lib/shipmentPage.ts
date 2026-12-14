@@ -4,7 +4,7 @@
  * A record holds no forwarder, recipient, street address or amount, and none is written here.
  */
 import { CONTACT_EMAIL } from './claims';
-import type { Shipment, ShipmentPackage, ShipmentRecord } from './shipmentRecord';
+import type { PackingLine, Shipment, ShipmentPackage, ShipmentRecord } from './shipmentRecord';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const NBSP = ' ';
@@ -110,6 +110,24 @@ function packageFacts(packages: ShipmentPackage[]): string[] {
   });
 }
 
+/** The packing list of a shipment as a table; the name of a package is written once, on its first line. */
+function packingHtml(lines: PackingLine[]): string {
+  const head = 'border-b border-line-strong pb-1.5 text-left font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-ink-soft';
+  const rows = lines
+    .map(
+      (l, i) =>
+        `<tr><td class="${cell} w-[26%] whitespace-nowrap pr-2 text-[15px] font-semibold text-ink">${i === 0 || lines[i - 1].package !== l.package ? esc(l.package) : ''}</td>` +
+        `<td class="${cell} pr-2 text-[15px] text-ink">${esc(l.item)}</td>` +
+        `<td class="${cell} whitespace-nowrap text-right text-[15px] tabular-nums text-ink">${l.qty}</td></tr>`,
+    )
+    .join('');
+  return (
+    `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">Packing list</caption>` +
+    `<thead><tr><th scope="col" class="${head} pr-2">Package</th><th scope="col" class="${head} pr-2">Contents</th><th scope="col" class="${head} text-right">Qty</th></tr></thead>` +
+    `<tbody>${rows}</tbody></table>`
+  );
+}
+
 /**
  * One shipment of the order, as a card of its own: an order that leaves in several shipments (boards by air,
  * stands by sea) has to read as several things at a glance. The strip on top carries the icon of how it
@@ -147,6 +165,7 @@ function shipmentHtml(s: Shipment, index: number, count: number): string {
     `<h2 class="h-display m-0 text-[22px] leading-tight">${esc(s.title)}</h2>` +
     (s.stage !== undefined ? stageTrack(s.stage) : '') +
     `<table class="m-0 w-full border-collapse border-t border-line-strong"><tbody>${facts.join('')}</tbody></table>` +
+    (s.packing !== undefined ? packingHtml(s.packing) : '') +
     `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">History</caption><tbody class="border-t border-line-strong">${events}</tbody></table>` +
     `</div></section>`
   );

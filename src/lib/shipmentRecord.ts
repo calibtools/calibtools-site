@@ -65,6 +65,16 @@ export interface ShipmentPackage {
   approx?: boolean;
 }
 
+/** One line of the packing list: what is in which package, and how many. */
+export interface PackingLine {
+  /** The package as it is marked on the outside, for example "Crate 1". */
+  package: string;
+  /** The item, with the detail that tells it apart ("Calibration board, 800 × 600 × 15 mm"). */
+  item: string;
+  /** How many. */
+  qty: number;
+}
+
 export interface Shipment {
   /** What this shipment is, for example "32 calibration boards, 2 crates". */
   title: string;
@@ -92,6 +102,8 @@ export interface Shipment {
   packages?: ShipmentPackage[];
   /** Weight of the whole shipment in kilograms as the forwarder booked it in. */
   weight_kg?: number;
+  /** The packing list: the lines of one package after each other. */
+  packing?: PackingLine[];
   /** What has happened, oldest first. */
   events: ShipmentEvent[];
   /** The carrier that delivers, once known, with its tracking number and the address of its tracking page. */
@@ -131,7 +143,7 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'packing', 'events', 'carrier', 'tracking', 'tracking_url']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
@@ -158,6 +170,18 @@ export function shipmentRecordProblem(r: any): string | null {
       }
     }
     if (s.weight_kg !== undefined && (typeof s.weight_kg !== 'number' || !Number.isFinite(s.weight_kg) || s.weight_kg <= 0 || s.weight_kg > 100000)) return `${at}.weight_kg`;
+    if (s.packing !== undefined) {
+      if (!Array.isArray(s.packing) || s.packing.length === 0 || s.packing.length > 40) return `${at}.packing`;
+      for (const [k, l] of s.packing.entries()) {
+        const where = `${at}.packing[${k}]`;
+        if (!l || typeof l !== 'object') return where;
+        const extraL = unknownKey(l, ['package', 'item', 'qty']);
+        if (extraL) return `${where}: unknown field "${extraL}"`;
+        if (!isText(l.package, 20)) return `${where}.package`;
+        if (!isText(l.item, 80)) return `${where}.item`;
+        if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > 9999) return `${where}.qty`;
+      }
+    }
     if (!Array.isArray(s.events) || s.events.length === 0 || s.events.length > 40) return `${at}.events`;
     let last = '';
     for (const [k, e] of s.events.entries()) {

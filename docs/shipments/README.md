@@ -79,6 +79,8 @@ Built like the board records (docs/boards/README.md):
   the numbers are estimates (the page then says "about") and take it out once the packed crates were measured.
 - `weight_kg` on a shipment is the weight of the whole shipment as the forwarder booked it in ("Total weight").
   Use it when there is no weight by the piece, and leave `weight_kg` out of the packages then.
+- `packing` is the packing list: lines of `{ "package": "Crate 1", "item": "Calibration board, 800 × 600 × 15 mm",
+  "qty": 16 }`, the lines of one package after each other. Only what is in the package; no values or prices.
 - `stage` is how many of the five steps are done: 1 picked up, 2 departed, 3 arrived in the destination
   country, 4 through customs, 5 delivered. It draws the row of progress marks; raise it with each update.
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
