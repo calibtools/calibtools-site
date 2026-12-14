@@ -25,6 +25,7 @@ links:
   - { label: "How do you calibrate a line-scan camera?", href: "/calibacademy/line-scan-camera-calibration/" }
   - { label: "Circle-grid center bias: how big is it?", href: "/calibacademy/circle-grid-center-bias/" }
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
+  - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
 selection:
   - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Composite" }
   - { scenario: "Small field, high accuracy", pattern: "ChArUco or circle grid", size: "110 × 85 to 230 × 140 mm", material: "Alumina ceramic" }

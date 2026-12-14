@@ -5,7 +5,7 @@ date: 2026-11-07
 updated: 2026-11-28
 readingTime: "12 min"
 keyRule: "Put the board in every part of the frame and tilt it 15 to 25°. In simulation that gave a lens model within 0.2 px. Twenty views with the board always in the middle were 2.9 px off at the corners, with the same RMS."
-related: ["calibration-target-size", "reprojection-error", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "thermal-camera-geometric-calibration", "tof-depth-camera-calibration", "line-scan-camera-calibration", "in-cabin-850-940nm-camera-calibration", "calibration-software-target-compatibility", "how-many-calibration-images", "stereo-camera-calibration", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv"]
+related: ["calibration-target-size", "reprojection-error", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "thermal-camera-geometric-calibration", "tof-depth-camera-calibration", "line-scan-camera-calibration", "in-cabin-850-940nm-camera-calibration", "calibration-software-target-compatibility", "how-many-calibration-images", "stereo-camera-calibration", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv", "recalibrate-after-refocusing"]
 products: ["charuco-composite", "charuco-ceramic", "checkerboard-composite"]
 sampleFiles: []
 faq:
@@ -254,7 +254,7 @@ The simulated lens has one distortion term, so extra terms have nothing to fit b
 | ChArUco markers found but no corners | Board made with the pre-4.6 layout | Call `board.setLegacyPattern(True)`, in OpenCV 4.8 or later; see the [detection troubleshooting guide](/calibacademy/corner-detection-troubleshooting/) |
 | Good RMS, wrong at the image corners | The board never went there | Add views at the edges and corners |
 | Good RMS, wrong distances | Square size mis-entered or printer scaling | Measure the printed square and use that value |
-| Calibration drifts between sessions | Focus or zoom moved | Lock the lens, recalibrate after any change |
+| Calibration drifts between sessions | Focus or zoom moved | Lock the lens, [refit or recalibrate after any change](/calibacademy/recalibrate-after-refocusing/) |
 
 ## What we got wrong
 

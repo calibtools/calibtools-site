@@ -1063,3 +1063,30 @@ export const CIRCLE_BIAS_SCALE = { rmsMax: 0.1, lensMax: 0.4, barMax: 232 };
 export function circleBiasFigureSvg(rows: CircleBiasRow[]): string {
   return rmsBesideLensErrorSvg(rows, CIRCLE_BIAS_SCALE);
 }
+
+/* ---- Refocus guide: the report beside the model error before and after a refocus, and the repairs ---- */
+
+export interface RefocusSessionRow { far: { rms: number; model: number[] }; old_on_near: { rms: number; model: number[] }; touch_up: Record<string, { rms_all: number; model: number[] }>; recalibrated: { rms: number; model: number[] } }
+export interface RefocusShiftedRow { old_rms: number; touch_rms_all: number; touch_model: number[] }
+export interface RefocusRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+/** Medians over docs/content/experiments/refocus/results/sessions.json and shifted.json. */
+export function refocusRows(sessions: RefocusSessionRow[], shifted: RefocusShiftedRow[]): RefocusRow[] {
+  const row = (label: string, rms: number[], lens: number[]): RefocusRow => {
+    const r = medianOf(rms), l = medianOf(lens);
+    return { label, rms: r, lensMax: l, rmsText: r.toFixed(3), lensText: l.toFixed(2) };
+  };
+  return [
+    row('Before the refocus, its own views', sessions.map((s) => s.far.rms), sessions.map((s) => s.far.model[1])),
+    row('Old calibration after the refocus', sessions.map((s) => s.old_on_near.rms), sessions.map((s) => s.old_on_near.model[1])),
+    row('Focal length refitted from 1 new view', sessions.map((s) => s.touch_up['1'].rms_all), sessions.map((s) => s.touch_up['1'].model[1])),
+    row('Full recalibration, 20 new views', sessions.map((s) => s.recalibrated.rms), sessions.map((s) => s.recalibrated.model[1])),
+    row('Refit when the principal point moved too', shifted.map((s) => s.touch_rms_all), shifted.map((s) => s.touch_model[1])),
+  ];
+}
+
+export const REFOCUS_SCALE = { rmsMax: 0.06, lensMax: 8, barMax: 232 };
+
+export function refocusFigureSvg(rows: RefocusRow[]): string {
+  return rmsBesideLensErrorSvg(rows, REFOCUS_SCALE);
+}

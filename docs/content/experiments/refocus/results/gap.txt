@@ -1,0 +1,5 @@
+touch-up (5 views) against full recalibration, whole image: mean 0.10 worst 0.29 px (worst over sessions 2.37)
+  over the area the board covered: mean 0.047 worst 0.11 px (over sessions the mean reaches 0.36, the worst 0.71)
+old calibration against full recalibration over the covered area: mean 2.47 worst 4.58 px
+principal point, recalibrated against old: median move 1.18 px, max 2.65
+covered area, median box: [ 181.  180. 1090.  788.]
