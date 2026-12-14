@@ -2,13 +2,13 @@
  * Cloudflare Pages Function: GET /t/<code> (and /T/<code>, in case the address is typed in capitals).
  *
  * Shows the shipment status of one order. The code is the Calib.Tools tracking number of the order; /t/ on its
- * own is the page where it is typed in, and /t/?n=<number> leads to /t/<code>. A POST to /t/ with an order
- * number and the postal code of the delivery address leads to the same page. Built like /b/<code> (functions/b/[[path]].ts): the code is looked
+ * own is the page where it is typed in, and /t/?n=<number> leads to /t/<code>. A POST to /t/ with a quotation
+ * or order number and the postal code of the delivery address leads to the same page. Built like /b/<code> (functions/b/[[path]].ts): the code is looked
  * up on request (src/lib/shipmentRecord.ts); no code and no record is part of the build. A code without a
  * record gets this feature's own "no record" page with status 404. Nothing is cached, nothing is indexed, no
  * address of a record leaves in a referrer, and the page goes out without any script.
  */
-import { lookupOrder, lookupShipment, orderNumber, postalCode, shipmentCode, type ShipmentEnv } from '../../src/lib/shipmentRecord';
+import { lookupOrder, lookupShipment, postalCode, referenceNumber, shipmentCode, type ShipmentEnv } from '../../src/lib/shipmentRecord';
 import { SHIPMENT_TITLE_SLOT, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnavailableHtml } from '../../src/lib/shipmentPage';
 import { fillBoardShell, servedShell } from '../../src/lib/boardPage';
 
@@ -33,7 +33,7 @@ async function page(ctx: Ctx, status: number, title: string, html: string | null
 }
 
 /**
- * POST /t/: the order-number form. Order number and postal code arrive in the body, so they are in no address;
+ * POST /t/: the reference form. Quotation or order number and postal code arrive in the body, so they are in no address;
  * a pair that matches leads to the status page, anything else gets the "no record" page. The answer does not
  * say which of the two was wrong.
  */
@@ -49,7 +49,7 @@ export const onRequestPost: PagesFunction<ShipmentEnv> = async (ctx) => {
   }
   const typedOrder = form.get('order');
   const typedPostal = form.get('postal');
-  const order = typeof typedOrder === 'string' && typedOrder.length <= 40 ? orderNumber(typedOrder) : null;
+  const order = typeof typedOrder === 'string' && typedOrder.length <= 40 ? referenceNumber(typedOrder) : null;
   const postal = typeof typedPostal === 'string' && typedPostal.length <= 40 ? postalCode(typedPostal) : null;
   if (!order || !postal) return unknown();
   const found = await lookupOrder(ctx.env, url.origin, order, postal);

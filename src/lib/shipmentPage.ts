@@ -84,8 +84,9 @@ export function shipmentRecordHtml(record: ShipmentRecord): string {
 /**
  * The two ways to find a shipment, as plain forms without script.
  * By tracking number: the number is ours (the code of the status page), written in three groups of four in our
- * emails; the form asks /t/ for it. By order number: the order number from the invoice together with the postal
- * code of the delivery address; that form is sent as a POST, so neither value ends up in an address.
+ * emails; the form asks /t/ for it. By reference: the number of our quotation (the one a purchase order refers
+ * to) or the order number, together with the postal code of the delivery address; that form is sent as a POST,
+ * so neither value ends up in an address.
  */
 const lookupForms = (): string =>
   `<form method="get" action="/t/" class="flex flex-col gap-2">` +
@@ -93,9 +94,9 @@ const lookupForms = (): string =>
   `<div class="flex gap-2"><input id="t-number" name="n" type="text" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" class="input font-mono uppercase" />` +
   `<button type="submit" class="btn-md btn-primary shrink-0">Track</button></div></form>` +
   `<form method="post" action="/t/" class="flex flex-col gap-2 border-t border-line pt-5">` +
-  `<p class="eyebrow m-0">Or use your order number</p>` +
-  `<label for="t-order" class="label">Order number</label>` +
-  `<input id="t-order" name="order" type="text" required maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CT-XXXX" class="input font-mono uppercase" />` +
+  `<p class="eyebrow m-0">Or use your quotation number</p>` +
+  `<label for="t-order" class="label">Quotation number (the reference on your purchase order) or order number</label>` +
+  `<input id="t-order" name="order" type="text" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXXXXXX-XX" class="input font-mono uppercase" />` +
   `<label for="t-postal" class="label">ZIP or postal code of the delivery address</label>` +
   `<div class="flex gap-2"><input id="t-postal" name="postal" type="text" required maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" class="input font-mono uppercase" />` +
   `<button type="submit" class="btn-md btn-secondary shrink-0">Track</button></div></form>`;
@@ -104,7 +105,7 @@ const lookupForms = (): string =>
 export function shipmentLookupHtml(): string {
   return (
     header('Track a shipment') +
-    `<p class="m-0 text-[16px] text-ink">Enter the tracking number from our shipping email, or your order number with the postal code we deliver to.</p>` +
+    `<p class="m-0 text-[16px] text-ink">Enter the tracking number from our shipping email, or the number of our quotation with the postal code we deliver to.</p>` +
     lookupForms() +
     contact('Neither at hand? Write to')
   );
@@ -114,7 +115,7 @@ export function shipmentLookupHtml(): string {
 export function shipmentUnknownHtml(): string {
   return (
     header('No record for this shipment') +
-    `<p class="m-0 text-[16px] text-ink">These details do not match a shipment we have a record for. Check them against our shipping email or your invoice and try again.</p>` +
+    `<p class="m-0 text-[16px] text-ink">These details do not match a shipment we have a record for. Check them against our shipping email or our quotation and try again.</p>` +
     lookupForms() +
     contact('If it still does not open, write to')
   );

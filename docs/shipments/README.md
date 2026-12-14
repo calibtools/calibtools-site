@@ -3,8 +3,10 @@
 A customer gets one Calib.Tools tracking number per order: the 12-character code, written in three groups of
 four (`TEST-SH1P-MT01`). It opens the status page in two ways: typed into the field at `https://calib.tools/t/`
 (with or without the hyphens, in either case), or as the direct link `https://calib.tools/t/<code>`. The same
-page at `/t/` also takes the order number from the invoice together with the ZIP or postal code of the delivery
-address. Order numbers run in sequence, so the number alone opens nothing. The
+page at `/t/` also takes the number of our quotation (`QT-20261121-01`, the reference a customer's purchase
+order carries; a revision such as "Rev J" may be typed with it and is ignored) or the order number, together
+with the ZIP or postal code of the delivery address. These numbers run in sequence, so the number alone opens
+nothing. The
 forwarder's own reference is never given to the customer. The page shows each shipment of the
 order: what it is, where it is now, the estimated delivery, and what has happened so far. We write the
 record by hand from what the forwarder reports; nothing is fetched from a carrier.
@@ -17,10 +19,12 @@ Built like the board records (docs/boards/README.md):
   12 characters (digits and capitals without I, L, O, U) and are read in either case. `/t/` alone is the page
   with the field (a plain form, no script); `/t/?n=<number>` answers with a redirect to `/t/<code>`.
   `/track` and `/tracking` lead to `/t/` (public/_redirects).
-- The order-number form is sent as a POST to `/t/`, so the order number and the postal code are in no address.
+- The reference form is sent as a POST to `/t/`, so the number and the postal code are in no address.
   The pair is the key to a second sealed metaobject of the same type (handle `o…`, payload `o1.…`) that holds
-  the code of the status page and nothing else; a match answers with a redirect to `/t/<code>`. "CT-1005",
-  "ct1005", "#CT-1005" and "1005" are read as the same order; a postal code is read without spaces and hyphens,
+  the code of the status page and nothing else; a match answers with a redirect to `/t/<code>`. One pointer
+  per number: one for the quotation number, one for the order number. "QT-20261121-01", "qt 20261121-01 Rev J"
+  and "QT2026112101" are read as the same quotation; "CT-1005", "ct1005", "#CT-1005" and "1005" as the same
+  order; a postal code is read without spaces and hyphens,
   and a US ZIP+4 as its first five digits. A wrong pair gets the "no record" page, which does not say which of
   the two was wrong.
 - A record is a Shopify metaobject of type `shipment_doc` with one field, `payload`. Its handle and the key
@@ -99,18 +103,20 @@ Everything with a real code in it stays outside the repository: the code, the re
 
         npx tsx scripts/shipment-records.ts seal TESTSH1PMT01 ../shipment.json ../shipment-out 00000
 
-   That also writes `variables-order.json`, the pointer for the lookup by order number. The postal code is the
-   one on the order's delivery address; it is not stored in the record and not shown on the page.
+   That also writes `variables-order.json`, the pointer for the lookup by order number. With the quotation
+   number as a fifth argument (`… 00000 QT-20260101-01`) it writes `variables-quotation.json` as well. The
+   postal code is the one on the order's delivery address; it is not stored in the record and not shown on
+   the page.
 
 4. Send `upsert.graphql` with `variables.json` to the Admin API (any client with `write_metaobjects`). The
    same code always gives the same handle, so sending again replaces the stored record. When there is a
-   `variables-order.json`, send the same mutation once more with it.
+   `variables-order.json` or a `variables-quotation.json`, send the same mutation once more with each.
 
 5. Open `https://calib.tools/t/<code>` and read the page against the record file. After sending a pointer,
-   try the order number with its postal code at `https://calib.tools/t/` once.
+   try the quotation number and the order number, each with the postal code, at `https://calib.tools/t/` once.
 
 ## Testing without real codes
 
     npx tsx scripts/shipment-records.ts demo TESTSH1PMT01 <out-folder>
 
-writes one made-up record for a made-up code, and the pointer for order CT-0000 with postal code 00000.
+writes one made-up record for a made-up code, and the pointers for order CT-0000 and quotation QT-20260101-01 with postal code 00000.

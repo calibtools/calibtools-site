@@ -2,7 +2,7 @@
  * Shipment records for /t/<code> (status page of an order on its way to the customer).
  *
  *   npx tsx scripts/shipment-records.ts new-code
- *   npx tsx scripts/shipment-records.ts seal <code | code-file> <shipment.json> <out-folder> [postal-code]
+ *   npx tsx scripts/shipment-records.ts seal <code | code-file> <shipment.json> <out-folder> [postal-code [quotation-number]]
  *   npx tsx scripts/shipment-records.ts demo <CODE> <out-folder>
  *
  * `new-code` prints a new random code. Keep it outside the repository.
@@ -15,7 +15,9 @@
  * With the postal code of the delivery address as a fourth argument it also writes
  *   variables-order.json   variables for the same mutation: the pointer that lets the customer look the
  *                          shipment up by order number and postal code (docs/shipments/README.md)
- * The pointer depends on the order number, the postal code and the code only, so it is sent once per order and
+ * and, with the quotation number as a fifth argument,
+ *   variables-quotation.json   the same pointer for the quotation number (the reference on the customer's PO)
+ * A pointer depends on the number, the postal code and the code only, so it is sent once per order and
  * again only when one of the three changes.
  * and prints one summary line. The same code always gives the same handle, so sending the mutation again
  * replaces the stored record: that is how a status is updated. The code is given on the command line or as a
@@ -27,11 +29,11 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import { newShipmentCode, orderNumber, postalCode, sealOrderPointer, sealShipmentRecord, shipmentCode, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from '../src/lib/shipmentRecord';
+import { newShipmentCode, orderNumber, postalCode, quotationNumber, sealOrderPointer, sealShipmentRecord, shipmentCode, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from '../src/lib/shipmentRecord';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const USAGE = 'usage: shipment-records.ts new-code | seal <code | code-file> <shipment.json> <out-folder> [postal-code] | demo <CODE> <out-folder>';
-const [cmd, a, b, c, d] = process.argv.slice(2);
+const USAGE = 'usage: shipment-records.ts new-code | seal <code | code-file> <shipment.json> <out-folder> [postal-code [quotation-number]] | demo <CODE> <out-folder>';
+const [cmd, a, b, c, d, e] = process.argv.slice(2);
 const fail = (msg: string): never => {
   console.error(msg);
   process.exit(1);
@@ -66,7 +68,7 @@ function readCode(arg: string | undefined): string {
   return code!;
 }
 
-async function write(out: string, code: string, record: ShipmentRecord, postalArg?: string) {
+async function write(out: string, code: string, record: ShipmentRecord, postalArg?: string, quotationArg?: string) {
   const sealed = await sealShipmentRecord(code, record);
   writeFileSync(resolve(out, 'record.json'), JSON.stringify(sealed, null, 1));
   writeFileSync(resolve(out, 'upsert.graphql'), MUTATION);
@@ -92,6 +94,16 @@ async function write(out: string, code: string, record: ShipmentRecord, postalAr
       JSON.stringify({ handle: { type: 'shipment_doc', handle: pointer.handle }, metaobject: { fields: [{ key: 'payload', value: pointer.payload }] } }, null, 1),
     );
     console.log(`order lookup: ${order} with postal code ${postal}, handle ${pointer.handle}; written variables-order.json (send it with the same upsert.graphql)`);
+    if (quotationArg !== undefined) {
+      const quotation = quotationNumber(quotationArg);
+      if (!quotation) fail('quotation lookup: the fifth argument is not a quotation number (QT-YYYYMMDD-NN, with or without a revision)');
+      const second = await sealOrderPointer(quotation!, postal!, code);
+      writeFileSync(
+        resolve(out, 'variables-quotation.json'),
+        JSON.stringify({ handle: { type: 'shipment_doc', handle: second.handle }, metaobject: { fields: [{ key: 'payload', value: second.payload }] } }, null, 1),
+      );
+      console.log(`quotation lookup: ${quotation} with postal code ${postal}, handle ${second.handle}; written variables-quotation.json (send it with the same upsert.graphql)`);
+    }
   }
 }
 
@@ -103,7 +115,7 @@ if (cmd === 'new-code') {
   const record = JSON.parse(readFileSync(b, 'utf8')) as ShipmentRecord;
   const problem = shipmentRecordProblem(record);
   if (problem) fail(`${b}: ${problem}`);
-  await write(outFolder(c), code, record, d);
+  await write(outFolder(c), code, record, d, e);
 } else if (cmd === 'demo') {
   const code = shipmentCode(a ?? '');
   if (!code) fail('demo: give a 12-character code (digits and capitals without I, L, O, U)');
@@ -127,7 +139,7 @@ if (cmd === 'new-code') {
       },
     ],
   };
-  await write(outFolder(b), code!, record, '00000');
+  await write(outFolder(b), code!, record, '00000', 'QT-20260101-01');
 } else {
   fail(USAGE);
 }

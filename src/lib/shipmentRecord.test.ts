@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { boardLocator } from './boardRecord';
-import { isDay, newShipmentCode, openOrderPointer, openShipmentRecord, orderLocator, orderNumber, postalCode, sealOrderPointer, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
+import { isDay, newShipmentCode, openOrderPointer, openShipmentRecord, orderLocator, orderNumber, postalCode, quotationNumber, referenceNumber, sealOrderPointer, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
 
 // Made-up codes and values. Real codes are never written into this repository.
 const CODE = 'TESTSH1PMT01';
@@ -51,6 +51,17 @@ describe('order number and postal code as typed', () => {
     expect(orderNumber('AB-123')).toBe('AB-123');
     for (const bad of ['', 'CT-', 'CT-12', 'C-1005', 'CT-1005-A', 'CT-123456789', 'order 1005', '../1005']) expect(orderNumber(bad), bad).toBeNull();
   });
+  it('reads a quotation number as written on a purchase order, with or without its revision', () => {
+    for (const typed of ['QT-20261121-01', 'qt-20261121-01', 'QT2026112101', ' QT 20261121 01 ', 'QT-20261121-01 Rev J', 'QT-20261121-01 rev. j', 'QT-20261121-01, Rev J', 'QT-20261121-01-RevJ', 'QT-20261121-01 Revision J', '#QT-20261121-01 REV B']) {
+      expect(quotationNumber(typed), typed).toBe('QT-20261121-01');
+    }
+    for (const bad of ['', 'QT-2026112-01', 'QT-20261121-1', 'QT-20261121-011', 'QT-19991121-01', 'Q-20261118-AXCG', 'PO-20261125-01', 'Rev J', 'CT-1005']) expect(quotationNumber(bad), bad).toBeNull();
+  });
+  it('takes either number as the reference of an order', () => {
+    expect(referenceNumber('qt-20261121-01 rev j')).toBe('QT-20261121-01');
+    expect(referenceNumber('ct1005')).toBe('CT-1005');
+    expect(referenceNumber('nonsense')).toBeNull();
+  });
   it('reads a postal code without spaces and hyphens, and a ZIP+4 as its first five digits', () => {
     expect(postalCode('02139')).toBe('02139');
     expect(postalCode(' 02139 ')).toBe('02139');
@@ -93,8 +104,16 @@ describe('pointer from order number and postal code', () => {
     const record = await sealShipmentRecord(CODE, sample());
     expect(await openOrderPointer(record.payload, (await shipmentLocator(CODE)).key)).toBeNull();
   });
+  it('works the same for a quotation number, under a handle of its own', async () => {
+    const byOrder = await sealOrderPointer('CT-0000', '00000', CODE);
+    const byQuotation = await sealOrderPointer('QT-20260101-01', '00000', CODE);
+    expect(byQuotation.handle).not.toBe(byOrder.handle);
+    expect(await openOrderPointer(byQuotation.payload, (await orderLocator('QT-20260101-01', '00000')).key)).toBe(CODE);
+    expect(await openOrderPointer(byQuotation.payload, (await orderLocator('CT-0000', '00000')).key)).toBeNull();
+  });
   it('is only sealed from checked values', async () => {
     await expect(sealOrderPointer('ct-0000', '00000', CODE)).rejects.toThrow();
+    await expect(sealOrderPointer('QT-20260101-01 Rev A', '00000', CODE)).rejects.toThrow();
     await expect(sealOrderPointer('CT-0000', '00000-1234', CODE)).rejects.toThrow();
     await expect(sealOrderPointer('CT-0000', '00000', 'TEST-SH1P-MT01')).rejects.toThrow();
   });

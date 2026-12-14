@@ -78,7 +78,7 @@ describe('unknown code page', () => {
 describe('lookup page', () => {
   const html = shipmentLookupHtml();
   it('asks for the tracking number with a plain form that needs no script', () => {
-    expect(text(html)).toContain('Track a shipment Enter the tracking number from our shipping email, or your order number with the postal code we deliver to. Calib.Tools tracking number Track');
+    expect(text(html)).toContain('Track a shipment Enter the tracking number from our shipping email, or the number of our quotation with the postal code we deliver to. Calib.Tools tracking number Track');
     expect(html).toContain('<form method="get" action="/t/"');
     expect(html).toContain('<label for="t-number"');
     expect(html).toMatch(/<input id="t-number" name="n" type="text" required[^>]*>/);
@@ -86,8 +86,8 @@ describe('lookup page', () => {
     expect(html).not.toContain('<script');
     expect(text(html)).toContain(CONTACT_EMAIL);
   });
-  it('also asks for the order number with the postal code, sent as a POST so neither is in an address', () => {
-    expect(text(html)).toContain('Or use your order number Order number ZIP or postal code of the delivery address Track');
+  it('also asks for the quotation or order number with the postal code, sent as a POST so neither is in an address', () => {
+    expect(text(html)).toContain('Or use your quotation number Quotation number (the reference on your purchase order) or order number ZIP or postal code of the delivery address Track');
     expect(html).toContain('<form method="post" action="/t/"');
     expect(html).toContain('<label for="t-order"');
     expect(html).toMatch(/<input id="t-order" name="order" type="text" required[^>]*>/);

@@ -25,7 +25,8 @@ const assets = (shell = true) => ({
 async function stubShop(ok = true) {
   const { handle, payload } = await sealShipmentRecord(CODE, sample());
   const pointer = await sealOrderPointer('CT-0000', '00000', CODE);
-  const stored: Record<string, string> = { [handle]: payload, [pointer.handle]: pointer.payload };
+  const byQuotation = await sealOrderPointer('QT-20260101-01', '00000', CODE);
+  const stored: Record<string, string> = { [handle]: payload, [pointer.handle]: pointer.payload, [byQuotation.handle]: byQuotation.payload };
   const calls: { handle: string; query: string }[] = [];
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body));
@@ -141,10 +142,10 @@ describe('GET /t/<code>', () => {
   });
 });
 
-describe('POST /t/ with an order number and the postal code of the delivery address', () => {
+describe('POST /t/ with a quotation or order number and the postal code of the delivery address', () => {
   it('leads to the status page of the order, however the two were typed', async () => {
     await stubShop();
-    for (const fields of [{ order: 'CT-0000', postal: '00000' }, { order: ' ct0000 ', postal: '00000-1234' }, { order: '#0000', postal: ' 00000 ' }]) {
+    for (const fields of [{ order: 'QT-20260101-01', postal: '00000' }, { order: 'qt-20260101-01 Rev J', postal: '00000' }, { order: 'QT2026010101', postal: '00000-1234' }, { order: 'CT-0000', postal: '00000' }, { order: ' ct0000 ', postal: '00000-1234' }, { order: '#0000', postal: ' 00000 ' }]) {
       const res = await post(fields);
       expect(res.status, JSON.stringify(fields)).toBe(303);
       expect(res.headers.get('Location')).toBe(`/t/${CODE}`);
@@ -152,10 +153,10 @@ describe('POST /t/ with an order number and the postal code of the delivery addr
       expect(res.headers.get('Referrer-Policy')).toBe('no-referrer');
     }
   });
-  it('the order number alone, a wrong postal code or a wrong order number open nothing, and the answer is the same', async () => {
+  it('the number alone, a wrong postal code or a wrong number open nothing, and the answer is the same', async () => {
     await stubShop();
     const answers: string[] = [];
-    for (const fields of [{ order: 'CT-0000', postal: '00001' }, { order: 'CT-0001', postal: '00000' }, { order: 'CT-0000', postal: '' }, { order: 'CT-0000' }, { postal: '00000' }, { order: 'nonsense', postal: '00000' }] as Record<string, string>[]) {
+    for (const fields of [{ order: 'QT-20260101-01', postal: '00001' }, { order: 'QT-20260101-02', postal: '00000' }, { order: 'QT-20260101-01' }, { order: 'CT-0000', postal: '00001' }, { order: 'CT-0001', postal: '00000' }, { order: 'CT-0000', postal: '' }, { order: 'CT-0000' }, { postal: '00000' }, { order: 'nonsense', postal: '00000' }] as Record<string, string>[]) {
       const res = await post(fields);
       expect(res.status, JSON.stringify(fields)).toBe(404);
       expect(res.headers.get('Location')).toBeNull();

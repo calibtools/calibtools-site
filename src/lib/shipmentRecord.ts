@@ -167,8 +167,9 @@ export async function openShipmentRecord(payload: string, key: CryptoKey): Promi
 }
 
 /**
- * Looking a shipment up by order number: the order number as on the invoice ("CT-1005") together with the
- * postal code of the delivery address. Order numbers run in sequence, so the number alone would open anyone's
+ * Looking a shipment up by reference: the quotation number ("QT-20261121-01", the number a purchase order
+ * refers to) or the order number as on the invoice ("CT-1005"), together with the
+ * postal code of the delivery address. Both numbers run in sequence, so the number alone would open anyone's
  * page; the postal code is what only the customer and we know. The pair leads to a small sealed pointer that
  * holds the code of the status page and nothing else. Neither the order number nor the postal code is stored
  * in the clear: both go into the key, as the code does for the page itself.
@@ -177,6 +178,22 @@ export function orderNumber(text: string): string | null {
   const t = text.toUpperCase().replace(/[\s#]/g, '');
   const m = /^(?:([A-Z]{2})-?)?(\d{3,8})$/.exec(t);
   return m ? `${m[1] ?? 'CT'}-${m[2]}` : null;
+}
+
+/**
+ * The number of our quotation, which a customer's purchase order usually carries as its reference:
+ * "QT-20261121-01". A revision written after it ("Rev J") is left out, since every revision of a quotation
+ * leads to the same order.
+ */
+export function quotationNumber(text: string): string | null {
+  const t = text.toUpperCase().replace(/[\s,;]*-?\s*\bREV(ISION)?\.?\s*[A-Z0-9]{1,2}\s*$/, '').replace(/[\s#]/g, '');
+  const m = /^QT-?(20\d{6})-?(\d{2})$/.exec(t);
+  return m ? `QT-${m[1]}-${m[2]}` : null;
+}
+
+/** What a customer may type as the reference of an order: the quotation number or the order number. */
+export function referenceNumber(text: string): string | null {
+  return quotationNumber(text) ?? orderNumber(text);
 }
 
 /** Postal code as typed, reduced to letters and digits; a US ZIP+4 counts as its first five digits. */
@@ -198,7 +215,7 @@ export async function orderLocator(order: string, postal: string): Promise<{ han
 
 /** The sealed pointer from an order number and postal code to the code of the status page. */
 export async function sealOrderPointer(order: string, postal: string, code: string): Promise<{ handle: string; payload: string }> {
-  if (orderNumber(order) !== order || postalCode(postal) !== postal || shipmentCode(code) !== code) throw new Error('order pointer: order number, postal code or code not in its checked form');
+  if (referenceNumber(order) !== order || postalCode(postal) !== postal || shipmentCode(code) !== code) throw new Error('order pointer: reference number, postal code or code not in its checked form');
   const { handle, key } = await orderLocator(order, postal);
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, utf8(JSON.stringify({ v: 1, code })));
