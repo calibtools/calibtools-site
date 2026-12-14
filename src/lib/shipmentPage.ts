@@ -35,6 +35,12 @@ const header = (heading: string, line = ''): string =>
   `<header class="flex flex-col gap-2"><p class="eyebrow m-0">Shipment status</p><span class="block h-[3px] w-10 bg-brand"></span>` +
   `<h1 class="h-display m-0 text-[28px] leading-tight">${heading}</h1>${line}</header>`;
 
+/** "Dec 14, 2026": the short form used inside the cards, where a full month name would wrap on a phone. */
+export function shortDay(day: string): string {
+  const { y, m, d } = parts(day);
+  return `${MONTHS[m - 1].slice(0, 3)}${NBSP}${d}, ${y}`;
+}
+
 /** "Dec 26 to 29", "Dec 30 to Jan 2", for the overview table, where a full date would wrap. */
 export function shortRange(from: string, to: string): string {
   const a = parts(from);
@@ -78,7 +84,7 @@ const cell = 'border-b border-line py-2 align-top';
 
 /** Label and value as one line of a table. */
 const fact = (label: string, value: string): string =>
-  `<tr><th scope="row" class="${cell} w-[42%] pr-3 text-left text-[14px] font-normal text-ink-muted">${esc(label)}</th><td class="${cell} text-[15px] text-ink">${value}</td></tr>`;
+  `<tr><th scope="row" class="${cell} w-[32%] whitespace-nowrap pr-2 text-left text-[14px] font-normal text-ink-muted">${esc(label)}</th><td class="${cell} text-[15px] text-ink">${value}</td></tr>`;
 
 /**
  * One shipment of the order, as a card of its own: an order that leaves in several shipments (boards by air,
@@ -88,9 +94,9 @@ const fact = (label: string, value: string): string =>
  */
 function shipmentHtml(s: Shipment, index: number, count: number): string {
   const facts = [fact('Status', `<strong class="font-semibold">${esc(s.status)}</strong>`)];
-  if (s.eta_from !== undefined && s.eta_to !== undefined) facts.push(fact('Estimated delivery', esc(dayRange(s.eta_from, s.eta_to))));
+  if (s.eta_from !== undefined && s.eta_to !== undefined) facts.push(fact('Est. delivery', esc(`${shortRange(s.eta_from, s.eta_to)}, ${s.eta_to.slice(0, 4)}`)));
   if (s.destination !== undefined) facts.push(fact('Destination', esc(s.destination)));
-  if (s.next_date !== undefined) facts.push(fact('Next update', `Around ${esc(longDay(s.next_date))}${s.next_text !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(s.next_text)}</span>` : ''}`));
+  if (s.next_date !== undefined) facts.push(fact('Next update', `Around ${esc(shortDay(s.next_date))}${s.next_text !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(s.next_text)}</span>` : ''}`));
   if (s.carrier !== undefined && s.tracking !== undefined) {
     const number = `<span class="font-mono tabular-nums">${esc(s.tracking)}</span>`;
     const linked = s.tracking_url !== undefined ? `<a class="text-brand-text underline underline-offset-[3px]" rel="noopener noreferrer" href="${esc(s.tracking_url)}">${number}</a>` : number;
@@ -101,17 +107,17 @@ function shipmentHtml(s: Shipment, index: number, count: number): string {
     .reverse()
     .map(
       (e) =>
-        `<tr><td class="${cell} w-[42%] whitespace-nowrap pr-3 font-mono text-[13px] tabular-nums text-ink-muted">${esc(longDay(e.date))}</td>` +
-        `<td class="${cell} text-[15px] text-ink">${esc(e.text)}${e.place !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(e.place)}</span>` : ''}</td></tr>`,
+        `<tr><td class="${cell} w-[32%] whitespace-nowrap pr-2 font-mono text-[13px] tabular-nums text-ink-muted">${esc(shortDay(e.date))}${e.place !== undefined ? `<span class="block font-sans text-[13px]">${esc(e.place)}</span>` : ''}</td>` +
+        `<td class="${cell} text-[15px] text-ink">${esc(e.text)}</td></tr>`,
     )
     .join('');
   const label = count > 1 ? `Shipment ${index + 1} of ${count}` : 'Shipment';
   const mode = s.mode !== undefined ? `<span class="shrink-0 border border-ink px-2 py-0.5 font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-ink">${esc(s.mode)}</span>` : '';
   return (
     `<section class="flex flex-col border border-ink bg-sheet">` +
-    `<div class="flex items-center justify-between gap-3 border-b border-ink bg-ground-alt px-4 py-2 text-ink">` +
+    `<div class="flex items-center justify-between gap-3 border-b border-ink bg-ground-alt px-3 py-2 text-ink sm:px-4">` +
     `<p class="m-0 flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.04em]">${modeIcon(s.mode)}${label}</p>${mode}</div>` +
-    `<div class="flex flex-col gap-4 px-4 pb-3 pt-4">` +
+    `<div class="flex flex-col gap-4 px-3 pb-3 pt-4 sm:px-4">` +
     `<h2 class="h-display m-0 text-[22px] leading-tight">${esc(s.title)}</h2>` +
     (s.stage !== undefined ? stageTrack(s.stage) : '') +
     `<table class="m-0 w-full border-collapse border-t border-line-strong"><tbody>${facts.join('')}</tbody></table>` +
