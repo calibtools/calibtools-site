@@ -103,7 +103,9 @@ function packageFacts(packages: ShipmentPackage[]): string[] {
     return [
       fact('Packages', `${p.count}${NBSP}${esc(p.kind)}${p.count > 1 ? 's' : ''}${p.contents !== undefined ? sub(esc(p.contents)) : ''}`),
       fact(`Size${each}`, `<span class="tabular-nums">${about}${cm}${NBSP}cm</span>${sub(`${inch}${NBSP}in`)}`),
-      fact(`Weight${each}`, `<span class="tabular-nums">${about}${Math.round(p.weight_kg)}${NBSP}kg</span>${sub(`${Math.round(p.weight_kg * 2.20462)}${NBSP}lb, gross`)}`),
+      ...(p.weight_kg !== undefined
+        ? [fact(`Weight${each}`, `<span class="tabular-nums">${about}${Math.round(p.weight_kg)}${NBSP}kg</span>${sub(`${Math.round(p.weight_kg * 2.20462)}${NBSP}lb, gross`)}`)]
+        : []),
     ];
   });
 }
@@ -120,6 +122,7 @@ function shipmentHtml(s: Shipment, index: number, count: number): string {
   if (s.destination !== undefined) facts.push(fact('Destination', esc(s.destination)));
   if (s.next_date !== undefined) facts.push(fact('Next update', `Around ${esc(shortDay(s.next_date))}${s.next_text !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(s.next_text)}</span>` : ''}`));
   if (s.packages !== undefined) facts.push(...packageFacts(s.packages));
+  if (s.weight_kg !== undefined) facts.push(fact('Total weight', `<span class="tabular-nums">${Math.round(s.weight_kg)}${NBSP}kg</span><span class="block text-[13px] text-ink-muted">${Math.round(s.weight_kg * 2.20462)}${NBSP}lb</span>`));
   if (s.carrier !== undefined && s.tracking !== undefined) {
     const number = `<span class="font-mono tabular-nums">${esc(s.tracking)}</span>`;
     const linked = s.tracking_url !== undefined ? `<a class="text-brand-text underline underline-offset-[3px]" rel="noopener noreferrer" href="${esc(s.tracking_url)}">${number}</a>` : number;

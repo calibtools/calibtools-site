@@ -83,6 +83,9 @@ describe('status page', () => {
     const one = text(shipmentRecordHtml(r));
     expect(one).toContain('Packages 1 crate Size 128 × 67 × 74 cm 51 × 27 × 29 in Weight 300 kg 661 lb, gross History');
     expect(one).not.toContain('about 1');
+    r.shipments[0].packages = [{ count: 2, kind: 'crate', size_cm: [97.2, 90.2, 86.9], approx: true }];
+    r.shipments[0].weight_kg = 235;
+    expect(text(shipmentRecordHtml(r))).toContain('Packages 2 crates Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Total weight 235 kg 518 lb History');
     // the second shipment of the sample has no packages: no such table on its card
     expect(page.slice(page.indexOf('Shipment 2 of 2'))).not.toContain('Packages');
   });

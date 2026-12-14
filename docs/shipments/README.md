@@ -77,6 +77,8 @@ Built like the board records (docs/boards/README.md):
   "size_cm": [97.2, 90.2, 86.9], "weight_kg": 110, "approx": true }`. `size_cm` is the outer length, width
   and height of one package, `weight_kg` its gross weight; the page adds inches and pounds. Set `approx` while
   the numbers are estimates (the page then says "about") and take it out once the packed crates were measured.
+- `weight_kg` on a shipment is the weight of the whole shipment as the forwarder booked it in ("Total weight").
+  Use it when there is no weight by the piece, and leave `weight_kg` out of the packages then.
 - `stage` is how many of the five steps are done: 1 picked up, 2 departed, 3 arrived in the destination
   country, 4 through customs, 5 delivered. It draws the row of progress marks; raise it with each update.
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with

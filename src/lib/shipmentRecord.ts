@@ -59,8 +59,8 @@ export interface ShipmentPackage {
   contents?: string;
   /** Outer size of one package in centimeters: length, width, height. */
   size_cm: [number, number, number];
-  /** Gross weight of one package in kilograms. */
-  weight_kg: number;
+  /** Gross weight of one package in kilograms, when it was weighed by the piece. */
+  weight_kg?: number;
   /** True while size and weight are estimates; the page then writes them with "about". */
   approx?: boolean;
 }
@@ -90,6 +90,8 @@ export interface Shipment {
   next_text?: string;
   /** The packages of this shipment, with size and gross weight. */
   packages?: ShipmentPackage[];
+  /** Weight of the whole shipment in kilograms as the forwarder booked it in. */
+  weight_kg?: number;
   /** What has happened, oldest first. */
   events: ShipmentEvent[];
   /** The carrier that delivers, once known, with its tracking number and the address of its tracking page. */
@@ -129,7 +131,7 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'events', 'carrier', 'tracking', 'tracking_url']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
@@ -151,10 +153,11 @@ export function shipmentRecordProblem(r: any): string | null {
         if (!isText(p.kind, 20) || !/^[a-z][a-z ]*$/.test(p.kind)) return `${where}.kind: small letters, singular ("crate")`;
         if (p.contents !== undefined && !isText(p.contents, 40)) return `${where}.contents`;
         if (!Array.isArray(p.size_cm) || p.size_cm.length !== 3 || !p.size_cm.every((n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 1 && n <= 1500)) return `${where}.size_cm: three numbers in centimeters`;
-        if (typeof p.weight_kg !== 'number' || !Number.isFinite(p.weight_kg) || p.weight_kg <= 0 || p.weight_kg > 30000) return `${where}.weight_kg`;
+        if (p.weight_kg !== undefined && (typeof p.weight_kg !== 'number' || !Number.isFinite(p.weight_kg) || p.weight_kg <= 0 || p.weight_kg > 30000)) return `${where}.weight_kg`;
         if (p.approx !== undefined && typeof p.approx !== 'boolean') return `${where}.approx`;
       }
     }
+    if (s.weight_kg !== undefined && (typeof s.weight_kg !== 'number' || !Number.isFinite(s.weight_kg) || s.weight_kg <= 0 || s.weight_kg > 100000)) return `${at}.weight_kg`;
     if (!Array.isArray(s.events) || s.events.length === 0 || s.events.length > 40) return `${at}.events`;
     let last = '';
     for (const [k, e] of s.events.entries()) {
