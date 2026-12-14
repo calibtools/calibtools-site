@@ -127,8 +127,17 @@ export const fromB64url = (s: string): Uint8Array<ArrayBuffer> => {
 };
 export const utf8 = (s: string): Uint8Array<ArrayBuffer> => new Uint8Array(new TextEncoder().encode(s).slice().buffer);
 
-/** Slow on purpose: a code has 60 bits, and this keeps trying codes against a copied list out of reach. */
-const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/b/v1'), iterations: 100_000 } as const;
+/**
+ * Iterations a key derivation may use on the site. One derivation of 384 bits runs twice this many HMAC rounds
+ * and has to fit, with the rest of the request, into the CPU time a Pages Function gets (10 ms on the free plan).
+ * The first version used 100,000 (about 35 ms): single requests passed, a few dozen in a minute did not, and
+ * Cloudflare then answered every record page with "Worker exceeded resource limits" (2026-12-14). 2,000 is about
+ * 1 ms. A code has 60 random bits, so the iterations were never what keeps a copied list of records closed.
+ */
+export const KDF_ITERATIONS = 2_000;
+
+/** Salt "v2": records sealed under "v1" (100,000 iterations) were sealed again under this one. */
+const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/b/v2'), iterations: KDF_ITERATIONS } as const;
 
 /** Metaobject handle and AES key of a code. `code` must have passed boardCode. */
 export async function boardLocator(code: string): Promise<{ handle: string; key: CryptoKey }> {

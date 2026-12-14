@@ -16,6 +16,14 @@ The page shows which board it is, its pattern and, when the board was measured, 
   sent with `noindex`, `no-store`, `no-transform` and `no-referrer`. `no-transform` is what keeps Cloudflare
   from adding its Web Analytics beacon to the page; check after a change that the open page has no script.
 
+## CPU time
+
+Opening a record derives its handle and key from the code (PBKDF2). That has to fit into the CPU time of a Pages
+Function: `KDF_ITERATIONS` in `src/lib/boardRecord.ts` is 2,000 (about 1 ms). The first version used 100,000
+(about 35 ms); a few dozen requests in a minute then made Cloudflare answer every record page with "Worker
+exceeded resource limits". Changing the iterations or the salt changes every handle and key, so all records have
+to be sealed again and sent before such a change is merged. Do not test the live pages with bursts of requests.
+
 ## One-time setup in Shopify
 
 Metaobject definition `board_doc`: one field `payload` (multi-line text), Storefront access "read".
