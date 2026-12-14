@@ -94,7 +94,7 @@ describe('status page', () => {
     expect(text(packed)).toContain('Total weight 235 kg 518 lb Packing list Package Contents Qty Crate 1 Board &lt;A&gt; 16 Wrench 2 Crate 2 Board 16 History');
     expect(packed).toContain('Board &lt;A&gt;');
     expect((packed.match(/>Crate 1</g) ?? []).length).toBe(1);
-    expect(text(shipmentRecordHtml(r))).toContain('Packages 2 crates Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Total weight 235 kg 518 lb History');
+    expect(text(shipmentRecordHtml(r))).toContain('Packages 2 crates Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Total weight 235 kg 518 lb Packing list');
     // the second shipment of the sample has no packages: no such table on its card
     expect(page.slice(page.indexOf('Shipment 2 of 2'))).not.toContain('Packages');
   });
