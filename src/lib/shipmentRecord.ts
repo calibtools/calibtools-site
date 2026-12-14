@@ -11,7 +11,7 @@
  * can be stored by accident.
  */
 import { storefrontConfig, type OfferDocEnv } from './offerDoc';
-import { b64url, boardCode, fromB64url, hex, utf8 } from './boardRecord';
+import { b64url, boardCode, fromB64url, hex, KDF_ITERATIONS, utf8 } from './boardRecord';
 
 export type ShipmentEnv = OfferDocEnv;
 
@@ -138,8 +138,8 @@ export function shipmentRecordProblem(r: any): string | null {
   return null;
 }
 
-/** Slow on purpose, as for board codes. Its own salt, so a board code and a shipment code never share a key. */
-const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/v1'), iterations: 100_000 } as const;
+/** Its own salt, so a board code and a shipment code never share a key. Iterations: see KDF_ITERATIONS. */
+const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/v2'), iterations: KDF_ITERATIONS } as const;
 
 /** Metaobject handle and AES key of a code. `code` must have passed shipmentCode. */
 export async function shipmentLocator(code: string): Promise<{ handle: string; key: CryptoKey }> {
@@ -209,7 +209,7 @@ export function postalCode(text: string): string | null {
   return /^\d{9}$/.test(t) ? t.slice(0, 5) : t;
 }
 
-const ORDER_KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/order/v1'), iterations: 100_000 } as const;
+const ORDER_KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/order/v2'), iterations: KDF_ITERATIONS } as const;
 
 /** Handle and key of the pointer for an order number and postal code. Both must have passed their checks. */
 export async function orderLocator(order: string, postal: string): Promise<{ handle: string; key: CryptoKey }> {

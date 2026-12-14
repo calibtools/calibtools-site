@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { boardCode, boardLocator, boardRecordProblem, openBoardRecord, sealBoardRecord, type BoardRecord } from './boardRecord';
+import { boardCode, boardLocator, boardRecordProblem, KDF_ITERATIONS, openBoardRecord, sealBoardRecord, type BoardRecord } from './boardRecord';
 
 // Made-up codes and values. Real codes are never written into this repository.
 const CODE = 'TESTB0ARD001';
@@ -9,6 +9,14 @@ export const sample = (): BoardRecord => ({
   pattern: { name: 'ChArUco 12 × 9', dict: 'DICT_5X5_1000', square_mm: 60, marker_mm: 45, id_from: 198, id_to: 251, board_long_mm: 800, board_short_mm: 600, top_left: 'black' },
   measured: { pitch_x_mm: 59.981, pitch_y_mm: 60.004, corner_rms_mm: 0.045 },
   usage: 'The nominal 60.000 mm can be used as it is.',
+});
+
+describe('key derivation', () => {
+  it('stays small enough for the CPU time of a Pages Function', () => {
+    // 100,000 took about 35 ms and brought every record page down under a burst of requests (2026-12-14)
+    expect(KDF_ITERATIONS).toBeLessThanOrEqual(5_000);
+    expect(KDF_ITERATIONS).toBeGreaterThanOrEqual(1_000);
+  });
 });
 
 describe('board code', () => {
