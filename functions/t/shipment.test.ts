@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { onRequestGet } from './[[path]]';
+import { onRequestGet, onRequestPost } from './[[path]]';
 import { onRequest as middleware, shouldCount, wantsMarkdown } from '../_middleware';
-import { sealShipmentRecord } from '../../src/lib/shipmentRecord';
+import { sealOrderPointer, sealShipmentRecord } from '../../src/lib/shipmentRecord';
 import { sealBoardRecord } from '../../src/lib/boardRecord';
 import { BOARD_SLOT_START, BOARD_SLOT_END } from '../../src/lib/boardPage';
 import { SHIPMENT_TITLE_SLOT, shipmentUnknownHtml } from '../../src/lib/shipmentPage';
@@ -24,15 +24,21 @@ const assets = (shell = true) => ({
 
 async function stubShop(ok = true) {
   const { handle, payload } = await sealShipmentRecord(CODE, sample());
+  const pointer = await sealOrderPointer('CT-0000', '00000', CODE);
+  const stored: Record<string, string> = { [handle]: payload, [pointer.handle]: pointer.payload };
   const calls: { handle: string; query: string }[] = [];
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body));
     calls.push({ handle: body.variables.handle, query: body.query });
     if (!ok) return new Response('', { status: 502 });
-    return new Response(JSON.stringify({ data: { metaobject: body.variables.handle === handle ? { field: { value: payload } } : null } }));
+    const value = stored[body.variables.handle];
+    return new Response(JSON.stringify({ data: { metaobject: value ? { field: { value } } : null } }));
   }));
   return calls;
 }
+
+const post = (fields: Record<string, string>, path = '/t/', env: object = { ASSETS: assets() }) =>
+  onRequestPost({ request: new Request(`https://calib.tools${path}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() }), env, params: {} } as any);
 
 const get = (path: string, env: object = { ASSETS: assets() }) => onRequestGet({ request: new Request(`https://calib.tools${path}`), env, params: {} } as any);
 
@@ -132,6 +138,56 @@ describe('GET /t/<code>', () => {
   it('answers 503 when the shell is missing', async () => {
     await stubShop();
     expect((await get(`/t/${CODE}`, { ASSETS: assets(false) })).status).toBe(503);
+  });
+});
+
+describe('POST /t/ with an order number and the postal code of the delivery address', () => {
+  it('leads to the status page of the order, however the two were typed', async () => {
+    await stubShop();
+    for (const fields of [{ order: 'CT-0000', postal: '00000' }, { order: ' ct0000 ', postal: '00000-1234' }, { order: '#0000', postal: ' 00000 ' }]) {
+      const res = await post(fields);
+      expect(res.status, JSON.stringify(fields)).toBe(303);
+      expect(res.headers.get('Location')).toBe(`/t/${CODE}`);
+      expect(res.headers.get('Cache-Control')).toBe('private, no-store, no-transform');
+      expect(res.headers.get('Referrer-Policy')).toBe('no-referrer');
+    }
+  });
+  it('the order number alone, a wrong postal code or a wrong order number open nothing, and the answer is the same', async () => {
+    await stubShop();
+    const answers: string[] = [];
+    for (const fields of [{ order: 'CT-0000', postal: '00001' }, { order: 'CT-0001', postal: '00000' }, { order: 'CT-0000', postal: '' }, { order: 'CT-0000' }, { postal: '00000' }, { order: 'nonsense', postal: '00000' }] as Record<string, string>[]) {
+      const res = await post(fields);
+      expect(res.status, JSON.stringify(fields)).toBe(404);
+      expect(res.headers.get('Location')).toBeNull();
+      const html = await res.text();
+      expect(html).toContain('No record for this shipment');
+      expect(html).not.toContain('CT-0000');
+      answers.push(html);
+    }
+    expect(new Set(answers).size).toBe(1);
+  });
+  it('asks the shop only for a pair that can be one', async () => {
+    const calls = await stubShop();
+    await post({ order: 'nonsense', postal: '00000' });
+    await post({ order: 'CT-0000', postal: '!' });
+    await post({ order: 'x'.repeat(5000), postal: '00000' });
+    expect(calls).toHaveLength(0);
+    await post({ order: 'CT-0000', postal: '00000' });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].handle).toMatch(/^o[0-9a-f]{32}$/);
+  });
+  it('is answered at /t/ only, and says so when the shop does not answer', async () => {
+    await stubShop();
+    expect((await post({ order: 'CT-0000', postal: '00000' }, `/t/${CODE}`)).status).toBe(404);
+    await stubShop(false);
+    const res = await post({ order: 'CT-0000', postal: '00000' });
+    expect(res.status).toBe(503);
+    expect(await res.text()).toContain('cannot be loaded right now');
+  });
+  it('a body that is not a form gets the "no record" page', async () => {
+    await stubShop();
+    const res = await onRequestPost({ request: new Request('https://calib.tools/t/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"order":"CT-0000","postal":"00000"}' }), env: { ASSETS: assets() }, params: {} } as any);
+    expect(res.status).toBe(404);
   });
 });
 

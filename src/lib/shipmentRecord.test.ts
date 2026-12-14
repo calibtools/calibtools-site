@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { boardLocator } from './boardRecord';
-import { isDay, newShipmentCode, openShipmentRecord, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
+import { isDay, newShipmentCode, openOrderPointer, openShipmentRecord, orderLocator, orderNumber, postalCode, sealOrderPointer, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
 
 // Made-up codes and values. Real codes are never written into this repository.
 const CODE = 'TESTSH1PMT01';
@@ -42,6 +42,61 @@ describe('shipment code', () => {
     const codes = new Set(Array.from({ length: 50 }, () => newShipmentCode()));
     expect(codes.size).toBe(50);
     for (const code of codes) expect(shipmentCode(code)).toBe(code);
+  });
+});
+
+describe('order number and postal code as typed', () => {
+  it('reads an order number in the ways a customer writes it', () => {
+    for (const typed of ['CT-1005', 'ct-1005', 'CT1005', ' ct 1005 ', '#CT-1005', '1005', '#1005']) expect(orderNumber(typed), typed).toBe('CT-1005');
+    expect(orderNumber('AB-123')).toBe('AB-123');
+    for (const bad of ['', 'CT-', 'CT-12', 'C-1005', 'CT-1005-A', 'CT-123456789', 'order 1005', '../1005']) expect(orderNumber(bad), bad).toBeNull();
+  });
+  it('reads a postal code without spaces and hyphens, and a ZIP+4 as its first five digits', () => {
+    expect(postalCode('02139')).toBe('02139');
+    expect(postalCode(' 02139 ')).toBe('02139');
+    expect(postalCode('02139-4307')).toBe('02139');
+    expect(postalCode('021394307')).toBe('02139');
+    expect(postalCode('sw1a 1aa')).toBe('SW1A1AA');
+    expect(postalCode('8000')).toBe('8000');
+    for (const bad of ['', '12', '12345678901', '02139!', '<b>']) expect(postalCode(bad), bad).toBeNull();
+  });
+});
+
+describe('pointer from order number and postal code', () => {
+  it('opens with the same pair and gives the code', async () => {
+    const { handle, payload } = await sealOrderPointer('CT-0000', '00000', CODE);
+    const { handle: again, key } = await orderLocator('CT-0000', '00000');
+    expect(again).toBe(handle);
+    expect(handle).toMatch(/^o[0-9a-f]{32}$/);
+    expect(payload).toMatch(/^o1\./);
+    expect(await openOrderPointer(payload, key)).toBe(CODE);
+  });
+  it('shows neither the order number, the postal code nor the code', async () => {
+    const { handle, payload } = await sealOrderPointer('CT-0000', '00000', CODE);
+    for (const text of [handle, payload]) {
+      expect(text.toUpperCase()).not.toContain(CODE);
+      expect(text).not.toContain('CT-0000');
+      expect(text).not.toContain('00000');
+    }
+  });
+  it('does not open with another order number, another postal code, or the key of the status page', async () => {
+    const { handle, payload } = await sealOrderPointer('CT-0000', '00000', CODE);
+    expect(await openOrderPointer(payload, (await orderLocator('CT-0001', '00000')).key)).toBeNull();
+    expect(await openOrderPointer(payload, (await orderLocator('CT-0000', '00001')).key)).toBeNull();
+    expect(await openOrderPointer(payload, (await shipmentLocator(CODE)).key)).toBeNull();
+    expect((await orderLocator('CT-0001', '00000')).handle).not.toBe(handle);
+    expect((await orderLocator('CT-0000', '00001')).handle).not.toBe(handle);
+  });
+  it('is not a status record, and a status record is not a pointer', async () => {
+    const pointer = await sealOrderPointer('CT-0000', '00000', CODE);
+    expect(await openShipmentRecord(pointer.payload, (await orderLocator('CT-0000', '00000')).key)).toBeNull();
+    const record = await sealShipmentRecord(CODE, sample());
+    expect(await openOrderPointer(record.payload, (await shipmentLocator(CODE)).key)).toBeNull();
+  });
+  it('is only sealed from checked values', async () => {
+    await expect(sealOrderPointer('ct-0000', '00000', CODE)).rejects.toThrow();
+    await expect(sealOrderPointer('CT-0000', '00000-1234', CODE)).rejects.toThrow();
+    await expect(sealOrderPointer('CT-0000', '00000', 'TEST-SH1P-MT01')).rejects.toThrow();
   });
 });
 
