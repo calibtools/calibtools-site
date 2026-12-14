@@ -1,0 +1,12 @@
+s0 far rms 0.032 | old rms 0.043 | touch-up rms 0.024 model worst 1.17 | recal rms 0.020 model worst 1.52 | gap covered mean 0.33 worst 0.67 | pp moved 4.99 px
+s1 far rms 0.035 | old rms 0.049 | touch-up rms 0.029 model worst 0.65 | recal rms 0.020 model worst 0.91 | gap covered mean 0.29 worst 0.63 | pp moved 6.04 px
+s2 far rms 0.026 | old rms 0.046 | touch-up rms 0.026 model worst 0.83 | recal rms 0.020 model worst 0.23 | gap covered mean 0.21 worst 0.47 | pp moved 3.14 px
+s3 far rms 0.032 | old rms 0.045 | touch-up rms 0.025 model worst 1.86 | recal rms 0.020 model worst 0.58 | gap covered mean 0.80 worst 1.52 | pp moved 3.70 px
+s4 far rms 0.026 | old rms 0.042 | touch-up rms 0.028 model worst 2.29 | recal rms 0.020 model worst 0.64 | gap covered mean 0.49 worst 1.06 | pp moved 5.84 px
+s5 far rms 0.027 | old rms 0.044 | touch-up rms 0.028 model worst 1.34 | recal rms 0.020 model worst 0.07 | gap covered mean 0.30 worst 0.71 | pp moved 6.41 px
+s6 far rms 0.026 | old rms 0.051 | touch-up rms 0.026 model worst 0.78 | recal rms 0.020 model worst 0.47 | gap covered mean 0.25 worst 0.54 | pp moved 4.41 px
+s7 far rms 0.024 | old rms 0.044 | touch-up rms 0.026 model worst 1.70 | recal rms 0.020 model worst 0.10 | gap covered mean 0.33 worst 0.62 | pp moved 5.74 px
+s8 far rms 0.026 | old rms 0.043 | touch-up rms 0.027 model worst 1.41 | recal rms 0.020 model worst 0.45 | gap covered mean 0.54 worst 1.15 | pp moved 4.25 px
+s9 far rms 0.039 | old rms 0.043 | touch-up rms 0.028 model worst 1.44 | recal rms 0.020 model worst 0.47 | gap covered mean 0.30 worst 0.61 | pp moved 4.35 px
+
+medians: old rms 0.044, touch-up rms 0.027 (recal 0.020), touch-up model worst 1.38 px, recal 0.47 px, gap over covered area mean 0.32 worst 0.65 px, pp moved 4.70 px

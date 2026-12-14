@@ -1,0 +1,8 @@
+f/None: disc 0.0 px, detected 200/200, corner err 0.026, rms 0.030, model worst 0.20 px, f off -0.008%  21s
+f/16: disc 1.2 px, detected 200/200, corner err 0.024, rms 0.028, model worst 0.17 px, f off -0.003%  44s
+f/8: disc 2.4 px, detected 200/200, corner err 0.021, rms 0.025, model worst 0.17 px, f off -0.004%  67s
+f/5.6: disc 3.4 px, detected 200/200, corner err 0.021, rms 0.024, model worst 0.20 px, f off +0.001%  88s
+f/4: disc 4.7 px, detected 200/200, corner err 0.021, rms 0.023, model worst 0.24 px, f off +0.004%  109s
+f/2.8: disc 6.7 px, detected 200/200, corner err 0.022, rms 0.025, model worst 0.30 px, f off -0.000%  130s
+f/2: disc 9.4 px, detected 200/200, corner err 0.029, rms 0.032, model worst 0.33 px, f off -0.012%  151s
+f/1.4: disc 13.5 px, detected 200/200, corner err 0.046, rms 0.051, model worst 0.71 px, f off -0.031%  176s

@@ -70,3 +70,4 @@ For results you rely on, the [checkerboard on aluminum composite](/targets/check
 - [ChArUco vs checkerboard vs AprilGrid](/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/) — choosing the right pattern
 - [Corner detection troubleshooting](/calibacademy/corner-detection-troubleshooting/) — when findChessboardCorners returns false
 - [OpenCV camera calibration](/calibacademy/opencv-camera-calibration/) — the whole procedure
+- [Do you need to recalibrate after refocusing?](/calibacademy/recalibrate-after-refocusing/) — what the focus ring changes

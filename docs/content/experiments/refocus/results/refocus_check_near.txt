@@ -1,0 +1,7 @@
+20 of 20 images with the board found
+old calibration on the new images: RMS 0.046 px (fx 2336.0)
+focal length only, everything else kept: fx 2356.9 (+0.89 %), RMS 0.020 px
+a distance measured with the old calibration is off by about -0.89 % of itself
+full recalibration on these images: fx 2356.5, principal point moved 0.8 px, RMS 0.020 px
+full recalibration and focal-only refit differ by 0.05 px on average, 0.16 px at worst, where the board was
+  under 0.15 px on average: the focal-only refit is enough.  more: the principal point or the distortion moved too; keep the full recalibration.

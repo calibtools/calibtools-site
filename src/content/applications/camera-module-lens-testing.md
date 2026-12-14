@@ -19,6 +19,7 @@ links:
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "Quality analyzer", href: "/tools/quality/" }
+  - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
 selection:
   - { scenario: "MTF / SFR", pattern: "ISO 12233 slanted-edge chart", size: "A3 to A1", material: "Printed chart" }
   - { scenario: "Small field of view", pattern: "Resolution chart sized to the field", size: "On request", material: "Film or glass" }

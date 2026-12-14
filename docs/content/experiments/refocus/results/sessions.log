@@ -1,0 +1,28 @@
+s00 far rms 0.032 model 0.57 | old-on-near rms 0.046 dz -0.87% model 6.79 | touch-up 3: f off -0.008% model 0.12 | recal model 1.60  4s
+s01 far rms 0.035 model 0.34 | old-on-near rms 0.043 dz -0.84% model 5.98 | touch-up 3: f off +0.030% model 0.87 | recal model 0.93  9s
+s02 far rms 0.026 model 0.07 | old-on-near rms 0.043 dz -0.81% model 6.26 | touch-up 3: f off -0.057% model 0.40 | recal model 0.32  13s
+s03 far rms 0.032 model 0.22 | old-on-near rms 0.036 dz -0.77% model 6.41 | touch-up 3: f off -0.047% model 0.77 | recal model 0.55  18s
+s04 far rms 0.026 model 1.28 | old-on-near rms 0.040 dz -0.87% model 7.44 | touch-up 3: f off -0.049% model 1.13 | recal model 0.67  22s
+s05 far rms 0.027 model 0.55 | old-on-near rms 0.042 dz -0.84% model 6.75 | touch-up 3: f off -0.025% model 0.41 | recal model 0.13  26s
+s06 far rms 0.026 model 0.52 | old-on-near rms 0.048 dz -0.88% model 6.72 | touch-up 3: f off +0.059% model 0.63 | recal model 0.35  31s
+s07 far rms 0.024 model 0.50 | old-on-near rms 0.038 dz -0.81% model 5.80 | touch-up 3: f off -0.117% model 0.66 | recal model 0.47  35s
+s08 far rms 0.026 model 0.38 | old-on-near rms 0.043 dz -0.79% model 5.92 | touch-up 3: f off -0.008% model 0.20 | recal model 0.39  39s
+s09 far rms 0.039 model 1.04 | old-on-near rms 0.039 dz -0.70% model 5.28 | touch-up 3: f off +0.023% model 0.42 | recal model 0.21  43s
+s10 far rms 0.029 model 0.68 | old-on-near rms 0.046 dz -0.80% model 6.85 | touch-up 3: f off -0.021% model 0.83 | recal model 0.60  47s
+s11 far rms 0.027 model 0.94 | old-on-near rms 0.046 dz -0.86% model 7.12 | touch-up 3: f off +0.005% model 0.49 | recal model 0.18  51s
+s12 far rms 0.033 model 0.54 | old-on-near rms 0.039 dz -0.76% model 5.74 | touch-up 3: f off +0.002% model 0.19 | recal model 0.32  56s
+s13 far rms 0.027 model 0.09 | old-on-near rms 0.039 dz -0.80% model 6.25 | touch-up 3: f off +0.041% model 0.35 | recal model 0.99  60s
+s14 far rms 0.028 model 0.52 | old-on-near rms 0.041 dz -0.84% model 6.74 | touch-up 3: f off -0.046% model 0.50 | recal model 0.45  64s
+s15 far rms 0.029 model 0.42 | old-on-near rms 0.042 dz -0.82% model 6.62 | touch-up 3: f off +0.020% model 0.14 | recal model 0.14  68s
+s16 far rms 0.029 model 0.22 | old-on-near rms 0.042 dz -0.79% model 6.42 | touch-up 3: f off +0.041% model 0.27 | recal model 0.31  72s
+s17 far rms 0.027 model 0.41 | old-on-near rms 0.046 dz -0.78% model 5.86 | touch-up 3: f off -0.016% model 0.12 | recal model 0.55  76s
+s18 far rms 0.028 model 0.34 | old-on-near rms 0.044 dz -0.82% model 6.56 | touch-up 3: f off +0.027% model 0.15 | recal model 0.13  80s
+s19 far rms 0.031 model 0.13 | old-on-near rms 0.035 dz -0.81% model 6.25 | touch-up 3: f off +0.074% model 0.69 | recal model 1.05  85s
+
+medians over 20 sessions
+far calibration: rms 0.028, worst model error 0.457 px
+old on near: rms 0.042, distance -0.81%, model mean 3.51 worst 6.42 px, f off -0.815%
+touch-up 1: rms_all 0.020, f off -0.007%, distance -0.007%, model worst 0.411 px (max over sessions 1.851)
+touch-up 3: rms_all 0.020, f off -0.003%, distance -0.004%, model worst 0.416 px (max over sessions 1.134)
+touch-up 5: rms_all 0.020, f off +0.008%, distance +0.008%, model worst 0.349 px (max over sessions 1.156)
+recalibrated: rms 0.020, model worst 0.421 px
