@@ -21,6 +21,8 @@ function walk(dir: string): string[] {
 /** Files that legitimately contain `<svg` (pattern renderers, stamp, export helpers). */
 const SVG_ALLOW = [
   'src/lib/icons.ts',
+  // string icons for the shipment status page, which a Pages Function renders without React
+  'src/lib/shipmentIcons.ts',
   'src/lib/svgLayers.ts',
   'src/lib/svgLayers.test.ts',
   'src/lib/exportPng.ts',

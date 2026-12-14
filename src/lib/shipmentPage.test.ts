@@ -42,7 +42,7 @@ describe('status page', () => {
     expect((html.match(/<section class="flex flex-col border border-ink bg-sheet">/g) ?? []).length).toBe(2);
     expect((html.match(/<h2 class="h-display m-0 text-\[22px\]/g) ?? []).length).toBe(2);
     // two shipments, each with its icon in the overview and on its card; no script, no image file
-    expect((html.match(/<svg /g) ?? []).length).toBe(4);
+    expect((html.match(/ viewBox="0 0 24 24"/g) ?? []).length).toBe(4);
     expect(html).not.toContain('<img');
     const first = html.indexOf('</section>');
     expect(first).toBeLessThan(html.indexOf('Shipment 2 of 2'));
