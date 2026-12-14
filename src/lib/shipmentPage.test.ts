@@ -32,7 +32,7 @@ describe('status page', () => {
   });
   it('lists the shipments of the order in one table: number, contents with mode, estimated delivery', () => {
     expect(page).toContain('Shipment Contents Est. delivery 1 2 calibration boards, 1 crate Air freight Jan 12 to 14 2 4 board stands To be confirmed');
-    expect((html.match(/<thead>/g) ?? []).length).toBe(1);
+    expect((html.match(/>Shipment<\/th>/g) ?? []).length).toBe(1);
   });
   it('numbers each shipment on its card and tags how it travels', () => {
     expect(page).toContain('Shipment 1 of 2 Air freight 2 calibration boards, 1 crate');
@@ -72,9 +72,19 @@ describe('status page', () => {
     expect(html.slice(html.indexOf('Shipment 2 of 2'))).not.toContain('Picked up');
   });
   it('gives the facts and the history of each shipment as tables, the newest event first', () => {
-    expect(page).toContain('Status In transit Est. delivery Jan 12 to 14, 2026 Destination Springfield, USA Next update Around Jan 7, 2026 Arrival at the destination airport History');
+    expect(page).toContain('Status In transit Est. delivery Jan 12 to 14, 2026 Destination Springfield, USA Next update Around Jan 7, 2026 Arrival at the destination airport Packages');
     expect(page).toContain("History Jan 5, 2026 Shenzhen Departed on the flight Jan 3, 2026 Shenzhen Arrived at the forwarder's facility Jan 3, 2026 Shenzhen Collected from our facility");
-    expect((html.match(/<table /g) ?? []).length).toBe(5);
+    expect((html.match(/<table /g) ?? []).length).toBe(6);
+  });
+  it('lists the packages with outer size and gross weight, metric first, and says "about" for estimates', () => {
+    expect(page).toContain('Packages Package Size, each Gross weight, each 2 crates 1 board each about 97 × 90 × 87 cm 38 × 36 × 34 in about 110 kg 243 lb History');
+    const r = sample();
+    r.shipments[0].packages = [{ count: 1, kind: 'crate', size_cm: [128.4, 67.4, 73.5], weight_kg: 300 }];
+    const one = text(shipmentRecordHtml(r));
+    expect(one).toContain('Packages Package Size Gross weight 1 crate 128 × 67 × 74 cm 51 × 27 × 29 in 300 kg 661 lb History');
+    expect(one).not.toContain('about 1');
+    // the second shipment of the sample has no packages: no such table on its card
+    expect(page.slice(page.indexOf('Shipment 2 of 2'))).not.toContain('Packages');
   });
   it('leaves out the lines a shipment has no value for', () => {
     const second = page.slice(page.indexOf('Shipment 2 of 2'));
@@ -91,7 +101,7 @@ describe('status page', () => {
     expect(one).toContain('Last updated January 5, 2026 Shipment Air freight 2 calibration boards, 1 crate');
     // no overview table above the single card
     expect(one).not.toContain('Contents');
-    expect(shipmentRecordHtml(r)).not.toContain('<thead>');
+    expect(shipmentRecordHtml(r)).not.toContain('>Shipment</th>');
     expect(one).not.toContain('1 of 1');
   });
   it('shows the carrier and links the tracking number once there is one', () => {
@@ -106,7 +116,7 @@ describe('status page', () => {
   it('gives the next update without a text when there is none', () => {
     const r = sample();
     delete r.shipments[0].next_text;
-    expect(text(shipmentRecordHtml(r))).toContain('Next update Around Jan 7, 2026 History Jan 5, 2026 Shenzhen Departed');
+    expect(text(shipmentRecordHtml(r))).toContain('Next update Around Jan 7, 2026 Packages');
   });
   it('says that estimates can move and where to write', () => {
     expect(page).toContain('Dates are estimates and can move with flights, sailings and customs.');

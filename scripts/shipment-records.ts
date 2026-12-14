@@ -132,6 +132,7 @@ if (cmd === 'new-code') {
         eta_from: '2026-01-12',
         eta_to: '2026-01-14',
         destination: 'Springfield, USA',
+        packages: [{ count: 1, kind: 'crate', contents: '2 boards', size_cm: [97, 90, 87], weight_kg: 42 }],
         next_date: '2026-01-07',
         next_text: 'Arrival at the destination airport',
         events: [

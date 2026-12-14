@@ -4,7 +4,7 @@
  * A record holds no forwarder, recipient, street address or amount, and none is written here.
  */
 import { CONTACT_EMAIL } from './claims';
-import type { Shipment, ShipmentRecord } from './shipmentRecord';
+import type { Shipment, ShipmentPackage, ShipmentRecord } from './shipmentRecord';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const NBSP = ' ';
@@ -34,6 +34,9 @@ const contact = (lead: string): string =>
 const header = (heading: string, line = ''): string =>
   `<header class="flex flex-col gap-2"><p class="eyebrow m-0">Shipment status</p><span class="block h-[3px] w-10 bg-brand"></span>` +
   `<h1 class="h-display m-0 text-[28px] leading-tight">${heading}</h1>${line}</header>`;
+
+/** One cell of the tables on the page. */
+const cell = 'border-b border-line py-2 align-top';
 
 /** "Dec 14, 2026": the short form used inside the cards, where a full month name would wrap on a phone. */
 export function shortDay(day: string): string {
@@ -80,17 +83,44 @@ function stageTrack(stage: number): string {
   return `<ol class="m-0 grid list-none grid-cols-5 p-0" aria-label="Progress: ${stage} of ${STAGES.length} steps done">${cells}</ol>`;
 }
 
-const cell = 'border-b border-line py-2 align-top';
 
 /** Label and value as one line of a table. */
 const fact = (label: string, value: string): string =>
   `<tr><th scope="row" class="${cell} w-[32%] whitespace-nowrap pr-2 text-left text-[14px] font-normal text-ink-muted">${esc(label)}</th><td class="${cell} text-[15px] text-ink">${value}</td></tr>`;
 
 /**
+ * The packages of a shipment as a table: how many of what, outer size, gross weight. Centimeters and kilograms
+ * first, inches and pounds under them, since the receiver plans a lift gate or a forklift from these numbers.
+ */
+function packagesHtml(packages: ShipmentPackage[]): string {
+  const head = 'border-b border-line-strong pb-1.5 text-left font-mono text-[12px] font-medium uppercase tracking-[0.04em] text-ink-soft';
+  const sub = (t: string): string => `<span class="block text-[13px] text-ink-muted">${t}</span>`;
+  const rows = packages
+    .map((p) => {
+      const about = p.approx ? 'about ' : '';
+      const cm = p.size_cm.map((n) => Math.round(n)).join(`${NBSP}×${NBSP}`);
+      const inch = p.size_cm.map((n) => Math.round(n / 2.54)).join(`${NBSP}×${NBSP}`);
+      const name = `${p.count}${NBSP}${esc(p.kind)}${p.count > 1 ? 's' : ''}`;
+      return (
+        `<tr><td class="${cell} pr-2 text-[15px] text-ink">${name}${p.contents !== undefined ? sub(esc(p.contents)) : ''}</td>` +
+        `<td class="${cell} whitespace-nowrap pr-2 text-[15px] tabular-nums text-ink">${about}${cm}${NBSP}cm${sub(`${inch}${NBSP}in`)}</td>` +
+        `<td class="${cell} whitespace-nowrap text-[15px] tabular-nums text-ink">${about}${Math.round(p.weight_kg)}${NBSP}kg${sub(`${Math.round(p.weight_kg * 2.20462)}${NBSP}lb`)}</td></tr>`
+      );
+    })
+    .join('');
+  const each = packages.some((p) => p.count > 1) ? ', each' : '';
+  return (
+    `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">Packages</caption>` +
+    `<thead><tr><th scope="col" class="${head} pr-2">Package</th><th scope="col" class="${head} pr-2">Size${each}</th><th scope="col" class="${head}">Gross weight${each}</th></tr></thead>` +
+    `<tbody>${rows}</tbody></table>`
+  );
+}
+
+/**
  * One shipment of the order, as a card of its own: an order that leaves in several shipments (boards by air,
  * stands by sea) has to read as several things at a glance. The strip on top carries the icon of how it
- * travels, its number and the mode; under the title come the progress marks, a table of the facts and a table
- * of what has happened, newest first.
+ * travels, its number and the mode; under the title come the progress marks, a table of the facts, a table of
+ * the packages and a table of what has happened, newest first.
  */
 function shipmentHtml(s: Shipment, index: number, count: number): string {
   const facts = [fact('Status', `<strong class="font-semibold">${esc(s.status)}</strong>`)];
@@ -121,6 +151,7 @@ function shipmentHtml(s: Shipment, index: number, count: number): string {
     `<h2 class="h-display m-0 text-[22px] leading-tight">${esc(s.title)}</h2>` +
     (s.stage !== undefined ? stageTrack(s.stage) : '') +
     `<table class="m-0 w-full border-collapse border-t border-line-strong"><tbody>${facts.join('')}</tbody></table>` +
+    (s.packages !== undefined ? packagesHtml(s.packages) : '') +
     `<table class="m-0 w-full border-collapse"><caption class="eyebrow pb-2 text-left">History</caption><tbody class="border-t border-line-strong">${events}</tbody></table>` +
     `</div></section>`
   );

@@ -73,6 +73,10 @@ Built like the board records (docs/boards/README.md):
   an order with several shipments gets a table above the cards (shipment, contents, estimated delivery).
   `mode` ("Air freight", "Sea freight", "Courier") is the tag on the card and picks its icon (plane, ship,
   parcel); set it whenever an order leaves in more than one shipment.
+- `packages` lists what the shipment is packed in: `{ "count": 2, "kind": "crate", "contents": "16 boards each",
+  "size_cm": [97.2, 90.2, 86.9], "weight_kg": 110, "approx": true }`. `size_cm` is the outer length, width
+  and height of one package, `weight_kg` its gross weight; the page adds inches and pounds. Set `approx` while
+  the numbers are estimates (the page then says "about") and take it out once the packed crates were measured.
 - `stage` is how many of the five steps are done: 1 picked up, 2 departed, 3 arrived in the destination
   country, 4 through customs, 5 delivered. It draws the row of progress marks; raise it with each update.
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
