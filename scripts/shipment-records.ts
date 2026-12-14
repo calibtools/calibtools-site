@@ -98,6 +98,8 @@ if (cmd === 'new-code') {
         eta_from: '2026-01-12',
         eta_to: '2026-01-14',
         destination: 'Springfield, USA',
+        next_date: '2026-01-07',
+        next_text: 'Arrival at the destination airport',
         events: [
           { date: '2026-01-03', place: 'Shenzhen', text: 'Collected from our facility' },
           { date: '2026-01-05', place: 'Shenzhen', text: 'Departed on the flight' },

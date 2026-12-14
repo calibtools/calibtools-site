@@ -16,6 +16,8 @@ export const sample = (): ShipmentRecord => ({
       eta_from: '2026-01-12',
       eta_to: '2026-01-14',
       destination: 'Springfield, USA',
+      next_date: '2026-01-07',
+      next_text: 'Arrival at the destination airport',
       events: [
         { date: '2026-01-03', place: 'Shenzhen', text: 'Collected from our facility' },
         { date: '2026-01-03', place: 'Shenzhen', text: "Arrived at the forwarder's facility" },
@@ -57,6 +59,9 @@ describe('record check', () => {
     ['half an estimate', (r) => delete r.shipments[0].eta_to],
     ['an estimate that ends before it starts', (r) => (r.shipments[0].eta_to = '2026-01-10')],
     ['no events', (r) => (r.shipments[0].events = [])],
+    ['a next update before the day the record was written', (r) => (r.shipments[0].next_date = '2026-01-04')],
+    ['a next update on a day that does not exist', (r) => (r.shipments[0].next_date = '2026-02-30')],
+    ['what is expected next without a day for it', (r) => delete r.shipments[0].next_date],
     ['events not oldest first', (r) => r.shipments[0].events.reverse()],
     ['an event that has not happened', (r) => r.shipments[0].events.push({ date: '2026-01-06', text: 'Arrived' })],
     ['a tracking number without its carrier', (r) => (r.shipments[0].tracking = '1Z0000000000000000')],
@@ -81,6 +86,12 @@ describe('record check', () => {
       (inEvent.shipments[0].events[0] as any)[key] = 'x';
       expect(shipmentRecordProblem(inEvent), key).toContain(key);
     }
+  });
+  it('takes a next update on the day the record was written, and one without a text', () => {
+    const r = sample();
+    r.shipments[0].next_date = r.updated;
+    delete r.shipments[0].next_text;
+    expect(shipmentRecordProblem(r)).toBeNull();
   });
   it('takes a carrier with its tracking number and page', () => {
     const r = sample();

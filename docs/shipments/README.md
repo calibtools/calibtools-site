@@ -32,6 +32,8 @@ Built like the board records (docs/boards/README.md):
           "eta_from": "2026-01-12",
           "eta_to": "2026-01-14",
           "destination": "Springfield, USA",
+          "next_date": "2026-01-07",
+          "next_text": "Arrival at the destination airport",
           "events": [
             { "date": "2026-01-03", "place": "Shenzhen", "text": "Collected from our facility" },
             { "date": "2026-01-05", "place": "Shenzhen", "text": "Departed on the flight" }
@@ -47,6 +49,9 @@ Built like the board records (docs/boards/README.md):
   event dated after `updated` is refused. What is expected goes into `status` and the estimate.
 - `eta_from` and `eta_to` come together or not at all; so do `carrier` and `tracking`. `destination`,
   `place` and `tracking_url` are optional.
+- `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
+  `next_text` under it saying what is expected then. It is not before `updated`. Set it at every update, and
+  leave it out once a shipment is delivered.
 - Any other field is refused. A record never holds the forwarder or its reference, a recipient, a street
   address, a phone number or an amount.
 

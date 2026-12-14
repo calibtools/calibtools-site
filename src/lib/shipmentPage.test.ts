@@ -26,7 +26,7 @@ describe('status page', () => {
     expect(shipmentTitle(sample())).toBe('Order CT-0000 shipment status');
   });
   it('gives each shipment its status, estimate and destination, and the newest event first', () => {
-    expect(page).toContain('2 calibration boards, 1 crate Status In transit Estimated delivery January 12 to 14, 2026 Destination Springfield, USA');
+    expect(page).toContain('2 calibration boards, 1 crate Status In transit Estimated delivery January 12 to 14, 2026 Destination Springfield, USA Next update Around January 7, 2026 Arrival at the destination airport');
     expect(page).toContain("January 5, 2026 · Shenzhen Departed on the flight January 3, 2026 · Shenzhen Arrived at the forwarder's facility January 3, 2026 · Shenzhen Collected from our facility");
   });
   it('leaves out the lines a shipment has no value for', () => {
@@ -34,6 +34,7 @@ describe('status page', () => {
     expect(second).toContain('4 board stands Status At the forwarder (sea freight) January 2, 2026 Handed to the forwarder');
     expect(second).not.toContain('Estimated delivery');
     expect(second).not.toContain('Destination');
+    expect(second).not.toContain('Next update');
     expect(page).not.toContain('Carrier');
   });
   it('shows the carrier and links the tracking number once there is one', () => {
@@ -45,8 +46,14 @@ describe('status page', () => {
     delete r.shipments[0].tracking_url;
     expect(shipmentRecordHtml(r)).not.toContain('ups.com');
   });
+  it('gives the next update without a text when there is none', () => {
+    const r = sample();
+    delete r.shipments[0].next_text;
+    expect(text(shipmentRecordHtml(r))).toContain('Next update Around January 7, 2026 January 5, 2026 · Shenzhen');
+  });
   it('says that estimates can move and where to write', () => {
     expect(page).toContain('Estimated dates can move');
+    expect(page).toContain('the day given for the next update is an estimate too');
     expect(page).toContain(`Questions about this shipment: ${CONTACT_EMAIL}`);
   });
   it('escapes what it is given and carries no script', () => {

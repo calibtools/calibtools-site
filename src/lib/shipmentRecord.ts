@@ -43,6 +43,12 @@ export interface Shipment {
   eta_to?: string;
   /** City and state or country, never a street address. */
   destination?: string;
+  /**
+   * When this page is expected to change next, to the day and as an estimate ("around"), with what is expected
+   * then, for example "Flight departure". The text is optional; without a day there is no text.
+   */
+  next_date?: string;
+  next_text?: string;
   /** What has happened, oldest first. */
   events: ShipmentEvent[];
   /** The carrier that delivers, once known, with its tracking number and the address of its tracking page. */
@@ -82,13 +88,15 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'eta_from', 'eta_to', 'destination', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'events', 'carrier', 'tracking', 'tracking_url']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
     if ((s.eta_from === undefined) !== (s.eta_to === undefined)) return `${at}.eta_from / eta_to`;
     if (s.eta_from !== undefined && (!isDay(s.eta_from) || !isDay(s.eta_to) || s.eta_to < s.eta_from)) return `${at}.eta_from / eta_to`;
     if (s.destination !== undefined && !isText(s.destination, 40)) return `${at}.destination`;
+    if (s.next_date !== undefined && (!isDay(s.next_date) || s.next_date < r.updated)) return `${at}.next_date: a day on or after "updated"`;
+    if (s.next_text !== undefined && (s.next_date === undefined || !isText(s.next_text, 60))) return `${at}.next_text`;
     if (!Array.isArray(s.events) || s.events.length === 0 || s.events.length > 40) return `${at}.events`;
     let last = '';
     for (const [k, e] of s.events.entries()) {

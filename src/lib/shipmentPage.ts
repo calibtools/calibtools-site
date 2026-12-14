@@ -44,6 +44,7 @@ function shipmentHtml(s: Shipment): string {
   const rows = [row('Status', esc(s.status))];
   if (s.eta_from !== undefined && s.eta_to !== undefined) rows.push(row('Estimated delivery', esc(dayRange(s.eta_from, s.eta_to))));
   if (s.destination !== undefined) rows.push(row('Destination', esc(s.destination)));
+  if (s.next_date !== undefined) rows.push(row('Next update', `Around ${esc(longDay(s.next_date))}${s.next_text !== undefined ? `<span class="block text-[13px] text-ink-muted">${esc(s.next_text)}</span>` : ''}`));
   if (s.carrier !== undefined && s.tracking !== undefined) {
     const number = `<span class="font-mono tabular-nums">${esc(s.tracking)}</span>`;
     const linked = s.tracking_url !== undefined ? `<a class="text-brand-text underline underline-offset-[3px]" rel="noopener noreferrer" href="${esc(s.tracking_url)}">${number}</a>` : number;
@@ -75,7 +76,7 @@ export function shipmentRecordHtml(record: ShipmentRecord): string {
   return [
     header(`Order ${esc(record.order)}`, `<p class="m-0 font-mono text-[15px] text-ink">Last updated ${esc(longDay(record.updated))}</p>`),
     ...record.shipments.map(shipmentHtml),
-    `<p class="m-0 text-[14px] text-ink-muted">Estimated dates can move with flights, sailings and customs. This page is updated when the shipment reaches its next step.</p>`,
+    `<p class="m-0 text-[14px] text-ink-muted">Estimated dates can move with flights, sailings and customs. This page is updated when a shipment reaches its next step; the day given for the next update is an estimate too.</p>`,
     contact('Questions about this shipment:'),
   ].join('');
 }
