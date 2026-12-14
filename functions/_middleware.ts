@@ -21,11 +21,13 @@
  * NOT stored: IP, User-Agent, cookies, visitor identifiers.
  */
 import { onRequestGet as boardRecord } from './b/[[path]]';
+import { onRequestGet as shipmentStatus } from './t/[[path]]';
 
 const BOT_RE = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless/i;
 
-// /b/ and /B/: the address of a board record is private, so it is never counted or logged
-const SKIP_PREFIXES = ['/_astro/', '/fonts/', '/brand/', '/api/', '/files/', '/og/', '/b/', '/B/'];
+// /b/ and /B/, /t/ and /T/: the address of a board record or of a shipment status is private, so it is never
+// counted or logged
+const SKIP_PREFIXES = ['/_astro/', '/fonts/', '/brand/', '/api/', '/files/', '/og/', '/b/', '/B/', '/t/', '/T/'];
 const FILE_EXT_RE = /\.[a-z0-9]{1,5}$/i;
 
 /** Classify a same-site referrer into a page category. */
@@ -104,6 +106,8 @@ export const onRequest: PagesFunction = async (context) => {
   //        answered here because a functions/B folder next to functions/b cannot exist on a file system
   //        that ignores case.
   if (url.pathname.startsWith('/B/') && context.request.method === 'GET') return boardRecord(context as any);
+  //        /T/<code>: the same for a shipment-status address typed or pasted in capitals.
+  if (url.pathname.startsWith('/T/') && context.request.method === 'GET') return shipmentStatus(context as any);
 
   // ── 2. Markdown version for agents that ask for it (built by scripts/markdown-pages.mjs) ──
   if (wantsMarkdown(context.request)) {

@@ -1,0 +1,177 @@
+/**
+ * Shipment records: the status page of an order on its way to the customer (/t/<code>).
+ *
+ * Works like the board records (src/lib/boardRecord.ts): a record is stored encrypted (AES-256-GCM) in a
+ * Shopify metaobject, here of type shipment_doc, and both the metaobject handle and the key are derived
+ * from the 12-character code in the address. The codes are stored nowhere: not in this repository, not in
+ * the build, not in the shop. A record is written by hand from what the forwarder reports; nothing is
+ * fetched from a carrier.
+ * A record holds what the customer may read and nothing else: no forwarder, no forwarder reference, no
+ * recipient, no street address, no amount. A field the format does not know is refused, so none of these
+ * can be stored by accident.
+ */
+import { storefrontConfig, type OfferDocEnv } from './offerDoc';
+import { b64url, boardCode, fromB64url, hex, utf8 } from './boardRecord';
+
+export type ShipmentEnv = OfferDocEnv;
+
+/** Same alphabet and length as a board code. */
+export const shipmentCode = boardCode;
+
+const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+/** A new random code: 12 characters, 60 bits. */
+export function newShipmentCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  return Array.from(bytes, (b) => CODE_ALPHABET[b & 31]).join('');
+}
+
+export interface ShipmentEvent {
+  /** Local date at the place, YYYY-MM-DD. */
+  date: string;
+  place?: string;
+  text: string;
+}
+
+export interface Shipment {
+  /** What this shipment is, for example "32 calibration boards, 2 crates". */
+  title: string;
+  /** Where it is now, in a few words. */
+  status: string;
+  /** Estimated delivery, a range of days. Left out together while there is no estimate. */
+  eta_from?: string;
+  eta_to?: string;
+  /** City and state or country, never a street address. */
+  destination?: string;
+  /** What has happened, oldest first. */
+  events: ShipmentEvent[];
+  /** The carrier that delivers, once known, with its tracking number and the address of its tracking page. */
+  carrier?: string;
+  tracking?: string;
+  tracking_url?: string;
+}
+
+export interface ShipmentRecord {
+  v: 1;
+  /** Order number, for example "CT-1005". */
+  order: string;
+  /** Day the record was last written, YYYY-MM-DD. */
+  updated: string;
+  shipments: Shipment[];
+}
+
+const isText = (s: unknown, max: number): s is string => typeof s === 'string' && s.trim().length > 0 && s.length <= max && !/[<>&"\\\u0000-\u001f]/.test(s);
+
+/** A calendar day that exists, written YYYY-MM-DD. */
+export function isDay(s: unknown): s is string {
+  if (typeof s !== 'string' || !/^20\d\d-\d\d-\d\d$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+const unknownKey = (o: object, allowed: string[]): string | null => Object.keys(o).find((k) => !allowed.includes(k)) ?? null;
+
+/** What is wrong with a record, or null. A record with a problem is never stored and never shown. */
+export function shipmentRecordProblem(r: any): string | null {
+  if (!r || typeof r !== 'object' || r.v !== 1) return 'not a version 1 record';
+  const extra = unknownKey(r, ['v', 'order', 'updated', 'shipments']);
+  if (extra) return `unknown field "${extra}"`;
+  if (typeof r.order !== 'string' || !/^[0-9A-Z][0-9A-Z-]{2,23}$/.test(r.order)) return 'order';
+  if (!isDay(r.updated)) return 'updated';
+  if (!Array.isArray(r.shipments) || r.shipments.length === 0 || r.shipments.length > 8) return 'shipments';
+  for (const [i, s] of r.shipments.entries()) {
+    const at = `shipments[${i}]`;
+    if (!s || typeof s !== 'object') return at;
+    const extraS = unknownKey(s, ['title', 'status', 'eta_from', 'eta_to', 'destination', 'events', 'carrier', 'tracking', 'tracking_url']);
+    if (extraS) return `${at}: unknown field "${extraS}"`;
+    if (!isText(s.title, 60)) return `${at}.title`;
+    if (!isText(s.status, 60)) return `${at}.status`;
+    if ((s.eta_from === undefined) !== (s.eta_to === undefined)) return `${at}.eta_from / eta_to`;
+    if (s.eta_from !== undefined && (!isDay(s.eta_from) || !isDay(s.eta_to) || s.eta_to < s.eta_from)) return `${at}.eta_from / eta_to`;
+    if (s.destination !== undefined && !isText(s.destination, 40)) return `${at}.destination`;
+    if (!Array.isArray(s.events) || s.events.length === 0 || s.events.length > 40) return `${at}.events`;
+    let last = '';
+    for (const [k, e] of s.events.entries()) {
+      const where = `${at}.events[${k}]`;
+      if (!e || typeof e !== 'object') return where;
+      const extraE = unknownKey(e, ['date', 'place', 'text']);
+      if (extraE) return `${where}: unknown field "${extraE}"`;
+      if (!isDay(e.date)) return `${where}.date`;
+      if (e.date < last) return `${where}: events must be listed oldest first`;
+      if (e.date > r.updated) return `${where}: dated after "updated"; an event that has not happened is not listed`;
+      last = e.date;
+      if (e.place !== undefined && !isText(e.place, 40)) return `${where}.place`;
+      if (!isText(e.text, 120)) return `${where}.text`;
+    }
+    if ((s.tracking === undefined) !== (s.carrier === undefined)) return `${at}.carrier / tracking`;
+    if (s.carrier !== undefined && !isText(s.carrier, 30)) return `${at}.carrier`;
+    if (s.tracking !== undefined && (typeof s.tracking !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z -]{3,39}$/.test(s.tracking))) return `${at}.tracking`;
+    if (s.tracking_url !== undefined) {
+      if (s.tracking === undefined) return `${at}.tracking_url without tracking`;
+      if (typeof s.tracking_url !== 'string' || s.tracking_url.length > 200 || !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\/[A-Za-z0-9\/?=_.,:%+~#-]*$/.test(s.tracking_url)) return `${at}.tracking_url`;
+    }
+  }
+  return null;
+}
+
+/** Slow on purpose, as for board codes. Its own salt, so a board code and a shipment code never share a key. */
+const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/v1'), iterations: 100_000 } as const;
+
+/** Metaobject handle and AES key of a code. `code` must have passed shipmentCode. */
+export async function shipmentLocator(code: string): Promise<{ handle: string; key: CryptoKey }> {
+  const material = await crypto.subtle.importKey('raw', utf8(code), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(KDF, material, 384));
+  const key = await crypto.subtle.importKey('raw', bits.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  return { handle: `t${hex(bits.slice(0, 16))}`, key };
+}
+
+/** Encrypt a record for storage. Throws when the record has a problem. */
+export async function sealShipmentRecord(code: string, record: ShipmentRecord): Promise<{ handle: string; payload: string }> {
+  const problem = shipmentRecordProblem(record);
+  if (problem) throw new Error(`shipment record ${typeof record?.order === 'string' ? record.order : ''}: ${problem}`);
+  const { handle, key } = await shipmentLocator(code);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, utf8(JSON.stringify(record)));
+  return { handle, payload: `t1.${b64url(iv)}.${b64url(new Uint8Array(ct))}` };
+}
+
+/** Decrypt a stored payload. Null when it was sealed for another code, was altered, or is not a valid record. */
+export async function openShipmentRecord(payload: string, key: CryptoKey): Promise<ShipmentRecord | null> {
+  const parts = payload.trim().split('.');
+  if (parts.length !== 3 || parts[0] !== 't1') return null;
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64url(parts[1]) }, key, fromB64url(parts[2]));
+    const record = JSON.parse(new TextDecoder().decode(pt));
+    return shipmentRecordProblem(record) ? null : (record as ShipmentRecord);
+  } catch {
+    return null;
+  }
+}
+
+export type ShipmentLookup = { status: 'ok'; record: ShipmentRecord } | { status: 'not-found' } | { status: 'unavailable' };
+
+const QUERY = `query($handle: String!) { metaobject(handle: { type: "shipment_doc", handle: $handle }) { field(key: "payload") { value } } }`;
+
+/** Looks a code up in the shop. `code` must have passed shipmentCode. */
+export async function lookupShipment(env: ShipmentEnv, origin: string, code: string): Promise<ShipmentLookup> {
+  const cfg = await storefrontConfig(env, origin);
+  if (!cfg) return { status: 'unavailable' };
+  const { handle, key } = await shipmentLocator(code);
+  let res: Response;
+  try {
+    res = await fetch(`https://${cfg.domain}/api/2025-07/graphql.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': cfg.token },
+      body: JSON.stringify({ query: QUERY, variables: { handle } }),
+    });
+  } catch {
+    return { status: 'unavailable' };
+  }
+  if (!res.ok) return { status: 'unavailable' };
+  const body = (await res.json().catch(() => null)) as any;
+  if (!body || body.errors) return { status: 'unavailable' };
+  const payload = body.data?.metaobject?.field?.value;
+  if (typeof payload !== 'string') return { status: 'not-found' };
+  const record = await openShipmentRecord(payload, key);
+  return record ? { status: 'ok', record } : { status: 'not-found' };
+}

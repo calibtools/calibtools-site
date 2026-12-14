@@ -102,11 +102,11 @@ export function servedShell(shell: string): string {
   return shell.replace(/<link rel="canonical"[^>]*>/, '');
 }
 
-/** Puts a page into the shell. Throws when the shell has lost its slot, so a broken shell cannot go out blank. */
-export function fillBoardShell(shell: string, title: string, html: string): string {
+/** Puts a page into the shell (`titleSlot`: the title the shell was built with; the shipment pages have their own). Throws when the shell has lost its slot, so a broken shell cannot go out blank. */
+export function fillBoardShell(shell: string, title: string, html: string, titleSlot: string = BOARD_TITLE_SLOT): string {
   const from = shell.indexOf(BOARD_SLOT_START);
   const to = shell.indexOf(BOARD_SLOT_END);
-  const head = `<title>${BOARD_TITLE_SLOT}</title>`;
+  const head = `<title>${titleSlot}</title>`;
   if (from < 0 || to < from || !shell.includes(head)) throw new Error('board shell: slot missing');
   return (shell.slice(0, from) + BOARD_SLOT_START + html + shell.slice(to)).replace(head, `<title>${esc(title)} · Calib.Tools</title>`);
 }

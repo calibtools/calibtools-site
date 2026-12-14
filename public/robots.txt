@@ -7,6 +7,9 @@ Disallow: /cdn-cgi/
 # Board records (QR code on the back label of a custom board): private addresses, nothing to crawl
 Disallow: /b/
 Disallow: /B/
+# Shipment status of an order (link sent to the customer): private addresses, nothing to crawl
+Disallow: /t/
+Disallow: /T/
 
 # Crawlers that collect training data only. Their search and live-fetch siblings
 # (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot, Bingbot) stay allowed.

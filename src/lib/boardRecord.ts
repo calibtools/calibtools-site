@@ -113,19 +113,19 @@ export function boardRecordProblem(r: any): string | null {
   return null;
 }
 
-const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-const b64url = (bytes: Uint8Array): string => {
+export const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+export const b64url = (bytes: Uint8Array): string => {
   let bin = '';
   for (const b of bytes) bin += String.fromCharCode(b);
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
-const fromB64url = (s: string): Uint8Array<ArrayBuffer> => {
+export const fromB64url = (s: string): Uint8Array<ArrayBuffer> => {
   const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4));
   const out = new Uint8Array(new ArrayBuffer(bin.length));
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 };
-const utf8 = (s: string): Uint8Array<ArrayBuffer> => new Uint8Array(new TextEncoder().encode(s).slice().buffer);
+export const utf8 = (s: string): Uint8Array<ArrayBuffer> => new Uint8Array(new TextEncoder().encode(s).slice().buffer);
 
 /** Slow on purpose: a code has 60 bits, and this keeps trying codes against a copied list out of reach. */
 const KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/b/v1'), iterations: 100_000 } as const;
