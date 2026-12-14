@@ -49,11 +49,44 @@ export interface ShipmentEvent {
   text: string;
 }
 
+/** What a shipment is packed in: so the receiver knows what arrives and what it takes to unload it. */
+export interface ShipmentPackage {
+  /** How many packages of this kind. */
+  count: number;
+  /** What the package is, in the singular: "crate", "carton", "pallet". */
+  kind: string;
+  /** What is in one of them, for example "16 boards each". */
+  contents?: string;
+  /** Outer size of one package in centimeters: length, width, height. */
+  size_cm: [number, number, number];
+  /** Gross weight of one package in kilograms, when it was weighed by the piece. */
+  weight_kg?: number;
+  /** True while size and weight are estimates; the page then writes them with "about". */
+  approx?: boolean;
+}
+
+/** One line of the packing list: what is in which package, and how many. */
+export interface PackingLine {
+  /** The package as it is marked on the outside, for example "Crate 1". */
+  package: string;
+  /** The item, with the detail that tells it apart ("Calibration board, 800 × 600 × 15 mm"). */
+  item: string;
+  /** How many. */
+  qty: number;
+}
+
 export interface Shipment {
   /** What this shipment is, for example "32 calibration boards, 2 crates". */
   title: string;
   /** Where it is now, in a few words. */
   status: string;
+  /** How it travels, shown as a tag and an icon on the shipment: "Air freight", "Sea freight", "Courier". */
+  mode?: string;
+  /**
+   * How many of the five steps are done (shipmentPage STAGES: picked up, departed, arrived, customs, delivered),
+   * 1 to 5; drawn as the row of progress marks. Left out, the card has no marks.
+   */
+  stage?: number;
   /** Estimated delivery, a range of days. Left out together while there is no estimate. */
   eta_from?: string;
   eta_to?: string;
@@ -65,6 +98,12 @@ export interface Shipment {
    */
   next_date?: string;
   next_text?: string;
+  /** The packages of this shipment, with size and gross weight. */
+  packages?: ShipmentPackage[];
+  /** Weight of the whole shipment in kilograms as the forwarder booked it in. */
+  weight_kg?: number;
+  /** The packing list: the lines of one package after each other. */
+  packing?: PackingLine[];
   /** What has happened, oldest first. */
   events: ShipmentEvent[];
   /** The carrier that delivers, once known, with its tracking number and the address of its tracking page. */
@@ -104,15 +143,45 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'packing', 'events', 'carrier', 'tracking', 'tracking_url']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
+    if (s.mode !== undefined && !isText(s.mode, 20)) return `${at}.mode`;
+    if (s.stage !== undefined && !(Number.isInteger(s.stage) && s.stage >= 1 && s.stage <= 5)) return `${at}.stage: a whole number from 1 to 5`;
     if ((s.eta_from === undefined) !== (s.eta_to === undefined)) return `${at}.eta_from / eta_to`;
     if (s.eta_from !== undefined && (!isDay(s.eta_from) || !isDay(s.eta_to) || s.eta_to < s.eta_from)) return `${at}.eta_from / eta_to`;
     if (s.destination !== undefined && !isText(s.destination, 40)) return `${at}.destination`;
     if (s.next_date !== undefined && (!isDay(s.next_date) || s.next_date < r.updated)) return `${at}.next_date: a day on or after "updated"`;
     if (s.next_text !== undefined && (s.next_date === undefined || !isText(s.next_text, 60))) return `${at}.next_text`;
+    if (s.packages !== undefined) {
+      if (!Array.isArray(s.packages) || s.packages.length === 0 || s.packages.length > 10) return `${at}.packages`;
+      for (const [k, p] of s.packages.entries()) {
+        const where = `${at}.packages[${k}]`;
+        if (!p || typeof p !== 'object') return where;
+        const extraP = unknownKey(p, ['count', 'kind', 'contents', 'size_cm', 'weight_kg', 'approx']);
+        if (extraP) return `${where}: unknown field "${extraP}"`;
+        if (!Number.isInteger(p.count) || p.count < 1 || p.count > 99) return `${where}.count`;
+        if (!isText(p.kind, 20) || !/^[a-z][a-z ]*$/.test(p.kind)) return `${where}.kind: small letters, singular ("crate")`;
+        if (p.contents !== undefined && !isText(p.contents, 40)) return `${where}.contents`;
+        if (!Array.isArray(p.size_cm) || p.size_cm.length !== 3 || !p.size_cm.every((n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 1 && n <= 1500)) return `${where}.size_cm: three numbers in centimeters`;
+        if (p.weight_kg !== undefined && (typeof p.weight_kg !== 'number' || !Number.isFinite(p.weight_kg) || p.weight_kg <= 0 || p.weight_kg > 30000)) return `${where}.weight_kg`;
+        if (p.approx !== undefined && typeof p.approx !== 'boolean') return `${where}.approx`;
+      }
+    }
+    if (s.weight_kg !== undefined && (typeof s.weight_kg !== 'number' || !Number.isFinite(s.weight_kg) || s.weight_kg <= 0 || s.weight_kg > 100000)) return `${at}.weight_kg`;
+    if (s.packing !== undefined) {
+      if (!Array.isArray(s.packing) || s.packing.length === 0 || s.packing.length > 40) return `${at}.packing`;
+      for (const [k, l] of s.packing.entries()) {
+        const where = `${at}.packing[${k}]`;
+        if (!l || typeof l !== 'object') return where;
+        const extraL = unknownKey(l, ['package', 'item', 'qty']);
+        if (extraL) return `${where}: unknown field "${extraL}"`;
+        if (!isText(l.package, 20)) return `${where}.package`;
+        if (!isText(l.item, 80)) return `${where}.item`;
+        if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > 9999) return `${where}.qty`;
+      }
+    }
     if (!Array.isArray(s.events) || s.events.length === 0 || s.events.length > 40) return `${at}.events`;
     let last = '';
     for (const [k, e] of s.events.entries()) {

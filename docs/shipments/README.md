@@ -47,6 +47,8 @@ Built like the board records (docs/boards/README.md):
         {
           "title": "2 calibration boards, 1 crate",
           "status": "In transit",
+          "mode": "Air freight",
+          "stage": 2,
           "eta_from": "2026-01-12",
           "eta_to": "2026-01-14",
           "destination": "Springfield, USA",
@@ -67,6 +69,20 @@ Built like the board records (docs/boards/README.md):
   event dated after `updated` is refused. What is expected goes into `status` and the estimate.
 - `eta_from` and `eta_to` come together or not at all; so do `carrier` and `tracking`. `destination`,
   `place` and `tracking_url` are optional.
+- Each shipment is drawn as a card of its own, numbered "Shipment 1 of 2" when the order has more than one, and
+  an order with several shipments gets a table above the cards (shipment, contents, estimated delivery).
+  `mode` ("Air freight", "Sea freight", "Courier") is the tag on the card and picks its icon (plane, ship,
+  parcel); set it whenever an order leaves in more than one shipment.
+- `packages` lists what the shipment is packed in: `{ "count": 2, "kind": "crate", "contents": "16 boards each",
+  "size_cm": [97.2, 90.2, 86.9], "weight_kg": 110, "approx": true }`. `size_cm` is the outer length, width
+  and height of one package, `weight_kg` its gross weight; the page adds inches and pounds. Set `approx` while
+  the numbers are estimates (the page then says "about") and take it out once the packed crates were measured.
+- `weight_kg` on a shipment is the weight of the whole shipment as the forwarder booked it in ("Total weight").
+  Use it when there is no weight by the piece, and leave `weight_kg` out of the packages then.
+- `packing` is the packing list: lines of `{ "package": "Crate 1", "item": "Calibration board, 800 × 600 × 15 mm",
+  "qty": 16 }`, the lines of one package after each other. Only what is in the package; no values or prices.
+- `stage` is how many of the five steps are done: 1 picked up, 2 departed, 3 arrived in the destination
+  country, 4 through customs, 5 delivered. It draws the row of progress marks; raise it with each update.
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
   `next_text` under it saying what is expected then. It is not before `updated`. Set it at every update, and
   leave it out once a shipment is delivered.

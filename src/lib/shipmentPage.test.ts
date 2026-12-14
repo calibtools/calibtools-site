@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { dayRange, longDay, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnknownHtml, SHIPMENT_TITLE_SLOT } from './shipmentPage';
+import { dayRange, longDay, shortDay, shortRange, STAGES, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnknownHtml, SHIPMENT_TITLE_SLOT } from './shipmentPage';
 import { BOARD_SLOT_END, BOARD_SLOT_START, fillBoardShell } from './boardPage';
 import { CONTACT_EMAIL } from './claims';
 import { sample } from './shipmentRecord.test';
@@ -16,48 +16,125 @@ describe('dates', () => {
     expect(text(dayRange('2026-11-28', '2026-12-02'))).toBe('November 28 to December 2, 2026');
     expect(text(dayRange('2026-12-30', '2027-01-02'))).toBe('December 30, 2026 to January 2, 2027');
     expect(text(dayRange('2026-12-26', '2026-12-26'))).toBe('December 26, 2026');
+    expect(text(shortRange('2026-12-26', '2026-12-29'))).toBe('Dec 26 to 29');
+    expect(text(shortRange('2026-12-30', '2027-01-02'))).toBe('Dec 30 to Jan 2');
+    expect(text(shortRange('2026-12-26', '2026-12-26'))).toBe('Dec 26');
+    expect(text(shortDay('2026-12-14'))).toBe('Dec 14, 2026');
   });
 });
 
 describe('status page', () => {
-  const page = text(shipmentRecordHtml(sample()));
+  const html = shipmentRecordHtml(sample());
+  const page = text(html);
   it('names the order and the day it was last updated', () => {
     expect(page).toContain('Shipment status Order CT-0000 Last updated January 5, 2026');
     expect(shipmentTitle(sample())).toBe('Order CT-0000 shipment status');
   });
-  it('gives each shipment its status, estimate and destination, and the newest event first', () => {
-    expect(page).toContain('2 calibration boards, 1 crate Status In transit Estimated delivery January 12 to 14, 2026 Destination Springfield, USA Next update Around January 7, 2026 Arrival at the destination airport');
-    expect(page).toContain("January 5, 2026 · Shenzhen Departed on the flight January 3, 2026 · Shenzhen Arrived at the forwarder's facility January 3, 2026 · Shenzhen Collected from our facility");
+  it('lists the shipments of the order in one table: number, contents with mode, estimated delivery', () => {
+    expect(page).toContain('Shipment Contents Est. delivery 1 2 calibration boards, 1 crate Air freight Jan 12 to 14 2 4 board stands To be confirmed');
+    expect((html.match(/>Shipment<\/th>/g) ?? []).length).toBe(1);
+  });
+  it('numbers each shipment on its card and tags how it travels', () => {
+    expect(page).toContain('Shipment 1 of 2 Air freight 2 calibration boards, 1 crate');
+    expect(page).toContain('Shipment 2 of 2 4 board stands');
+  });
+  it('draws each shipment as a card of its own, with an icon for how it travels', () => {
+    expect((html.match(/<section class="flex flex-col border border-ink bg-sheet">/g) ?? []).length).toBe(2);
+    expect((html.match(/<h2 class="h-display m-0 text-\[22px\]/g) ?? []).length).toBe(2);
+    // two shipments, each with its icon in the overview and on its card; no script, no image file
+    expect((html.match(/ viewBox="0 0 24 24"/g) ?? []).length).toBe(4);
+    expect(html).not.toContain('<img');
+    const first = html.indexOf('</section>');
+    expect(first).toBeLessThan(html.indexOf('Shipment 2 of 2'));
+  });
+  it('picks the icon from the mode: plane for air, ship for sea, parcel for anything else', () => {
+    const icon = (mode?: string): string => {
+      const r = sample();
+      r.shipments = [{ ...r.shipments[0], mode }];
+      if (mode === undefined) delete r.shipments[0].mode;
+      return /<path d="([^"]+)"/.exec(shipmentRecordHtml(r))?.[1] ?? '';
+    };
+    const air = icon('Air freight');
+    const sea = icon('Sea freight');
+    const parcel = icon('Courier');
+    expect(new Set([air, sea, parcel]).size).toBe(3);
+    expect(icon('Ocean freight')).toBe(sea);
+    expect(icon(undefined)).toBe(parcel);
+  });
+  it('marks how many of the five steps are done', () => {
+    expect(STAGES).toHaveLength(5);
+    expect(page).toContain('2 calibration boards, 1 crate Picked up Departed Arrived Customs Delivered Status In transit');
+    expect(html).toContain('aria-label="Progress: 2 of 5 steps done"');
+    const firstCard = html.slice(html.indexOf('<section'), html.indexOf('</section>'));
+    expect((firstCard.match(/border-ink bg-ink/g) ?? []).length).toBe(2);
+    expect((firstCard.match(/border-line-strong bg-sheet/g) ?? []).length).toBe(3);
+    // the second shipment has no stage: no marks on its card
+    expect(html.slice(html.indexOf('Shipment 2 of 2'))).not.toContain('Picked up');
+  });
+  it('gives the facts and the history of each shipment as tables, the newest event first', () => {
+    expect(page).toContain('Status In transit Est. delivery Jan 12 to 14, 2026 Destination Springfield, USA Next update Around Jan 7, 2026 Arrival at the destination airport Packages 2 crates 1 board each Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Weight each about 110 kg 243 lb, gross History');
+    expect(page).toContain("History Jan 5, 2026 Shenzhen Departed on the flight Jan 3, 2026 Shenzhen Arrived at the forwarder's facility Jan 3, 2026 Shenzhen Collected from our facility");
+    expect((html.match(/<table /g) ?? []).length).toBe(5);
+  });
+  it('lists the packages with outer size and gross weight, metric first, and says "about" for estimates', () => {
+    expect(page).toContain('Packages 2 crates 1 board each Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Weight each about 110 kg 243 lb, gross History');
+    const r = sample();
+    r.shipments[0].packages = [{ count: 1, kind: 'crate', size_cm: [128.4, 67.4, 73.5], weight_kg: 300 }];
+    const one = text(shipmentRecordHtml(r));
+    expect(one).toContain('Packages 1 crate Size 128 × 67 × 74 cm 51 × 27 × 29 in Weight 300 kg 661 lb, gross History');
+    expect(one).not.toContain('about 1');
+    r.shipments[0].packages = [{ count: 2, kind: 'crate', size_cm: [97.2, 90.2, 86.9], approx: true }];
+    r.shipments[0].weight_kg = 235;
+    r.shipments[0].packing = [
+      { package: 'Crate 1', item: 'Board <A>', qty: 16 },
+      { package: 'Crate 1', item: 'Wrench', qty: 2 },
+      { package: 'Crate 2', item: 'Board', qty: 16 },
+    ];
+    const packed = shipmentRecordHtml(r);
+    expect(text(packed)).toContain('Total weight 235 kg 518 lb Packing list Package Contents Qty Crate 1 Board &lt;A&gt; 16 Wrench 2 Crate 2 Board 16 History');
+    expect(packed).toContain('Board &lt;A&gt;');
+    expect((packed.match(/>Crate 1</g) ?? []).length).toBe(1);
+    expect(text(shipmentRecordHtml(r))).toContain('Packages 2 crates Size each about 97 × 90 × 87 cm 38 × 36 × 34 in Total weight 235 kg 518 lb Packing list');
+    // the second shipment of the sample has no packages: no such table on its card
+    expect(page.slice(page.indexOf('Shipment 2 of 2'))).not.toContain('Packages');
   });
   it('leaves out the lines a shipment has no value for', () => {
-    const second = page.slice(page.indexOf('4 board stands'));
-    expect(second).toContain('4 board stands Status At the forwarder (sea freight) January 2, 2026 Handed to the forwarder');
-    expect(second).not.toContain('Estimated delivery');
+    const second = page.slice(page.indexOf('Shipment 2 of 2'));
+    expect(second).toContain('Shipment 2 of 2 4 board stands Status At the forwarder (sea freight) History Jan 2, 2026 Handed to the forwarder');
+    expect(second).not.toContain('Est. delivery');
     expect(second).not.toContain('Destination');
     expect(second).not.toContain('Next update');
     expect(page).not.toContain('Carrier');
   });
+  it('an order with one shipment is not numbered and gets no line about several shipments', () => {
+    const r = sample();
+    r.shipments = [r.shipments[0]];
+    const one = text(shipmentRecordHtml(r));
+    expect(one).toContain('Last updated January 5, 2026 Shipment Air freight 2 calibration boards, 1 crate');
+    // no overview table above the single card
+    expect(one).not.toContain('Contents');
+    expect(shipmentRecordHtml(r)).not.toContain('>Shipment</th>');
+    expect(one).not.toContain('1 of 1');
+  });
   it('shows the carrier and links the tracking number once there is one', () => {
     const r = sample();
     Object.assign(r.shipments[0], { carrier: 'UPS', tracking: '1Z0000000000000000', tracking_url: 'https://www.ups.com/track?tracknum=1Z0000000000000000' });
-    const html = shipmentRecordHtml(r);
-    expect(text(html)).toContain('Carrier UPS Tracking number 1Z0000000000000000');
-    expect(html).toContain('rel="noopener noreferrer" href="https://www.ups.com/track?tracknum=1Z0000000000000000"');
+    const withCarrier = shipmentRecordHtml(r);
+    expect(text(withCarrier)).toContain('Carrier UPS Tracking number 1Z0000000000000000');
+    expect(withCarrier).toContain('rel="noopener noreferrer" href="https://www.ups.com/track?tracknum=1Z0000000000000000"');
     delete r.shipments[0].tracking_url;
     expect(shipmentRecordHtml(r)).not.toContain('ups.com');
   });
   it('gives the next update without a text when there is none', () => {
     const r = sample();
     delete r.shipments[0].next_text;
-    expect(text(shipmentRecordHtml(r))).toContain('Next update Around January 7, 2026 January 5, 2026 · Shenzhen');
+    expect(text(shipmentRecordHtml(r))).toContain('Next update Around Jan 7, 2026 Packages 2 crates');
   });
   it('says that estimates can move and where to write', () => {
-    expect(page).toContain('Estimated dates can move');
-    expect(page).toContain('the day given for the next update is an estimate too');
+    expect(page).toContain('Dates are estimates and can move with flights, sailings and customs.');
     expect(page).toContain(`Questions about this shipment: ${CONTACT_EMAIL}`);
   });
   it('escapes what it is given and carries no script', () => {
-    const html = shipmentRecordHtml(sample());
     expect(html).toContain('forwarder&#39;s');
     expect(html).not.toContain('<script');
   });
