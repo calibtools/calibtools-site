@@ -15,8 +15,18 @@ import { b64url, boardCode, fromB64url, hex, utf8 } from './boardRecord';
 
 export type ShipmentEnv = OfferDocEnv;
 
-/** Same alphabet and length as a board code. */
-export const shipmentCode = boardCode;
+/**
+ * A shipment code is what the customer knows as the Calib.Tools tracking number. Same alphabet and length as a
+ * board code; written in groups of four ("TEST-SH1P-MT01") it is read with or without the hyphens or spaces.
+ */
+export function shipmentCode(text: string): string | null {
+  return boardCode(text.replace(/[\s-]/g, ''));
+}
+
+/** The tracking number as it is written for a customer: three groups of four. `code` must have passed shipmentCode. */
+export function trackingNumber(code: string): string {
+  return `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8, 12)}`;
+}
 
 const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 

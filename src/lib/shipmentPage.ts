@@ -81,12 +81,33 @@ export function shipmentRecordHtml(record: ShipmentRecord): string {
   ].join('');
 }
 
-/** A code that has no record. Says so in the page's own words, with the address to write to. */
+/**
+ * The field for a tracking number. A plain form that asks /t/ for the number: no script. The number is ours
+ * (the code of the status page), written in three groups of four in our emails.
+ */
+const lookupForm = (): string =>
+  `<form method="get" action="/t/" class="flex flex-col gap-2">` +
+  `<label for="t-number" class="label">Calib.Tools tracking number</label>` +
+  `<div class="flex gap-2"><input id="t-number" name="n" type="text" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" class="input font-mono uppercase" />` +
+  `<button type="submit" class="btn-md btn-primary shrink-0">Track</button></div></form>`;
+
+/** /t/ without a number: where a tracking number is typed in. */
+export function shipmentLookupHtml(): string {
+  return (
+    header('Track a shipment') +
+    `<p class="m-0 text-[16px] text-ink">Enter the tracking number from our shipping email.</p>` +
+    lookupForm() +
+    contact('No tracking number at hand? Write to')
+  );
+}
+
+/** A number that has no record. Says so in the page's own words, with the field to try again and the address to write to. */
 export function shipmentUnknownHtml(): string {
   return (
     header('No record for this shipment') +
-    `<p class="m-0 text-[16px] text-ink">This address does not match a shipment we have a record for. If you opened it from one of our emails, reply to that email and we will send you the status.</p>` +
-    contact('Or write to')
+    `<p class="m-0 text-[16px] text-ink">This tracking number does not match a shipment we have a record for. Check it against our shipping email and try again.</p>` +
+    lookupForm() +
+    contact('If it still does not open, write to')
   );
 }
 

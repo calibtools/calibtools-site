@@ -1,13 +1,14 @@
 /**
  * Cloudflare Pages Function: GET /t/<code> (and /T/<code>, in case the address is typed in capitals).
  *
- * Shows the shipment status of one order. Built like /b/<code> (functions/b/[[path]].ts): the code is looked
+ * Shows the shipment status of one order. The code is the Calib.Tools tracking number of the order; /t/ on its
+ * own is the page where it is typed in, and /t/?n=<number> leads to /t/<code>. Built like /b/<code> (functions/b/[[path]].ts): the code is looked
  * up on request (src/lib/shipmentRecord.ts); no code and no record is part of the build. A code without a
  * record gets this feature's own "no record" page with status 404. Nothing is cached, nothing is indexed, no
  * address of a record leaves in a referrer, and the page goes out without any script.
  */
 import { lookupShipment, shipmentCode, type ShipmentEnv } from '../../src/lib/shipmentRecord';
-import { SHIPMENT_TITLE_SLOT, shipmentRecordHtml, shipmentTitle, shipmentUnavailableHtml } from '../../src/lib/shipmentPage';
+import { SHIPMENT_TITLE_SLOT, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnavailableHtml } from '../../src/lib/shipmentPage';
 import { fillBoardShell, servedShell } from '../../src/lib/boardPage';
 
 const HEADERS = {
@@ -32,6 +33,16 @@ export const onRequestGet: PagesFunction<ShipmentEnv> = async (ctx) => {
 
   // One path segment after /t/, with or without a closing slash; anything else is not a shipment address.
   const segments = url.pathname.split('/').filter(Boolean).slice(1);
+
+  // /t/ on its own: the field for a tracking number. With ?n=<number> (the field, sent) it leads to the
+  // page of that number; a number that cannot be one is answered like a number without a record.
+  if (segments.length === 0) {
+    const typed = url.searchParams.get('n');
+    if (typed === null) return page(200, 'Track a shipment', shipmentLookupHtml());
+    const asked = shipmentCode(typed);
+    if (!asked) return unknown();
+    return new Response(null, { status: 303, headers: { ...HEADERS, Location: `/t/${asked}` } });
+  }
   const code = segments.length === 1 ? shipmentCode(segments[0]) : null;
   if (!code) return unknown();
 

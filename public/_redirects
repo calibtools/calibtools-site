@@ -14,3 +14,8 @@
 /targets/composite /targets/collection/composite-boards/ 301
 /targets/mounts/ /targets/collection/mounts-accessories/ 301
 /targets/mounts /targets/collection/mounts-accessories/ 301
+# Shipment status: the page where a Calib.Tools tracking number is typed in lives at /t/ (docs/shipments/README.md)
+/track /t/ 302
+/track/ /t/ 302
+/tracking /t/ 302
+/tracking/ /t/ 302

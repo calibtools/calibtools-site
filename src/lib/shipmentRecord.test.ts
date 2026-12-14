@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { boardLocator } from './boardRecord';
-import { isDay, newShipmentCode, openShipmentRecord, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, type ShipmentRecord } from './shipmentRecord';
+import { isDay, newShipmentCode, openShipmentRecord, sealShipmentRecord, shipmentCode, shipmentLocator, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from './shipmentRecord';
 
 // Made-up codes and values. Real codes are never written into this repository.
 const CODE = 'TESTSH1PMT01';
@@ -32,6 +32,11 @@ describe('shipment code', () => {
   it('is read like a board code', () => {
     expect(shipmentCode('testsh1pmt01')).toBe(CODE);
     for (const bad of ['', 'TESTSH1PMT0', 'TESTSHIPMT01', 'shell', '../../../etc']) expect(shipmentCode(bad), bad).toBeNull();
+  });
+  it('is written for a customer in three groups of four, and read back with hyphens or spaces', () => {
+    expect(trackingNumber(CODE)).toBe('TEST-SH1P-MT01');
+    for (const typed of ['TEST-SH1P-MT01', 'test-sh1p-mt01', ' TEST SH1P MT01 ', 'TESTSH1P-MT01']) expect(shipmentCode(typed), typed).toBe(CODE);
+    for (const bad of ['TEST-SH1P-MT0', 'TEST-SH1P-MT011', 'TEST_SH1P_MT01', 'TEST/SH1P/MT01']) expect(shipmentCode(bad), bad).toBeNull();
   });
   it('a new code is valid and not the one before', () => {
     const codes = new Set(Array.from({ length: 50 }, () => newShipmentCode()));

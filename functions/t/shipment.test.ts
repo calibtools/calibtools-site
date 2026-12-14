@@ -83,12 +83,39 @@ describe('GET /t/<code>', () => {
   });
   it('anything that is not a code is answered without asking the shop', async () => {
     const calls = await stubShop();
-    for (const path of ['/t/', '/t/shell/', '/t/TESTSHIPMT01', `/t/${CODE}/extra`, '/t/short', `/t/${CODE}.json`]) {
+    for (const path of ['/t/shell/', '/t/TESTSHIPMT01', `/t/${CODE}/extra`, '/t/short', `/t/${CODE}.json`, '/t/?n=', '/t/?n=nonsense', '/t/?n=TESTSHIPMT01']) {
       const res = await get(path);
       expect(res.status, path).toBe(404);
       expect(await res.text(), path).toContain('No record for this shipment');
     }
     expect(calls).toHaveLength(0);
+  });
+  it('/t/ on its own is the page where the tracking number is typed in', async () => {
+    const calls = await stubShop();
+    for (const path of ['/t/', '/t']) {
+      const res = await get(path);
+      expect(res.status, path).toBe(200);
+      const html = await res.text();
+      expect(html).toContain('<title>Track a shipment · Calib.Tools</title>');
+      expect(html).toContain('<form method="get" action="/t/"');
+      expect(html).not.toContain('<script');
+      expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+      expect(res.headers.get('Cache-Control')).toBe('private, no-store, no-transform');
+    }
+    expect(calls).toHaveLength(0);
+  });
+  it('a typed tracking number leads to its page, however it was typed', async () => {
+    const calls = await stubShop();
+    for (const typed of ['TEST-SH1P-MT01', 'test-sh1p-mt01', 'TESTSH1PMT01', ' test sh1p mt01 ']) {
+      const res = await get(`/t/?n=${encodeURIComponent(typed)}`);
+      expect(res.status, typed).toBe(303);
+      expect(res.headers.get('Location'), typed).toBe(`/t/${CODE}`);
+      expect(res.headers.get('Cache-Control')).toBe('private, no-store, no-transform');
+      expect(res.headers.get('Referrer-Policy')).toBe('no-referrer');
+    }
+    // the redirect itself does not ask the shop; the page it leads to does
+    expect(calls).toHaveLength(0);
+    expect((await get('/t/TEST-SH1P-MT01')).status).toBe(200);
   });
   it('a board record stored under the asked handle is not shown as a shipment', async () => {
     // a payload sealed as a board record does not open as a shipment record, whatever handle it sits under

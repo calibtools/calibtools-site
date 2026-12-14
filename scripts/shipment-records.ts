@@ -11,6 +11,7 @@
  *   record.json      { handle, payload }: ciphertext only, safe to pass on
  *   upsert.graphql   the Admin API mutation (metaobjectUpsert, type shipment_doc)
  *   variables.json   its variables
+ *   customer.txt     the tracking number as written for the customer, and the two addresses (holds the code)
  * and prints one summary line. The same code always gives the same handle, so sending the mutation again
  * replaces the stored record: that is how a status is updated. The code is given on the command line or as a
  * file that holds nothing but the code; the code, the record file and the output folder stay outside the
@@ -21,7 +22,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import { newShipmentCode, sealShipmentRecord, shipmentCode, shipmentRecordProblem, type ShipmentRecord } from '../src/lib/shipmentRecord';
+import { newShipmentCode, sealShipmentRecord, shipmentCode, shipmentRecordProblem, trackingNumber, type ShipmentRecord } from '../src/lib/shipmentRecord';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const USAGE = 'usage: shipment-records.ts new-code | seal <code | code-file> <shipment.json> <out-folder> | demo <CODE> <out-folder>';
@@ -68,11 +69,13 @@ async function write(out: string, code: string, record: ShipmentRecord) {
     resolve(out, 'variables.json'),
     JSON.stringify({ handle: { type: 'shipment_doc', handle: sealed.handle }, metaobject: { fields: [{ key: 'payload', value: sealed.payload }] } }, null, 1),
   );
+  // what goes into the email to the customer; holds the code, so it stays in the output folder
+  writeFileSync(resolve(out, 'customer.txt'), `Tracking number: ${trackingNumber(code)}\nTrack it at: https://calib.tools/t/\nDirect link: https://calib.tools/t/${code}\n`);
   const latest = record.shipments.map((s) => `${s.title}: ${s.events[s.events.length - 1].date} ${s.events[s.events.length - 1].text} [${s.status}]`).join(' | ');
   const sha = createHash('sha256').update(sealed.payload).digest('hex').slice(0, 16);
   console.log(`order ${record.order}, updated ${record.updated}, ${record.shipments.length} shipment(s): ${latest}`);
   console.log(`handle ${sealed.handle}, payload ${sealed.payload.length} characters, sha256 ${sha}`);
-  console.log(`written to ${out}: record.json, upsert.graphql, variables.json`);
+  console.log(`written to ${out}: record.json, upsert.graphql, variables.json, customer.txt`);
 }
 
 if (cmd === 'new-code') {

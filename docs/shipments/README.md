@@ -1,6 +1,9 @@
 # Shipment status (/t/<code>)
 
-A customer gets one link per order, `https://calib.tools/t/<code>`. The page shows each shipment of the
+A customer gets one Calib.Tools tracking number per order: the 12-character code, written in three groups of
+four (`TEST-SH1P-MT01`). It opens the status page in two ways: typed into the field at `https://calib.tools/t/`
+(with or without the hyphens, in either case), or as the direct link `https://calib.tools/t/<code>`. The
+forwarder's own reference is never given to the customer. The page shows each shipment of the
 order: what it is, where it is now, the estimated delivery, and what has happened so far. We write the
 record by hand from what the forwarder reports; nothing is fetched from a carrier.
 
@@ -9,7 +12,9 @@ record by hand from what the forwarder reports; nothing is fetched from a carrie
 Built like the board records (docs/boards/README.md):
 
 - `functions/t/[[path]].ts` answers `/t/<code>`; `functions/_middleware.ts` passes `/T/<code>` to it. Codes are
-  12 characters (digits and capitals without I, L, O, U) and are read in either case.
+  12 characters (digits and capitals without I, L, O, U) and are read in either case. `/t/` alone is the page
+  with the field (a plain form, no script); `/t/?n=<number>` answers with a redirect to `/t/<code>`.
+  `/track` and `/tracking` lead to `/t/` (public/_redirects).
 - A record is a Shopify metaobject of type `shipment_doc` with one field, `payload`. Its handle and the key
   that opens the payload are both derived from the code (`src/lib/shipmentRecord.ts`). No code and no record
   is in this repository or in the build.
@@ -78,7 +83,8 @@ Everything with a real code in it stays outside the repository: the code, the re
 
    The first argument is the code, or a file that holds nothing but the code. The script checks the record,
    stops at the first problem, and prints the order, each shipment's latest event, and the length and hash of
-   the ciphertext.
+   the ciphertext. `customer.txt` in the output folder holds the tracking number and the two addresses as they
+   go into the email to the customer.
 
 4. Send `upsert.graphql` with `variables.json` to the Admin API (any client with `write_metaobjects`). The
    same code always gives the same handle, so sending again replaces the stored record.

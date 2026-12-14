@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { dayRange, longDay, shipmentRecordHtml, shipmentTitle, shipmentUnknownHtml, SHIPMENT_TITLE_SLOT } from './shipmentPage';
+import { dayRange, longDay, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnknownHtml, SHIPMENT_TITLE_SLOT } from './shipmentPage';
 import { BOARD_SLOT_END, BOARD_SLOT_START, fillBoardShell } from './boardPage';
 import { CONTACT_EMAIL } from './claims';
 import { sample } from './shipmentRecord.test';
@@ -64,10 +64,25 @@ describe('status page', () => {
 });
 
 describe('unknown code page', () => {
-  it('says there is no record and where to write', () => {
-    const page = text(shipmentUnknownHtml());
+  it('says there is no record, offers the field again and says where to write', () => {
+    const html = shipmentUnknownHtml();
+    const page = text(html);
     expect(page).toContain('No record for this shipment');
     expect(page).toContain(CONTACT_EMAIL);
+    expect(html).toContain('<form method="get" action="/t/"');
+  });
+});
+
+describe('lookup page', () => {
+  const html = shipmentLookupHtml();
+  it('asks for the tracking number with a plain form that needs no script', () => {
+    expect(text(html)).toContain('Track a shipment Enter the tracking number from our shipping email. Calib.Tools tracking number Track');
+    expect(html).toContain('<form method="get" action="/t/"');
+    expect(html).toContain('<label for="t-number"');
+    expect(html).toMatch(/<input id="t-number" name="n" type="text" required[^>]*>/);
+    expect(html).toContain('<button type="submit"');
+    expect(html).not.toContain('<script');
+    expect(text(html)).toContain(CONTACT_EMAIL);
   });
 });
 
