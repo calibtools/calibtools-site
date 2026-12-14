@@ -82,31 +82,37 @@ export function shipmentRecordHtml(record: ShipmentRecord): string {
 }
 
 /**
- * The field for a tracking number. A plain form that asks /t/ for the number: no script. The number is ours
- * (the code of the status page), written in three groups of four in our emails.
+ * The form that finds a shipment: one field for any of the three numbers a customer may have, and the postal
+ * code of the delivery address. Our tracking number (the code of the status page, written in three groups of
+ * four in our emails) is random and opens the page on its own. The number of our quotation (the reference a
+ * purchase order carries) and the order number run in sequence, so they need the postal code with them.
+ * A plain form without script, sent as a POST so that no number and no postal code ends up in an address.
  */
-const lookupForm = (): string =>
-  `<form method="get" action="/t/" class="flex flex-col gap-2">` +
-  `<label for="t-number" class="label">Calib.Tools tracking number</label>` +
-  `<div class="flex gap-2"><input id="t-number" name="n" type="text" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" class="input font-mono uppercase" />` +
-  `<button type="submit" class="btn-md btn-primary shrink-0">Track</button></div></form>`;
+const lookupForms = (): string =>
+  `<form method="post" action="/t/" class="flex flex-col gap-2">` +
+  `<label for="t-number" class="label">Tracking, quotation or order number</label>` +
+  `<input id="t-number" name="number" type="text" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" class="input font-mono uppercase" />` +
+  `<label for="t-postal" class="label mt-2">ZIP or postal code of the delivery address</label>` +
+  `<input id="t-postal" name="postal" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" class="input font-mono uppercase" />` +
+  `<p class="m-0 text-[13px] text-ink-muted">Needed with a quotation or order number. Leave it empty with a tracking number.</p>` +
+  `<div class="mt-2"><button type="submit" class="btn-md btn-primary">Track</button></div></form>`;
 
-/** /t/ without a number: where a tracking number is typed in. */
+/** /t/ without a number: where a tracking, quotation or order number is typed in. */
 export function shipmentLookupHtml(): string {
   return (
     header('Track a shipment') +
-    `<p class="m-0 text-[16px] text-ink">Enter the tracking number from our shipping email.</p>` +
-    lookupForm() +
-    contact('No tracking number at hand? Write to')
+    `<p class="m-0 text-[16px] text-ink">Enter any one of these: the tracking number from our shipping email, the number of our quotation (the reference on your purchase order), or your order number.</p>` +
+    lookupForms() +
+    contact('Neither at hand? Write to')
   );
 }
 
-/** A number that has no record. Says so in the page's own words, with the field to try again and the address to write to. */
+/** Details that have no record. Says so in the page's own words, with the fields to try again and the address to write to. */
 export function shipmentUnknownHtml(): string {
   return (
     header('No record for this shipment') +
-    `<p class="m-0 text-[16px] text-ink">This tracking number does not match a shipment we have a record for. Check it against our shipping email and try again.</p>` +
-    lookupForm() +
+    `<p class="m-0 text-[16px] text-ink">These details do not match a shipment we have a record for. Check them against our shipping email or our quotation and try again.</p>` +
+    lookupForms() +
     contact('If it still does not open, write to')
   );
 }

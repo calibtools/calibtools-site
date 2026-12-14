@@ -30,10 +30,16 @@ export function trackingNumber(code: string): string {
 
 const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
-/** A new random code: 12 characters, 60 bits. */
+/**
+ * A new random code: 12 characters, 60 bits. Never one that reads as a quotation number without its hyphens
+ * ("QT2026112101"), so the one field of the lookup form can tell the two apart.
+ */
 export function newShipmentCode(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(12));
-  return Array.from(bytes, (b) => CODE_ALPHABET[b & 31]).join('');
+  for (;;) {
+    const bytes = crypto.getRandomValues(new Uint8Array(12));
+    const code = Array.from(bytes, (b) => CODE_ALPHABET[b & 31]).join('');
+    if (!/^QT20\d{8}$/.test(code)) return code;
+  }
 }
 
 export interface ShipmentEvent {
@@ -166,15 +172,85 @@ export async function openShipmentRecord(payload: string, key: CryptoKey): Promi
   }
 }
 
+/**
+ * Looking a shipment up by reference: the quotation number ("QT-20261121-01", the number a purchase order
+ * refers to) or the order number as on the invoice ("CT-1005"), together with the
+ * postal code of the delivery address. Both numbers run in sequence, so the number alone would open anyone's
+ * page; the postal code is what only the customer and we know. The pair leads to a small sealed pointer that
+ * holds the code of the status page and nothing else. Neither the order number nor the postal code is stored
+ * in the clear: both go into the key, as the code does for the page itself.
+ */
+export function orderNumber(text: string): string | null {
+  const t = text.toUpperCase().replace(/[\s#]/g, '');
+  const m = /^(?:([A-Z]{2})-?)?(\d{3,8})$/.exec(t);
+  return m ? `${m[1] ?? 'CT'}-${m[2]}` : null;
+}
+
+/**
+ * The number of our quotation, which a customer's purchase order usually carries as its reference:
+ * "QT-20261121-01". A revision written after it ("Rev J") is left out, since every revision of a quotation
+ * leads to the same order.
+ */
+export function quotationNumber(text: string): string | null {
+  const t = text.toUpperCase().replace(/[\s,;]*-?\s*\bREV(ISION)?\.?\s*[A-Z0-9]{1,2}\s*$/, '').replace(/[\s#]/g, '');
+  const m = /^QT-?(20\d{6})-?(\d{2})$/.exec(t);
+  return m ? `QT-${m[1]}-${m[2]}` : null;
+}
+
+/** What a customer may type as the reference of an order: the quotation number or the order number. */
+export function referenceNumber(text: string): string | null {
+  return quotationNumber(text) ?? orderNumber(text);
+}
+
+/** Postal code as typed, reduced to letters and digits; a US ZIP+4 counts as its first five digits. */
+export function postalCode(text: string): string | null {
+  const t = text.toUpperCase().replace(/[\s-]/g, '');
+  if (!/^[0-9A-Z]{3,10}$/.test(t)) return null;
+  return /^\d{9}$/.test(t) ? t.slice(0, 5) : t;
+}
+
+const ORDER_KDF = { name: 'PBKDF2', hash: 'SHA-256', salt: utf8('calib.tools/t/order/v1'), iterations: 100_000 } as const;
+
+/** Handle and key of the pointer for an order number and postal code. Both must have passed their checks. */
+export async function orderLocator(order: string, postal: string): Promise<{ handle: string; key: CryptoKey }> {
+  const material = await crypto.subtle.importKey('raw', utf8(`${order}|${postal}`), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(ORDER_KDF, material, 384));
+  const key = await crypto.subtle.importKey('raw', bits.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  return { handle: `o${hex(bits.slice(0, 16))}`, key };
+}
+
+/** The sealed pointer from an order number and postal code to the code of the status page. */
+export async function sealOrderPointer(order: string, postal: string, code: string): Promise<{ handle: string; payload: string }> {
+  if (referenceNumber(order) !== order || postalCode(postal) !== postal || shipmentCode(code) !== code) throw new Error('order pointer: reference number, postal code or code not in its checked form');
+  const { handle, key } = await orderLocator(order, postal);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, utf8(JSON.stringify({ v: 1, code })));
+  return { handle, payload: `o1.${b64url(iv)}.${b64url(new Uint8Array(ct))}` };
+}
+
+/** The code a pointer leads to. Null when it was sealed for other details, was altered, or does not hold a code. */
+export async function openOrderPointer(payload: string, key: CryptoKey): Promise<string | null> {
+  const parts = payload.trim().split('.');
+  if (parts.length !== 3 || parts[0] !== 'o1') return null;
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64url(parts[1]) }, key, fromB64url(parts[2]));
+    const pointer = JSON.parse(new TextDecoder().decode(pt));
+    return pointer && pointer.v === 1 && typeof pointer.code === 'string' && shipmentCode(pointer.code) === pointer.code ? pointer.code : null;
+  } catch {
+    return null;
+  }
+}
+
+export type OrderLookup = { status: 'ok'; code: string } | { status: 'not-found' } | { status: 'unavailable' };
+
 export type ShipmentLookup = { status: 'ok'; record: ShipmentRecord } | { status: 'not-found' } | { status: 'unavailable' };
 
 const QUERY = `query($handle: String!) { metaobject(handle: { type: "shipment_doc", handle: $handle }) { field(key: "payload") { value } } }`;
 
-/** Looks a code up in the shop. `code` must have passed shipmentCode. */
-export async function lookupShipment(env: ShipmentEnv, origin: string, code: string): Promise<ShipmentLookup> {
+/** The stored payload under a handle: the text, null when there is none, or 'unavailable' when the shop did not answer. */
+async function storedPayload(env: ShipmentEnv, origin: string, handle: string): Promise<string | null | 'unavailable'> {
   const cfg = await storefrontConfig(env, origin);
-  if (!cfg) return { status: 'unavailable' };
-  const { handle, key } = await shipmentLocator(code);
+  if (!cfg) return 'unavailable';
   let res: Response;
   try {
     res = await fetch(`https://${cfg.domain}/api/2025-07/graphql.json`, {
@@ -183,13 +259,31 @@ export async function lookupShipment(env: ShipmentEnv, origin: string, code: str
       body: JSON.stringify({ query: QUERY, variables: { handle } }),
     });
   } catch {
-    return { status: 'unavailable' };
+    return 'unavailable';
   }
-  if (!res.ok) return { status: 'unavailable' };
+  if (!res.ok) return 'unavailable';
   const body = (await res.json().catch(() => null)) as any;
-  if (!body || body.errors) return { status: 'unavailable' };
+  if (!body || body.errors) return 'unavailable';
   const payload = body.data?.metaobject?.field?.value;
-  if (typeof payload !== 'string') return { status: 'not-found' };
+  return typeof payload === 'string' ? payload : null;
+}
+
+/** Looks a code up in the shop. `code` must have passed shipmentCode. */
+export async function lookupShipment(env: ShipmentEnv, origin: string, code: string): Promise<ShipmentLookup> {
+  const { handle, key } = await shipmentLocator(code);
+  const payload = await storedPayload(env, origin, handle);
+  if (payload === 'unavailable') return { status: 'unavailable' };
+  if (payload === null) return { status: 'not-found' };
   const record = await openShipmentRecord(payload, key);
   return record ? { status: 'ok', record } : { status: 'not-found' };
+}
+
+/** Looks an order number with its postal code up in the shop. Both must have passed their checks. */
+export async function lookupOrder(env: ShipmentEnv, origin: string, order: string, postal: string): Promise<OrderLookup> {
+  const { handle, key } = await orderLocator(order, postal);
+  const payload = await storedPayload(env, origin, handle);
+  if (payload === 'unavailable') return { status: 'unavailable' };
+  if (payload === null) return { status: 'not-found' };
+  const code = await openOrderPointer(payload, key);
+  return code ? { status: 'ok', code } : { status: 'not-found' };
 }
