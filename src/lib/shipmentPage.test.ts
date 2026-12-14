@@ -64,36 +64,33 @@ describe('status page', () => {
 });
 
 describe('unknown code page', () => {
-  it('says there is no record, offers both forms again and says where to write', () => {
+  it('says there is no record, offers the form again and says where to write', () => {
     const html = shipmentUnknownHtml();
     const page = text(html);
     expect(page).toContain('No record for this shipment');
     expect(page).toContain('These details do not match');
     expect(page).toContain(CONTACT_EMAIL);
-    expect(html).toContain('<form method="get" action="/t/"');
     expect(html).toContain('<form method="post" action="/t/"');
   });
 });
 
 describe('lookup page', () => {
   const html = shipmentLookupHtml();
-  it('asks for the tracking number with a plain form that needs no script', () => {
-    expect(text(html)).toContain('Track a shipment Enter the tracking number from our shipping email, or the number of our quotation with the postal code we deliver to. Calib.Tools tracking number Track');
-    expect(html).toContain('<form method="get" action="/t/"');
+  it('takes any of the three numbers in one field, with a plain form that needs no script', () => {
+    expect(text(html)).toContain('Track a shipment Enter any one of these: the tracking number from our shipping email, the number of our quotation (the reference on your purchase order), or your order number. Tracking, quotation or order number ZIP or postal code of the delivery address Needed with a quotation or order number. Leave it empty with a tracking number. Track');
     expect(html).toContain('<label for="t-number"');
-    expect(html).toMatch(/<input id="t-number" name="n" type="text" required[^>]*>/);
-    expect(html).toContain('<button type="submit"');
+    expect(html).toMatch(/<input id="t-number" name="number" type="text" required[^>]*>/);
+    expect((html.match(/<form /g) ?? []).length).toBe(1);
+    expect((html.match(/<button type="submit"/g) ?? []).length).toBe(1);
     expect(html).not.toContain('<script');
     expect(text(html)).toContain(CONTACT_EMAIL);
   });
-  it('also asks for the quotation or order number with the postal code, sent as a POST so neither is in an address', () => {
-    expect(text(html)).toContain('Or use your quotation number Quotation number (the reference on your purchase order) or order number ZIP or postal code of the delivery address Track');
+  it('is sent as a POST, so no number and no postal code is in an address, and the postal code may stay empty', () => {
     expect(html).toContain('<form method="post" action="/t/"');
-    expect(html).toContain('<label for="t-order"');
-    expect(html).toMatch(/<input id="t-order" name="order" type="text" required[^>]*>/);
     expect(html).toContain('<label for="t-postal"');
-    expect(html).toMatch(/<input id="t-postal" name="postal" type="text" required[^>]*>/);
-    expect((html.match(/<button type="submit"/g) ?? []).length).toBe(2);
+    const postal = /<input id="t-postal" name="postal" type="text"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(postal).not.toBe('');
+    expect(postal).not.toContain('required');
   });
 });
 

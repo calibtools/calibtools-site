@@ -30,10 +30,16 @@ export function trackingNumber(code: string): string {
 
 const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
-/** A new random code: 12 characters, 60 bits. */
+/**
+ * A new random code: 12 characters, 60 bits. Never one that reads as a quotation number without its hyphens
+ * ("QT2026112101"), so the one field of the lookup form can tell the two apart.
+ */
 export function newShipmentCode(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(12));
-  return Array.from(bytes, (b) => CODE_ALPHABET[b & 31]).join('');
+  for (;;) {
+    const bytes = crypto.getRandomValues(new Uint8Array(12));
+    const code = Array.from(bytes, (b) => CODE_ALPHABET[b & 31]).join('');
+    if (!/^QT20\d{8}$/.test(code)) return code;
+  }
 }
 
 export interface ShipmentEvent {

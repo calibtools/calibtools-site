@@ -19,7 +19,8 @@ Built like the board records (docs/boards/README.md):
   12 characters (digits and capitals without I, L, O, U) and are read in either case. `/t/` alone is the page
   with the field (a plain form, no script); `/t/?n=<number>` answers with a redirect to `/t/<code>`.
   `/track` and `/tracking` lead to `/t/` (public/_redirects).
-- The reference form is sent as a POST to `/t/`, so the number and the postal code are in no address.
+- The form at `/t/` has one field for any of the three numbers and one for the postal code, and is sent as a
+  POST, so no number and no postal code is in an address. A tracking number needs no postal code.
   The pair is the key to a second sealed metaobject of the same type (handle `o…`, payload `o1.…`) that holds
   the code of the status page and nothing else; a match answers with a redirect to `/t/<code>`. One pointer
   per number: one for the quotation number, one for the order number. "QT-20261121-01", "qt 20261121-01 Rev J"

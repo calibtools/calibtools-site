@@ -104,7 +104,7 @@ describe('GET /t/<code>', () => {
       expect(res.status, path).toBe(200);
       const html = await res.text();
       expect(html).toContain('<title>Track a shipment · Calib.Tools</title>');
-      expect(html).toContain('<form method="get" action="/t/"');
+      expect(html).toContain('<form method="post" action="/t/"');
       expect(html).not.toContain('<script');
       expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
       expect(res.headers.get('Cache-Control')).toBe('private, no-store, no-transform');
@@ -145,7 +145,7 @@ describe('GET /t/<code>', () => {
 describe('POST /t/ with a quotation or order number and the postal code of the delivery address', () => {
   it('leads to the status page of the order, however the two were typed', async () => {
     await stubShop();
-    for (const fields of [{ order: 'QT-20260101-01', postal: '00000' }, { order: 'qt-20260101-01 Rev J', postal: '00000' }, { order: 'QT2026010101', postal: '00000-1234' }, { order: 'CT-0000', postal: '00000' }, { order: ' ct0000 ', postal: '00000-1234' }, { order: '#0000', postal: ' 00000 ' }]) {
+    for (const fields of [{ number: 'QT-20260101-01', postal: '00000' }, { number: 'qt-20260101-01 Rev J', postal: '00000' }, { number: 'QT2026010101', postal: '00000-1234' }, { number: 'CT-0000', postal: '00000' }, { number: ' ct0000 ', postal: '00000-1234' }, { number: '#0000', postal: ' 00000 ' }]) {
       const res = await post(fields);
       expect(res.status, JSON.stringify(fields)).toBe(303);
       expect(res.headers.get('Location')).toBe(`/t/${CODE}`);
@@ -156,7 +156,7 @@ describe('POST /t/ with a quotation or order number and the postal code of the d
   it('the number alone, a wrong postal code or a wrong number open nothing, and the answer is the same', async () => {
     await stubShop();
     const answers: string[] = [];
-    for (const fields of [{ order: 'QT-20260101-01', postal: '00001' }, { order: 'QT-20260101-02', postal: '00000' }, { order: 'QT-20260101-01' }, { order: 'CT-0000', postal: '00001' }, { order: 'CT-0001', postal: '00000' }, { order: 'CT-0000', postal: '' }, { order: 'CT-0000' }, { postal: '00000' }, { order: 'nonsense', postal: '00000' }] as Record<string, string>[]) {
+    for (const fields of [{ number: 'QT-20260101-01', postal: '00001' }, { number: 'QT-20260101-02', postal: '00000' }, { number: 'QT-20260101-01' }, { number: 'CT-0000', postal: '00001' }, { number: 'CT-0001', postal: '00000' }, { number: 'CT-0000', postal: '' }, { number: 'CT-0000' }, { postal: '00000' }, { number: 'nonsense', postal: '00000' }] as Record<string, string>[]) {
       const res = await post(fields);
       expect(res.status, JSON.stringify(fields)).toBe(404);
       expect(res.headers.get('Location')).toBeNull();
@@ -167,27 +167,43 @@ describe('POST /t/ with a quotation or order number and the postal code of the d
     }
     expect(new Set(answers).size).toBe(1);
   });
+  it('a tracking number in the same field leads to its page, with or without a postal code, without asking the shop', async () => {
+    const calls = await stubShop();
+    for (const fields of [{ number: 'TEST-SH1P-MT01' }, { number: 'test sh1p mt01', postal: '' }, { number: 'TESTSH1PMT01', postal: '99999' }] as Record<string, string>[]) {
+      const res = await post(fields);
+      expect(res.status, JSON.stringify(fields)).toBe(303);
+      expect(res.headers.get('Location')).toBe(`/t/${CODE}`);
+    }
+    expect(calls).toHaveLength(0);
+  });
+  it('a quotation number typed without hyphens is not taken for a tracking number', async () => {
+    await stubShop();
+    const alone = await post({ number: 'QT2026010101' });
+    expect(alone.status).toBe(404);
+    const withPostal = await post({ number: 'QT2026010101', postal: '00000' });
+    expect(withPostal.headers.get('Location')).toBe(`/t/${CODE}`);
+  });
   it('asks the shop only for a pair that can be one', async () => {
     const calls = await stubShop();
-    await post({ order: 'nonsense', postal: '00000' });
-    await post({ order: 'CT-0000', postal: '!' });
-    await post({ order: 'x'.repeat(5000), postal: '00000' });
+    await post({ number: 'nonsense', postal: '00000' });
+    await post({ number: 'CT-0000', postal: '!' });
+    await post({ number: 'x'.repeat(5000), postal: '00000' });
     expect(calls).toHaveLength(0);
-    await post({ order: 'CT-0000', postal: '00000' });
+    await post({ number: 'CT-0000', postal: '00000' });
     expect(calls).toHaveLength(1);
     expect(calls[0].handle).toMatch(/^o[0-9a-f]{32}$/);
   });
   it('is answered at /t/ only, and says so when the shop does not answer', async () => {
     await stubShop();
-    expect((await post({ order: 'CT-0000', postal: '00000' }, `/t/${CODE}`)).status).toBe(404);
+    expect((await post({ number: 'CT-0000', postal: '00000' }, `/t/${CODE}`)).status).toBe(404);
     await stubShop(false);
-    const res = await post({ order: 'CT-0000', postal: '00000' });
+    const res = await post({ number: 'CT-0000', postal: '00000' });
     expect(res.status).toBe(503);
     expect(await res.text()).toContain('cannot be loaded right now');
   });
   it('a body that is not a form gets the "no record" page', async () => {
     await stubShop();
-    const res = await onRequestPost({ request: new Request('https://calib.tools/t/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"order":"CT-0000","postal":"00000"}' }), env: { ASSETS: assets() }, params: {} } as any);
+    const res = await onRequestPost({ request: new Request('https://calib.tools/t/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"number":"CT-0000","postal":"00000"}' }), env: { ASSETS: assets() }, params: {} } as any);
     expect(res.status).toBe(404);
   });
 });
