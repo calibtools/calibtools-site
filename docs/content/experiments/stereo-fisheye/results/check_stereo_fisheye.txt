@@ -1,0 +1,13 @@
+20 pairs with 12 or more corners in both images: 15 to calibrate, 5 held out
+camera 0: RMS 0.176 px, fx 479.8, cx 640.3, cy 479.8
+camera 1: RMS 0.205 px, fx 475.1, cx 645.4, cy 477.3
+common corners per pair 12 to 54; 12 kept in every pair, 180 in all
+stereo RMS 0.190 px, baseline 120.05 mm, angle between the optical axes 1.48 deg, fx 480.7 / 476.9
+stereoRectify returned a focal length below 1 px: the model cannot be inverted at the image border; using a hand-made P that keeps 60 deg either side
+held-out row difference after rectification: RMS 0.159 px, worst 0.66 px on 5 pairs
+corners reached 67.6 deg off the left axis; rectified image at balance 0: f 369.5 px, 60 deg either side of the axis
+   0 to 30 deg:   467 corners
+  30 to 60 deg:   471 corners
+  60 to 75 deg:     8 corners
+  75 to 90 deg:     0 corners   <- none here: the pair is a guess in this band
+wrote stereo-fisheye.yml

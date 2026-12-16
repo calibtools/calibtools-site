@@ -1090,3 +1090,52 @@ export const REFOCUS_SCALE = { rmsMax: 0.06, lensMax: 8, barMax: 232 };
 export function refocusFigureSvg(rows: RefocusRow[]): string {
   return rmsBesideLensErrorSvg(rows, REFOCUS_SCALE);
 }
+
+/* ---- Stereo fisheye guide: worst depth error 1 m away, out to 65° off axis, for a few ways of calibrating the same pair ---- */
+
+export interface StereoFisheyeSession { failed?: boolean; worst: number }
+export interface StereoFisheyeCase { name: string; sessions: StereoFisheyeSession[] }
+export const STEREO_FISHEYE_FIGURE_CASES: [string, string][] = [
+  ['pairs_5', '5 pairs'],
+  ['pairs_10', '10 pairs'],
+  ['pairs_20', '20 pairs'],
+  ['pairs_40', '40 pairs'],
+  ['all_corners_only', '20 pairs, only pairs with every corner'],
+  ['fix_intrinsic', '20 pairs, intrinsics fixed'],
+  ['middle', '20 pairs, board held in the middle'],
+  ['moved_1mm', '20 pairs, board moved 1 mm between shots'],
+  ['pinhole_model', '20 pairs, cv2.stereoCalibrate, 5-term model'],
+];
+export interface StereoFisheyeRow { label: string; depthMm: number }
+
+/** Median over the saved sessions of the worst range error 1 m away out to 65° off the left axis. */
+export function stereoFisheyeFigureRows(cases: StereoFisheyeCase[]): StereoFisheyeRow[] {
+  return STEREO_FISHEYE_FIGURE_CASES.map(([name, label]) => {
+    const c = cases.find((x) => x.name === name);
+    if (!c) throw new Error(`stereo fisheye case ${name} missing`);
+    return { label, depthMm: medianOf(c.sessions.filter((s) => !s.failed).map((s) => s.worst)) };
+  });
+}
+
+/** Millimeters as the stereo fisheye guide prints them: whole from 100 mm, one decimal below. */
+export const fmtFisheyeDepthMm = (v: number) => (v >= 100 ? v.toFixed(0) : v.toFixed(1));
+
+/** Horizontal bars on a logarithmic scale from 0.5 to 200 mm, clipped at the right edge; bars of 5 mm and more are red. */
+export function stereoFisheyeDepthFigureSvg(rows: StereoFisheyeRow[]): string {
+  const W = 640, left = 320, right = 88, top = 46, rowH = 34, lo = 0.5, hi = 200;
+  const barMax = W - left - right, H = top + rows.length * rowH + 40;
+  const x = (mm: number) => Math.min(barMax, (Math.log(mm / lo) / Math.log(hi / lo)) * barMax);
+  const r = (v: number) => +v.toFixed(1);
+  let o = `<text x="20" y="24" font-size="15.5" font-weight="600" fill="${INK}">How the pair was calibrated</text><text x="${left}" y="24" font-size="15.5" font-weight="600" fill="${INK}">Worst depth error 1 m away</text>`;
+  for (const tick of [1, 10, 100]) {
+    const tx = r(left + x(tick));
+    o += `<line x1="${tx}" y1="${top - 8}" x2="${tx}" y2="${top + rows.length * rowH}" stroke="${LINE}" stroke-width="1" stroke-dasharray="3 3"/><text x="${tx}" y="${top + rows.length * rowH + 18}" text-anchor="middle" font-size="12.5" fill="${MUTED}" ${MONO}>${tick} mm</text>`;
+  }
+  rows.forEach((row, i) => {
+    const y = top + i * rowH, bad = row.depthMm >= 5, w = r(Math.max(2, x(row.depthMm)));
+    o += `<text x="20" y="${y + 19}" font-size="14" fill="${INK}">${row.label}</text>`;
+    o += `<rect x="${left}" y="${y + 4}" width="${w}" height="20" fill="${bad ? RED : INK}"/>`;
+    o += `<text x="${r(left + w + 8)}" y="${y + 19}" font-size="14.5" font-weight="${bad ? 600 : 400}" fill="${bad ? RED_TEXT : INK}" ${MONO}>${fmtFisheyeDepthMm(row.depthMm)} mm</text>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}

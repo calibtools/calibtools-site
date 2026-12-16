@@ -20,6 +20,7 @@ links:
   - { label: "Which OpenCV distortion model should you use?", href: "/calibacademy/opencv-distortion-model/" }
   - { label: "How to calibrate a fisheye camera in OpenCV", href: "/calibacademy/fisheye-camera-calibration-opencv/" }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/" }
+  - { label: "Stereo fisheye calibration: what matters?", href: "/calibacademy/stereo-fisheye-calibration/" }
 selection:
   - { scenario: "Camera–IMU with Kalibr", pattern: "AprilGrid 36h11", size: "400 × 300 to 600 × 400 mm", material: "Aluminum composite" }
   - { scenario: "Fisheye or wide stereo", pattern: "AprilGrid or ChArUco", size: "600 × 400 mm", material: "Aluminum composite" }

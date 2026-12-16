@@ -35,6 +35,7 @@ relatedGuides:
   - { label: "Hand-eye calibration with OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/", note: "Camera on a robot arm, step by step." }
   - { label: "Multi-board marker IDs", href: "/calibacademy/multi-board-marker-ids/", note: "Several boards in one scene." }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "Pairs, synchronisation and the depth they give." }
+  - { label: "Stereo fisheye calibration", href: "/calibacademy/stereo-fisheye-calibration/", note: "cv2.fisheye.stereoCalibrate wants equal corner counts per pair." }
   - { label: "How much tilt does a board need?", href: "/calibacademy/calibration-board-tilt-angle/", note: "15 to 45°; flat views lose the focal length." }
   - { label: "Which distortion model?", href: "/calibacademy/opencv-distortion-model/", note: "Default to 60°, rational from 90°, cv2.fisheye beyond." }
   - { label: "Calibrating a fisheye", href: "/calibacademy/fisheye-camera-calibration-opencv/", note: "cv2.fisheye flags, board out to the edge, balance, Kalibr yaml." }

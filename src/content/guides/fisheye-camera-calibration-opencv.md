@@ -5,7 +5,7 @@ date: 2026-12-09
 updated: 2026-12-09
 readingTime: "10 min"
 keyRule: "Calibrate a fisheye with cv2.fisheye.calibrate and CALIB_RECOMPUTE_EXTRINSIC | CALIB_FIX_SKEW | CALIB_USE_INTRINSIC_GUESS, and get the whole board out to the edge of the image circle in some views. On our rendered 167° lens, views that kept the board in the middle gave an RMS of 0.151 px and a model that was 31 px wrong at 60 to 75° off axis; views across the frame gave 0.167 px and 0.33 px. Half-visible boards did not reach further out and halved the corner count. Without CALIB_RECOMPUTE_EXTRINSIC the RMS was 38 px. OpenCV's four coefficients are Kalibr's equidistant and ROS's equidistant, in the same order."
-related: ["opencv-distortion-model", "opencv-camera-calibration", "calibration-target-size", "how-many-calibration-images", "kalibr-camera-imu-calibration", "reprojection-error", "corner-detection-troubleshooting"]
+related: ["opencv-distortion-model", "opencv-camera-calibration", "calibration-target-size", "how-many-calibration-images", "kalibr-camera-imu-calibration", "reprojection-error", "corner-detection-troubleshooting", "stereo-fisheye-calibration"]
 products: ["charuco-composite"]
 sampleFiles: []
 faq:
