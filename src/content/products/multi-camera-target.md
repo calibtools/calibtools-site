@@ -25,6 +25,7 @@ relatedGuides:
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Intrinsics first, then extrinsics." }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/", note: "How many pairs, and what costs depth." }
+  - { label: "Stereo fisheye calibration", href: "/calibacademy/stereo-fisheye-calibration/", note: "Equal corner counts, refined intrinsics, rectifying by angle." }
 faq:
   - q: "When do I need a multi-face target and not several flat boards?"
     a: "When no flat board can be seen by all cameras: turntable scanners, capture domes, inward-facing inspection cells. If your cameras all look roughly the same way, a set of flat boards with consecutive ID ranges placed through the shared volume is enough."

@@ -16,6 +16,7 @@ links:
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
   - { label: "How do you calibrate a ToF depth camera?", href: "/calibacademy/tof-depth-camera-calibration/" }
   - { label: "Stereo camera calibration", href: "/calibacademy/stereo-camera-calibration/" }
+  - { label: "Stereo fisheye calibration: what matters?", href: "/calibacademy/stereo-fisheye-calibration/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
 selection:

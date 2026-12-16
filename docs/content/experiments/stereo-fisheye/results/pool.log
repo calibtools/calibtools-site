@@ -1,0 +1,85 @@
+both 50 19s
+both 100 41s
+both 150 61s
+both 200 83s
+both 250 96s
+both 300 111s
+middle 50 118s
+partial 50 191s
+partial 100 259s
+partial 150 320s
+near 50 331s
+near 100 347s
+{
+ "opencv": "4.14.0",
+ "image": [
+  1280,
+  960
+ ],
+ "f_px": [
+  480.0,
+  476.0
+ ],
+ "fov_h_deg": 167.2412596045978,
+ "baseline_mm": 120.02083152519815,
+ "toe_in_deg": 1.5,
+ "z_range_mm": [
+  300,
+  600
+ ],
+ "tried": {
+  "both": 605,
+  "middle": 60,
+  "partial": 1374,
+  "near": 194
+ },
+ "pairs": {
+  "both": 300,
+  "middle": 60,
+  "partial": 150,
+  "near": 100
+ },
+ "worst_corner_px": 1.4744202241450084,
+ "share_of_pairs_within_0_5": 0.5836065573770491,
+ "common_corners": {
+  "both": [
+   5,
+   43.0,
+   54
+  ],
+  "middle": [
+   20,
+   47.5,
+   54
+  ],
+  "partial": [
+   5,
+   25.0,
+   51
+  ],
+  "near": [
+   9,
+   42.5,
+   54
+  ]
+ },
+ "pairs_with_all_corners": {
+  "both": 85,
+  "middle": 17,
+  "partial": 0,
+  "near": 18
+ },
+ "theta_max_deg": {
+  "both": 72.65144706299692,
+  "middle": 50.563083628472285,
+  "partial": 74.62474650749945,
+  "near": 61.324224456913015
+ },
+ "theta_max_deg_all_corners": {
+  "both": 65.56891512833381,
+  "middle": 50.563083628472285,
+  "partial": null,
+  "near": 50.66661295015843
+ }
+}
+saved 610 pairs in 347s

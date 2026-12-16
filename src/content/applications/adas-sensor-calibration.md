@@ -19,6 +19,7 @@ links:
   - { label: "Camera calibration with OpenCV", href: "/calibacademy/opencv-camera-calibration/" }
   - { label: "Which OpenCV distortion model should you use?", href: "/calibacademy/opencv-distortion-model/" }
   - { label: "How to calibrate a fisheye camera in OpenCV", href: "/calibacademy/fisheye-camera-calibration-opencv/" }
+  - { label: "Stereo fisheye calibration: what matters?", href: "/calibacademy/stereo-fisheye-calibration/" }
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/" }
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
