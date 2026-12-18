@@ -11,6 +11,7 @@
 import { lookupOrder, lookupShipment, postalCode, quotationNumber, referenceNumber, shipmentCode, type ShipmentEnv } from '../../src/lib/shipmentRecord';
 import { SHIPMENT_TITLE_SLOT, shipmentLookupHtml, shipmentRecordHtml, shipmentTitle, shipmentUnavailableHtml } from '../../src/lib/shipmentPage';
 import { fillBoardShell, servedShell } from '../../src/lib/boardPage';
+import { withFeeds } from '../../src/lib/forwarderFeed';
 
 const HEADERS = {
   'Content-Type': 'text/html; charset=utf-8',
@@ -86,5 +87,11 @@ export const onRequestGet: PagesFunction<ShipmentEnv> = async (ctx) => {
   const found = await lookupShipment(ctx.env, url.origin, code);
   if (found.status === 'unavailable') return page(ctx, 503, 'Shipment status', shipmentUnavailableHtml());
   if (found.status === 'not-found') return unknown();
-  return page(ctx, 200, shipmentTitle(found.record), shipmentRecordHtml(found.record));
+  // a shipment that names its order at a forwarder gets the forwarder's latest steps; the record as written otherwise
+  const notes: string[] = [];
+  const record = await withFeeds(ctx.env, found.record, fetch, notes);
+  const res = await page(ctx, 200, shipmentTitle(record), shipmentRecordHtml(record));
+  // how the forwarder answered, for us when a page lags behind: a word, never a reference or a text
+  if (notes.length > 0 && res.status === 200) res.headers.set('Server-Timing', notes.map((n) => `feed;desc="${n}"`).join(', '));
+  return res;
 };

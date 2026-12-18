@@ -4,16 +4,18 @@
  * Works like the board records (src/lib/boardRecord.ts): a record is stored encrypted (AES-256-GCM) in a
  * Shopify metaobject, here of type shipment_doc, and both the metaobject handle and the key are derived
  * from the 12-character code in the address. The codes are stored nowhere: not in this repository, not in
- * the build, not in the shop. A record is written by hand from what the forwarder reports; nothing is
- * fetched from a carrier.
- * A record holds what the customer may read and nothing else: no forwarder, no forwarder reference, no
+ * the build, not in the shop. A record is written by hand from what the forwarder reports. A shipment may
+ * also name its order at a forwarder (`feed`); the forwarder's steps are then added when the page is opened
+ * (src/lib/forwarderFeed.ts).
+ * A record holds what the customer may read and, in `feed`, the one reference that is never shown: no
  * recipient, no street address, no amount. A field the format does not know is refused, so none of these
  * can be stored by accident.
  */
 import { storefrontConfig, type OfferDocEnv } from './offerDoc';
 import { b64url, boardCode, fromB64url, hex, KDF_ITERATIONS, utf8 } from './boardRecord';
+import { feedRefProblem, type FeedEnv, type FeedRef } from './forwarderFeed';
 
-export type ShipmentEnv = OfferDocEnv;
+export type ShipmentEnv = OfferDocEnv & FeedEnv;
 
 /**
  * A shipment code is what the customer knows as the Calib.Tools tracking number. Same alphabet and length as a
@@ -110,6 +112,8 @@ export interface Shipment {
   carrier?: string;
   tracking?: string;
   tracking_url?: string;
+  /** Our order at a forwarder whose reports are added to `events` when the page is opened. Never shown. */
+  feed?: FeedRef;
 }
 
 export interface ShipmentRecord {
@@ -143,7 +147,7 @@ export function shipmentRecordProblem(r: any): string | null {
   for (const [i, s] of r.shipments.entries()) {
     const at = `shipments[${i}]`;
     if (!s || typeof s !== 'object') return at;
-    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'packing', 'events', 'carrier', 'tracking', 'tracking_url']);
+    const extraS = unknownKey(s, ['title', 'status', 'mode', 'stage', 'eta_from', 'eta_to', 'destination', 'next_date', 'next_text', 'packages', 'weight_kg', 'packing', 'events', 'carrier', 'tracking', 'tracking_url', 'feed']);
     if (extraS) return `${at}: unknown field "${extraS}"`;
     if (!isText(s.title, 60)) return `${at}.title`;
     if (!isText(s.status, 60)) return `${at}.status`;
@@ -196,6 +200,7 @@ export function shipmentRecordProblem(r: any): string | null {
       if (e.place !== undefined && !isText(e.place, 40)) return `${where}.place`;
       if (!isText(e.text, 120)) return `${where}.text`;
     }
+    if (s.feed !== undefined && feedRefProblem(s.feed)) return `${at}.feed: ${feedRefProblem(s.feed)}`;
     if ((s.tracking === undefined) !== (s.carrier === undefined)) return `${at}.carrier / tracking`;
     if (s.carrier !== undefined && !isText(s.carrier, 30)) return `${at}.carrier`;
     if (s.tracking !== undefined && (typeof s.tracking !== 'string' || !/^[0-9A-Za-z][0-9A-Za-z -]{3,39}$/.test(s.tracking))) return `${at}.tracking`;

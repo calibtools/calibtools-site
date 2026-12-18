@@ -223,3 +223,67 @@ describe('page-view counter and Markdown version', () => {
     }
   });
 });
+
+describe('GET /t/<code> for a shipment that names its order at a forwarder', () => {
+  const FED = 'TESTSH1PMT02';
+  const record = {
+    v: 1 as const,
+    order: 'CT-0000',
+    updated: '2026-01-04',
+    shipments: [
+      { title: '2 calibration boards', status: 'At the forwarder', mode: 'Air freight', stage: 1, feed: { via: 'nk' as const, ref: 'CT-0000-BOARDS' }, events: [{ date: '2026-01-03', place: 'Shenzhen', text: 'Collected from our facility' }] },
+      { title: '2 board stands', status: 'At sea', mode: 'Sea freight', stage: 2, events: [{ date: '2026-01-02', text: 'Vessel departed' }] },
+    ],
+  };
+  // the shop, and a forwarder that answers like the real one or not at all
+  async function stub(forwarder: 'ok' | 'down') {
+    const { handle, payload } = await sealShipmentRecord(FED, record);
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      asked.push(String(url));
+      const body = JSON.parse(String(init?.body));
+      if (String(url).includes('usniuku.com')) {
+        if (forwarder === 'down') return new Response('<html>busy</html>', { status: 502 });
+        if (String(url).endsWith('/login')) return new Response(JSON.stringify(body.account === 'ACC' && body.password === 'PW' ? { code: '200', data: { token: 'TOKEN-0003-third' } } : { code: '500' }));
+        const ok = new Headers(init?.headers).get('token') === 'TOKEN-0003-third' && body.clientNo === 'CT-0000-BOARDS';
+        return new Response(JSON.stringify(ok ? { code: '200', data: { orderBaseRsponse: { freightMethod: '4' }, logisticsTrackResponseList: [{ date: '2026-01-06 02:10:00', content: '航班已起飞', contentEn: 'Forwarder Co. flight left' }] } } : { code: '500' }));
+      }
+      return new Response(JSON.stringify({ data: { metaobject: body.variables.handle === handle ? { field: { value: payload } } : null } }));
+    }));
+    return asked;
+  }
+  const env = { ASSETS: assets(), NIUKU_ACCOUNT: 'ACC', NIUKU_PASSWORD: 'PW' };
+
+  it('adds the forwarder\'s steps in our words, under the same address, and shows nothing of the forwarder', async () => {
+    const { resetFeedTokens } = await import('../../src/lib/forwarderFeed');
+    resetFeedTokens();
+    await stub('ok');
+    const res = await get(`/t/${FED}`, env);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(res.headers.get('Server-Timing')).toBe('feed;desc="ok-200"');
+    expect(html).toContain('Flight departed');
+    expect(html).toContain('Collected from our facility');
+    expect(html).toContain('Vessel departed');
+    expect(html).toMatch(/Last updated[^<]*January 6, 2026|Last updated[^<]*6 January 2026|Last updated[^<]*Jan/);
+    expect(html).not.toMatch(/CT-0000-BOARDS|Forwarder Co|usniuku|航班|<script/);
+  });
+
+  it('shows the record as written when the forwarder does not answer', async () => {
+    const { resetFeedTokens } = await import('../../src/lib/forwarderFeed');
+    resetFeedTokens();
+    await stub('down');
+    const res = await get(`/t/${FED}`, env);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(res.headers.get('Server-Timing')).toBe('feed;desc="sign-in"');
+    expect(html).toContain('At the forwarder');
+    expect(html).not.toContain('Flight departed');
+  });
+
+  it('asks no forwarder without the account settings, and none for a record without a feed', async () => {
+    const asked = await stub('ok');
+    expect((await get(`/t/${FED}`)).status).toBe(200);
+    expect(asked.filter((u) => u.includes('usniuku'))).toHaveLength(0);
+  });
+});
