@@ -88,6 +88,10 @@ export const onRequestGet: PagesFunction<ShipmentEnv> = async (ctx) => {
   if (found.status === 'unavailable') return page(ctx, 503, 'Shipment status', shipmentUnavailableHtml());
   if (found.status === 'not-found') return unknown();
   // a shipment that names its order at a forwarder gets the forwarder's latest steps; the record as written otherwise
-  const record = await withFeeds(ctx.env, found.record);
-  return page(ctx, 200, shipmentTitle(record), shipmentRecordHtml(record));
+  const notes: string[] = [];
+  const record = await withFeeds(ctx.env, found.record, fetch, notes);
+  const res = await page(ctx, 200, shipmentTitle(record), shipmentRecordHtml(record));
+  // how the forwarder answered, for us when a page lags behind: a word, never a reference or a text
+  if (notes.length > 0 && res.status === 200) res.headers.set('Server-Timing', notes.map((n) => `feed;desc="${n}"`).join(', '));
+  return res;
 };

@@ -261,6 +261,7 @@ describe('GET /t/<code> for a shipment that names its order at a forwarder', () 
     const res = await get(`/t/${FED}`, env);
     expect(res.status).toBe(200);
     const html = await res.text();
+    expect(res.headers.get('Server-Timing')).toBe('feed;desc="ok-200"');
     expect(html).toContain('Flight departed');
     expect(html).toContain('Collected from our facility');
     expect(html).toContain('Vessel departed');
@@ -275,6 +276,7 @@ describe('GET /t/<code> for a shipment that names its order at a forwarder', () 
     const res = await get(`/t/${FED}`, env);
     expect(res.status).toBe(200);
     const html = await res.text();
+    expect(res.headers.get('Server-Timing')).toBe('feed;desc="sign-in"');
     expect(html).toContain('At the forwarder');
     expect(html).not.toContain('Flight departed');
   });

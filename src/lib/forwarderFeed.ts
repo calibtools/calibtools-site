@@ -189,25 +189,41 @@ async function signIn(env: FeedEnv, fetchImpl: typeof fetch, signal: AbortSignal
   return token;
 }
 
-/** Asks the forwarder for one order. Null on any failure; never throws. */
-export async function fetchFeed(env: FeedEnv, ref: FeedRef, fetchImpl: typeof fetch = fetch): Promise<Feed | null> {
-  if (!env.NIUKU_ACCOUNT || !env.NIUKU_PASSWORD || feedRefProblem(ref)) return null;
+/** Why a feed was or was not there, for the Server-Timing header of the page: never a text of the forwarder. */
+export type FeedOutcome = 'ok' | 'no-account' | 'sign-in' | 'answer' | 'timeout' | 'error';
+
+/** Asks the forwarder for one order. Null on any failure; never throws. `note` is told how it went. */
+export async function fetchFeed(env: FeedEnv, ref: FeedRef, fetchImpl: typeof fetch = fetch, note: (o: FeedOutcome, detail?: string) => void = () => {}): Promise<Feed | null> {
+  if (!env.NIUKU_ACCOUNT || !env.NIUKU_PASSWORD || feedRefProblem(ref)) {
+    note('no-account');
+    return null;
+  }
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), FEED_TIMEOUT_MS);
   try {
     const kept = tokens.get(env.NIUKU_ACCOUNT);
     let token = kept && kept.until > Date.now() ? kept.token : await signIn(env, fetchImpl, abort.signal);
-    if (!token) return null;
+    if (!token) {
+      note('sign-in');
+      return null;
+    }
     let answer = await post(fetchImpl, 'getFirstLegOrderDetail', { clientNo: ref.ref }, abort.signal, token);
     if (kept && token === kept.token && String(answer?.code) !== '200' && String(answer?.code) !== '501') {
       // the kept token may have been withdrawn: one fresh sign-in, one more try
       tokens.delete(env.NIUKU_ACCOUNT);
       token = await signIn(env, fetchImpl, abort.signal);
-      if (!token) return null;
+      if (!token) {
+        note('sign-in');
+        return null;
+      }
       answer = await post(fetchImpl, 'getFirstLegOrderDetail', { clientNo: ref.ref }, abort.signal, token);
     }
-    return feedFromDetail(answer);
-  } catch {
+    const feed = feedFromDetail(answer);
+    // the forwarder's own code only (a few characters), to tell a refused request from an answer we cannot read
+    note(feed ? 'ok' : 'answer', String(answer?.code ?? 'none').replace(/[^0-9A-Za-z]/g, '').slice(0, 8));
+    return feed;
+  } catch (e) {
+    note(abort.signal.aborted ? 'timeout' : 'error');
     return null;
   } finally {
     clearTimeout(timer);
@@ -215,8 +231,8 @@ export async function fetchFeed(env: FeedEnv, ref: FeedRef, fetchImpl: typeof fe
 }
 
 /** The record as the page shows it: with the forwarders' reports where a shipment names one. */
-export async function withFeeds(env: FeedEnv, record: ShipmentRecord, fetchImpl: typeof fetch = fetch): Promise<ShipmentRecord> {
+export async function withFeeds(env: FeedEnv, record: ShipmentRecord, fetchImpl: typeof fetch = fetch, notes: string[] = []): Promise<ShipmentRecord> {
   if (!record.shipments.some((s) => s.feed)) return record;
-  const feeds = await Promise.all(record.shipments.map((s) => (s.feed ? fetchFeed(env, s.feed, fetchImpl) : null)));
+  const feeds = await Promise.all(record.shipments.map((s) => (s.feed ? fetchFeed(env, s.feed, fetchImpl, (o, detail) => notes.push(detail ? `${o}-${detail}` : o)) : null)));
   return applyFeed(record, feeds);
 }
