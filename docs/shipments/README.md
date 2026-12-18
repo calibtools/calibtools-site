@@ -9,7 +9,8 @@ with the ZIP or postal code of the delivery address. These numbers run in sequen
 nothing. The
 forwarder's own reference is never given to the customer. The page shows each shipment of the
 order: what it is, where it is now, the estimated delivery, and what has happened so far. We write the
-record by hand from what the forwarder reports; nothing is fetched from a carrier.
+record by hand. A shipment can also name its order at a forwarder (`feed`, below); the page then adds that
+forwarder's latest steps each time it is opened, in our own words.
 
 ## How it works
 
@@ -86,8 +87,31 @@ Built like the board records (docs/boards/README.md):
 - `next_date` is the day we expect to update the page next, shown as "Next update: Around …", with
   `next_text` under it saying what is expected then. It is not before `updated`. Set it at every update, and
   leave it out once a shipment is delivered.
-- Any other field is refused. A record never holds the forwarder or its reference, a recipient, a street
-  address, a phone number or an amount.
+- `feed` names our order at a forwarder: `{ "via": "nk", "ref": "CT-0000-BOARDS" }`. It is sealed with the
+  record and never shown. See "Steps from a forwarder" below.
+- Any other field is refused. A record never holds the forwarder's name, a recipient, a street address, a
+  phone number or an amount.
+
+## Steps from a forwarder
+
+For a shipment with a `feed`, the page asks the forwarder for that order when it is opened
+(`src/lib/forwarderFeed.ts`) and adds what it reports after the events written by hand:
+
+- The customer's tracking number, the address of the page and the lookup by quotation or order number do not
+  change when a shipment moves to another forwarder; only the `feed` of the record does.
+- Nothing the forwarder writes is shown. Each of its lines is matched to a step we know ("Arrived at the export
+  warehouse", "Flight departed", "Cleared customs", "Delivered" …) and worded here; a line that matches nothing
+  is left out. When a forwarder writes a step in words the list does not know yet, add the words to `PATTERNS`
+  with a test.
+- `status` and `stage` follow the forwarder once it is at or past the stage of the record, and the "next
+  update" line goes when the shipment is past it. A shipment is never moved back. The estimated delivery, the
+  packages and the packing list are always the ones of the record.
+- If the forwarder does not answer within 2.5 seconds, answers with an error, or the order was cancelled there,
+  the page shows the record as written. So keep writing the record by hand at the main steps; the feed fills
+  in between.
+- Forwarder `nk`: the account goes into the Pages project as `NIUKU_ACCOUNT` and `NIUKU_PASSWORD` (Settings,
+  Variables and Secrets, both as secrets, production and preview), then a new deployment. Without them no
+  forwarder is asked. `ref` is the customer order number of the booking at the forwarder (its "客户单号").
 
 ## One-time setup in Shopify
 
