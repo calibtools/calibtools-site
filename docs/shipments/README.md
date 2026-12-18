@@ -106,7 +106,7 @@ For a shipment with a `feed`, the page asks the forwarder for that order when it
 - `status` and `stage` follow the forwarder once it is at or past the stage of the record, and the "next
   update" line goes when the shipment is past it. A shipment is never moved back. The estimated delivery, the
   packages and the packing list are always the ones of the record.
-- If the forwarder does not answer within 2.5 seconds, answers with an error, or the order was cancelled there,
+- If the forwarder does not answer within 4 seconds, answers with an error, or the order was cancelled there,
   the page shows the record as written. So keep writing the record by hand at the main steps; the feed fills
   in between.
 - Forwarder `nk`: the account goes into the Pages project as `NIUKU_ACCOUNT` and `NIUKU_PASSWORD` (Settings,

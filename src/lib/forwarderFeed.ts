@@ -158,8 +158,11 @@ function strip(s: Shipment): Shipment {
   return out;
 }
 
-/** How long the forwarder may take for all of it; the page is not held up longer. */
-export const FEED_TIMEOUT_MS = 2500;
+/**
+ * How long the forwarder may take for all of it; the page is not held up longer. Measured from the Pages
+ * network on 2026-12-18: about 0.5 s with a kept token, 2 to 3 s when it has to sign in first.
+ */
+export const FEED_TIMEOUT_MS = 4000;
 
 const BASE = 'https://api.usniuku.com/portal/api/1.0/openApi';
 
