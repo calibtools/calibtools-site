@@ -1,0 +1,3883 @@
+{
+ "opencv": "4.14.0",
+ "views": 72,
+ "rolls_deg": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150,
+  155,
+  160,
+  165,
+  170,
+  175,
+  180,
+  185,
+  190,
+  195,
+  200,
+  205,
+  210,
+  215,
+  220,
+  225,
+  230,
+  235,
+  240,
+  245,
+  250,
+  255,
+  260,
+  265,
+  270,
+  275,
+  280,
+  285,
+  290,
+  295,
+  300,
+  305,
+  310,
+  315,
+  320,
+  325,
+  330,
+  335,
+  340,
+  345,
+  350,
+  355
+ ],
+ "tilt_deg": 25,
+ "z_mm": [
+  450,
+  700
+ ],
+ "true_f_px": 1000.0,
+ "grids": {
+  "sym_7x5": {
+   "cols": 7,
+   "rows": 5,
+   "pitch_mm": 30.0,
+   "diam_mm": 14.0,
+   "asymmetric": false,
+   "found": 72,
+   "kinds": {
+    "canonical": 18,
+    "mirror_y": 18,
+    "rot180": 18,
+    "mirror_x": 18
+   },
+   "views": [
+    {
+     "roll": 0,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.0169809740036726,
+     "row_angle_deg": -0.8749539852142334,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3226502239704132
+    },
+    {
+     "roll": 5,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013445861637592316,
+     "row_angle_deg": 6.701198577880859,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24783585965633392
+    },
+    {
+     "roll": 10,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015379682183265686,
+     "row_angle_deg": 10.596729278564453,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21866178512573242
+    },
+    {
+     "roll": 15,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014809508807957172,
+     "row_angle_deg": 21.061389923095703,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2520286738872528
+    },
+    {
+     "roll": 20,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01486263982951641,
+     "row_angle_deg": 15.865074157714844,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.40954336524009705
+    },
+    {
+     "roll": 25,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014457902871072292,
+     "row_angle_deg": 26.6031436920166,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.39231178164482117
+    },
+    {
+     "roll": 30,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012077955529093742,
+     "row_angle_deg": 31.79463768005371,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4564117193222046
+    },
+    {
+     "roll": 35,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013184155337512493,
+     "row_angle_deg": 37.75263595581055,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.43246594071388245
+    },
+    {
+     "roll": 40,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014410052448511124,
+     "row_angle_deg": 40.95398712158203,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2296789139509201
+    },
+    {
+     "roll": 45,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.011577409692108631,
+     "row_angle_deg": 49.96714401245117,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3620390295982361
+    },
+    {
+     "roll": 50,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.013765123672783375,
+     "row_angle_deg": 43.50249481201172,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1612599641084671
+    },
+    {
+     "roll": 55,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.015710504725575447,
+     "row_angle_deg": 56.6621208190918,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25604429841041565
+    },
+    {
+     "roll": 60,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.014002828858792782,
+     "row_angle_deg": 61.85198211669922,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.48144373297691345
+    },
+    {
+     "roll": 65,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.015728110447525978,
+     "row_angle_deg": 68.98003387451172,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24952194094657898
+    },
+    {
+     "roll": 70,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.017308346927165985,
+     "row_angle_deg": 70.0269546508789,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.303119033575058
+    },
+    {
+     "roll": 75,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.015673652291297913,
+     "row_angle_deg": 75.34877014160156,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2938499450683594
+    },
+    {
+     "roll": 80,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.0174079779535532,
+     "row_angle_deg": 86.0440673828125,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.15788482129573822
+    },
+    {
+     "roll": 85,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.017206737771630287,
+     "row_angle_deg": 78.38382720947266,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2381722629070282
+    },
+    {
+     "roll": 90,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.017047768458724022,
+     "row_angle_deg": 90.14814758300781,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22997316718101501
+    },
+    {
+     "roll": 95,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.014999794773757458,
+     "row_angle_deg": 92.74268341064453,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2829452455043793
+    },
+    {
+     "roll": 100,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.013849340379238129,
+     "row_angle_deg": 101.58968353271484,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3045870363712311
+    },
+    {
+     "roll": 105,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.012796533294022083,
+     "row_angle_deg": 96.87874603271484,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3049910068511963
+    },
+    {
+     "roll": 110,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.014330201782286167,
+     "row_angle_deg": 112.0859146118164,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.14855358004570007
+    },
+    {
+     "roll": 115,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.01325822900980711,
+     "row_angle_deg": 114.6162109375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.323141872882843
+    },
+    {
+     "roll": 120,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.011905496008694172,
+     "row_angle_deg": 118.65496826171875,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.31167224049568176
+    },
+    {
+     "roll": 125,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.0185362808406353,
+     "row_angle_deg": 124.2432632446289,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20764553546905518
+    },
+    {
+     "roll": 130,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.014097895473241806,
+     "row_angle_deg": 122.2103042602539,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.345714807510376
+    },
+    {
+     "roll": 135,
+     "found": true,
+     "kind": "mirror_y",
+     "pnp_rms": 0.016591878607869148,
+     "row_angle_deg": 135.47557067871094,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18958202004432678
+    },
+    {
+     "roll": 140,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014937035739421844,
+     "row_angle_deg": -37.6580696105957,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.12940745055675507
+    },
+    {
+     "roll": 145,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014170952141284943,
+     "row_angle_deg": -34.79576110839844,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2604557275772095
+    },
+    {
+     "roll": 150,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014794373884797096,
+     "row_angle_deg": -28.88993263244629,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3356133699417114
+    },
+    {
+     "roll": 155,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014245722442865372,
+     "row_angle_deg": -24.560222625732422,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23321691155433655
+    },
+    {
+     "roll": 160,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.0163878221064806,
+     "row_angle_deg": -22.046483993530273,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1253998577594757
+    },
+    {
+     "roll": 165,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014500525780022144,
+     "row_angle_deg": -14.703837394714355,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1693183183670044
+    },
+    {
+     "roll": 170,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.011951799504458904,
+     "row_angle_deg": -10.230279922485352,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3828953206539154
+    },
+    {
+     "roll": 175,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01416340284049511,
+     "row_angle_deg": -6.6299357414245605,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17488332092761993
+    },
+    {
+     "roll": 180,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.017347734421491623,
+     "row_angle_deg": -1.7050498723983765,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24629299342632294
+    },
+    {
+     "roll": 185,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015551024116575718,
+     "row_angle_deg": 3.9796085357666016,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2627076506614685
+    },
+    {
+     "roll": 190,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.012249215506017208,
+     "row_angle_deg": 11.224715232849121,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2529349625110626
+    },
+    {
+     "roll": 195,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.012818421237170696,
+     "row_angle_deg": 16.124128341674805,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3002339005470276
+    },
+    {
+     "roll": 200,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014324324205517769,
+     "row_angle_deg": 19.474998474121094,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23708179593086243
+    },
+    {
+     "roll": 205,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013566537760198116,
+     "row_angle_deg": 23.8095703125,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19065162539482117
+    },
+    {
+     "roll": 210,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01644228585064411,
+     "row_angle_deg": 27.14439582824707,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23624947667121887
+    },
+    {
+     "roll": 215,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016179244965314865,
+     "row_angle_deg": 34.75204086303711,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.11435595154762268
+    },
+    {
+     "roll": 220,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01484001986682415,
+     "row_angle_deg": 38.17866897583008,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.26779288053512573
+    },
+    {
+     "roll": 225,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.0157638993114233,
+     "row_angle_deg": 45.53166198730469,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16359363496303558
+    },
+    {
+     "roll": 230,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.012749811634421349,
+     "row_angle_deg": 50.05724334716797,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27960699796676636
+    },
+    {
+     "roll": 235,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.016623063012957573,
+     "row_angle_deg": 52.2541618347168,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.35829463601112366
+    },
+    {
+     "roll": 240,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.012199523858726025,
+     "row_angle_deg": 58.545562744140625,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22844702005386353
+    },
+    {
+     "roll": 245,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.013387833721935749,
+     "row_angle_deg": 65.91979217529297,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.49196693301200867
+    },
+    {
+     "roll": 250,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.013933009468019009,
+     "row_angle_deg": 70.25828552246094,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3333438038825989
+    },
+    {
+     "roll": 255,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.013268518261611462,
+     "row_angle_deg": 76.50238037109375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.41126322746276855
+    },
+    {
+     "roll": 260,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.011292803101241589,
+     "row_angle_deg": 81.27604675292969,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.37245017290115356
+    },
+    {
+     "roll": 265,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.014256847091019154,
+     "row_angle_deg": 83.907958984375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21545660495758057
+    },
+    {
+     "roll": 270,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.01507752388715744,
+     "row_angle_deg": 89.41201782226562,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2894201874732971
+    },
+    {
+     "roll": 275,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.015188423916697502,
+     "row_angle_deg": 89.22515869140625,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.154525488615036
+    },
+    {
+     "roll": 280,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.014949221163988113,
+     "row_angle_deg": 99.01947021484375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19568906724452972
+    },
+    {
+     "roll": 285,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.016244875267148018,
+     "row_angle_deg": 105.61173248291016,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23659946024417877
+    },
+    {
+     "roll": 290,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.014902378432452679,
+     "row_angle_deg": 109.38888549804688,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21841129660606384
+    },
+    {
+     "roll": 295,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.013531307689845562,
+     "row_angle_deg": 115.31604766845703,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19163264334201813
+    },
+    {
+     "roll": 300,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.01517790462821722,
+     "row_angle_deg": 120.34205627441406,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2566394507884979
+    },
+    {
+     "roll": 305,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.01471678726375103,
+     "row_angle_deg": 117.02726745605469,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3107966184616089
+    },
+    {
+     "roll": 310,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.012952250428497791,
+     "row_angle_deg": 129.53904724121094,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3257591128349304
+    },
+    {
+     "roll": 315,
+     "found": true,
+     "kind": "mirror_x",
+     "pnp_rms": 0.012071088887751102,
+     "row_angle_deg": 132.2667236328125,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.6093632578849792
+    },
+    {
+     "roll": 320,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015307498164474964,
+     "row_angle_deg": -41.12395095825195,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2200687676668167
+    },
+    {
+     "roll": 325,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013564679771661758,
+     "row_angle_deg": -35.84149932861328,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23698316514492035
+    },
+    {
+     "roll": 330,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014701456762850285,
+     "row_angle_deg": -30.200748443603516,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20957723259925842
+    },
+    {
+     "roll": 335,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015872500836849213,
+     "row_angle_deg": -25.281230926513672,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17892882227897644
+    },
+    {
+     "roll": 340,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013896726071834564,
+     "row_angle_deg": -22.19422721862793,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2329031229019165
+    },
+    {
+     "roll": 345,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012951578013598919,
+     "row_angle_deg": -15.461701393127441,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19345344603061676
+    },
+    {
+     "roll": 350,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016594473272562027,
+     "row_angle_deg": -13.296549797058105,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.26577329635620117
+    },
+    {
+     "roll": 355,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015633149072527885,
+     "row_angle_deg": -4.112046718597412,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27786555886268616
+    }
+   ],
+   "first_is_top_left": 69,
+   "pose_views": 72,
+   "as_detected": {
+    "rms": 0.014668653156673891,
+    "fx": 999.9690813160244,
+    "fy": 999.9704123499072,
+    "cx": 639.4324821627873,
+    "cy": 479.4329980663547,
+    "model_worst": 0.7798288292584296,
+    "model_mean": 0.11391326490399244,
+    "per_view_rms_max": 0.018631963059306145,
+    "per_view_rms_median": 0.014583198353648186
+   },
+   "relabeled": {
+    "rms": 0.014668653156673577,
+    "fx": 999.9690812611967,
+    "fy": 999.9704122965463,
+    "cx": 639.4324817795255,
+    "cy": 479.43299785601107,
+    "model_worst": 0.7798102116358759,
+    "model_mean": 0.1139129518897677,
+    "per_view_rms_max": 0.018631963059306145,
+    "per_view_rms_median": 0.014583198353648186
+   }
+  },
+  "sym_6x6": {
+   "cols": 6,
+   "rows": 6,
+   "pitch_mm": 30.0,
+   "diam_mm": 14.0,
+   "asymmetric": false,
+   "found": 72,
+   "kinds": {
+    "canonical": 18,
+    "rot270": 18,
+    "rot180": 18,
+    "rot90": 18
+   },
+   "views": [
+    {
+     "roll": 0,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01410697028040886,
+     "row_angle_deg": -0.035985369235277176,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.370920330286026
+    },
+    {
+     "roll": 5,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015919353812932968,
+     "row_angle_deg": 2.2817773818969727,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2003455013036728
+    },
+    {
+     "roll": 10,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01502181962132454,
+     "row_angle_deg": 11.90971851348877,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18938712775707245
+    },
+    {
+     "roll": 15,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014519003219902515,
+     "row_angle_deg": 16.420181274414062,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1570855975151062
+    },
+    {
+     "roll": 20,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012391013093292713,
+     "row_angle_deg": 17.249250411987305,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3401157259941101
+    },
+    {
+     "roll": 25,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01533098891377449,
+     "row_angle_deg": 26.188663482666016,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2943360209465027
+    },
+    {
+     "roll": 30,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015184597112238407,
+     "row_angle_deg": 30.954235076904297,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1873834729194641
+    },
+    {
+     "roll": 35,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.018726622685790062,
+     "row_angle_deg": 35.45405960083008,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18355417251586914
+    },
+    {
+     "roll": 40,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017695622518658638,
+     "row_angle_deg": 38.54231643676758,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19257637858390808
+    },
+    {
+     "roll": 45,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01662921905517578,
+     "row_angle_deg": 41.28097152709961,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22765620052814484
+    },
+    {
+     "roll": 50,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.014036818407475948,
+     "row_angle_deg": -40.1114501953125,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24503161013126373
+    },
+    {
+     "roll": 55,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.015368345193564892,
+     "row_angle_deg": -30.435741424560547,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2932552099227905
+    },
+    {
+     "roll": 60,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.015285036526620388,
+     "row_angle_deg": -30.123329162597656,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20418192446231842
+    },
+    {
+     "roll": 65,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.01421055942773819,
+     "row_angle_deg": -22.103717803955078,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20829765498638153
+    },
+    {
+     "roll": 70,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.013784640468657017,
+     "row_angle_deg": -21.699228286743164,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1654261350631714
+    },
+    {
+     "roll": 75,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.015228076837956905,
+     "row_angle_deg": -13.000056266784668,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.10526511818170547
+    },
+    {
+     "roll": 80,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.014170611277222633,
+     "row_angle_deg": -8.143319129943848,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3225760757923126
+    },
+    {
+     "roll": 85,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.01356433890759945,
+     "row_angle_deg": -4.7556471824646,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22162769734859467
+    },
+    {
+     "roll": 90,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.01305575855076313,
+     "row_angle_deg": 0.7347936630249023,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.564819872379303
+    },
+    {
+     "roll": 95,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.013811326585710049,
+     "row_angle_deg": 5.448418140411377,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5365356802940369
+    },
+    {
+     "roll": 100,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.013722957111895084,
+     "row_angle_deg": 8.614352226257324,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.458802729845047
+    },
+    {
+     "roll": 105,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.013746963813900948,
+     "row_angle_deg": 15.470295906066895,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25497281551361084
+    },
+    {
+     "roll": 110,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.01628733053803444,
+     "row_angle_deg": 19.986581802368164,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2848794162273407
+    },
+    {
+     "roll": 115,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.016224218532443047,
+     "row_angle_deg": 20.302501678466797,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18505194783210754
+    },
+    {
+     "roll": 120,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.014631870202720165,
+     "row_angle_deg": 28.383880615234375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22321581840515137
+    },
+    {
+     "roll": 125,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.013115552254021168,
+     "row_angle_deg": 35.50963592529297,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.10912669450044632
+    },
+    {
+     "roll": 130,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.015173906460404396,
+     "row_angle_deg": 42.71751022338867,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.38126206398010254
+    },
+    {
+     "roll": 135,
+     "found": true,
+     "kind": "rot270",
+     "pnp_rms": 0.015131006017327309,
+     "row_angle_deg": 46.53304672241211,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22955532371997833
+    },
+    {
+     "roll": 140,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013046923093497753,
+     "row_angle_deg": -43.13886642456055,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3830195963382721
+    },
+    {
+     "roll": 145,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.012721084989607334,
+     "row_angle_deg": -35.631752014160156,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4041934311389923
+    },
+    {
+     "roll": 150,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016990503296256065,
+     "row_angle_deg": -30.41693687438965,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.15386734902858734
+    },
+    {
+     "roll": 155,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016451837494969368,
+     "row_angle_deg": -25.51116180419922,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21534733474254608
+    },
+    {
+     "roll": 160,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014206756837666035,
+     "row_angle_deg": -21.29859733581543,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1828385442495346
+    },
+    {
+     "roll": 165,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.012157772667706013,
+     "row_angle_deg": -15.192706108093262,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2184755951166153
+    },
+    {
+     "roll": 170,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01534089632332325,
+     "row_angle_deg": -9.146732330322266,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1369708776473999
+    },
+    {
+     "roll": 175,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015014994889497757,
+     "row_angle_deg": -4.08424186706543,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19812209904193878
+    },
+    {
+     "roll": 180,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015168122947216034,
+     "row_angle_deg": -4.94157075881958,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.38516026735305786
+    },
+    {
+     "roll": 185,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015077544376254082,
+     "row_angle_deg": 5.7035675048828125,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.12041928619146347
+    },
+    {
+     "roll": 190,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014569834806025028,
+     "row_angle_deg": 7.492730140686035,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2677443027496338
+    },
+    {
+     "roll": 195,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01797747239470482,
+     "row_angle_deg": 18.26547622680664,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2535705268383026
+    },
+    {
+     "roll": 200,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014274976216256618,
+     "row_angle_deg": 24.517730712890625,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20684832334518433
+    },
+    {
+     "roll": 205,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016695396974682808,
+     "row_angle_deg": 25.945655822753906,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25874942541122437
+    },
+    {
+     "roll": 210,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016903452575206757,
+     "row_angle_deg": 30.404151916503906,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21987992525100708
+    },
+    {
+     "roll": 215,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013945456594228745,
+     "row_angle_deg": 30.299840927124023,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1809706687927246
+    },
+    {
+     "roll": 220,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013622507452964783,
+     "row_angle_deg": 42.84778594970703,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3021513819694519
+    },
+    {
+     "roll": 225,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014880955219268799,
+     "row_angle_deg": 44.373016357421875,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2921326458454132
+    },
+    {
+     "roll": 230,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.015871217474341393,
+     "row_angle_deg": -39.05545425415039,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17356130480766296
+    },
+    {
+     "roll": 235,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.012950185686349869,
+     "row_angle_deg": -35.52497482299805,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24971888959407806
+    },
+    {
+     "roll": 240,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.01589864306151867,
+     "row_angle_deg": -30.36419105529785,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18664248287677765
+    },
+    {
+     "roll": 245,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.013114591129124165,
+     "row_angle_deg": -24.882884979248047,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2879225015640259
+    },
+    {
+     "roll": 250,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.016690189018845558,
+     "row_angle_deg": -21.205808639526367,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20164498686790466
+    },
+    {
+     "roll": 255,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.010709249414503574,
+     "row_angle_deg": -10.184967994689941,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4468458592891693
+    },
+    {
+     "roll": 260,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.01326314639300108,
+     "row_angle_deg": -8.931547164916992,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.35482752323150635
+    },
+    {
+     "roll": 265,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.015991702675819397,
+     "row_angle_deg": -6.9362897872924805,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2311161309480667
+    },
+    {
+     "roll": 270,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.015994491055607796,
+     "row_angle_deg": 2.84228777885437,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2063118815422058
+    },
+    {
+     "roll": 275,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.014980755746364594,
+     "row_angle_deg": 1.118211269378662,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20996825397014618
+    },
+    {
+     "roll": 280,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.014123726636171341,
+     "row_angle_deg": 10.922643661499023,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20860187709331512
+    },
+    {
+     "roll": 285,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.016027960926294327,
+     "row_angle_deg": 23.831449508666992,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23839910328388214
+    },
+    {
+     "roll": 290,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.014414878562092781,
+     "row_angle_deg": 22.231107711791992,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25804567337036133
+    },
+    {
+     "roll": 295,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.013099731877446175,
+     "row_angle_deg": 17.914276123046875,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19764481484889984
+    },
+    {
+     "roll": 300,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.014146258123219013,
+     "row_angle_deg": 33.12214660644531,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2860129475593567
+    },
+    {
+     "roll": 305,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.014247619546949863,
+     "row_angle_deg": 34.84208679199219,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21302299201488495
+    },
+    {
+     "roll": 310,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.015398594550788403,
+     "row_angle_deg": 41.60743713378906,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2003728747367859
+    },
+    {
+     "roll": 315,
+     "found": true,
+     "kind": "rot90",
+     "pnp_rms": 0.012923764064908028,
+     "row_angle_deg": 60.16748809814453,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3810277581214905
+    },
+    {
+     "roll": 320,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015436820685863495,
+     "row_angle_deg": -46.56795120239258,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1750195473432541
+    },
+    {
+     "roll": 325,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012569991871714592,
+     "row_angle_deg": -35.08974075317383,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4545036852359772
+    },
+    {
+     "roll": 330,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01673891395330429,
+     "row_angle_deg": -29.549419403076172,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.15070080757141113
+    },
+    {
+     "roll": 335,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014048458077013493,
+     "row_angle_deg": -31.059316635131836,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.41662362217903137
+    },
+    {
+     "roll": 340,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014998952858150005,
+     "row_angle_deg": -23.55909538269043,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.40918177366256714
+    },
+    {
+     "roll": 345,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015594922937452793,
+     "row_angle_deg": -14.929667472839355,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18624092638492584
+    },
+    {
+     "roll": 350,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.011549093760550022,
+     "row_angle_deg": -12.883747100830078,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.42006367444992065
+    },
+    {
+     "roll": 355,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016398174688220024,
+     "row_angle_deg": -1.4743303060531616,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22865460813045502
+    }
+   ],
+   "first_is_top_left": 68,
+   "pose_views": 72,
+   "as_detected": {
+    "rms": 0.014817380799137131,
+    "fx": 999.9523796783063,
+    "fy": 999.9478794241354,
+    "cx": 639.4325749908432,
+    "cy": 479.42359615936147,
+    "model_worst": 0.491388837353164,
+    "model_mean": 0.11414361725650705,
+    "per_view_rms_max": 0.01877274364233017,
+    "per_view_rms_median": 0.014959151390939951
+   },
+   "relabeled": {
+    "rms": 0.014817380799137138,
+    "fx": 999.9523796783014,
+    "fy": 999.9478794241322,
+    "cx": 639.4325749908434,
+    "cy": 479.4235961593617,
+    "model_worst": 0.4913888345953223,
+    "model_mean": 0.11414361717417877,
+    "per_view_rms_max": 0.01877274364233017,
+    "per_view_rms_median": 0.014959151390939951
+   }
+  },
+  "asym_4x11": {
+   "cols": 4,
+   "rows": 11,
+   "pitch_mm": 20.0,
+   "diam_mm": 12.0,
+   "asymmetric": true,
+   "found": 72,
+   "kinds": {
+    "canonical": 72
+   },
+   "views": [
+    {
+     "roll": 0,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013359510339796543,
+     "row_angle_deg": 0.20866818726062775,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3793598413467407
+    },
+    {
+     "roll": 5,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016087761148810387,
+     "row_angle_deg": 12.905736923217773,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1372760534286499
+    },
+    {
+     "roll": 10,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016497664153575897,
+     "row_angle_deg": 8.587715148925781,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2633347511291504
+    },
+    {
+     "roll": 15,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014542465098202229,
+     "row_angle_deg": 12.099075317382812,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.49463334679603577
+    },
+    {
+     "roll": 20,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016956107690930367,
+     "row_angle_deg": 17.358198165893555,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.30234527587890625
+    },
+    {
+     "roll": 25,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016260014846920967,
+     "row_angle_deg": 26.225116729736328,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.36749204993247986
+    },
+    {
+     "roll": 30,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016649404540657997,
+     "row_angle_deg": 28.780168533325195,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.193145290017128
+    },
+    {
+     "roll": 35,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017357267439365387,
+     "row_angle_deg": 34.12550735473633,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3427128493785858
+    },
+    {
+     "roll": 40,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016114668920636177,
+     "row_angle_deg": 34.4681396484375,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19456231594085693
+    },
+    {
+     "roll": 45,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01872839406132698,
+     "row_angle_deg": 45.586883544921875,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.29355713725090027
+    },
+    {
+     "roll": 50,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015416786074638367,
+     "row_angle_deg": 50.16339111328125,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.43500033020973206
+    },
+    {
+     "roll": 55,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017278509214520454,
+     "row_angle_deg": 54.83221435546875,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16971004009246826
+    },
+    {
+     "roll": 60,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014712147414684296,
+     "row_angle_deg": 59.508155822753906,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2299213409423828
+    },
+    {
+     "roll": 65,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.0163523368537426,
+     "row_angle_deg": 65.00599670410156,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.258793443441391
+    },
+    {
+     "roll": 70,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015340213663876057,
+     "row_angle_deg": 70.06713104248047,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3261725902557373
+    },
+    {
+     "roll": 75,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016071531921625137,
+     "row_angle_deg": 72.36641693115234,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.531306803226471
+    },
+    {
+     "roll": 80,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016872547566890717,
+     "row_angle_deg": 79.64096069335938,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16097111999988556
+    },
+    {
+     "roll": 85,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.018118470907211304,
+     "row_angle_deg": 82.80027770996094,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25323227047920227
+    },
+    {
+     "roll": 90,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016520759090781212,
+     "row_angle_deg": 91.75516510009766,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3876701891422272
+    },
+    {
+     "roll": 95,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016400406137108803,
+     "row_angle_deg": 91.04058074951172,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24180276691913605
+    },
+    {
+     "roll": 100,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01605473831295967,
+     "row_angle_deg": 100.53289031982422,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.32971274852752686
+    },
+    {
+     "roll": 105,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014108490198850632,
+     "row_angle_deg": 102.10735321044922,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.37821704149246216
+    },
+    {
+     "roll": 110,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014417795464396477,
+     "row_angle_deg": 112.29827880859375,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2678188681602478
+    },
+    {
+     "roll": 115,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015702541917562485,
+     "row_angle_deg": 114.97972869873047,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.34127122163772583
+    },
+    {
+     "roll": 120,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015794603154063225,
+     "row_angle_deg": 119.84689331054688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.35254016518592834
+    },
+    {
+     "roll": 125,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01928374543786049,
+     "row_angle_deg": 125.55725860595703,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17448276281356812
+    },
+    {
+     "roll": 130,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015796851366758347,
+     "row_angle_deg": 133.11434936523438,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1959315836429596
+    },
+    {
+     "roll": 135,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014072483405470848,
+     "row_angle_deg": 132.4872283935547,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27931851148605347
+    },
+    {
+     "roll": 140,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016034971922636032,
+     "row_angle_deg": 140.85179138183594,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4292648136615753
+    },
+    {
+     "roll": 145,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016930509358644485,
+     "row_angle_deg": 144.2427215576172,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27144986391067505
+    },
+    {
+     "roll": 150,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017001846805214882,
+     "row_angle_deg": 138.95742797851562,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25474458932876587
+    },
+    {
+     "roll": 155,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014978138729929924,
+     "row_angle_deg": 159.73605346679688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27776509523391724
+    },
+    {
+     "roll": 160,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015622539445757866,
+     "row_angle_deg": 158.1880645751953,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3006577789783478
+    },
+    {
+     "roll": 165,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015647096559405327,
+     "row_angle_deg": 162.4977569580078,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3333194851875305
+    },
+    {
+     "roll": 170,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015789635479450226,
+     "row_angle_deg": 178.02603149414062,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3085298538208008
+    },
+    {
+     "roll": 175,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015491208992898464,
+     "row_angle_deg": 176.8055419921875,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5430258512496948
+    },
+    {
+     "roll": 180,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014992772601544857,
+     "row_angle_deg": 177.5300750732422,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3124571144580841
+    },
+    {
+     "roll": 185,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015236366540193558,
+     "row_angle_deg": -175.91574096679688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.32384756207466125
+    },
+    {
+     "roll": 190,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016459500417113304,
+     "row_angle_deg": -173.5834197998047,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5504194498062134
+    },
+    {
+     "roll": 195,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016207925975322723,
+     "row_angle_deg": -164.36087036132812,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.10916060954332352
+    },
+    {
+     "roll": 200,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01544770784676075,
+     "row_angle_deg": -153.5719451904297,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25614485144615173
+    },
+    {
+     "roll": 205,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017121952027082443,
+     "row_angle_deg": -152.34629821777344,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1301230937242508
+    },
+    {
+     "roll": 210,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014865180477499962,
+     "row_angle_deg": -157.84490966796875,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.20760159194469452
+    },
+    {
+     "roll": 215,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015592404641211033,
+     "row_angle_deg": -148.9226531982422,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3387179672718048
+    },
+    {
+     "roll": 220,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01700761541724205,
+     "row_angle_deg": -144.1787872314453,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3448510766029358
+    },
+    {
+     "roll": 225,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014798304066061974,
+     "row_angle_deg": -135.64503479003906,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2573543190956116
+    },
+    {
+     "roll": 230,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016150983050465584,
+     "row_angle_deg": -130.05978393554688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2935188114643097
+    },
+    {
+     "roll": 235,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014557204209268093,
+     "row_angle_deg": -124.42972564697266,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3411550521850586
+    },
+    {
+     "roll": 240,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01541705708950758,
+     "row_angle_deg": -109.4742202758789,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4857620894908905
+    },
+    {
+     "roll": 245,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017419222742319107,
+     "row_angle_deg": -112.51200103759766,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.32413390278816223
+    },
+    {
+     "roll": 250,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016585946083068848,
+     "row_angle_deg": -109.98639678955078,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4034962058067322
+    },
+    {
+     "roll": 255,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01314140111207962,
+     "row_angle_deg": -108.28408813476562,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4021557569503784
+    },
+    {
+     "roll": 260,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014789177104830742,
+     "row_angle_deg": -105.04086303710938,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27668991684913635
+    },
+    {
+     "roll": 265,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015437557362020016,
+     "row_angle_deg": -98.0748519897461,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3042198717594147
+    },
+    {
+     "roll": 270,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017390355467796326,
+     "row_angle_deg": -89.68098449707031,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2618598937988281
+    },
+    {
+     "roll": 275,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016240233555436134,
+     "row_angle_deg": -92.78400421142578,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.36650165915489197
+    },
+    {
+     "roll": 280,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013338367454707623,
+     "row_angle_deg": -72.26868438720703,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5433937311172485
+    },
+    {
+     "roll": 285,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017841070890426636,
+     "row_angle_deg": -77.5980453491211,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25589391589164734
+    },
+    {
+     "roll": 290,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013739630579948425,
+     "row_angle_deg": -68.96251678466797,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3187987506389618
+    },
+    {
+     "roll": 295,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014713091775774956,
+     "row_angle_deg": -65.03376007080078,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23973746597766876
+    },
+    {
+     "roll": 300,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015559190884232521,
+     "row_angle_deg": -57.01310729980469,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22235845029354095
+    },
+    {
+     "roll": 305,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01825844682753086,
+     "row_angle_deg": -55.39201736450195,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.36689767241477966
+    },
+    {
+     "roll": 310,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.0164147038012743,
+     "row_angle_deg": -49.140724182128906,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27618375420570374
+    },
+    {
+     "roll": 315,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01818355731666088,
+     "row_angle_deg": -45.67116165161133,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.32111215591430664
+    },
+    {
+     "roll": 320,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014091447927057743,
+     "row_angle_deg": -39.8707160949707,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5123176574707031
+    },
+    {
+     "roll": 325,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01734909415245056,
+     "row_angle_deg": -36.1461296081543,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21528613567352295
+    },
+    {
+     "roll": 330,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017734825611114502,
+     "row_angle_deg": -32.148921966552734,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1619310975074768
+    },
+    {
+     "roll": 335,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014742572791874409,
+     "row_angle_deg": -21.227128982543945,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.36829957365989685
+    },
+    {
+     "roll": 340,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015502220951020718,
+     "row_angle_deg": -20.95804214477539,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2075165957212448
+    },
+    {
+     "roll": 345,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017914611846208572,
+     "row_angle_deg": -10.3037748336792,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23475222289562225
+    },
+    {
+     "roll": 350,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015962669625878334,
+     "row_angle_deg": -4.473824501037598,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17948903143405914
+    },
+    {
+     "roll": 355,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.016030602157115936,
+     "row_angle_deg": -4.5696210861206055,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21032842993736267
+    }
+   ],
+   "first_is_top_left": 18,
+   "pose_views": 72,
+   "as_detected": {
+    "rms": 0.01602129614869248,
+    "fx": 999.9585584618251,
+    "fy": 999.9717761483261,
+    "cx": 639.4887393341261,
+    "cy": 479.5790591335645,
+    "model_worst": 0.13345711320503845,
+    "model_mean": 0.08693670376699343,
+    "per_view_rms_max": 0.01930304802954197,
+    "per_view_rms_median": 0.016014902852475643
+   },
+   "relabeled": {
+    "rms": 0.016021296148693225,
+    "fx": 999.9585584618252,
+    "fy": 999.9717761483261,
+    "cx": 639.4887393341259,
+    "cy": 479.5790591335646,
+    "model_worst": 0.13345711320747608,
+    "model_mean": 0.08693670376714521,
+    "per_view_rms_max": 0.01930304802954197,
+    "per_view_rms_median": 0.016014902852475643
+   }
+  },
+  "asym_4x10": {
+   "cols": 4,
+   "rows": 10,
+   "pitch_mm": 20.0,
+   "diam_mm": 12.0,
+   "asymmetric": true,
+   "found": 72,
+   "kinds": {
+    "rows_swapped_rot180": 18,
+    "canonical": 19,
+    "rows_swapped": 17,
+    "rot180": 18
+   },
+   "views": [
+    {
+     "roll": 0,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 42.3591194152832,
+     "row_angle_deg": 179.49160766601562,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 42.27145004272461
+    },
+    {
+     "roll": 5,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 55.39685821533203,
+     "row_angle_deg": -178.4859161376953,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 55.13827133178711
+    },
+    {
+     "roll": 10,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 39.837989807128906,
+     "row_angle_deg": -162.624267578125,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 39.7806396484375
+    },
+    {
+     "roll": 15,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 39.1641731262207,
+     "row_angle_deg": -162.80580139160156,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 39.066959381103516
+    },
+    {
+     "roll": 20,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 50.421356201171875,
+     "row_angle_deg": -159.0193634033203,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.2170295715332
+    },
+    {
+     "roll": 25,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 46.20960235595703,
+     "row_angle_deg": -155.0535430908203,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 46.06010055541992
+    },
+    {
+     "roll": 30,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 49.44138717651367,
+     "row_angle_deg": -146.39337158203125,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 49.25284194946289
+    },
+    {
+     "roll": 35,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 43.9009895324707,
+     "row_angle_deg": -139.3183135986328,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 43.8851203918457
+    },
+    {
+     "roll": 40,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 53.401554107666016,
+     "row_angle_deg": -137.80746459960938,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 53.11181640625
+    },
+    {
+     "roll": 45,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012210961431264877,
+     "row_angle_deg": 43.23007583618164,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5349448323249817
+    },
+    {
+     "roll": 50,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.012540936470031738,
+     "row_angle_deg": 45.18870162963867,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3541136384010315
+    },
+    {
+     "roll": 55,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01645946502685547,
+     "row_angle_deg": 54.55745315551758,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16966108977794647
+    },
+    {
+     "roll": 60,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014962943270802498,
+     "row_angle_deg": 60.039878845214844,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16734199225902557
+    },
+    {
+     "roll": 65,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015562551096081734,
+     "row_angle_deg": 64.42622375488281,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.23708178102970123
+    },
+    {
+     "roll": 70,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014826645143330097,
+     "row_angle_deg": 76.08977508544922,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2896866798400879
+    },
+    {
+     "roll": 75,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01381890568882227,
+     "row_angle_deg": 76.4095458984375,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4218222498893738
+    },
+    {
+     "roll": 80,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015262492001056671,
+     "row_angle_deg": 87.2169189453125,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3456527888774872
+    },
+    {
+     "roll": 85,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01399904489517212,
+     "row_angle_deg": 81.40570831298828,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.399863600730896
+    },
+    {
+     "roll": 90,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01663060672581196,
+     "row_angle_deg": 89.7998275756836,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.33887580037117004
+    },
+    {
+     "roll": 95,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014538981951773167,
+     "row_angle_deg": 94.9222412109375,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21371814608573914
+    },
+    {
+     "roll": 100,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01562163420021534,
+     "row_angle_deg": 101.90518188476562,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.36826419830322266
+    },
+    {
+     "roll": 105,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015332860872149467,
+     "row_angle_deg": 111.06122589111328,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2655158042907715
+    },
+    {
+     "roll": 110,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017252342775464058,
+     "row_angle_deg": 119.2989730834961,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2042115032672882
+    },
+    {
+     "roll": 115,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015088270418345928,
+     "row_angle_deg": 116.3100814819336,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3951442539691925
+    },
+    {
+     "roll": 120,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015997517853975296,
+     "row_angle_deg": 116.9909439086914,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24194660782814026
+    },
+    {
+     "roll": 125,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 37.0279426574707,
+     "row_angle_deg": 133.1990509033203,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 36.986328125
+    },
+    {
+     "roll": 130,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014558590017259121,
+     "row_angle_deg": 127.24371337890625,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4695301353931427
+    },
+    {
+     "roll": 135,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014828125014901161,
+     "row_angle_deg": 133.33197021484375,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2900002598762512
+    },
+    {
+     "roll": 140,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015431108884513378,
+     "row_angle_deg": 141.39462280273438,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2480924427509308
+    },
+    {
+     "roll": 145,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 50.755470275878906,
+     "row_angle_deg": 143.5109405517578,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.6033821105957
+    },
+    {
+     "roll": 150,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 47.55198287963867,
+     "row_angle_deg": 152.81773376464844,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.42622756958008
+    },
+    {
+     "roll": 155,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 48.063720703125,
+     "row_angle_deg": 152.43638610839844,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.91261291503906
+    },
+    {
+     "roll": 160,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 46.94868087768555,
+     "row_angle_deg": 156.8987579345703,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 46.83918380737305
+    },
+    {
+     "roll": 165,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 46.9167594909668,
+     "row_angle_deg": 157.55545043945312,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 46.75947952270508
+    },
+    {
+     "roll": 170,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 52.14103317260742,
+     "row_angle_deg": -176.57066345214844,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 52.13886260986328
+    },
+    {
+     "roll": 175,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 53.91022491455078,
+     "row_angle_deg": 176.90255737304688,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 53.611968994140625
+    },
+    {
+     "roll": 180,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 42.10809326171875,
+     "row_angle_deg": 179.20611572265625,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.985321044921875
+    },
+    {
+     "roll": 185,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 42.74188995361328,
+     "row_angle_deg": -174.44528198242188,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 42.58861541748047
+    },
+    {
+     "roll": 190,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 38.91059494018555,
+     "row_angle_deg": -162.1515655517578,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 38.90314865112305
+    },
+    {
+     "roll": 195,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 39.76460266113281,
+     "row_angle_deg": -158.4715576171875,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 39.694271087646484
+    },
+    {
+     "roll": 200,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 47.726478576660156,
+     "row_angle_deg": -160.007080078125,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.528560638427734
+    },
+    {
+     "roll": 205,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 40.53709411621094,
+     "row_angle_deg": -153.20211791992188,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 40.43257141113281
+    },
+    {
+     "roll": 210,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 41.746273040771484,
+     "row_angle_deg": -149.9674530029297,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.62389373779297
+    },
+    {
+     "roll": 215,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 42.05196762084961,
+     "row_angle_deg": -144.10682678222656,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.994205474853516
+    },
+    {
+     "roll": 220,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 52.3042106628418,
+     "row_angle_deg": -139.76638793945312,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 52.017818450927734
+    },
+    {
+     "roll": 225,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013201427645981312,
+     "row_angle_deg": 44.48391342163086,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3594488501548767
+    },
+    {
+     "roll": 230,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016558252274990082,
+     "row_angle_deg": 55.26422119140625,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.41788795590400696
+    },
+    {
+     "roll": 235,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01790704019367695,
+     "row_angle_deg": 52.91008377075195,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21670301258563995
+    },
+    {
+     "roll": 240,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015185641124844551,
+     "row_angle_deg": 68.85881805419922,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19277292490005493
+    },
+    {
+     "roll": 245,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01684795878827572,
+     "row_angle_deg": 65.0710678100586,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.21328294277191162
+    },
+    {
+     "roll": 250,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014871817082166672,
+     "row_angle_deg": 67.58294677734375,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.16531610488891602
+    },
+    {
+     "roll": 255,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.011698638089001179,
+     "row_angle_deg": 76.64198303222656,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3740667700767517
+    },
+    {
+     "roll": 260,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015781685709953308,
+     "row_angle_deg": 78.23481750488281,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3377097249031067
+    },
+    {
+     "roll": 265,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01692754216492176,
+     "row_angle_deg": 80.30625915527344,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2484358549118042
+    },
+    {
+     "roll": 270,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013888154178857803,
+     "row_angle_deg": 82.84427642822266,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4780746102333069
+    },
+    {
+     "roll": 275,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015175468288362026,
+     "row_angle_deg": 95.10441589355469,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.31683412194252014
+    },
+    {
+     "roll": 280,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015172100625932217,
+     "row_angle_deg": 92.90319061279297,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5454164743423462
+    },
+    {
+     "roll": 285,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015835920348763466,
+     "row_angle_deg": 113.82078552246094,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5605303645133972
+    },
+    {
+     "roll": 290,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014118633233010769,
+     "row_angle_deg": 117.82184600830078,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3646290898323059
+    },
+    {
+     "roll": 295,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013889693655073643,
+     "row_angle_deg": 114.9249496459961,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.30460241436958313
+    },
+    {
+     "roll": 300,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016815900802612305,
+     "row_angle_deg": 119.97017669677734,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2932126522064209
+    },
+    {
+     "roll": 305,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014518309384584427,
+     "row_angle_deg": 121.887451171875,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.37102216482162476
+    },
+    {
+     "roll": 310,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016588743776082993,
+     "row_angle_deg": 136.99952697753906,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.19938339293003082
+    },
+    {
+     "roll": 315,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 57.574100494384766,
+     "row_angle_deg": 135.16148376464844,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 57.14095687866211
+    },
+    {
+     "roll": 320,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 41.972225189208984,
+     "row_angle_deg": 140.19943237304688,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.90541458129883
+    },
+    {
+     "roll": 325,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 53.471309661865234,
+     "row_angle_deg": 147.44677734375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 53.27641296386719
+    },
+    {
+     "roll": 330,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 51.3885498046875,
+     "row_angle_deg": 150.3413543701172,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 51.190765380859375
+    },
+    {
+     "roll": 335,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 51.53134536743164,
+     "row_angle_deg": 160.28729248046875,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 51.27779006958008
+    },
+    {
+     "roll": 340,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 54.67298126220703,
+     "row_angle_deg": 156.4919891357422,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 54.411529541015625
+    },
+    {
+     "roll": 345,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 50.61081314086914,
+     "row_angle_deg": 164.95452880859375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.41879653930664
+    },
+    {
+     "roll": 350,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 42.36576461791992,
+     "row_angle_deg": 173.33648681640625,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 42.273494720458984
+    },
+    {
+     "roll": 355,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 44.9304313659668,
+     "row_angle_deg": 176.8017120361328,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 44.8731689453125
+    }
+   ],
+   "first_is_top_left": 5,
+   "pose_views": 37,
+   "as_detected": {
+    "rms": 32.823521898543454,
+    "fx": 1648.5279729928454,
+    "fy": 1652.4833575042464,
+    "cx": 630.7660508530001,
+    "cy": 465.26377631774926,
+    "model_worst": 136301.05923625783,
+    "model_mean": 7923.935503491537,
+    "per_view_rms_max": 57.3407096862793,
+    "per_view_rms_median": 3.4793022871017456
+   },
+   "relabeled": {
+    "rms": 0.01563472892264312,
+    "fx": 999.9097503121335,
+    "fy": 999.900555464578,
+    "cx": 639.474897258656,
+    "cy": 479.5490442072431,
+    "model_worst": 0.24456137640804285,
+    "model_mean": 0.07061742616416737,
+    "per_view_rms_max": 0.019298654049634933,
+    "per_view_rms_median": 0.01537546468898654
+   }
+  },
+  "asym_5x8": {
+   "cols": 5,
+   "rows": 8,
+   "pitch_mm": 20.0,
+   "diam_mm": 12.0,
+   "asymmetric": true,
+   "found": 72,
+   "kinds": {
+    "rows_swapped_rot180": 18,
+    "canonical": 18,
+    "rows_swapped": 19,
+    "rot180": 17
+   },
+   "views": [
+    {
+     "roll": 0,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 41.4039306640625,
+     "row_angle_deg": -178.84353637695312,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.31916046142578
+    },
+    {
+     "roll": 5,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 56.02372360229492,
+     "row_angle_deg": -171.45562744140625,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 55.822410583496094
+    },
+    {
+     "roll": 10,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 36.701011657714844,
+     "row_angle_deg": -171.5168914794922,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 36.6413459777832
+    },
+    {
+     "roll": 15,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 50.23994827270508,
+     "row_angle_deg": -164.54832458496094,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 49.95644760131836
+    },
+    {
+     "roll": 20,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 50.41609573364258,
+     "row_angle_deg": -159.7609100341797,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.23302459716797
+    },
+    {
+     "roll": 25,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 37.62667465209961,
+     "row_angle_deg": -154.4197540283203,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 37.55753707885742
+    },
+    {
+     "roll": 30,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 41.941776275634766,
+     "row_angle_deg": -150.1397247314453,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.77409362792969
+    },
+    {
+     "roll": 35,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 56.486019134521484,
+     "row_angle_deg": -144.7910919189453,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 56.249412536621094
+    },
+    {
+     "roll": 40,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 47.46678161621094,
+     "row_angle_deg": -138.17291259765625,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.32576370239258
+    },
+    {
+     "roll": 45,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 46.56950378417969,
+     "row_angle_deg": -134.70045471191406,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 46.43971633911133
+    },
+    {
+     "roll": 50,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017186591401696205,
+     "row_angle_deg": 61.47286605834961,
+     "first_is_top_left": true,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3462550640106201
+    },
+    {
+     "roll": 55,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014803703874349594,
+     "row_angle_deg": 54.59809112548828,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.22726887464523315
+    },
+    {
+     "roll": 60,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01615808717906475,
+     "row_angle_deg": 60.74240493774414,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.26991668343544006
+    },
+    {
+     "roll": 65,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015904009342193604,
+     "row_angle_deg": 64.94369506835938,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.340086966753006
+    },
+    {
+     "roll": 70,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015637226402759552,
+     "row_angle_deg": 69.47367858886719,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1766168624162674
+    },
+    {
+     "roll": 75,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.017131546512246132,
+     "row_angle_deg": 78.19490814208984,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2550049424171448
+    },
+    {
+     "roll": 80,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.020803464576601982,
+     "row_angle_deg": 78.70716857910156,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25625455379486084
+    },
+    {
+     "roll": 85,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.014710426330566406,
+     "row_angle_deg": 89.55441284179688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5155994296073914
+    },
+    {
+     "roll": 90,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.018314989283680916,
+     "row_angle_deg": 91.27647399902344,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.38164350390434265
+    },
+    {
+     "roll": 95,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013761020265519619,
+     "row_angle_deg": 94.967041015625,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.533452033996582
+    },
+    {
+     "roll": 100,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.013726024888455868,
+     "row_angle_deg": 93.75077819824219,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.261976957321167
+    },
+    {
+     "roll": 105,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01702352799475193,
+     "row_angle_deg": 105.69120788574219,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.25335144996643066
+    },
+    {
+     "roll": 110,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015542767941951752,
+     "row_angle_deg": 109.7182388305664,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.17108161747455597
+    },
+    {
+     "roll": 115,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.015180232934653759,
+     "row_angle_deg": 113.95503234863281,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3230394423007965
+    },
+    {
+     "roll": 120,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01650012470781803,
+     "row_angle_deg": 119.2331314086914,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.32336968183517456
+    },
+    {
+     "roll": 125,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01440225075930357,
+     "row_angle_deg": 126.32850646972656,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3571251630783081
+    },
+    {
+     "roll": 130,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01759520173072815,
+     "row_angle_deg": 124.85415649414062,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.14057624340057373
+    },
+    {
+     "roll": 135,
+     "found": true,
+     "kind": "canonical",
+     "pnp_rms": 0.01375225093215704,
+     "row_angle_deg": 135.5275421142578,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4710403382778168
+    },
+    {
+     "roll": 140,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 41.31837844848633,
+     "row_angle_deg": 140.21917724609375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.22349166870117
+    },
+    {
+     "roll": 145,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 52.8955192565918,
+     "row_angle_deg": 144.93698120117188,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 52.61650848388672
+    },
+    {
+     "roll": 150,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 38.373291015625,
+     "row_angle_deg": 152.8854522705078,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 38.300865173339844
+    },
+    {
+     "roll": 155,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 43.452117919921875,
+     "row_angle_deg": 155.7975311279297,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 43.30192565917969
+    },
+    {
+     "roll": 160,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 57.731407165527344,
+     "row_angle_deg": 159.5537872314453,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 57.31862258911133
+    },
+    {
+     "roll": 165,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 48.43882369995117,
+     "row_angle_deg": 164.5118865966797,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 48.17497253417969
+    },
+    {
+     "roll": 170,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 50.82280349731445,
+     "row_angle_deg": 168.4078826904297,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.60316467285156
+    },
+    {
+     "roll": 175,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 46.24428176879883,
+     "row_angle_deg": 174.15423583984375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 45.98958206176758
+    },
+    {
+     "roll": 180,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 38.48822784423828,
+     "row_angle_deg": -173.72731018066406,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 38.457786560058594
+    },
+    {
+     "roll": 185,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 50.813228607177734,
+     "row_angle_deg": -173.70980834960938,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 50.55027770996094
+    },
+    {
+     "roll": 190,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 44.63640213012695,
+     "row_angle_deg": -169.62045288085938,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 44.5379638671875
+    },
+    {
+     "roll": 195,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 48.80198287963867,
+     "row_angle_deg": -159.96054077148438,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 48.7767333984375
+    },
+    {
+     "roll": 200,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 53.794227600097656,
+     "row_angle_deg": -157.81956481933594,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 53.5760498046875
+    },
+    {
+     "roll": 205,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 47.36249923706055,
+     "row_angle_deg": -157.79681396484375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.20594024658203
+    },
+    {
+     "roll": 210,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 40.78034591674805,
+     "row_angle_deg": -149.20391845703125,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 40.740230560302734
+    },
+    {
+     "roll": 215,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 44.2759895324707,
+     "row_angle_deg": -143.03048706054688,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 44.154056549072266
+    },
+    {
+     "roll": 220,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 45.23679733276367,
+     "row_angle_deg": -138.71731567382812,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 45.12403106689453
+    },
+    {
+     "roll": 225,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 48.2911491394043,
+     "row_angle_deg": -134.94276428222656,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 48.20404815673828
+    },
+    {
+     "roll": 230,
+     "found": true,
+     "kind": "rows_swapped",
+     "pnp_rms": 40.68331527709961,
+     "row_angle_deg": -130.0028839111328,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 40.637935638427734
+    },
+    {
+     "roll": 235,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.012596633285284042,
+     "row_angle_deg": 54.568748474121094,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.3963848650455475
+    },
+    {
+     "roll": 240,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01708650402724743,
+     "row_angle_deg": 56.34780502319336,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.24098557233810425
+    },
+    {
+     "roll": 245,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014840195886790752,
+     "row_angle_deg": 64.56845092773438,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.26808473467826843
+    },
+    {
+     "roll": 250,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.017065120860934258,
+     "row_angle_deg": 72.54627227783203,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.11359716951847076
+    },
+    {
+     "roll": 255,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.014345082454383373,
+     "row_angle_deg": 70.7433090209961,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4269714653491974
+    },
+    {
+     "roll": 260,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.017954621464014053,
+     "row_angle_deg": 78.96089172363281,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.18601872026920319
+    },
+    {
+     "roll": 265,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.01552739366889,
+     "row_angle_deg": 84.3045654296875,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.28240063786506653
+    },
+    {
+     "roll": 270,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.02057383581995964,
+     "row_angle_deg": 95.96760559082031,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.15831592679023743
+    },
+    {
+     "roll": 275,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015724871307611465,
+     "row_angle_deg": 94.6329345703125,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.2809893488883972
+    },
+    {
+     "roll": 280,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.020098507404327393,
+     "row_angle_deg": 99.04066467285156,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.09073818475008011
+    },
+    {
+     "roll": 285,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.019467798992991447,
+     "row_angle_deg": 106.13700103759766,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.1617056131362915
+    },
+    {
+     "roll": 290,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013689998537302017,
+     "row_angle_deg": 106.77191925048828,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.29500505328178406
+    },
+    {
+     "roll": 295,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015295002609491348,
+     "row_angle_deg": 113.85525512695312,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.5495705008506775
+    },
+    {
+     "roll": 300,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.013664860278367996,
+     "row_angle_deg": 120.18722534179688,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.27643078565597534
+    },
+    {
+     "roll": 305,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015055419877171516,
+     "row_angle_deg": 123.18484497070312,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.4485006034374237
+    },
+    {
+     "roll": 310,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.015817267820239067,
+     "row_angle_deg": 130.16534423828125,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.179493710398674
+    },
+    {
+     "roll": 315,
+     "found": true,
+     "kind": "rot180",
+     "pnp_rms": 0.016351401805877686,
+     "row_angle_deg": 135.96676635742188,
+     "first_is_top_left": false,
+     "best_labeling": "canonical",
+     "homography_fit_px": 0.13568828999996185
+    },
+    {
+     "roll": 320,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 42.78957748413086,
+     "row_angle_deg": 136.7696990966797,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 42.68994903564453
+    },
+    {
+     "roll": 325,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 43.945865631103516,
+     "row_angle_deg": 146.28746032714844,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 43.845699310302734
+    },
+    {
+     "roll": 330,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 44.947425842285156,
+     "row_angle_deg": 151.5948944091797,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 44.8459587097168
+    },
+    {
+     "roll": 335,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 54.398765563964844,
+     "row_angle_deg": 157.0321807861328,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 54.19474411010742
+    },
+    {
+     "roll": 340,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 41.93520736694336,
+     "row_angle_deg": 162.44906616210938,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 41.8498420715332
+    },
+    {
+     "roll": 345,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 47.705039978027344,
+     "row_angle_deg": 164.14869689941406,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 47.45132827758789
+    },
+    {
+     "roll": 350,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 39.53190231323242,
+     "row_angle_deg": 167.2769317626953,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 39.4578971862793
+    },
+    {
+     "roll": 355,
+     "found": true,
+     "kind": "rows_swapped_rot180",
+     "pnp_rms": 35.905452728271484,
+     "row_angle_deg": 170.35931396484375,
+     "first_is_top_left": false,
+     "best_labeling": "rows_swapped",
+     "homography_fit_px": 35.848812103271484
+    }
+   ],
+   "first_is_top_left": 1,
+   "pose_views": 35,
+   "as_detected": {
+    "rms": 33.10326174689124,
+    "fx": 1748.1656121370004,
+    "fy": 1762.5112315380093,
+    "cx": 667.5671773310083,
+    "cy": 477.7397735959992,
+    "model_worst": 155469.5223762297,
+    "model_mean": 8929.316051733225,
+    "per_view_rms_max": 57.46519470214844,
+    "per_view_rms_median": 36.24346160888672
+   },
+   "relabeled": {
+    "rms": 0.015883728160074866,
+    "fx": 999.8832690038415,
+    "fy": 999.8793512470793,
+    "cx": 639.5052231217734,
+    "cy": 479.47349212538995,
+    "model_worst": 0.7869922199254702,
+    "model_mean": 0.06129943989411752,
+    "per_view_rms_max": 0.020834757015109062,
+    "per_view_rms_median": 0.015701388008892536
+   }
+  }
+ }
+}

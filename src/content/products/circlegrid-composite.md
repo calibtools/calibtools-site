@@ -45,6 +45,7 @@ relatedGuides:
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "Symmetric or asymmetric, and what each program counts." }
   - { label: "Circle-grid center bias: how big is it?", href: "/calibacademy/circle-grid-center-bias/", note: "0.1 px at 40 px circles; how to take it out." }
+  - { label: "Circle grids: which corner is point 0?", href: "/calibacademy/circle-grid-half-turn/", note: "Odd rows for pairs; what the detector does with the rest." }
 faq:
   - q: "Symmetric or asymmetric circle grid?"
     a: "Asymmetric for stereo pairs and multi-camera rigs: its rows are shifted against each other, so the pattern looks different after a half turn and two cameras agree on which dot is the first. Symmetric grids look the same after a half turn and suit a single camera."

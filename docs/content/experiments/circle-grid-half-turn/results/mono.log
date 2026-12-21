@@ -1,0 +1,5 @@
+sym_7x5 72 {'canonical': 18, 'mirror_y': 18, 'rot180': 18, 'mirror_x': 18} rms 0.015 f 1000.0 worst 0.78 px | relabeled rms 0.015 f 1000.0 worst 0.78
+sym_6x6 72 {'canonical': 18, 'rot270': 18, 'rot180': 18, 'rot90': 18} rms 0.015 f 1000.0 worst 0.49 px | relabeled rms 0.015 f 1000.0 worst 0.49
+asym_4x11 72 {'canonical': 72} rms 0.016 f 1000.0 worst 0.13 px | relabeled rms 0.016 f 1000.0 worst 0.13
+asym_4x10 72 {'rows_swapped_rot180': 18, 'canonical': 19, 'rows_swapped': 17, 'rot180': 18} rms 32.824 f 1648.5 worst 136301.06 px | relabeled rms 0.016 f 999.9 worst 0.24
+asym_5x8 72 {'rows_swapped_rot180': 18, 'canonical': 18, 'rows_swapped': 19, 'rot180': 17} rms 33.103 f 1748.2 worst 155469.52 px | relabeled rms 0.016 f 999.9 worst 0.79

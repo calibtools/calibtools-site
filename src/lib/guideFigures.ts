@@ -1139,3 +1139,54 @@ export function stereoFisheyeDepthFigureSvg(rows: StereoFisheyeRow[]): string {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- Circle-grid half-turn guide: which corner cv2.findCirclesGrid numbered first, as the board turns through 360° ---- */
+
+export interface HalfTurnView { roll: number; found: boolean; kind?: string }
+export interface HalfTurnGrid { cols: number; rows: number; asymmetric: boolean; views: HalfTurnView[] }
+export type HalfTurnCell = 'first' | 'pose' | 'none' | 'lost';
+export interface HalfTurnRow { label: string; cells: HalfTurnCell[] }
+export const HALF_TURN_FIGURE_GRIDS: [string, string][] = [
+  ['sym_7x5', '7 × 5 symmetric'],
+  ['sym_6x6', '6 × 6 symmetric'],
+  ['asym_4x11', '4 × 11 asymmetric'],
+  ['asym_4x10', '4 × 10 asymmetric'],
+  ['asym_5x8', '5 × 8 asymmetric'],
+];
+/** Numberings that are the flat board seen turned or turned over, so a single view still solves to a pose. */
+export const HALF_TURN_POSE_KINDS = ['canonical', 'rot180', 'rot90', 'rot270', 'mirror_x', 'mirror_y', 'transpose', 'antitranspose'];
+
+export function halfTurnFigureRows(grids: Record<string, HalfTurnGrid>): HalfTurnRow[] {
+  return HALF_TURN_FIGURE_GRIDS.map(([name, label]) => {
+    const g = grids[name];
+    if (!g) throw new Error(`half-turn grid ${name} missing`);
+    const cells = g.views.map((v): HalfTurnCell => !v.found ? 'lost' : v.kind === 'canonical' ? 'first' : HALF_TURN_POSE_KINDS.includes(v.kind!) ? 'pose' : 'none');
+    return { label, cells };
+  });
+}
+
+/** One strip per grid, one cell per 5° of board roll: ink when numbered from the first corner, gray from another corner, red when the numbering is not a pose of the board. */
+export function halfTurnFigureSvg(rows: HalfTurnRow[]): string {
+  const W = 640, left = 168, right = 24, top = 44, rowH = 34, barH = 20;
+  const n = rows[0]?.cells.length ?? 72, cellW = (W - left - right) / n, H = top + rows.length * rowH + 58;
+  const r = (v: number) => +v.toFixed(2);
+  const fill = (c: HalfTurnCell) => c === 'first' ? INK : c === 'pose' ? LINE : c === 'none' ? RED : '#fff';
+  let o = `<text x="20" y="24" font-size="15.5" font-weight="600" fill="${INK}">Grid</text><text x="${left}" y="24" font-size="15.5" font-weight="600" fill="${INK}">Board rolled 0 to 355°, one cell per 5°</text>`;
+  const ty = top + rows.length * rowH + 4;
+  for (const deg of [0, 90, 180, 270, 360]) {
+    const x = r(left + (deg / 5) * cellW);
+    o += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${ty - 10}" stroke="${LINE}" stroke-width="0.8" stroke-dasharray="3 3"/><text x="${x}" y="${ty + 4}" text-anchor="middle" font-size="12.5" fill="${MUTED}" ${MONO}>${deg}°</text>`;
+  }
+  rows.forEach((row, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 15}" font-size="14" fill="${INK}">${row.label}</text>`;
+    row.cells.forEach((c, k) => { o += `<rect x="${r(left + k * cellW)}" y="${y}" width="${r(cellW + 0.3)}" height="${barH}" fill="${fill(c)}"/>`; });
+    o += `<rect x="${left}" y="${y}" width="${r(n * cellW)}" height="${barH}" fill="none" stroke="${LINE}" stroke-width="0.8"/>`;
+  });
+  const ly = ty + 30;
+  const legend: [HalfTurnCell, string, number][] = [['first', 'first corner', left], ['pose', 'another corner, still a pose', left + 118], ['none', 'not a pose', left + 332]];
+  for (const [c, t, lx] of legend) {
+    o += `<rect x="${lx}" y="${ly - 11}" width="14" height="14" fill="${fill(c)}" stroke="${LINE}" stroke-width="0.6"/><text x="${lx + 20}" y="${ly}" font-size="12.5" fill="${INK}">${t}</text>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}
