@@ -1,0 +1,15 @@
+sym_7x5    upright    same 40/40  as detected: rms 0.016 baseline 100.0 err 0.00 mm rot 0.000 deg | fixed: rms 0.016 err 0.00 mm rot 0.000 deg
+sym_7x5    near_45    same 38/40  as detected: rms 13.541 baseline 102.2 err 3.62 mm rot 0.335 deg | fixed: rms 0.015 err 0.00 mm rot 0.000 deg
+sym_7x5    turned_180 same  0/40  as detected: rms 113.697 baseline 3207.6 err 3236.98 mm rot 16.601 deg | fixed: rms 0.015 err 0.00 mm rot 0.000 deg
+sym_6x6    upright    same 40/40  as detected: rms 0.015 baseline 100.0 err 0.00 mm rot 0.000 deg | fixed: rms 0.015 err 0.00 mm rot 0.000 deg
+sym_6x6    near_45    same 34/40  as detected: rms 29.238 baseline 155.0 err 98.46 mm rot 8.969 deg | fixed: rms 0.016 err 0.00 mm rot 0.000 deg
+sym_6x6    turned_180 same  0/40  as detected: rms 107.006 baseline 1272.3 err 1206.25 mm rot 24.145 deg | fixed: rms 0.016 err 0.00 mm rot 0.000 deg
+asym_4x11  upright    same 40/40  as detected: rms 0.017 baseline 100.0 err 0.01 mm rot 0.000 deg | fixed: rms 0.017 err 0.01 mm rot 0.000 deg
+asym_4x11  near_45    same 40/40  as detected: rms 0.017 baseline 100.0 err 0.00 mm rot 0.000 deg | fixed: rms 0.017 err 0.00 mm rot 0.000 deg
+asym_4x11  turned_180 same 40/40  as detected: rms 0.017 baseline 100.0 err 0.00 mm rot 0.000 deg | fixed: rms 0.017 err 0.00 mm rot 0.000 deg
+asym_4x10  upright    same 40/40  as detected: rms 42.336 baseline 93.9 err 6.15 mm rot 0.912 deg | fixed: rms 0.017 err 0.00 mm rot 0.000 deg
+asym_4x10  near_45    same 37/40  as detected: rms 44.695 baseline 18.2 err 86.46 mm rot 7.944 deg | fixed: rms 0.017 err 0.01 mm rot 0.000 deg
+asym_4x10  turned_180 same  0/40  as detected: rms 85.749 baseline 1433.5 err 1436.66 mm rot 126.941 deg | fixed: rms 0.017 err 0.01 mm rot 0.000 deg
+asym_5x8   upright    same 40/40  as detected: rms 43.197 baseline 90.1 err 10.50 mm rot 1.280 deg | fixed: rms 0.016 err 0.00 mm rot 0.000 deg
+asym_5x8   near_45    same 40/40  as detected: rms 33.900 baseline 96.4 err 4.43 mm rot 0.649 deg | fixed: rms 0.017 err 0.00 mm rot 0.000 deg
+asym_5x8   turned_180 same  0/40  as detected: rms 103.948 baseline 1156.6 err 1064.77 mm rot 45.454 deg | fixed: rms 0.017 err 0.00 mm rot 0.000 deg

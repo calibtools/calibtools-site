@@ -24,6 +24,7 @@ links:
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/" }
   - { label: "How do you calibrate a line-scan camera?", href: "/calibacademy/line-scan-camera-calibration/" }
   - { label: "Circle-grid center bias: how big is it?", href: "/calibacademy/circle-grid-center-bias/" }
+  - { label: "Circle grids: which corner is point 0?", href: "/calibacademy/circle-grid-half-turn/" }
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
 selection:

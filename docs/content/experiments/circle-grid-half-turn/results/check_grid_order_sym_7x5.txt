@@ -1,0 +1,11 @@
+OpenCV 4.14.0, grid 7 x 5, symmetric
+image         found  OpenCV order fits  best labeling   first row points  pair
+pair01.png    yes    0.21               canonical       -21               other corner: reorder right
+pair02.png    yes    0.14               canonical       0                 other corner: reorder right
+pair03.png    yes    0.23               canonical       -2                other corner: reorder right
+pair04.png    yes    0.16               canonical       -8                other corner: reorder right
+pair05.png    yes    0.24               canonical       -9                other corner: reorder right
+pair06.png    yes    0.20               canonical       11                other corner: reorder right
+pair07.png    yes    0.17               canonical       -8                other corner: reorder right
+pair08.png    yes    0.23               canonical       3                 other corner: reorder right
+labelings: {'canonical': 8} | pairs numbered from different corners: 8 of 8

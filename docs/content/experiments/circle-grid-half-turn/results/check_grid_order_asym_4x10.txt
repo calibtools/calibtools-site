@@ -1,0 +1,11 @@
+OpenCV 4.14.0, grid 4 x 10, asymmetric  (even number of rows: the detector can number it from the offset row)
+image         found  OpenCV order fits  best labeling   first row points  
+view01.png    yes    36.34              rows_swapped    169               
+view02.png    yes    41.02              rows_swapped    -160              
+view03.png    yes    38.51              rows_swapped    -177              
+view04.png    yes    39.12              rows_swapped    177               
+view05.png    yes    41.09              rows_swapped    -161              
+view06.png    yes    49.28              rows_swapped    166               
+view07.png    yes    45.77              rows_swapped    166               
+view08.png    yes    37.89              rows_swapped    -165              
+labelings: {'rows_swapped': 8} 
