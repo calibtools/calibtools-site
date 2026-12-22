@@ -43,8 +43,8 @@ catalog pages from the Storefront API and links into the cart.
   are stored on the customer's Shopify record. No tracking, no third parties; list it on /privacy/.
 
 ## Conventions
-- No personal names anywhere: not on the site, in copy, metadata, structured data, PDFs, review replies or docs. Sign as "Calib.Tools" or "Calib.Tools Engineering"; use role mailboxes (hello@, support@ …), never a personal address.
-  Exception — customer quotations (CT-QT, `/q/…` offer PDFs and their offer data): the signatory is "Kevin Lee", Customer Success, the name customer inquiries are answered under. No other personal name, and not on any other document or page.
+- No personal names anywhere: not on the site, in copy, metadata, structured data, PDFs, review replies or docs. Sign as "Calib.Tools" or "Calib.Tools Engineering"; use role mailboxes (hello@, support@ …) on the site and in documents.
+  Exception — customer quotations (CT-QT, `/q/…` offer PDFs and their offer data): the signatory is "Kevin Lee", Technical Sales & Support (owner decision 2026-11-23; `QUOTATION_SIGNATORY` in `src/lib/orderTerms.ts`, and `offer.ts` refuses any other name or title), the name customer inquiries are answered under, from kevin.lee@calib.tools. No other personal name or personal address, and not on any other document or page.
 - Brand in prose = Calib.Tools; domain/URLs/logo stay lowercase calib.tools.
 - Logo: header and footer use only the framed wordmark, no ™ (`public/brand/wordmark-framed-light.svg` positive, `-dark.svg` negative; red dot, never mono). The C.T icon is the favicon only. See docs/brand/brand.md.
 - Spelling: US English (millimeters, aluminum, color, center, optimize, catalog). Code identifiers, API fields, URL slugs and quoted third-party text are left as they are.
@@ -53,7 +53,8 @@ catalog pages from the Storefront API and links into the cart.
 - Coordinates: OpenCV (origin top-left, x right, y down). Corner order = cv.findChessboardCorners.
 - ChArUco IDs follow cv.aruco.CharucoBoard (row-major over white squares).
 - Dictionaries come from data files (to be added under src/lib/dicts/), never hand-typed.
-- Copy is literal in markup; prices and tolerances are placeholders until confirmed by supplier.
+- Copy is literal in markup. Prices are live: the store (Shopify) is the source, in USD; `src/lib/prices.ts` is only the build fallback.
+  Any accuracy or flatness figure promised to customers stays below what we measure on delivered boards (owner rule 2026-12-21).
 
 ## Commands
 pnpm install · pnpm dev · pnpm build · pnpm test · pnpm check

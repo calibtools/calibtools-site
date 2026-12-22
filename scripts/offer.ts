@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { encryptOffer, newOfferId } from '../src/lib/offerCrypto';
 import { offerPdf, offerProblem } from '../src/lib/offerPdf';
-import { paymentRowProblem } from '../src/lib/orderTerms';
+import { paymentRowProblem, signatoryProblem } from '../src/lib/orderTerms';
 
 const [cmd, input, output] = process.argv.slice(2);
 if (!cmd || !input) {
@@ -28,11 +28,16 @@ if (problem) {
   process.exit(1);
 }
 
-// New offers are paid by bank transfer. `pdf` stays open so an older offer can still be drawn locally.
+// New offers: the Payment row (card or bank transfer) and the signatory are checked. `pdf` stays open so an older offer can still be drawn locally.
 if (cmd === 'check' || cmd === 'encrypt') {
   const payment = paymentRowProblem(data.terms.deliveryPayment);
   if (payment) {
     console.error(`offer data: ${payment}`);
+    process.exit(1);
+  }
+  const signatory = signatoryProblem(data.signatory);
+  if (signatory) {
+    console.error(`offer data: ${signatory}`);
     process.exit(1);
   }
 }

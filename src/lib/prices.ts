@@ -4,7 +4,8 @@
  * These are used ONLY when the Storefront API is unreachable (e.g. missing credentials
  * in CI or dev). The live site always reads prices from Shopify at build time.
  *
- * Currency: EUR (store base currency). USD equivalents are in the ladder doc.
+ * Currency: EUR, the working currency of the 2026-10-29 ladder. The store itself sells in USD; these
+ * figures are shown only when a build cannot reach Shopify.
  */
 
 export interface FallbackPrice {
