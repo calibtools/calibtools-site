@@ -26,7 +26,7 @@ attaches the PDF it points to. Attributes whose name starts with `_` are not lis
 
 ## Rules
 - Seller name and address come from the offer data. The footer is the shared contact line.
-- Signatory: "Kevin Lee", Customer Success. This is the one exception to the no-personal-names rule (see CLAUDE.md); no other name goes on the document.
+- Signatory: "Kevin Lee", Technical Sales & Support. This is the one exception to the no-personal-names rule (see CLAUDE.md); no other name goes on the document.
 - To withdraw an offer, delete its metaobject; the link then answers 404.
 
 ## Order terms on the quotation

@@ -1,5 +1,5 @@
 /**
- * The quotation signature (Kevin Lee, Customer Success), as vector outlines.
+ * The quotation signature (Kevin Lee, Technical Sales & Support), as vector outlines.
  * Written by `python3 scripts/trace-signature.py <photo>` from a pen-on-paper photo; do not edit by hand.
  * Empty paths = no signature drawn. Used only by the quotation PDF (CLAUDE.md: the one document with a personal name).
  */

@@ -45,3 +45,17 @@ export function paymentRowProblem(pairs: readonly (readonly [string, string])[])
   if (/\d{6,}/.test(value)) return 'the "Payment" row must not carry an account or routing number';
   return null;
 }
+
+/**
+ * The one person named on a quotation, and the title customers see (owner decision 2026-11-23:
+ * "Technical Sales & Support"; the role covers pre-sales, quoting and after-sales).
+ */
+export const QUOTATION_SIGNATORY = { name: 'Kevin Lee', title: 'Technical Sales & Support' } as const;
+
+/** What is wrong with a quotation's signatory, or null. Used by scripts/offer.ts for new offers only. */
+export function signatoryProblem(signatory: { name?: string; title?: string } | undefined): string | null {
+  if (!signatory) return null;
+  if (signatory.name !== QUOTATION_SIGNATORY.name || signatory.title !== QUOTATION_SIGNATORY.title)
+    return `signatory has to be "${QUOTATION_SIGNATORY.name}", ${QUOTATION_SIGNATORY.title} (QUOTATION_SIGNATORY in src/lib/orderTerms.ts)`;
+  return null;
+}

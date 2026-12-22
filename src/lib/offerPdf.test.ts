@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { PDFDocument } from 'pdf-lib';
 import { letterheadLine, money, offerPdf, offerProblem, offerTotals, type OfferData } from './offerPdf';
 import { MISSION_LINE } from './brand';
+import { signatoryProblem } from './orderTerms';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const sample = (): OfferData => JSON.parse(readFileSync(resolve(ROOT, 'docs/offers/sample-offer.json'), 'utf8'));
@@ -114,7 +115,9 @@ describe('offer PDF', () => {
   });
   it('signs the sample as the quotation signatory and names nobody else', () => {
     const d = sample();
-    expect(d.signatory).toEqual({ name: 'Kevin Lee', title: 'Customer Success' });
+    expect(d.signatory).toEqual({ name: 'Kevin Lee', title: 'Technical Sales & Support' });
+    expect(signatoryProblem(d.signatory)).toBeNull();
+    expect(signatoryProblem({ name: 'Kevin Lee', title: 'Customer ' + 'Success' })).toContain('Technical Sales & Support');
     expect(d.seller.name).toBe('Calib.Tools');
     expect(d.customer.name).toBe('Sample Customer');
   });

@@ -1,5 +1,18 @@
 # Pricing — rules, anchors, and regeneration
 
+## Current state (2026-12-23)
+
+Read this first; the sections below are the history of how the ladder was built.
+
+- Catalog boards are 6 mm 6061-T651 aluminum plate. With the material change every aluminum plate board
+  price was doubled in Shopify (owner decision 2026-12-22), so the calib.io anchor ("15–20 % above") and
+  the composite figures below no longer describe the live prices.
+- ChArUco 400 × 300 was raised from $348 to $518 on 2026-12-23 (owner): it sat below the AprilGrid board
+  of the same size. Live ChArUco ladder: $302 / $314 / $518 / from $1,158 / from $2,018.
+- The step from the small sizes to 600 × 400 and 800 × 600 is under review (owner, 2026-12-23). Do not
+  derive a new price from the rules below without asking.
+- The store is the source of prices. `src/lib/prices.ts` is the build fallback only.
+
 ## Large formats (owner decision 2026-11-21)
 
 The rule below applies to 400 × 300 and smaller, ceramic and accessories. **600 × 400 and 800 × 600**
