@@ -14,7 +14,8 @@ export interface FallbackPrice {
   eur: number;
 }
 
-/** Price ladder — 2026-10-29 rev c; aluminum plate boards doubled 2026-12-22 (owner). */
+/** Price ladder — 2026-10-29 rev c; aluminum plate boards doubled 2026-12-22 (owner);
+ * ChArUco 400 × 300 raised 2026-12-23 to sit above AprilGrid of the same size (owner). */
 export const PRICE_LADDER: FallbackPrice[] = [
   // Checkerboard aluminum
   { sku: 'CT-CHT-A-200X150', eur: 242 },
@@ -25,7 +26,7 @@ export const PRICE_LADDER: FallbackPrice[] = [
   // ChArUco aluminum
   { sku: 'CT-CHA-A-200X150', eur: 272 },
   { sku: 'CT-CHA-A-300X200', eur: 282 },
-  { sku: 'CT-CHA-A-400X300', eur: 314 },
+  { sku: 'CT-CHA-A-400X300', eur: 468 },
   { sku: 'CT-CHA-A-600X400', eur: 476 },
   { sku: 'CT-CHA-A-800X600', eur: 642 },
   // AprilGrid aluminum
