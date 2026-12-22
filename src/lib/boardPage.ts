@@ -58,10 +58,12 @@ export function boardRecordHtml(record: BoardRecord): string {
   }
   const m = record.measured;
   if (m && p) {
+    // X runs across the board as it is used: along the short side of a board that stands on a short side.
+    const [xSide, ySide] = p.portrait ? [p.board_short_mm, p.board_long_mm] : [p.board_long_mm, p.board_short_mm];
     parts.push(
       section('Measured on this board', [
-        row('Square pitch X', mm(m.pitch_x_mm, 3), `along the ${size(p.board_long_mm)}${NBSP}mm side`),
-        row('Square pitch Y', mm(m.pitch_y_mm, 3), `along the ${size(p.board_short_mm)}${NBSP}mm side`),
+        row('Square pitch X', mm(m.pitch_x_mm, 3), `along the ${size(xSide)}${NBSP}mm side`),
+        row('Square pitch Y', mm(m.pitch_y_mm, 3), `along the ${size(ySide)}${NBSP}mm side`),
         row('Corner position', `${mm(m.corner_rms_mm, 3)} RMS`, 'against the grid at measured pitch'),
       ]),
     );

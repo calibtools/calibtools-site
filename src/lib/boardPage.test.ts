@@ -67,6 +67,13 @@ describe('other kinds of board', () => {
     expect(page).not.toContain('Set ');
     expect(page).toContain('Board 600 × 800 mm');
   });
+  it('on a portrait board pitch X runs along the short side and pitch Y along the long side', () => {
+    const r = sample();
+    r.pattern!.portrait = true;
+    const page = text(boardRecordHtml(r));
+    expect(page).toContain('Square pitch X along the 600 mm side 59.981 mm');
+    expect(page).toContain('Square pitch Y along the 800 mm side 60.004 mm');
+  });
   it('a target described by lines only lists them under Specification', () => {
     const page = text(boardRecordHtml({ v: 1, sn: '0000-01', title: 'Glass checkerboard', details: [['Squares', '14 × 11'], ['Square', '3.000 mm']] }));
     expect(page).toContain('Board record Glass checkerboard S/N 0000-01 Specification Squares 14 × 11 Square 3.000 mm Questions');

@@ -44,7 +44,8 @@ The rows file and the output folder hold or derive from real codes. Keep both ou
   - a target that is not a marker pattern on a board: `{ "title": "Glass checkerboard", "details":
     [["Squares", "14 × 11"], ["Square", "3.000 mm"]] }`, without `pattern`.
   `"portrait": true` in `pattern` writes the board size short side first, as on the label of a board that
-  stands on a short side. `details` may also follow a `pattern`; its lines are added to the pattern list.
+  stands on a short side. On such a board
+  `pitch_x_mm` is the pitch along the short side (across the board) and `pitch_y_mm` the pitch along the long side. `details` may also follow a `pattern`; its lines are added to the pattern list.
 - The script checks every record and stops at the first problem; nothing is filled in from a sample.
 - Send each `upsert-N.graphql` to the Admin API (any client with `write_metaobjects`). The same board always
   gets the same handle, so sending again after a re-measurement replaces the stored record.
