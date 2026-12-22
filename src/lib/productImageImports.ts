@@ -2,7 +2,7 @@
  * Eagerly import all product PNGs via Vite glob so Astro's image pipeline
  * can process them.  The glob is static — Vite needs it at compile time.
  *
- * Usage:  getImageMetadata('charuco-composite', '01-hero.webp')
+ * Usage:  getImageMetadata('charuco-aluminum', '01-hero.webp')
  */
 
 import type { ImageMetadata } from 'astro';

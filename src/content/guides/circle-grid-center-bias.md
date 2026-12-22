@@ -6,7 +6,7 @@ updated: 2026-12-11
 readingTime: "8 min"
 keyRule: "The center of a circle's blob is offset from the image of the circle's center once the board is tilted. On our rendered boards the offset grew with the square of the circle's size in the image: 0.004 px for 8 px circles, 0.10 px for 42 px circles, 0.5 px at worst. cv2.calibrateCamera absorbed most of it into the poses and reported an RMS of 0.008 px either way; what was left was a focal length 0.26 px short and a model 0.13 px wrong at the worst point. Three rounds of predicting the offset from the solution and subtracting it brought that to 0.04 px. Below 15 px across, the offset is under 0.01 px and not worth the work."
 related: ["charuco-vs-checkerboard-vs-aprilgrid", "calibration-software-target-compatibility", "calibration-target-size", "reprojection-error", "opencv-camera-calibration", "corner-detection-troubleshooting", "calibration-board-tilt-angle", "circle-grid-half-turn"]
-products: ["circlegrid-composite", "checkerboard-composite"]
+products: ["circlegrid-aluminum", "checkerboard-aluminum"]
 sampleFiles: []
 faq:
   - q: "Why is the center of a circle's blob not the image of the circle's center?"

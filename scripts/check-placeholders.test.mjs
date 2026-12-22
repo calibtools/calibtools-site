@@ -131,9 +131,9 @@ describe('check-placeholders', () => {
     expect(r.stderr).toContain('Claims');
   });
 
-  it('fails on µm in same sentence as composite on composite page', () => {
-    const dir = setupFixture('claims-composite', {
-      'targets/composite-boards/index.html': '<html><body><p>The composite board achieves 2 µm accuracy.</p></body></html>',
+  it('fails on µm in same sentence as aluminum on aluminum page', () => {
+    const dir = setupFixture('claims-aluminum', {
+      'targets/aluminum-boards/index.html': '<html><body><p>The aluminum board achieves 2 µm accuracy.</p></body></html>',
     });
     const r = run(dir);
     expect(r.code).toBe(1);

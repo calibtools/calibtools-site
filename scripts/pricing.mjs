@@ -116,19 +116,19 @@ export const CERAMIC_FIT = fitPowerLaw(
 // Maps our internal size-key to the actual Shopify variant SKUs and old USD prices.
 
 const SHOPIFY_VARIANTS = {
-  // Checkerboard composite — 2 variants per size (Fine/Coarse)
-  'CHT-P-200X150': { shopifySkus: ['CT-CHT-P-200X150-F', 'CT-CHT-P-200X150-C'], oldUsd: 79 },
-  'CHT-P-300X200': { shopifySkus: ['CT-CHT-P-300X200-F', 'CT-CHT-P-300X200-C'], oldUsd: 99 },
-  'CHT-P-400X300': { shopifySkus: ['CT-CHT-P-400X300-F', 'CT-CHT-P-400X300-C'], oldUsd: 129 },
-  'CHT-P-600X400': { shopifySkus: ['CT-CHT-P-600X400-F', 'CT-CHT-P-600X400-C'], oldUsd: 189 },
-  'CHT-P-800X600': { shopifySkus: ['CT-CHT-P-800X600-F', 'CT-CHT-P-800X600-C'], oldUsd: 259 },
+  // Checkerboard aluminum — 2 variants per size (Fine/Coarse)
+  'CHT-P-200X150': { shopifySkus: ['CT-CHT-A-200X150-F', 'CT-CHT-A-200X150-C'], oldUsd: 79 },
+  'CHT-P-300X200': { shopifySkus: ['CT-CHT-A-300X200-F', 'CT-CHT-A-300X200-C'], oldUsd: 99 },
+  'CHT-P-400X300': { shopifySkus: ['CT-CHT-A-400X300-F', 'CT-CHT-A-400X300-C'], oldUsd: 129 },
+  'CHT-P-600X400': { shopifySkus: ['CT-CHT-A-600X400-F', 'CT-CHT-A-600X400-C'], oldUsd: 189 },
+  'CHT-P-800X600': { shopifySkus: ['CT-CHT-A-800X600-F', 'CT-CHT-A-800X600-C'], oldUsd: 259 },
 
-  // ChArUco composite — 4 variants per size (6X6/5X5/4X4/AT36)
-  'CHA-P-200X150': { shopifySkus: ['CT-CHA-P-200X150-D6', 'CT-CHA-P-200X150-D5', 'CT-CHA-P-200X150-D4', 'CT-CHA-P-200X150-T36'], oldUsd: 89 },
-  'CHA-P-300X200': { shopifySkus: ['CT-CHA-P-300X200-D6', 'CT-CHA-P-300X200-D5', 'CT-CHA-P-300X200-D4', 'CT-CHA-P-300X200-T36'], oldUsd: 109 },
-  'CHA-P-400X300': { shopifySkus: ['CT-CHA-P-400X300-D6', 'CT-CHA-P-400X300-D5', 'CHA-400300-4X4', 'CT-CHA-P-400X300-T36'], oldUsd: 139 },
-  'CHA-P-600X400': { shopifySkus: ['CT-CHA-P-600X400-D6', 'CT-CHA-P-600X400-D5', 'CHA-600400-4X4', 'CT-CHA-P-600X400-T36'], oldUsd: 199 },
-  'CHA-P-800X600': { shopifySkus: ['CT-CHA-P-800X600-D6', 'CT-CHA-P-800X600-D5', 'CHA-800600-4X4', 'CT-CHA-P-800X600-T36'], oldUsd: 269 },
+  // ChArUco aluminum — 4 variants per size (6X6/5X5/4X4/AT36)
+  'CHA-P-200X150': { shopifySkus: ['CT-CHA-A-200X150-D6', 'CT-CHA-A-200X150-D5', 'CT-CHA-A-200X150-D4', 'CT-CHA-A-200X150-T36'], oldUsd: 89 },
+  'CHA-P-300X200': { shopifySkus: ['CT-CHA-A-300X200-D6', 'CT-CHA-A-300X200-D5', 'CT-CHA-A-300X200-D4', 'CT-CHA-A-300X200-T36'], oldUsd: 109 },
+  'CHA-P-400X300': { shopifySkus: ['CT-CHA-A-400X300-D6', 'CT-CHA-A-400X300-D5', 'CHA-400300-4X4', 'CT-CHA-A-400X300-T36'], oldUsd: 139 },
+  'CHA-P-600X400': { shopifySkus: ['CT-CHA-A-600X400-D6', 'CT-CHA-A-600X400-D5', 'CHA-600400-4X4', 'CT-CHA-A-600X400-T36'], oldUsd: 199 },
+  'CHA-P-800X600': { shopifySkus: ['CT-CHA-A-800X600-D6', 'CT-CHA-A-800X600-D5', 'CHA-800600-4X4', 'CT-CHA-A-800X600-T36'], oldUsd: 269 },
 
   // ChArUco ceramic — 2 variants per size (6X6/5X5)
   'CHA-C-110X85': { shopifySkus: ['CT-CHA-C-110X85-D6', 'CT-CHA-C-110X85-D5'], oldUsd: 189 },
@@ -136,30 +136,30 @@ const SHOPIFY_VARIANTS = {
   'CHA-C-185X110': { shopifySkus: ['CT-CHA-C-185X110-D6', 'CT-CHA-C-185X110-D5'], oldUsd: 239 },
   'CHA-C-230X140': { shopifySkus: ['CT-CHA-C-230X140-D6', 'CT-CHA-C-230X140-D5'], oldUsd: 299 },
 
-  // AprilGrid composite — 1 variant per size (SKU = catalog SKU)
-  'APR-P-200X150': { shopifySkus: ['CT-APR-P-200X150-T36'], oldUsd: null },
-  'APR-P-300X200': { shopifySkus: ['CT-APR-P-300X200-T36'], oldUsd: null },
-  'APR-P-400X300': { shopifySkus: ['CT-APR-P-400X300-T36'], oldUsd: null },
-  'APR-P-600X400': { shopifySkus: ['CT-APR-P-600X400-T36'], oldUsd: null },
-  'APR-P-800X600': { shopifySkus: ['CT-APR-P-800X600-T36'], oldUsd: null },
-  // Circle grid composite (symmetric) — 1 variant per size
-  'CIR-P-200X150': { shopifySkus: ['CT-CIR-P-200X150-SYM'], oldUsd: null },
-  'CIR-P-300X200': { shopifySkus: ['CT-CIR-P-300X200-SYM'], oldUsd: null },
-  'CIR-P-400X300': { shopifySkus: ['CT-CIR-P-400X300-SYM'], oldUsd: null },
-  'CIR-P-600X400': { shopifySkus: ['CT-CIR-P-600X400-SYM'], oldUsd: null },
-  'CIR-P-800X600': { shopifySkus: ['CT-CIR-P-800X600-SYM'], oldUsd: null },
-  // Asymmetric circle grid composite — 1 variant per size
-  'CIR-P-200X150-ASY': { shopifySkus: ['CT-CIR-P-200X150-ASY'], oldUsd: null },
-  'CIR-P-300X200-ASY': { shopifySkus: ['CT-CIR-P-300X200-ASY'], oldUsd: null },
-  'CIR-P-400X300-ASY': { shopifySkus: ['CT-CIR-P-400X300-ASY'], oldUsd: null },
-  'CIR-P-600X400-ASY': { shopifySkus: ['CT-CIR-P-600X400-ASY'], oldUsd: null },
-  'CIR-P-800X600-ASY': { shopifySkus: ['CT-CIR-P-800X600-ASY'], oldUsd: null },
-  // HALCON composite — 1 variant per size
-  'HAL-P-200X150': { shopifySkus: ['CT-HAL-P-200X150-STD'], oldUsd: null },
-  'HAL-P-300X200': { shopifySkus: ['CT-HAL-P-300X200-STD'], oldUsd: null },
-  'HAL-P-400X300': { shopifySkus: ['CT-HAL-P-400X300-STD'], oldUsd: null },
-  'HAL-P-600X400': { shopifySkus: ['CT-HAL-P-600X400-STD'], oldUsd: null },
-  'HAL-P-800X600': { shopifySkus: ['CT-HAL-P-800X600-STD'], oldUsd: null },
+  // AprilGrid aluminum — 1 variant per size (SKU = catalog SKU)
+  'APR-P-200X150': { shopifySkus: ['CT-APR-A-200X150-T36'], oldUsd: null },
+  'APR-P-300X200': { shopifySkus: ['CT-APR-A-300X200-T36'], oldUsd: null },
+  'APR-P-400X300': { shopifySkus: ['CT-APR-A-400X300-T36'], oldUsd: null },
+  'APR-P-600X400': { shopifySkus: ['CT-APR-A-600X400-T36'], oldUsd: null },
+  'APR-P-800X600': { shopifySkus: ['CT-APR-A-800X600-T36'], oldUsd: null },
+  // Circle grid aluminum (symmetric) — 1 variant per size
+  'CIR-P-200X150': { shopifySkus: ['CT-CIR-A-200X150-SYM'], oldUsd: null },
+  'CIR-P-300X200': { shopifySkus: ['CT-CIR-A-300X200-SYM'], oldUsd: null },
+  'CIR-P-400X300': { shopifySkus: ['CT-CIR-A-400X300-SYM'], oldUsd: null },
+  'CIR-P-600X400': { shopifySkus: ['CT-CIR-A-600X400-SYM'], oldUsd: null },
+  'CIR-P-800X600': { shopifySkus: ['CT-CIR-A-800X600-SYM'], oldUsd: null },
+  // Asymmetric circle grid aluminum — 1 variant per size
+  'CIR-P-200X150-ASY': { shopifySkus: ['CT-CIR-A-200X150-ASY'], oldUsd: null },
+  'CIR-P-300X200-ASY': { shopifySkus: ['CT-CIR-A-300X200-ASY'], oldUsd: null },
+  'CIR-P-400X300-ASY': { shopifySkus: ['CT-CIR-A-400X300-ASY'], oldUsd: null },
+  'CIR-P-600X400-ASY': { shopifySkus: ['CT-CIR-A-600X400-ASY'], oldUsd: null },
+  'CIR-P-800X600-ASY': { shopifySkus: ['CT-CIR-A-800X600-ASY'], oldUsd: null },
+  // HALCON aluminum — 1 variant per size
+  'HAL-P-200X150': { shopifySkus: ['CT-HAL-A-200X150-STD'], oldUsd: null },
+  'HAL-P-300X200': { shopifySkus: ['CT-HAL-A-300X200-STD'], oldUsd: null },
+  'HAL-P-400X300': { shopifySkus: ['CT-HAL-A-400X300-STD'], oldUsd: null },
+  'HAL-P-600X400': { shopifySkus: ['CT-HAL-A-600X400-STD'], oldUsd: null },
+  'HAL-P-800X600': { shopifySkus: ['CT-HAL-A-800X600-STD'], oldUsd: null },
 
   // Accessories / services — 1 variant each
   'CT-ACC-M-FIX14':   { shopifySkus: ['CT-ACC-M-FIX14'], oldUsd: 39 },
@@ -169,48 +169,48 @@ const SHOPIFY_VARIANTS = {
 // ── Catalog ───────────────────────────────────────────────────────────
 
 const CATALOG = [
-  // Checkerboard composite — anchor: calib.io checkerboard Alu/LDPE
-  { sku: 'CT-CHT-P-200X150', sizeKey: 'CHT-P-200X150', handle: 'checkerboard-composite', family: 'CHT-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CHT200150 Alu/LDPE', note: '' },
-  { sku: 'CT-CHT-P-300X200', sizeKey: 'CHT-P-300X200', handle: 'checkerboard-composite', family: 'CHT-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CHT300200 Alu/LDPE', note: '' },
-  { sku: 'CT-CHT-P-400X300', sizeKey: 'CHT-P-400X300', handle: 'checkerboard-composite', family: 'CHT-P', widthMm: 400, heightMm: 300, anchorEur: 127, anchorSource: 'calib.io CHT400300 Alu/LDPE', note: '' },
-  { sku: 'CT-CHT-P-600X400', sizeKey: 'CHT-P-600X400', handle: 'checkerboard-composite', family: 'CHT-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io CHT600400 Alu/LDPE', note: '' },
-  { sku: 'CT-CHT-P-800X600', sizeKey: 'CHT-P-800X600', handle: 'checkerboard-composite', family: 'CHT-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io CHT800600 Alu/LDPE', note: '' },
+  // Checkerboard aluminum — anchor: calib.io checkerboard Alu/LDPE
+  { sku: 'CT-CHT-A-200X150', sizeKey: 'CHT-P-200X150', handle: 'checkerboard-aluminum', family: 'CHT-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CHT200150 Alu/LDPE', note: '' },
+  { sku: 'CT-CHT-A-300X200', sizeKey: 'CHT-P-300X200', handle: 'checkerboard-aluminum', family: 'CHT-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CHT300200 Alu/LDPE', note: '' },
+  { sku: 'CT-CHT-A-400X300', sizeKey: 'CHT-P-400X300', handle: 'checkerboard-aluminum', family: 'CHT-P', widthMm: 400, heightMm: 300, anchorEur: 127, anchorSource: 'calib.io CHT400300 Alu/LDPE', note: '' },
+  { sku: 'CT-CHT-A-600X400', sizeKey: 'CHT-P-600X400', handle: 'checkerboard-aluminum', family: 'CHT-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io CHT600400 Alu/LDPE', note: '' },
+  { sku: 'CT-CHT-A-800X600', sizeKey: 'CHT-P-800X600', handle: 'checkerboard-aluminum', family: 'CHT-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io CHT800600 Alu/LDPE', note: '' },
 
-  // ChArUco composite — anchor: calib.io charuco Alu/LDPE
-  { sku: 'CT-CHA-P-200X150', sizeKey: 'CHA-P-200X150', handle: 'charuco-composite', family: 'CHA-P', widthMm: 200, heightMm: 150, anchorEur: 116, anchorSource: 'calib.io CCT200150 Alu/LDPE', note: '' },
-  { sku: 'CT-CHA-P-300X200', sizeKey: 'CHA-P-300X200', handle: 'charuco-composite', family: 'CHA-P', widthMm: 300, heightMm: 200, anchorEur: 120, anchorSource: 'calib.io CCT300200 Alu/LDPE', note: '' },
-  { sku: 'CT-CHA-P-400X300', sizeKey: 'CHA-P-400X300', handle: 'charuco-composite', family: 'CHA-P', widthMm: 400, heightMm: 300, anchorEur: 134, anchorSource: 'calib.io CCT400300 Alu/LDPE', note: '' },
-  { sku: 'CT-CHA-P-600X400', sizeKey: 'CHA-P-600X400', handle: 'charuco-composite', family: 'CHA-P', widthMm: 600, heightMm: 400, anchorEur: 203, anchorSource: 'calib.io CCT600400 Alu/LDPE', note: '' },
-  { sku: 'CT-CHA-P-800X600', sizeKey: 'CHA-P-800X600', handle: 'charuco-composite', family: 'CHA-P', widthMm: 800, heightMm: 600, anchorEur: 273, anchorSource: 'calib.io CCT800600 Alu/LDPE', note: '' },
+  // ChArUco aluminum — anchor: calib.io charuco Alu/LDPE
+  { sku: 'CT-CHA-A-200X150', sizeKey: 'CHA-P-200X150', handle: 'charuco-aluminum', family: 'CHA-P', widthMm: 200, heightMm: 150, anchorEur: 116, anchorSource: 'calib.io CCT200150 Alu/LDPE', note: '' },
+  { sku: 'CT-CHA-A-300X200', sizeKey: 'CHA-P-300X200', handle: 'charuco-aluminum', family: 'CHA-P', widthMm: 300, heightMm: 200, anchorEur: 120, anchorSource: 'calib.io CCT300200 Alu/LDPE', note: '' },
+  { sku: 'CT-CHA-A-400X300', sizeKey: 'CHA-P-400X300', handle: 'charuco-aluminum', family: 'CHA-P', widthMm: 400, heightMm: 300, anchorEur: 134, anchorSource: 'calib.io CCT400300 Alu/LDPE', note: '' },
+  { sku: 'CT-CHA-A-600X400', sizeKey: 'CHA-P-600X400', handle: 'charuco-aluminum', family: 'CHA-P', widthMm: 600, heightMm: 400, anchorEur: 203, anchorSource: 'calib.io CCT600400 Alu/LDPE', note: '' },
+  { sku: 'CT-CHA-A-800X600', sizeKey: 'CHA-P-800X600', handle: 'charuco-aluminum', family: 'CHA-P', widthMm: 800, heightMm: 600, anchorEur: 273, anchorSource: 'calib.io CCT800600 Alu/LDPE', note: '' },
 
-  // AprilGrid composite — anchor: calib.io kalibr-targets (only 3 sizes available)
+  // AprilGrid aluminum — anchor: calib.io kalibr-targets (only 3 sizes available)
   // 200×150 and 300×200 use checkerboard anchors (same substrate + printing)
-  { sku: 'CT-APR-P-200X150-T36', sizeKey: 'APR-P-200X150', handle: 'aprilgrid-composite', family: 'APR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CHT200150 (proxy — no kalibr-targets 200×150)', note: '' },
-  { sku: 'CT-APR-P-300X200-T36', sizeKey: 'APR-P-300X200', handle: 'aprilgrid-composite', family: 'APR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CHT300200 (proxy — no kalibr-targets 300×200)', note: '' },
-  { sku: 'CT-APR-P-400X300-T36', sizeKey: 'APR-P-400X300', handle: 'aprilgrid-composite', family: 'APR-P', widthMm: 400, heightMm: 300, anchorEur: 176, anchorSource: 'calib.io KLB400300', note: '' },
-  { sku: 'CT-APR-P-600X400-T36', sizeKey: 'APR-P-600X400', handle: 'aprilgrid-composite', family: 'APR-P', widthMm: 600, heightMm: 400, anchorEur: 234, anchorSource: 'calib.io KLB600400', note: '' },
-  { sku: 'CT-APR-P-800X600-T36', sizeKey: 'APR-P-800X600', handle: 'aprilgrid-composite', family: 'APR-P', widthMm: 800, heightMm: 600, anchorEur: 315, anchorSource: 'calib.io KLB800600', note: '' },
+  { sku: 'CT-APR-A-200X150-T36', sizeKey: 'APR-P-200X150', handle: 'aprilgrid-aluminum', family: 'APR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CHT200150 (proxy — no kalibr-targets 200×150)', note: '' },
+  { sku: 'CT-APR-A-300X200-T36', sizeKey: 'APR-P-300X200', handle: 'aprilgrid-aluminum', family: 'APR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CHT300200 (proxy — no kalibr-targets 300×200)', note: '' },
+  { sku: 'CT-APR-A-400X300-T36', sizeKey: 'APR-P-400X300', handle: 'aprilgrid-aluminum', family: 'APR-P', widthMm: 400, heightMm: 300, anchorEur: 176, anchorSource: 'calib.io KLB400300', note: '' },
+  { sku: 'CT-APR-A-600X400-T36', sizeKey: 'APR-P-600X400', handle: 'aprilgrid-aluminum', family: 'APR-P', widthMm: 600, heightMm: 400, anchorEur: 234, anchorSource: 'calib.io KLB600400', note: '' },
+  { sku: 'CT-APR-A-800X600-T36', sizeKey: 'APR-P-800X600', handle: 'aprilgrid-aluminum', family: 'APR-P', widthMm: 800, heightMm: 600, anchorEur: 315, anchorSource: 'calib.io KLB800600', note: '' },
 
-  // Circle grid composite (symmetric) — anchor: calib.io circles
-  { sku: 'CT-CIR-P-200X150-SYM', sizeKey: 'CIR-P-200X150', handle: 'circlegrid-composite', family: 'CIR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CT200150', note: '' },
-  { sku: 'CT-CIR-P-300X200-SYM', sizeKey: 'CIR-P-300X200', handle: 'circlegrid-composite', family: 'CIR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CT300200', note: '' },
-  { sku: 'CT-CIR-P-400X300-SYM', sizeKey: 'CIR-P-400X300', handle: 'circlegrid-composite', family: 'CIR-P', widthMm: 400, heightMm: 300, anchorEur: 127, anchorSource: 'calib.io CT400300', note: '' },
-  { sku: 'CT-CIR-P-600X400-SYM', sizeKey: 'CIR-P-600X400', handle: 'circlegrid-composite', family: 'CIR-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io CT600400', note: '' },
-  { sku: 'CT-CIR-P-800X600-SYM', sizeKey: 'CIR-P-800X600', handle: 'circlegrid-composite', family: 'CIR-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io CT800600', note: '' },
+  // Circle grid aluminum (symmetric) — anchor: calib.io circles
+  { sku: 'CT-CIR-A-200X150-SYM', sizeKey: 'CIR-P-200X150', handle: 'circlegrid-aluminum', family: 'CIR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io CT200150', note: '' },
+  { sku: 'CT-CIR-A-300X200-SYM', sizeKey: 'CIR-P-300X200', handle: 'circlegrid-aluminum', family: 'CIR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io CT300200', note: '' },
+  { sku: 'CT-CIR-A-400X300-SYM', sizeKey: 'CIR-P-400X300', handle: 'circlegrid-aluminum', family: 'CIR-P', widthMm: 400, heightMm: 300, anchorEur: 127, anchorSource: 'calib.io CT400300', note: '' },
+  { sku: 'CT-CIR-A-600X400-SYM', sizeKey: 'CIR-P-600X400', handle: 'circlegrid-aluminum', family: 'CIR-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io CT600400', note: '' },
+  { sku: 'CT-CIR-A-800X600-SYM', sizeKey: 'CIR-P-800X600', handle: 'circlegrid-aluminum', family: 'CIR-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io CT800600', note: '' },
 
-  // Asymmetric circle grid composite — anchor: calib.io asymmetric-circles
-  { sku: 'CT-CIR-P-200X150-ASY', sizeKey: 'CIR-P-200X150-ASY', handle: 'circlegrid-composite', family: 'ACR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io ACT200150', note: '' },
-  { sku: 'CT-CIR-P-300X200-ASY', sizeKey: 'CIR-P-300X200-ASY', handle: 'circlegrid-composite', family: 'ACR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io ACT300200', note: '' },
-  { sku: 'CT-CIR-P-400X300-ASY', sizeKey: 'CIR-P-400X300-ASY', handle: 'circlegrid-composite', family: 'ACR-P', widthMm: 400, heightMm: 300, anchorEur: 121, anchorSource: 'calib.io ACT400300', note: '' },
-  { sku: 'CT-CIR-P-600X400-ASY', sizeKey: 'CIR-P-600X400-ASY', handle: 'circlegrid-composite', family: 'ACR-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io ACT600400', note: '' },
-  { sku: 'CT-CIR-P-800X600-ASY', sizeKey: 'CIR-P-800X600-ASY', handle: 'circlegrid-composite', family: 'ACR-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io ACT800600', note: '' },
+  // Asymmetric circle grid aluminum — anchor: calib.io asymmetric-circles
+  { sku: 'CT-CIR-A-200X150-ASY', sizeKey: 'CIR-P-200X150-ASY', handle: 'circlegrid-aluminum', family: 'ACR-P', widthMm: 200, heightMm: 150, anchorEur: 103, anchorSource: 'calib.io ACT200150', note: '' },
+  { sku: 'CT-CIR-A-300X200-ASY', sizeKey: 'CIR-P-300X200-ASY', handle: 'circlegrid-aluminum', family: 'ACR-P', widthMm: 300, heightMm: 200, anchorEur: 108, anchorSource: 'calib.io ACT300200', note: '' },
+  { sku: 'CT-CIR-A-400X300-ASY', sizeKey: 'CIR-P-400X300-ASY', handle: 'circlegrid-aluminum', family: 'ACR-P', widthMm: 400, heightMm: 300, anchorEur: 121, anchorSource: 'calib.io ACT400300', note: '' },
+  { sku: 'CT-CIR-A-600X400-ASY', sizeKey: 'CIR-P-600X400-ASY', handle: 'circlegrid-aluminum', family: 'ACR-P', widthMm: 600, heightMm: 400, anchorEur: 176, anchorSource: 'calib.io ACT600400', note: '' },
+  { sku: 'CT-CIR-A-800X600-ASY', sizeKey: 'CIR-P-800X600-ASY', handle: 'circlegrid-aluminum', family: 'ACR-P', widthMm: 800, heightMm: 600, anchorEur: 263, anchorSource: 'calib.io ACT800600', note: '' },
 
-  // HALCON composite — anchor: calib.io halcon-targets
-  { sku: 'CT-HAL-P-200X150-STD', sizeKey: 'HAL-P-200X150', handle: 'halcon-composite', family: 'HAL-P', widthMm: 200, heightMm: 150, anchorEur: 127, anchorSource: 'calib.io HAL200150F', note: '' },
-  { sku: 'CT-HAL-P-300X200-STD', sizeKey: 'HAL-P-300X200', handle: 'halcon-composite', family: 'HAL-P', widthMm: 300, heightMm: 200, anchorEur: 133, anchorSource: 'calib.io HAL300200F', note: '' },
-  { sku: 'CT-HAL-P-400X300-STD', sizeKey: 'HAL-P-400X300', handle: 'halcon-composite', family: 'HAL-P', widthMm: 400, heightMm: 300, anchorEur: 142, anchorSource: 'calib.io HAL400300F', note: '' },
-  { sku: 'CT-HAL-P-600X400-STD', sizeKey: 'HAL-P-600X400', handle: 'halcon-composite', family: 'HAL-P', widthMm: 600, heightMm: 400, anchorEur: 208, anchorSource: 'calib.io HAL600400F', note: '' },
-  { sku: 'CT-HAL-P-800X600-STD', sizeKey: 'HAL-P-800X600', handle: 'halcon-composite', family: 'HAL-P', widthMm: 800, heightMm: 600, anchorEur: 283, anchorSource: 'calib.io HAL800600F', note: '' },
+  // HALCON aluminum — anchor: calib.io halcon-targets
+  { sku: 'CT-HAL-A-200X150-STD', sizeKey: 'HAL-P-200X150', handle: 'halcon-aluminum', family: 'HAL-P', widthMm: 200, heightMm: 150, anchorEur: 127, anchorSource: 'calib.io HAL200150F', note: '' },
+  { sku: 'CT-HAL-A-300X200-STD', sizeKey: 'HAL-P-300X200', handle: 'halcon-aluminum', family: 'HAL-P', widthMm: 300, heightMm: 200, anchorEur: 133, anchorSource: 'calib.io HAL300200F', note: '' },
+  { sku: 'CT-HAL-A-400X300-STD', sizeKey: 'HAL-P-400X300', handle: 'halcon-aluminum', family: 'HAL-P', widthMm: 400, heightMm: 300, anchorEur: 142, anchorSource: 'calib.io HAL400300F', note: '' },
+  { sku: 'CT-HAL-A-600X400-STD', sizeKey: 'HAL-P-600X400', handle: 'halcon-aluminum', family: 'HAL-P', widthMm: 600, heightMm: 400, anchorEur: 208, anchorSource: 'calib.io HAL600400F', note: '' },
+  { sku: 'CT-HAL-A-800X600-STD', sizeKey: 'HAL-P-800X600', handle: 'halcon-aluminum', family: 'HAL-P', widthMm: 800, heightMm: 600, anchorEur: 283, anchorSource: 'calib.io HAL800600F', note: '' },
 
   // ChArUco ceramic — owner decision A: calib.io anchor, power-law extrapolation
   { sku: 'CT-CHA-C-110X85', sizeKey: 'CHA-C-110X85', handle: 'charuco-ceramic', family: 'CHA-C', widthMm: 110, heightMm: 85, anchorEur: 680, anchorSource: 'calib.io CCT100075F ceramic 100×75', note: 'Owner override €797/$887 (avoid repeated-digit look of 798/888)', ownerEur: 797, ownerUsd: 887 },
@@ -299,7 +299,7 @@ function ladderMarkdown({ rows, monotonicity }) {
     '',
     '## Rules',
     '',
-    '- **Composite**: target = calib.io anchor × 1.175, precise-rounded (avoid last digits 0/5/9),',
+    '- **Aluminum**: target = calib.io anchor × 1.175, precise-rounded (avoid last digits 0/5/9),',
     '  bounded [anchor × 1.15, anchor × 1.20].',
     `- **Ceramic 110×85 + 150×100**: same ×1.175 rule from calib.io ceramic anchors.`,
     `- **Ceramic 185×110 + 230×140**: power-law extrapolation €/cm² = ${CERAMIC_FIT.a.toFixed(2)} × area^${CERAMIC_FIT.b.toFixed(4)}`,
@@ -371,19 +371,19 @@ function shopifyCsv(rows) {
 
 // ── Product titles/stories/tags for new products ──────────────────────
 const PRODUCT_TITLES = {
-  'aprilgrid-composite': 'AprilGrid calibration target',
-  'circlegrid-composite': 'Circle grid calibration target',
-  'halcon-composite': 'HALCON calibration plate',
+  'aprilgrid-aluminum': 'AprilGrid calibration target',
+  'circlegrid-aluminum': 'Circle grid calibration target',
+  'halcon-aluminum': 'HALCON calibration plate',
 };
 const PRODUCT_STORIES = {
-  'aprilgrid-composite': '<p>AprilGrid composite board for Kalibr camera-IMU calibration. AprilTag 36h11 markers on rigid aluminum composite.</p>',
-  'circlegrid-composite': '<p>Symmetric and asymmetric circle grid targets on rigid aluminum composite. For OpenCV and HALCON workflows.</p>',
-  'halcon-composite': '<p>HALCON calibration plate on rigid aluminum composite, in the layout that gen_caltab describes: equal black marks in a regular grid, inside a black frame with a triangular corner mark. The number of marks and their spacing are agreed with you before the plate is made; a .descr file in the same format comes with the plate.</p>',
+  'aprilgrid-aluminum': '<p>AprilGrid aluminum board for Kalibr camera-IMU calibration. AprilTag 36h11 markers on rigid aluminum plate.</p>',
+  'circlegrid-aluminum': '<p>Symmetric and asymmetric circle grid targets on rigid aluminum plate. For OpenCV and HALCON workflows.</p>',
+  'halcon-aluminum': '<p>HALCON calibration plate on rigid aluminum plate, in the layout that gen_caltab describes: equal black marks in a regular grid, inside a black frame with a triangular corner mark. The number of marks and their spacing are agreed with you before the plate is made; a .descr file in the same format comes with the plate.</p>',
 };
 const PRODUCT_TAGS = {
-  'aprilgrid-composite': 'composite, aprilgrid, kalibr',
-  'circlegrid-composite': 'composite, circles, opencv, halcon',
-  'halcon-composite': 'composite, halcon, mvtec',
+  'aprilgrid-aluminum': 'aluminum, aprilgrid, kalibr',
+  'circlegrid-aluminum': 'aluminum, circles, opencv, halcon',
+  'halcon-aluminum': 'aluminum, halcon, mvtec',
 };
 
 /** Quote a CSV field: wrap in double-quotes if it contains comma, quote, or newline (RFC 4180). */
@@ -395,7 +395,7 @@ function csvField(value) {
   return s;
 }
 
-/** Map family prefix to Layout option value for circlegrid-composite (Option2). */
+/** Map family prefix to Layout option value for circlegrid-aluminum (Option2). */
 const CIRCLEGRID_LAYOUT = { 'CIR-P': 'Symmetric', 'ACR-P': 'Asymmetric' };
 
 function shopifyProductImportCsv(rows) {

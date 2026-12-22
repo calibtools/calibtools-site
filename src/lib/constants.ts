@@ -13,11 +13,11 @@ export const COMPLIANCE = {
  * Used for "back to family page" links on product pages.
  */
 export const PRODUCT_TO_COLLECTION: Record<string, string> = {
-  'checkerboard-composite': 'composite-boards',
-  'charuco-composite': 'composite-boards',
-  'aprilgrid-composite': 'composite-boards',
-  'circlegrid-composite': 'composite-boards',
-  'halcon-composite': 'composite-boards',
+  'checkerboard-aluminum': 'aluminum-boards',
+  'charuco-aluminum': 'aluminum-boards',
+  'aprilgrid-aluminum': 'aluminum-boards',
+  'circlegrid-aluminum': 'aluminum-boards',
+  'halcon-aluminum': 'aluminum-boards',
   'checkerboard-ceramic': 'ceramic-glass',
   'charuco-ceramic': 'ceramic-glass',
   'reflectance-panel': 'lidar-image-quality',
@@ -41,7 +41,7 @@ export const PRODUCT_TO_COLLECTION: Record<string, string> = {
 
 /** Sibling collection nav items. */
 export const COLLECTION_SIBLINGS = [
-  { handle: 'composite-boards', label: 'Composite Targets' },
+  { handle: 'aluminum-boards', label: 'Aluminum Targets' },
   { handle: 'ceramic-glass', label: 'Ceramic & Glass' },
   { handle: 'lidar-image-quality', label: 'LiDAR & IQ' },
   { handle: 'multi-sensor', label: 'Multi-sensor' },
@@ -55,7 +55,7 @@ export const MULTI_SENSOR_HANDLES: string[] = ["lidar-camera-target", "thermal-c
 export const IMAGE_QUALITY_HANDLES: string[] = ['reflectance-panel', 'resolution-chart', 'color-chart', 'grayscale-oecf-chart', 'focus-siemens-star-chart', 'resolution-targets-glass', 'grid-distortion-target', 'backlit-target'];
 
 /** Catalog products whose layout is agreed with the customer before they are made, so they cannot go straight into the cart. */
-export const LAYOUT_ON_ORDER_HANDLES: string[] = ['halcon-composite'];
+export const LAYOUT_ON_ORDER_HANDLES: string[] = ['halcon-aluminum'];
 
 /** Products sold on quote only: no cart, "Request a quote" CTA. */
 export const QUOTE_ONLY_HANDLES: string[] = [...IMAGE_QUALITY_HANDLES, ...MULTI_SENSOR_HANDLES, ...LAYOUT_ON_ORDER_HANDLES];

@@ -9,8 +9,8 @@ describe('sitemap lastmod sources', () => {
     expect(sourceFilesForPath('/applications/')).toEqual(['src/pages/applications/index.astro']);
     expect(sourceFilesForPath('/applications/robotics-calibration/'))
       .toEqual(['src/pages/applications/[slug].astro', 'src/content/applications/robotics-calibration.md']);
-    expect(sourceFilesForPath('/targets/charuco-composite/'))
-      .toEqual(['src/pages/targets/[handle].astro', 'src/content/products/charuco-composite.md']);
+    expect(sourceFilesForPath('/targets/charuco-aluminum/'))
+      .toEqual(['src/pages/targets/[handle].astro', 'src/content/products/charuco-aluminum.md']);
     expect(sourceFilesForPath('/tools/generator/charuco/'))
       .toEqual(['src/pages/tools/generator/charuco.astro', 'src/content/tools/generator-charuco.md']);
     expect(sourceFilesForPath('/tools/fov/')).toEqual(['src/pages/tools/fov.astro', 'src/content/tools/fov.md']);
@@ -33,7 +33,7 @@ describe('llms.txt', () => {
       { url: 'https://calib.tools/', title: 'Calibration targets', description: 'Targets and free tools.' },
       { url: 'https://calib.tools/tools/generator/charuco/', title: 'ChArUco generator', description: 'Free PDF.' },
       { url: 'https://calib.tools/calibacademy/reprojection-error/', title: 'Reprojection error', description: 'What it means.' },
-      { url: 'https://calib.tools/targets/charuco-composite/', title: 'ChArUco board, aluminum', description: 'Rigid board.' },
+      { url: 'https://calib.tools/targets/charuco-aluminum/', title: 'ChArUco board, aluminum', description: 'Rigid board.' },
       { url: 'https://calib.tools/applications/robotics-calibration/', title: 'Robotics', description: 'Hand-eye.' },
       { url: 'https://calib.tools/plumbline/', title: 'Plumbline', description: 'Desktop software.' },
       { url: 'https://calib.tools/shipping/', title: 'Shipping', description: 'Where we ship.' },

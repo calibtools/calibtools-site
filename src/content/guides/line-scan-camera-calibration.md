@@ -5,8 +5,8 @@ date: 2026-11-20
 updated: 2026-12-01
 readingTime: "13 min"
 keyRule: "Treat the two image axes separately. Along the line, the lens sets the scale and bends it; along the motion, the encoder sets the scale. In our simulation one scale left 3.75 mm of error across a 400 mm line, a keystone term 0.99 mm, and keystone with distortion 0.009 mm."
-related: ["opencv-camera-calibration", "calibration-target-size", "composite-ceramic-or-glass", "corner-detection-troubleshooting", "printed-target-costs-half-a-pixel", "usaf-1951-lp-mm-table"]
-products: ["line-scan-target", "checkerboard-composite", "grid-distortion-target"]
+related: ["opencv-camera-calibration", "calibration-target-size", "aluminum-ceramic-or-glass", "corner-detection-troubleshooting", "printed-target-costs-half-a-pixel", "usaf-1951-lp-mm-table"]
+products: ["line-scan-target", "checkerboard-aluminum", "grid-distortion-target"]
 sampleFiles: []
 faq:
   - q: "Can I calibrate a line-scan camera with cv2.calibrateCamera?"
@@ -258,7 +258,7 @@ How the board lies on the belt:
 
 The skew came back the same at every angle. What changes is the corner detection: with the board's edges along the pixel rows and columns the corners were 2.5 times further off. Put the board at a few degrees to the belt.
 
-The board has to be flat and lie in the plane you measure in; section 7 shows what height does. The [composite boards](/targets/checkerboard-composite/) stay flat, and the [substrate guide](/calibacademy/composite-ceramic-or-glass/) has the numbers.
+The board has to be flat and lie in the plane you measure in; section 7 shows what height does. The [aluminum boards](/targets/checkerboard-aluminum/) stay flat, and the [substrate guide](/calibacademy/aluminum-ceramic-or-glass/) has the numbers.
 
 ## 4. Fit the model
 
@@ -385,7 +385,7 @@ The row for 800 lines per square is gone: we did not render that scan this time.
 
 - [How big should your calibration target be?](/calibacademy/calibration-target-size/): square size against sensor, lens and field.
 
-- [Composite, ceramic or glass calibration board?](/calibacademy/composite-ceramic-or-glass/): what flatness, print tolerance and temperature of each board material do to the camera model.
+- [Aluminum, ceramic or glass calibration board?](/calibacademy/aluminum-ceramic-or-glass/): what flatness, print tolerance and temperature of each board material do to the camera model.
 
 - [Is a printed calibration target good enough?](/calibacademy/printed-target-costs-half-a-pixel/): what a paper board does to a fit.
 

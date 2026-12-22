@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const PAGES: [name: string, path: string][] = [
   ['home', '/'],
   ['targets', '/targets/'],
-  ['product-charuco', '/targets/charuco-composite/'],
+  ['product-charuco', '/targets/charuco-aluminum/'],
   ['generator', '/tools/generator/'],
 ];
 const WIDTHS: [label: string, width: number, height: number][] = [['1440', 1440, 900], ['390', 390, 844]];

@@ -40,4 +40,4 @@ A good photo reads all 35 markers and all 54 inner corners. If some are missing,
 ## Related guides
 
 - [Why your calibration board is not detected](/calibacademy/corner-detection-troubleshooting/) — simulated limits for marker size, blur, tilt, exposure and glare, and the board-definition mistakes
-- [Composite board datasheet](/files/datasheets/CT-DS-CHA-P.pdf) — feature tolerance and flatness of the board
+- [Aluminum board datasheet](/files/datasheets/CT-DS-CHA-A.pdf) — feature tolerance and flatness of the board

@@ -50,13 +50,13 @@ A common stereo rig setup: select ChArUco, 7 × 10, 25 mm squares, 18 mm markers
 
 A printed sheet is fine for a first test. Paper stretches with humidity and does not stay flat, and office printers scale slightly. For repeatable results, use a rigid board made to the same pattern:
 
-- [Checkerboard composite board](/targets/checkerboard-composite/)
-- [ChArUco composite board](/targets/charuco-composite/) and [ChArUco ceramic target](/targets/charuco-ceramic/)
-- [AprilGrid composite board](/targets/aprilgrid-composite/)
-- [Circle grid composite board](/targets/circlegrid-composite/)
-- [HALCON-style composite board](/targets/halcon-composite/)
+- [Checkerboard aluminum board](/targets/checkerboard-aluminum/)
+- [ChArUco aluminum board](/targets/charuco-aluminum/) and [ChArUco ceramic target](/targets/charuco-ceramic/)
+- [AprilGrid aluminum board](/targets/aprilgrid-aluminum/)
+- [Circle grid aluminum board](/targets/circlegrid-aluminum/)
+- [HALCON-style aluminum board](/targets/halcon-aluminum/)
 
 ## Related guides
 
 - [ChArUco vs checkerboard vs AprilGrid](/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/) — which pattern for which job
-- [Composite board datasheet](/files/datasheets/CT-DS-CHA-P.pdf) — feature tolerance and flatness of the board
+- [Aluminum board datasheet](/files/datasheets/CT-DS-CHA-A.pdf) — feature tolerance and flatness of the board

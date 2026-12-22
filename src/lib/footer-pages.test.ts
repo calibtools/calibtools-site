@@ -47,7 +47,7 @@ describe('faq.astro copy', () => {
 
 describe('faq-groups.ts copy', () => {
   const src = read('src/lib/faq-groups.ts');
-  it('has composite-vs-ceramic question', () => expect(src).toContain('Composite or ceramic'));
+  it('has aluminum-vs-ceramic question', () => expect(src).toContain('Aluminum or ceramic'));
   it('has marker IDs question', () => expect(src).toContain('Which marker IDs are on my board'));
   it('has Shop Pay in payment answer', () => expect(src).toContain('Shop Pay'));
   it('does not mention PayPal', () => expect(src).not.toContain('PayPal'));
@@ -116,6 +116,6 @@ describe('faq-groups.ts interpolates claims', () => {
   it('uses SHIP_COUNTRY_COUNT', () => expect(src).toContain('SHIP_COUNTRY_COUNT'));
   it('uses INSPECTION_CLAIM', () => expect(src).toContain('INSPECTION_CLAIM'));
   it('uses RETURN_WINDOW_DAYS', () => expect(src).toContain('RETURN_WINDOW_DAYS'));
-  it('uses COMPOSITE_TOLERANCE', () => expect(src).toContain('COMPOSITE_TOLERANCE'));
+  it('uses ALUMINUM_TOLERANCE', () => expect(src).toContain('ALUMINUM_TOLERANCE'));
   it('uses CERAMIC_ACCURACY', () => expect(src).toContain('CERAMIC_ACCURACY'));
 });

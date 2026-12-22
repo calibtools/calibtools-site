@@ -6,7 +6,7 @@ updated: 2026-11-26
 readingTime: "10 min"
 keyRule: "Kept inside the image, all five patterns gave a camera model within 0.11 px. Pick by what your software reads and by how often the board will be cut off. For tags, check how the corners are refined."
 related: ["calibration-software-target-compatibility", "corner-detection-troubleshooting", "calibration-target-size", "opencv-camera-calibration", "circle-grid-center-bias", "circle-grid-half-turn"]
-products: ["charuco-composite", "checkerboard-composite", "aprilgrid-composite", "circlegrid-composite"]
+products: ["charuco-aluminum", "checkerboard-aluminum", "aprilgrid-aluminum", "circlegrid-aluminum"]
 sampleFiles: []
 faq:
   - q: "Is ChArUco more accurate than a checkerboard?"
@@ -38,10 +38,10 @@ They differ in two other things:
 
 | Pattern | Use it when | Watch for |
 |---|---|---|
-| [Checkerboard](/targets/checkerboard-composite/) | One camera, and you can keep the whole board in view | Every image where a corner is cut off is lost |
-| [ChArUco](/targets/charuco-composite/) | Stereo and multi-camera rigs, tight spaces, OpenCV pipelines | Markers stop decoding before corners do when the image is soft or the board is far |
-| [AprilGrid](/targets/aprilgrid-composite/) | Kalibr, or your own code with good corner refinement | Corners from a plain marker detector are not good enough |
-| [Circle grid](/targets/circlegrid-composite/) | Soft or low-contrast images with the whole grid in view | Lost views at steep angles; odd row count on the asymmetric grid |
+| [Checkerboard](/targets/checkerboard-aluminum/) | One camera, and you can keep the whole board in view | Every image where a corner is cut off is lost |
+| [ChArUco](/targets/charuco-aluminum/) | Stereo and multi-camera rigs, tight spaces, OpenCV pipelines | Markers stop decoding before corners do when the image is soft or the board is far |
+| [AprilGrid](/targets/aprilgrid-aluminum/) | Kalibr, or your own code with good corner refinement | Corners from a plain marker detector are not good enough |
+| [Circle grid](/targets/circlegrid-aluminum/) | Soft or low-contrast images with the whole grid in view | Lost views at steep angles; odd row count on the asymmetric grid |
 
 Which software reads which pattern is a separate question with its own page: [Which software reads which calibration target?](/calibacademy/calibration-software-target-compatibility/)
 

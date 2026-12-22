@@ -6,7 +6,7 @@ updated: 2026-11-30
 readingTime: "14 min"
 keyRule: "Count markers and corners separately. Most markers but no corners means the board description is wrong. Few or no markers means the image, the dictionary or the detector settings."
 related: ["opencv-camera-calibration", "calibration-target-size", "charuco-vs-checkerboard-vs-aprilgrid", "multi-board-marker-ids", "thermal-camera-geometric-calibration", "in-cabin-850-940nm-camera-calibration", "calibration-software-target-compatibility", "circle-grid-center-bias"]
-products: ["charuco-composite", "checkerboard-composite", "aprilgrid-composite"]
+products: ["charuco-aluminum", "checkerboard-aluminum", "aprilgrid-aluminum"]
 sampleFiles: []
 faq:
   - q: "How many pixels does a ChArUco marker need?"

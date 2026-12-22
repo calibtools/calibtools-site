@@ -15,8 +15,8 @@ compat:
   - { tool: "OpenCV", note: "One CharucoBoard per face with its own ID range" }
   - { tool: "Kalibr / multi-camera tools", note: "Use the face poses from the datasheet as target geometry" }
 relatedTargets:
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "Single boards; several can share one scene." }
-  - { label: "AprilGrid, aluminum", href: "/targets/aprilgrid-composite/", note: "The board Kalibr expects for multi-camera rigs." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "Single boards; several can share one scene." }
+  - { label: "AprilGrid, aluminum", href: "/targets/aprilgrid-aluminum/", note: "The board Kalibr expects for multi-camera rigs." }
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "When one of the cameras rides on a robot." }
   - { label: "LiDAR-camera target", href: "/targets/lidar-camera-target/", note: "When the rig also carries a LiDAR." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Holds single boards on tripods around the rig." }
@@ -79,7 +79,7 @@ In OpenCV, create one `CharucoBoard` per face and set its IDs. Detect all faces 
 
 Tools that calibrate several cameras from a known 3D target can take the same data: the corner coordinates in the target frame are the object points.
 
-Calibrate the intrinsics of each camera first. A single [ChArUco board](/targets/charuco-composite/) moved close to each camera does that better than a target in the middle of the rig.
+Calibrate the intrinsics of each camera first. A single [ChArUco board](/targets/charuco-aluminum/) moved close to each camera does that better than a target in the middle of the rig.
 
 ## When several flat boards are enough
 

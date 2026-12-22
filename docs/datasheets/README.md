@@ -8,8 +8,8 @@ using pdf-lib with the Geist font family.
 
 ```yaml
 ---
-code: CT-DS-CHA-P        # document code — used as filename
-title: ChArUco composite calibration target
+code: CT-DS-CHA-A        # document code — used as filename
+title: ChArUco aluminum calibration target
 type: datasheet           # datasheet | manual | note | service
 rev: A
 date: 2026-10-24

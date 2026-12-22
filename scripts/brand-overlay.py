@@ -30,12 +30,12 @@ BOARDS = {
     "B1": {
         "board_mm": (300, 200),
         "pattern_mm": (250, 175),
-        "text": "CT-CHT-P-300200-F   Checkerboard 7\u00d710 \u00b7 25 mm   B2647 \u00b7 Rev A",
+        "text": "CT-CHT-A-300200-F   Checkerboard 7\u00d710 \u00b7 25 mm   B2647 \u00b7 Rev A",
     },
     "B2": {
         "board_mm": (300, 200),
         "pattern_mm": (250, 175),
-        "text": "CT-CHA-P-300200-6X6   ChArUco 7\u00d710 \u00b7 25/18 mm \u00b7 DICT_6X6_250 \u00b7 IDs 0\u201334   B2647 \u00b7 Rev A",
+        "text": "CT-CHA-A-300200-6X6   ChArUco 7\u00d710 \u00b7 25/18 mm \u00b7 DICT_6X6_250 \u00b7 IDs 0\u201334   B2647 \u00b7 Rev A",
     },
     "B3": {
         "board_mm": (185, 110),
@@ -49,7 +49,7 @@ IMAGE_BOARDS = {
     "hero-three-boards.png":        ["B1", "B2", "B3"],
     "hero-three-boards-mobile.png": ["B1", "B2", "B3"],
     "og-default.png":               ["B1", "B2", "B3"],
-    "family-composite.png":         ["B1", "B2"],
+    "family-aluminum.png":         ["B1", "B2"],
     "family-ceramic.png":           ["B3"],
     "family-mounts.png":            ["B2"],
     "family-set.png":               ["B2", "B2", "B2", "B2"],
@@ -374,7 +374,7 @@ def warp_overlay_onto(img_bgr, overlay_rgba, corners):
                                   borderMode=cv2.BORDER_CONSTANT,
                                   borderValue=(0, 0, 0, 0))
 
-    # Alpha-composite
+    # Alpha-aluminum
     alpha = warped[:, :, 3:4].astype(np.float32) / 255.0
     fg = warped[:, :, :3].astype(np.float32)
     bg = img_bgr.astype(np.float32)
@@ -423,7 +423,7 @@ def cmd_overlay(args):
             id_label = None
             if is_family_set and i < len(FAMILY_SET_OVERRIDES):
                 ov = FAMILY_SET_OVERRIDES[i]
-                base_text = "CT-CHA-P-300200-6X6   ChArUco 7\u00d710 \u00b7 25/18 mm \u00b7 DICT_6X6_250 \u00b7 "
+                base_text = "CT-CHA-A-300200-6X6   ChArUco 7\u00d710 \u00b7 25/18 mm \u00b7 DICT_6X6_250 \u00b7 "
                 text_override = f"{base_text}{ov['ids']}   {ov['sn']} \u00b7 Rev A"
                 id_label = ov["id_label"]
 

@@ -19,10 +19,10 @@ relatedTargets:
   - { label: "Glass resolution and scale targets", href: "/targets/resolution-targets-glass/", note: "Line pairs and scales for lens benches." }
   - { label: "Backlit target", href: "/targets/backlit-target/", note: "Transmissive patterns on a light source." }
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "Lithographed plate for small fields of view." }
-  - { label: "HALCON plate, aluminum", href: "/targets/halcon-composite/", note: "For area cameras on the same line." }
+  - { label: "HALCON plate, aluminum", href: "/targets/halcon-aluminum/", note: "For area cameras on the same line." }
 relatedGuides:
   - { label: "How do you calibrate a line-scan camera?", href: "/calibacademy/line-scan-camera-calibration/", note: "Strip for the line axis, scanned board for mm per line and skew." }
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/", note: "Reading resolution from line pairs." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "Size against field of view." }
 faq:
@@ -64,7 +64,7 @@ A line-scan system often resolves a few hundredths of a millimeter per pixel ove
 
 Lithographed chrome on glass has sharp edges and holds its dimensions with temperature far better than a printed board. It also works in transmission, on a back light, which is how many web and glass inspection lines are lit.
 
-The [substrate guide](/calibacademy/composite-ceramic-or-glass/) compares the options with numbers.
+The [substrate guide](/calibacademy/aluminum-ceramic-or-glass/) compares the options with numbers.
 
 ## Choosing length and pitch
 

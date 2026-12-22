@@ -5,8 +5,8 @@ date: 2026-10-22
 updated: 2026-11-24
 readingTime: "11 min"
 keyRule: "A uniform scale error hides in your distances, a one-direction stretch hides in your aspect ratio, and a bow shows up as reprojection error and a wrong focal length. Measure the print in both directions and check it against a straightedge before you calibrate."
-related: ["reprojection-error", "composite-ceramic-or-glass", "how-still-calibration-board", "opencv-camera-calibration"]
-products: ["checkerboard-composite", "charuco-composite"]
+related: ["reprojection-error", "aluminum-ceramic-or-glass", "how-still-calibration-board", "opencv-camera-calibration"]
+products: ["checkerboard-aluminum", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "Is a printed checkerboard good enough for camera calibration?"
@@ -186,7 +186,7 @@ It is the wrong target when the focal length or distances feed a measurement, wh
 
 That is where a rigid board with a measured geometry takes the three failures above off your list.
 
-Our [composite boards](/targets/collection/composite-boards/) are UV-printed on aluminum composite and measured before they ship; the [substrate guide](/calibacademy/composite-ceramic-or-glass/) explains when ceramic or glass is worth the step up.
+Our [aluminum boards](/targets/collection/aluminum-boards/) are UV-printed on aluminum plate and measured before they ship; the [substrate guide](/calibacademy/aluminum-ceramic-or-glass/) explains when ceramic or glass is worth the step up.
 
 ## What this test is not
 

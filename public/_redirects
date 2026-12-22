@@ -10,8 +10,8 @@
 /targets/ceramic-glass /targets/collection/ceramic-glass/ 301
 /targets/lidar-image-quality/ /targets/collection/lidar-image-quality/ 301
 /targets/lidar-image-quality /targets/collection/lidar-image-quality/ 301
-/targets/composite/ /targets/collection/composite-boards/ 301
-/targets/composite /targets/collection/composite-boards/ 301
+/targets/composite/ /targets/collection/aluminum-boards/ 301
+/targets/composite /targets/collection/aluminum-boards/ 301
 /targets/mounts/ /targets/collection/mounts-accessories/ 301
 /targets/mounts /targets/collection/mounts-accessories/ 301
 # Shipment status: the page where a Calib.Tools tracking number is typed in lives at /t/ (docs/shipments/README.md)
@@ -19,3 +19,23 @@
 /track/ /t/ 302
 /tracking /t/ 302
 /tracking/ /t/ 302
+# Aluminum composite boards replaced by 6 mm 6061-T651 aluminum plate (owner decision 2026-12-22)
+/targets/collection/composite-boards/ /targets/collection/aluminum-boards/ 301
+/targets/collection/composite-boards /targets/collection/aluminum-boards/ 301
+/targets/checkerboard-composite/ /targets/checkerboard-aluminum/ 301
+/targets/checkerboard-composite /targets/checkerboard-aluminum/ 301
+/targets/checkerboard-composite.md /targets/checkerboard-aluminum.md 301
+/targets/charuco-composite/ /targets/charuco-aluminum/ 301
+/targets/charuco-composite /targets/charuco-aluminum/ 301
+/targets/charuco-composite.md /targets/charuco-aluminum.md 301
+/targets/aprilgrid-composite/ /targets/aprilgrid-aluminum/ 301
+/targets/aprilgrid-composite /targets/aprilgrid-aluminum/ 301
+/targets/aprilgrid-composite.md /targets/aprilgrid-aluminum.md 301
+/targets/circlegrid-composite/ /targets/circlegrid-aluminum/ 301
+/targets/circlegrid-composite /targets/circlegrid-aluminum/ 301
+/targets/circlegrid-composite.md /targets/circlegrid-aluminum.md 301
+/targets/halcon-composite/ /targets/halcon-aluminum/ 301
+/targets/halcon-composite /targets/halcon-aluminum/ 301
+/targets/halcon-composite.md /targets/halcon-aluminum.md 301
+/calibacademy/composite-ceramic-or-glass/ /calibacademy/aluminum-ceramic-or-glass/ 301
+/calibacademy/composite-ceramic-or-glass /calibacademy/aluminum-ceramic-or-glass/ 301

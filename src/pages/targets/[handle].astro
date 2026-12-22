@@ -25,7 +25,7 @@ import Stars from '@/components/Stars';
 import Rating from '@/components/Rating.astro';
 import { getReviewsForProduct, summarize } from '@/lib/reviews';
 import { getImage, Picture } from 'astro:assets';
-import { compositeToleranceAtSize, thermalExpansion, FLATNESS_EXPLAINER, ceramicVsCompositeRatio } from '@/lib/specExplainers';
+import { aluminumToleranceAtSize, thermalExpansion, FLATNESS_EXPLAINER, ceramicVsAluminumRatio } from '@/lib/specExplainers';
 import pkgOpenImage from '@/assets/products/packaging/CT-PK-M_open.webp';
 import pkgExplodedImage from '@/assets/products/packaging/CT-PK-M_exploded.webp';
 import { compatRows, digitalFiles } from '@/lib/productCompat';
@@ -243,7 +243,7 @@ const drawingPn = representativePartNumber(handle!);
 const drawingSvg = drawingPn ? drawingForPartNumber(drawingPn) : undefined;
 if (drawingPn && drawingSvg) {
   leadDrawing = { svg: drawingSvg, caption: `${drawingPn.replace('{DICT}', 'D6')}, drawn to scale from the board geometry. Dimensions in mm.` };
-} else if (handle === 'halcon-composite') {
+} else if (handle === 'halcon-aluminum') {
   leadDrawing = {
     svg: caltabSvg(caltabGeometry({ xNum: 9, yNum: 7, markDist: 30, diameterRatio: 0.5 }), 400, 300),
     caption: 'Example layout on a 400 × 300 mm board: 9 × 7 marks, 30 mm apart. Your layout is agreed with the order.',
@@ -336,7 +336,7 @@ if (reviewSummary.count > 0) {
 
 // ── Spec explainers ("What this means" lines) ──
 const isCeramic = handle?.includes('ceramic');
-const isComposite = handle?.includes('composite') || handle?.includes('checkerboard');
+const isAluminum = handle?.includes('aluminum') || handle?.includes('checkerboard');
 // Find the largest board size from variants (long side in mm)
 const largestSizeMm = (() => {
   const sizes = product.variants
@@ -352,16 +352,16 @@ const largestSizeMm = (() => {
 
 const specExplainers: Record<string, string> = {};
 if (largestSizeMm > 0) {
-  if (isComposite) {
-    specExplainers['Feature tolerance'] = compositeToleranceAtSize(largestSizeMm);
-    specExplainers['CTE'] = thermalExpansion('composite', largestSizeMm);
+  if (isAluminum) {
+    specExplainers['Feature tolerance'] = aluminumToleranceAtSize(largestSizeMm);
+    specExplainers['CTE'] = thermalExpansion('aluminum', largestSizeMm);
   }
   if (isCeramic) {
-    specExplainers['Feature tolerance'] = ceramicVsCompositeRatio();
+    specExplainers['Feature tolerance'] = ceramicVsAluminumRatio();
     specExplainers['CTE'] = thermalExpansion('ceramic', largestSizeMm);
   }
 }
-if (isComposite || isCeramic) {
+if (isAluminum || isCeramic) {
   specExplainers['Flatness'] = FLATNESS_EXPLAINER;
 }
 
@@ -372,8 +372,8 @@ const ogImage = `/og/${handle}.png`;
 const isAccessory = handle === 'mounting-fixture';
 const pairsWith = isAccessory ? [] : [fixtureProduct].filter(Boolean);
 let compareProduct: typeof product | null = null;
-if (handle?.includes('-composite')) compareProduct = allProducts.find((p) => p.handle === handle.replace('-composite', '-ceramic')) ?? null;
-else if (handle?.includes('-ceramic')) compareProduct = allProducts.find((p) => p.handle === handle.replace('-ceramic', '-composite')) ?? null;
+if (handle?.includes('-aluminum')) compareProduct = allProducts.find((p) => p.handle === handle.replace('-aluminum', '-ceramic')) ?? null;
+else if (handle?.includes('-ceramic')) compareProduct = allProducts.find((p) => p.handle === handle.replace('-ceramic', '-aluminum')) ?? null;
 
 const collectionHandle = PRODUCT_TO_COLLECTION[handle!] ?? '';
 const collectionEntry = collectionHandle ? await getEntry('collections', collectionHandle) : undefined;
@@ -909,7 +909,7 @@ const quickLinks = hasLongform
       {compareProduct && (
         <div class="card flex flex-col gap-2 bg-ground-alt p-5">
           <strong class="flex items-center gap-2 text-[15px]"><Columns2 size={20} stroke-width={1.6} class="text-brand" aria-hidden="true" />Compare with {compareProduct.title}</strong>
-          <span class="text-sm text-ink-muted">{handle?.includes('composite') ? 'Higher accuracy, smaller sizes.' : `Larger sizes from ${compareProduct!.priceFrom}, more affordable.`}</span>
+          <span class="text-sm text-ink-muted">{handle?.includes('aluminum') ? 'Higher accuracy, smaller sizes.' : `Larger sizes from ${compareProduct!.priceFrom}, more affordable.`}</span>
           <a href={compareProduct.url} class="text-sm font-semibold min-h-[44px] md:min-h-[24px] inline-flex items-center">View {compareProduct.title} <ArrowRight size={14} stroke-width={1.6} class="inline" aria-hidden="true" /></a>
         </div>
       )}

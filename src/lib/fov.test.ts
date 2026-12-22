@@ -87,11 +87,11 @@ describe('requiredFocal', () => {
 });
 
 describe('recommendBoard', () => {
-  it('IMX174 + 12 mm at 500 mm picks the 200 × 150 composite board', () => {
+  it('IMX174 + 12 mm at 500 mm picks the 200 × 150 aluminum board', () => {
     const r = calculateFov(8.77, 6.6, 12, 500, 1920, 1200);
     const rec = recommendBoard(r.hCoverage, r.vCoverage, r.gsd);
     expect(rec.board.label).toBe('200 × 150');
-    expect(rec.productPath).toBe('/targets/charuco-composite/');
+    expect(rec.productPath).toBe('/targets/charuco-aluminum/');
     expect(rec.fill).toBeLessThanOrEqual(0.9);
     expect(rec.pxPerSquare).toBeCloseTo(25 / r.gsd, 6);
     expect(rec.decodable).toBe(true);

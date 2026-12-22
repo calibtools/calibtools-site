@@ -6,7 +6,7 @@ updated: 2026-12-14
 readingTime: "8 min"
 keyRule: "Yes, after refocusing; usually not after changing the aperture. Focusing moves the lens, so the focal length in pixels changes: 0.8 % for an 8 mm lens turned from 1 m to 0.5 m, 5.6 % for a 50 mm lens. In our rendered sessions the old calibration then measured every distance 0.8 % short while its reprojection error barely moved. One new view and a focal-length-only refit put the model back within 0.4 px; a full recalibration was no better. If the refit and a full recalibration disagree by more than 0.15 px where the board was, the principal point moved too and the full one wins. Stopping down changed nothing here: a board 6.7 px out of focus calibrated as well as a sharp one."
 related: ["opencv-camera-calibration", "reprojection-error", "how-many-calibration-images", "calibration-target-size", "stereo-camera-calibration", "opencv-distortion-model", "corner-detection-troubleshooting", "calibration-board-tilt-angle"]
-products: ["checkerboard-composite", "charuco-composite"]
+products: ["checkerboard-aluminum", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "Does refocusing a lens change the camera calibration?"
@@ -281,4 +281,4 @@ The scripts and the saved results are in our repository under `docs/content/expe
 - [How do you calibrate a camera with OpenCV?](/calibacademy/opencv-camera-calibration/) for the full procedure the refit starts from.
 - [Which OpenCV distortion model should you use?](/calibacademy/opencv-distortion-model/) for what the fixed terms mean.
 - [What does the reprojection error tell you?](/calibacademy/reprojection-error/) for why the RMS stayed low here.
-- A [checkerboard](/targets/checkerboard-composite/) or [ChArUco board](/targets/charuco-composite/) sized for the working distance; the [target size guide](/calibacademy/calibration-target-size/) says which.
+- A [checkerboard](/targets/checkerboard-aluminum/) or [ChArUco board](/targets/charuco-aluminum/) sized for the working distance; the [target size guide](/calibacademy/calibration-target-size/) says which.

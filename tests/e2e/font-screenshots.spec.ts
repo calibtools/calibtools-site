@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 
 const pages = [
   { name: 'home', url: '/' },
-  { name: 'product-charuco-composite', url: '/targets/charuco-composite/' },
+  { name: 'product-charuco-aluminum', url: '/targets/charuco-aluminum/' },
   { name: 'generator', url: '/tools/generator/' },
   { name: 'cart', url: '/cart/' },
   { name: 'guides-index', url: '/calibacademy/' },

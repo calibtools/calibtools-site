@@ -61,7 +61,7 @@ Patterns from this generator are free to use for any purpose: internal, educatio
 
 ## Paper or a rigid board?
 
-Camera–IMU calibration means moving the camera or the target quickly, and a sheet of paper flexes. The [AprilGrid on aluminum composite](/targets/aprilgrid-composite/) stays flat and is measured before it ships.
+Camera–IMU calibration means moving the camera or the target quickly, and a sheet of paper flexes. The [AprilGrid on aluminum plate](/targets/aprilgrid-aluminum/) stays flat and is measured before it ships.
 
 ## Related guides
 

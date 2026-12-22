@@ -56,7 +56,7 @@ describe('autoBreadcrumbLd', () => {
   });
 
   it('generates breadcrumbs for a nested page', () => {
-    const ld = autoBreadcrumbLd('/targets/collection/composite-boards/', 'Aluminum Composite Targets');
+    const ld = autoBreadcrumbLd('/targets/collection/aluminum-boards/', 'Aluminum Targets');
     expect(ld).not.toBeNull();
     expect(ld!.itemListElement).toHaveLength(4);
   });

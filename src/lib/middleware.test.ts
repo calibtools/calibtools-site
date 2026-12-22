@@ -16,11 +16,11 @@ function handleRequest(requestUrl: string): { status: number; location?: string 
 
 describe('www → apex redirect', () => {
   it('redirects www.calib.tools to calib.tools with 301', () => {
-    const result = handleRequest('https://www.calib.tools/targets/charuco-composite/?size=300');
+    const result = handleRequest('https://www.calib.tools/targets/charuco-aluminum/?size=300');
     expect(result).not.toBe('next');
     if (result === 'next') throw new Error('unreachable');
     expect(result.status).toBe(301);
-    expect(result.location).toBe('https://calib.tools/targets/charuco-composite/?size=300');
+    expect(result.location).toBe('https://calib.tools/targets/charuco-aluminum/?size=300');
   });
 
   it('passes through requests on the apex domain', () => {

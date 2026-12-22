@@ -51,10 +51,10 @@ describe('middleware', () => {
     // The onRequest export handles this; we just import and call it
     // through the actual function. Since PagesFunction context is hard
     // to mock, we test the redirect logic inline:
-    const url = new URL('https://www.calib.tools/targets/charuco-composite/');
+    const url = new URL('https://www.calib.tools/targets/charuco-aluminum/');
     expect(url.hostname).toBe('www.calib.tools');
     url.hostname = url.hostname.replace(/^www\./, '');
-    expect(url.toString()).toBe('https://calib.tools/targets/charuco-composite/');
+    expect(url.toString()).toBe('https://calib.tools/targets/charuco-aluminum/');
   });
 
   // ── should NOT count: assets ──
@@ -72,31 +72,31 @@ describe('middleware', () => {
   // ── should NOT count: POST ──
 
   it('skips POST requests', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { method: 'POST' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { method: 'POST' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
   // ── should NOT count: prefetch ──
 
   it('skips prefetch (Sec-Purpose)', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { secPurpose: 'prefetch' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { secPurpose: 'prefetch' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
   it('skips prefetch (Purpose)', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { purpose: 'prefetch' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { purpose: 'prefetch' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
   // ── should NOT count: bot UA ──
 
   it('skips bot User-Agent', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { ua: 'Googlebot/2.1' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { ua: 'Googlebot/2.1' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
   it('skips curl User-Agent', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { ua: 'curl/7.81.0' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { ua: 'curl/7.81.0' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
@@ -115,7 +115,7 @@ describe('middleware', () => {
   // ── should NOT count: missing binding ──
 
   it('writes nothing when PAGE_VIEWS binding is missing', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/');
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/');
     const result = simulateCount(req, 200, undefined);
     expect(result.written).toBeNull();
   });
@@ -123,14 +123,14 @@ describe('middleware', () => {
   // ── should NOT count: non-HTML accept ──
 
   it('skips requests without text/html in Accept', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', { accept: 'application/json' });
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', { accept: 'application/json' });
     expect(shouldCount(req, 200)).toBe(false);
   });
 
   // ── SHOULD count: normal page view ──
 
   it('counts a normal HTML GET and writes correct data', () => {
-    const req = makeRequest('https://calib.tools/targets/charuco-composite/', {
+    const req = makeRequest('https://calib.tools/targets/charuco-aluminum/', {
       referer: 'https://calib.tools/tools/generator/charuco/',
       ua: 'Mozilla/5.0',
     });
@@ -142,9 +142,9 @@ describe('middleware', () => {
     expect(mock.writeDataPoint).toHaveBeenCalledOnce();
     const written = result.written as Record<string, unknown>;
     expect(written).toEqual({
-      blobs: ['/targets/charuco-composite/', 'generator'],
+      blobs: ['/targets/charuco-aluminum/', 'generator'],
       doubles: [1],
-      indexes: ['/targets/charuco-composite/'],
+      indexes: ['/targets/charuco-aluminum/'],
     });
 
     // Exactly these keys, nothing else
@@ -168,7 +168,7 @@ describe('middleware', () => {
   });
 
   it('classifies collection referrer', () => {
-    expect(referrerCategory('https://calib.tools/targets/collection/composite-boards/')).toBe('collection');
+    expect(referrerCategory('https://calib.tools/targets/collection/aluminum-boards/')).toBe('collection');
   });
 
   it('classifies same-site other referrer', () => {

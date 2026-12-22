@@ -274,7 +274,7 @@ function rmsBesideLensErrorSvg(rows: { label: string; rms: number; lensMax: numb
 
 export interface SubstrateRow { label: string; rms: number; focal: string; lensMax: number; rmsText: string; lensText: string }
 
-/** The table under "The short answer" in composite-ceramic-or-glass.md. */
+/** The table under "The short answer" in aluminum-ceramic-or-glass.md. */
 export function substrateRowsFromGuide(markdown: string): SubstrateRow[] {
   const from = markdown.indexOf('## The short answer');
   const part = markdown.slice(from, markdown.indexOf('\n## ', from + 1));

@@ -20,8 +20,8 @@ links:
 selection:
   - { scenario: "LWIR thermal intrinsics", pattern: "Heated checkerboard or circles", size: "Built to size", material: "Heated panel" }
   - { scenario: "Thermal–visible extrinsics", pattern: "Heated pattern also visible in RGB", size: "Built to size", material: "Heated panel" }
-  - { scenario: "850 / 940 nm camera", pattern: "ChArUco, NIR-dark pattern", size: "300 × 200 to 600 × 400 mm", material: "Composite" }
-  - { scenario: "ToF camera", pattern: "ChArUco, NIR-uniform", size: "300 × 200 to 600 × 400 mm", material: "Composite" }
+  - { scenario: "850 / 940 nm camera", pattern: "ChArUco, NIR-dark pattern", size: "300 × 200 to 600 × 400 mm", material: "Aluminum" }
+  - { scenario: "ToF camera", pattern: "ChArUco, NIR-uniform", size: "300 × 200 to 600 × 400 mm", material: "Aluminum" }
 faq:
   - { q: "Why can’t my thermal camera see the checkerboard?", a: "Printed ink has almost the same emissivity as the paper, so in LWIR the board looks uniform. A heated target with emissivity contrast shows the pattern clearly." }
   - { q: "Does a heated target calibrate temperature?", a: "No. It is for geometry: intrinsics and extrinsics. Temperature calibration needs a blackbody." }

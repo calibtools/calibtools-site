@@ -6,7 +6,7 @@ updated: 2026-11-25
 readingTime: "14 min"
 keyRule: "Describe the board the way the program counts it before you print or order: OpenCV, ROS and Kalibr count a checkerboard by its inner corners, so a 10 × 7 board is 9 × 6 to them, and a board with an even number of squares on both sides loses its orientation in every second view."
 related: ["charuco-vs-checkerboard-vs-aprilgrid", "opencv-camera-calibration", "kalibr-camera-imu-calibration", "corner-detection-troubleshooting", "multi-board-marker-ids", "calibration-target-size", "hand-eye-calibration-opencv", "circle-grid-center-bias", "circle-grid-half-turn"]
-products: ["checkerboard-composite", "charuco-composite", "aprilgrid-composite", "circlegrid-composite", "halcon-composite"]
+products: ["checkerboard-aluminum", "charuco-aluminum", "aprilgrid-aluminum", "circlegrid-aluminum", "halcon-aluminum"]
 sampleFiles: []
 faq:
   - q: "Does a 9 × 6 checkerboard mean 9 × 6 squares or 9 × 6 corners?"
@@ -136,7 +136,7 @@ Camera parameters are written with `write_cam_par` to a text file, by default `.
 
 They are not OpenCV's `k1`–`k3`, `p1`, `p2`, and the numbers cannot be pasted across.
 
-Our [HALCON plate](/targets/halcon-composite/) is made to your `.descr` file or mark count; the [converter](/tools/convert/) writes a checkerboard or ChArUco board as the point tuple for `set_calib_data_calib_object`.
+Our [HALCON plate](/targets/halcon-aluminum/) is made to your `.descr` file or mark count; the [converter](/tools/convert/) writes a checkerboard or ChArUco board as the point tuple for `set_calib_data_calib_object`.
 
 ## 6. Cognex VisionPro and In-Sight
 
@@ -364,7 +364,7 @@ Dropping `k3` for Kalibr is harmless when OpenCV returned it near zero, as it do
 
 - The [format converter](/tools/convert/) rewrites a board between OpenCV, Kalibr, ROS and HALCON; the [pattern generator](/tools/generator/) exports each board with its counts in all of them.
 
-- Our [checkerboards](/targets/checkerboard-composite/), [ChArUco boards](/targets/charuco-composite/) and [AprilGrids](/targets/aprilgrid-composite/) come with the same files.
+- Our [checkerboards](/targets/checkerboard-aluminum/), [ChArUco boards](/targets/charuco-aluminum/) and [AprilGrids](/targets/aprilgrid-aluminum/) come with the same files.
 
 ## Method
 

@@ -41,7 +41,7 @@ const defaultOgSvg = ogSvg({
   label: 'Camera calibration',
   title: HOME_HEADLINE,
   sub: `${TAGLINE}.`,
-  drawing: drawingForPartNumber('CT-CHA-P-400X300-D5'),
+  drawing: drawingForPartNumber('CT-CHA-A-400X300-D5'),
 });
 
 writeFileSync(resolve(ROOT, 'og/default.svg'), defaultOgSvg);
@@ -54,14 +54,14 @@ console.log('[placeholders] Generated public/og/default.svg (1200×630)');
 // --- 3. Per-product OG images ---
 
 const productHandles = [
-  { handle: 'checkerboard-composite', title: 'Checkerboard Calibration Target, Aluminum Composite' },
-  { handle: 'charuco-composite', title: 'ChArUco Calibration Target, Aluminum Composite' },
+  { handle: 'checkerboard-aluminum', title: 'Checkerboard Calibration Target, Aluminum Plate' },
+  { handle: 'charuco-aluminum', title: 'ChArUco Calibration Target, Aluminum Plate' },
   { handle: 'charuco-ceramic', title: 'ChArUco Calibration Target, Alumina Ceramic' },
   { handle: 'mounting-fixture', title: 'Target Mounting Fixture, ¼″-20' },
   { handle: 'certificate-ilac', title: 'Calibration certificate' },
-  { handle: 'aprilgrid-composite', title: 'AprilGrid Calibration Target, Aluminum Composite' },
-  { handle: 'circlegrid-composite', title: 'Circle Grid Calibration Target, Aluminum Composite' },
-  { handle: 'halcon-composite', title: 'HALCON Calibration Plate, Aluminum Composite' },
+  { handle: 'aprilgrid-aluminum', title: 'AprilGrid Calibration Target, Aluminum Plate' },
+  { handle: 'circlegrid-aluminum', title: 'Circle Grid Calibration Target, Aluminum Plate' },
+  { handle: 'halcon-aluminum', title: 'HALCON Calibration Plate, Aluminum Plate' },
   { handle: 'reflectance-panel', title: 'LiDAR Reflectance Panel, Lambertian' },
   { handle: 'resolution-chart', title: 'ISO 12233 Resolution Test Chart' },
   { handle: 'color-chart', title: '24-Patch Color Chart' },
@@ -94,7 +94,7 @@ function productDrawing(handle: string): { drawing?: string; note?: string } {
   const pn = representativePartNumber(handle);
   const svg = pn ? drawingForPartNumber(pn) : undefined;
   if (pn && svg) return { drawing: svg, note: pn.replace('{DICT}', 'D6') };
-  if (handle === 'halcon-composite') return { drawing: caltabSvg(caltabGeometry({ xNum: 9, yNum: 7, markDist: 30, diameterRatio: 0.5 }), 400, 300), note: 'gen_caltab layout' };
+  if (handle === 'halcon-aluminum') return { drawing: caltabSvg(caltabGeometry({ xNum: 9, yNum: 7, markDist: 30, diameterRatio: 0.5 }), 400, 300), note: 'gen_caltab layout' };
   return {};
 }
 

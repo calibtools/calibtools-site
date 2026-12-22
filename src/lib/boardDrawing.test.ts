@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { boardDrawingSvg, drawingForPartNumber, representativePartNumber, toScaleOutlines } from './boardDrawing';
-import { ALL_CHARUCO_SIZES, COMPOSITE_SIZES, CERAMIC_SIZES } from './boardSizes';
+import { ALL_CHARUCO_SIZES, ALUMINUM_SIZES, CERAMIC_SIZES } from './boardSizes';
 import { CATALOG } from './catalogPatterns';
 
 interface Dim { name: string; mm: number; len: number; label: string }
@@ -32,7 +32,7 @@ function axes(svg: string) {
 describe('boardDrawingSvg', () => {
   it('draws every stock ChArUco board with dimensions equal to boardSizes.ts and to the drawn lengths (≤ 0.01 mm)', () => {
     const entries = CATALOG.filter((e) => e.spec.type === 'ChArUco');
-    expect(entries.length).toBe(25); // 17 composite + 8 ceramic
+    expect(entries.length).toBe(25); // 17 aluminum + 8 ceramic
     for (const e of entries) {
       const svg = drawingForPartNumber(e.partNumber)!;
       expect(svg, e.partNumber).toBeTruthy();
@@ -52,7 +52,7 @@ describe('boardDrawingSvg', () => {
   });
 
   it('uses mm as the user unit: the viewBox contains the whole board and the board outline has the board size', () => {
-    const svg = drawingForPartNumber('CT-CHA-P-400X300-D5')!;
+    const svg = drawingForPartNumber('CT-CHA-A-400X300-D5')!;
     const outline = /<rect class="board" x="0" y="0" width="([0-9.]+)" height="([0-9.]+)"/.exec(svg)!;
     expect([Number(outline[1]), Number(outline[2])]).toEqual([400, 300]);
     const vb = /viewBox="([0-9.-]+) ([0-9.-]+) ([0-9.]+) ([0-9.]+)"/.exec(svg)!.slice(1).map(Number);
@@ -61,7 +61,7 @@ describe('boardDrawingSvg', () => {
   });
 
   it('draws the real pattern: black squares and marker bits come from the pattern renderer', () => {
-    const svg = drawingForPartNumber('CT-CHA-P-400X300-D5')!;
+    const svg = drawingForPartNumber('CT-CHA-A-400X300-D5')!;
     // 12 × 9 board: 54 black squares of 30 mm, pattern centered (margins 20 and 15 mm)
     const squares = [...svg.matchAll(/<rect x="([0-9.]+)" y="([0-9.]+)" width="30" height="30" fill="#141414"\/>/g)];
     expect(squares.length).toBe(54);
@@ -69,11 +69,11 @@ describe('boardDrawingSvg', () => {
     // 54 markers of 22 mm
     expect([...svg.matchAll(/width="22" height="22" fill="#141414"/g)].length).toBe(54);
     // A different dictionary gives a different drawing
-    expect(drawingForPartNumber('CT-CHA-P-400X300-D6')).not.toBe(svg);
+    expect(drawingForPartNumber('CT-CHA-A-400X300-D6')).not.toBe(svg);
   });
 
   it('has X to the right in red and Y down in green, outside the board, starting level with the pattern origin', () => {
-    const svg = drawingForPartNumber('CT-CHA-P-400X300-D5')!;
+    const svg = drawingForPartNumber('CT-CHA-A-400X300-D5')!;
     expect(svg.includes('class="origin"')).toBe(false);
     const { x, y } = axes(svg);
     expect(x.x1).toBe(20); expect(x.x2).toBeGreaterThan(x.x1); expect(x.y2).toBe(x.y1);
@@ -85,13 +85,13 @@ describe('boardDrawingSvg', () => {
   });
 
   it('has an accessible name and no shadow, gradient or filter', () => {
-    const svg = drawingForPartNumber('CT-CHA-P-400X300-D5')!;
-    expect(svg).toMatch(/role="img" aria-label="[^"]*CT-CHA-P-400X300-D5[^"]*400 × 300 mm/);
+    const svg = drawingForPartNumber('CT-CHA-A-400X300-D5')!;
+    expect(svg).toMatch(/role="img" aria-label="[^"]*CT-CHA-A-400X300-D5[^"]*400 × 300 mm/);
     expect(svg).not.toMatch(/gradient|filter|shadow/i);
   });
 
   it('returns nothing for a part number that is not a stock ChArUco board', () => {
-    expect(drawingForPartNumber('CT-XXX-P-1X1')).toBeUndefined();
+    expect(drawingForPartNumber('CT-XXX-A-1X1')).toBeUndefined();
     expect(drawingForPartNumber('CT-ACC-M-FIX14')).toBeUndefined();
   });
 
@@ -102,7 +102,7 @@ describe('boardDrawingSvg', () => {
 
 describe('toScaleOutlines', () => {
   it('draws board outlines at one common scale, sizes from boardSizes.ts', () => {
-    const o = toScaleOutlines(COMPOSITE_SIZES.filter((_, i) => i % 2 === 0).map((s) => s.label), 10);
+    const o = toScaleOutlines(ALUMINUM_SIZES.filter((_, i) => i % 2 === 0).map((s) => s.label), 10);
     expect(o.caption).toBe('200 · 400 · 800 mm, 1:10');
     const rects = [...o.svg.matchAll(/<rect class="outline" [^>]*width="([0-9.]+)" height="([0-9.]+)" data-mm="([0-9]+)x([0-9]+)"/g)];
     expect(rects.map((r) => [Number(r[3]), Number(r[4])])).toEqual([[200, 150], [400, 300], [800, 600]]);
@@ -137,8 +137,8 @@ describe('drawings for product cards', () => {
   });
 
   it('compact drawing: same board and pattern, no dimension lines', () => {
-    const full = drawingForPartNumber('CT-CHA-P-400X300-D6')!;
-    const compact = drawingForPartNumber('CT-CHA-P-400X300-D6', { dimensions: false })!;
+    const full = drawingForPartNumber('CT-CHA-A-400X300-D6')!;
+    const compact = drawingForPartNumber('CT-CHA-A-400X300-D6', { dimensions: false })!;
     expect(compact).not.toContain('class="dim"');
     expect(compact.includes('class="origin"')).toBe(false);
     expect(compact.includes('class="axis-x"')).toBe(true);
@@ -147,14 +147,14 @@ describe('drawings for product cards', () => {
   });
 
   it('picks one representative stock board per product, and nothing for products we cannot draw', () => {
-    expect(representativePartNumber('charuco-composite')).toBe('CT-CHA-P-400X300-D6');
+    expect(representativePartNumber('charuco-aluminum')).toBe('CT-CHA-A-400X300-D6');
     expect(representativePartNumber('charuco-ceramic')).toBe('CT-CHA-C-150X100-D6');
-    expect(representativePartNumber('checkerboard-composite')).toBe('CT-CHT-P-400X300-F');
-    expect(representativePartNumber('aprilgrid-composite')).toBe('CT-APR-P-400X300-T36');
-    expect(representativePartNumber('circlegrid-composite')).toBe('CT-CIR-P-400X300-SYM');
-    expect(representativePartNumber('halcon-composite')).toBeUndefined();
+    expect(representativePartNumber('checkerboard-aluminum')).toBe('CT-CHT-A-400X300-F');
+    expect(representativePartNumber('aprilgrid-aluminum')).toBe('CT-APR-A-400X300-T36');
+    expect(representativePartNumber('circlegrid-aluminum')).toBe('CT-CIR-A-400X300-SYM');
+    expect(representativePartNumber('halcon-aluminum')).toBeUndefined();
     expect(representativePartNumber('mounting-fixture')).toBeUndefined();
-    for (const h of ['charuco-composite', 'charuco-ceramic', 'checkerboard-composite']) {
+    for (const h of ['charuco-aluminum', 'charuco-ceramic', 'checkerboard-aluminum']) {
       expect(drawingForPartNumber(representativePartNumber(h)!, { dimensions: false })).toBeTruthy();
     }
   });
@@ -218,13 +218,13 @@ describe('AprilGrid and circle-grid drawings', () => {
   });
 
   it('the axes start level with the first circle center for circle grids and with the bottom-left corner of tag 0 for AprilGrid', () => {
-    const cir = drawingForPartNumber('CT-CIR-P-400X300-SYM')!;
+    const cir = drawingForPartNumber('CT-CIR-A-400X300-SYM')!;
     const first = /<g class="pattern"><circle cx="([0-9.]+)" cy="([0-9.]+)"/.exec(cir)!;
     const c = axes(cir);
     expect(c.x.x1).toBeCloseTo(Number(first[1]), 2);
     expect(c.y.y1).toBeCloseTo(Number(first[2]), 2);
     // AprilGrid uses Kalibr's frame: the origin is the bottom-left corner of the first tag (ID 0), y points up.
-    const apr = drawingForPartNumber('CT-APR-P-400X300-T36')!;
+    const apr = drawingForPartNumber('CT-APR-A-400X300-T36')!;
     const tag = /<g class="pattern"><rect x="([0-9.]+)" y="([0-9.]+)" width="([0-9.]+)" height="([0-9.]+)"/.exec(apr)!;
     const a = axes(apr);
     expect(a.x.x1).toBeCloseTo(Number(tag[1]), 2);

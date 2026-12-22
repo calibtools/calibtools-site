@@ -10,7 +10,7 @@ test('Guide pages render', async ({ page }) => {
   for (const slug of [
     'multi-board-marker-ids',
     'charuco-vs-checkerboard-vs-aprilgrid',
-    'composite-ceramic-or-glass',
+    'aluminum-ceramic-or-glass',
     'printed-target-costs-half-a-pixel',
   ]) {
     const res = await page.goto(`/calibacademy/${slug}/`);

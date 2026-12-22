@@ -43,14 +43,14 @@ describe('productLongform helpers', () => {
   });
 
   it('turns a part number into a stable row anchor without the dictionary placeholder', () => {
-    expect(skuAnchor('CT-CHA-P-400X300-{DICT}')).toBe('CT-CHA-P-400X300');
-    expect(skuAnchor('CT-CHT-P-300X200')).toBe('CT-CHT-P-300X200');
+    expect(skuAnchor('CT-CHA-A-400X300-{DICT}')).toBe('CT-CHA-A-400X300');
+    expect(skuAnchor('CT-CHT-A-300X200')).toBe('CT-CHT-A-300X200');
   });
 
   it('finds the one-line SKU title by part number, ignoring the dictionary placeholder', () => {
-    const skus = [{ partNumber: 'CT-CHA-P-400X300', title: 'Forty' }];
-    expect(skuTitleFor('CT-CHA-P-400X300-{DICT}', skus)).toBe('Forty');
-    expect(skuTitleFor('CT-CHA-P-200X150-{DICT}', skus)).toBeUndefined();
+    const skus = [{ partNumber: 'CT-CHA-A-400X300', title: 'Forty' }];
+    expect(skuTitleFor('CT-CHA-A-400X300-{DICT}', skus)).toBe('Forty');
+    expect(skuTitleFor('CT-CHA-A-200X150-{DICT}', skus)).toBeUndefined();
   });
 
   it('extracts internal hrefs from frontmatter lists', () => {
@@ -83,35 +83,35 @@ describe('product long-form content', () => {
       const all = existsSync(sheets)
         ? readdirSync(sheets).filter((f) => f.endsWith('.md')).map((f) => readFileSync(resolve(sheets, f), 'utf-8')).join('\n')
         : '';
-      // A row written as CT-CHT-P-200X150-{F|C} in the datasheet is two part numbers in the ordering data
+      // A row written as CT-CHT-A-200X150-{F|C} in the datasheet is two part numbers in the ordering data
       const ordering = readFileSync(resolve(ROOT, 'data/part-numbers.csv'), 'utf-8');
       const missing = pns.filter((pn) => !all.includes(pn) && !ordering.includes(`${pn},active`));
       expect(missing).toEqual([]);
     });
   }
 
-  it('charuco-composite (pilot) has a rich body that links out to related products', () => {
-    const raw = readFileSync(resolve(CONTENT, 'products/charuco-composite.md'), 'utf-8');
+  it('charuco-aluminum (pilot) has a rich body that links out to related products', () => {
+    const raw = readFileSync(resolve(CONTENT, 'products/charuco-aluminum.md'), 'utf-8');
     const { body, frontmatter } = splitFrontmatter(raw);
     expect(bodyWordCount(raw)).toBeGreaterThanOrEqual(700);
     const productLinks = new Set(
       [...extractInternalLinks(body), ...extractFrontmatterHrefs(frontmatter)].filter(
-        (h) => h.startsWith('/targets/') && h !== '/targets/charuco-composite/',
+        (h) => h.startsWith('/targets/') && h !== '/targets/charuco-aluminum/',
       ),
     );
     expect(productLinks.size).toBeGreaterThanOrEqual(6);
     // Each size is described in prose and linked to its row in the ordering table
     for (const size of ['200X150', '300X200', '400X300', '600X400', '800X600']) {
-      expect(body).toContain(`(#CT-CHA-P-${size})`);
+      expect(body).toContain(`(#CT-CHA-A-${size})`);
     }
   });
 });
 
 describe('long-form batch 1 (C6)', () => {
   const pages: [slug: string, anchors: string[]][] = [
-    ['checkerboard-composite', ['CT-CHT-P-200X150-F', 'CT-CHT-P-200X150-C', 'CT-CHT-P-800X600-F', 'CT-CHT-P-800X600-C']],
-    ['aprilgrid-composite', ['CT-APR-P-200X150-T36', 'CT-APR-P-800X600-T36']],
-    ['circlegrid-composite', ['CT-CIR-P-200X150-SYM', 'CT-CIR-P-800X600-ASY']],
+    ['checkerboard-aluminum', ['CT-CHT-A-200X150-F', 'CT-CHT-A-200X150-C', 'CT-CHT-A-800X600-F', 'CT-CHT-A-800X600-C']],
+    ['aprilgrid-aluminum', ['CT-APR-A-200X150-T36', 'CT-APR-A-800X600-T36']],
+    ['circlegrid-aluminum', ['CT-CIR-A-200X150-SYM', 'CT-CIR-A-800X600-ASY']],
     ['charuco-ceramic', ['CT-CHA-C-110X85', 'CT-CHA-C-230X140']],
   ];
   for (const [slug, anchors] of pages) {
@@ -161,19 +161,19 @@ describe('long-form batch 2 (C6)', () => {
 });
 
 describe('HALCON long-form (C6)', () => {
-  const raw = readFileSync(resolve(CONTENT, 'products/halcon-composite.md'), 'utf-8');
+  const raw = readFileSync(resolve(CONTENT, 'products/halcon-aluminum.md'), 'utf-8');
   const { body } = splitFrontmatter(raw);
 
   it('describes the gen_caltab layout and links every size to its row', () => {
     expect(bodyWordCount(raw)).toBeGreaterThanOrEqual(450);
     for (const word of ['gen_caltab', 'frame', 'triangle', 'find_calib_object']) expect(body).toContain(word);
-    for (const size of ['200X150', '300X200', '400X300', '600X400', '800X600']) expect(body).toContain(`(#CT-HAL-P-${size}-STD)`);
+    for (const size of ['200X150', '300X200', '400X300', '600X400', '800X600']) expect(body).toContain(`(#CT-HAL-A-${size}-STD)`);
     expect(body).not.toMatch(/central (reference )?(mark|circle)/i);
   });
 
   it('every example layout fits its board with at least 15 mm to spare on each side', async () => {
     const { caltabGeometry, caltabSize } = await import('./halconCaltab');
-    const examples = [...body.matchAll(/\((?:#CT-HAL-P-)(\d+)X(\d+)-STD\)\*\*: for example (\d+) × (\d+) marks, ([\d.]+) mm apart, ([\d.]+) mm in diameter/g)];
+    const examples = [...body.matchAll(/\((?:#CT-HAL-A-)(\d+)X(\d+)-STD\)\*\*: for example (\d+) × (\d+) marks, ([\d.]+) mm apart, ([\d.]+) mm in diameter/g)];
     expect(examples).toHaveLength(5);
     for (const [, w, h, x, y, dist, dia] of examples) {
       const g = caltabGeometry({ xNum: +x, yNum: +y, markDist: +dist, diameterRatio: 0.5 });

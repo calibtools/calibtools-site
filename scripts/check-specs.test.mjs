@@ -100,7 +100,7 @@ describe('check-specs files_included', () => {
     // Board page with all spec rows but no -datasheet href anywhere
     const html = `<html><body>
 <section id="specifications"><table>
-<tr><td>Material</td><td>Composite</td></tr>
+<tr><td>Material</td><td>Aluminum</td></tr>
 <tr><td>Thickness</td><td>6 mm</td></tr>
 <tr><td>Feature tolerance</td><td>±10 µm</td></tr>
 <tr><td>Lead time</td><td>2 weeks</td></tr>

@@ -17,13 +17,13 @@ compat:
   - { tool: "Vendor SDKs", note: "Use the step heights from the datasheet as reference" }
 relatedTargets:
   - { label: "NIR calibration target", href: "/targets/nir-calibration-target/", note: "Boards that keep contrast at 850 and 940 nm." }
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "For the intrinsics of the color camera." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "For the intrinsics of the color camera." }
   - { label: "LiDAR-camera target", href: "/targets/lidar-camera-target/", note: "Markers and holes for a LiDAR and a camera." }
   - { label: "Reflectance panels", href: "/targets/reflectance-panel/", note: "Known reflectance to test range against brightness." }
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "When the depth camera rides on a robot." }
 relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "From images to a camera matrix." }
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which accuracy." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "Which substrate for which accuracy." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "How do you calibrate a ToF depth camera?", href: "/calibacademy/tof-depth-camera-calibration/", note: "Simulated: intrinsics from the amplitude image and a flat-board depth check." }
 faq:

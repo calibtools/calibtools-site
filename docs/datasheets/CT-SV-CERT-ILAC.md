@@ -19,13 +19,13 @@ This is different from the inspection report included with every target: the ins
 
 | | |
 |---|---|
-| Applies to | Any Calib.Tools planar target; recommended for ceramic and glass, available for composite |
+| Applies to | Any Calib.Tools planar target; recommended for ceramic and glass, available for aluminum |
 | Measured | Pattern feature positions (all corners, or a defined subset for large boards), flatness, overall dimensions |
-| Uncertainty (typical) | Ceramic/glass: U = 1–2 µm (k = 2) · Composite: U = 10–20 µm (k = 2); stated per certificate |
+| Uncertainty (typical) | Ceramic/glass: U = 1–2 µm (k = 2) · Aluminum: U = 10–20 µm (k = 2); stated per certificate |
 | Reference temperature | 20 °C |
 | Deliverable | PDF certificate with laboratory accreditation mark; measured coordinates CSV; our cover note CT-CC-<serial> linking certificate to serial number |
 | Lead time | Adds 1–3 weeks to delivery (board is measured before shipping) |
-| Validity | Certificates carry no expiry; recommended recalibration interval is stated (typically 24 months for composite, 36–60 months for ceramic/glass depending on use) |
+| Validity | Certificates carry no expiry; recommended recalibration interval is stated (typically 24 months for aluminum, 36–60 months for ceramic/glass depending on use) |
 
 ## How to order
 

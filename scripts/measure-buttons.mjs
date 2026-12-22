@@ -5,7 +5,7 @@
 import { chromium } from '@playwright/test';
 
 const BASE = 'http://localhost:4321';
-const PAGES = ['/', '/targets/', '/tools/', '/targets/charuco-composite/', '/faq/'];
+const PAGES = ['/', '/targets/', '/tools/', '/targets/charuco-aluminum/', '/faq/'];
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },

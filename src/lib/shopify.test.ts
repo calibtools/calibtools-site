@@ -95,9 +95,9 @@ describe('extractSpecsFromHtml', () => {
   });
 
   it('strips inner HTML tags from cells', () => {
-    const html = '<table><tr><td><strong>Material</strong></td><td>6 mm <em>composite</em></td></tr></table>';
+    const html = '<table><tr><td><strong>Material</strong></td><td>6 mm <em>aluminum</em></td></tr></table>';
     const specs = extractSpecsFromHtml(html);
-    expect(specs).toEqual([['Material', '6 mm composite']]);
+    expect(specs).toEqual([['Material', '6 mm aluminum']]);
   });
 });
 
@@ -120,7 +120,7 @@ describe('cartQuery', () => {
             id: 'gid://shopify/ProductVariant/v1',
             title: '200 × 150 / DICT_6X6_250',
             sku: 'CHR-200-6X6',
-            product: { title: 'ChArUco calibration target', handle: 'charuco-composite' },
+            product: { title: 'ChArUco calibration target', handle: 'charuco-aluminum' },
             price: { amount: '89.00', currencyCode: 'EUR' },
             image: { url: 'https://cdn.shopify.com/img.jpg', altText: 'ChArUco' },
           },
@@ -351,12 +351,12 @@ describe('fallback behavior', () => {
     const { getCollections } = await import('./shopify');
     const collections = await getCollections();
     expect(collections.length).toBe(5);
-    expect(collections[0].handle).toBe('composite-boards');
+    expect(collections[0].handle).toBe('aluminum-boards');
   });
 
   it('getProductByHandle returns fallback product (no env)', async () => {
     const { getProductByHandle } = await import('./shopify');
-    const p = await getProductByHandle('charuco-composite');
+    const p = await getProductByHandle('charuco-aluminum');
     expect(p).not.toBeNull();
     expect(p!.title).toContain('ChArUco');
   });

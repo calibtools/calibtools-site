@@ -11,7 +11,7 @@ import { patternFrame } from '../src/lib/boardDrawing';
 import { GENERATOR_DEFAULT } from '../src/lib/patternLink';
 mkdirSync('out/circle-grids', { recursive: true });
 const out: { name: string; kind: string; rows: number; cols: number; marginX: number; marginY: number }[] = [];
-for (const e of CATALOG.filter((c) => c.handle === 'circlegrid-composite')) {
+for (const e of CATALOG.filter((c) => c.handle === 'circlegrid-aluminum')) {
   const [w, h] = e.partNumber.split('-')[3].split('X').map(Number);
   const spec = { ...GENERATOR_DEFAULT, ...e.spec } as Parameters<typeof patternFrame>[0];
   const f = patternFrame(spec);

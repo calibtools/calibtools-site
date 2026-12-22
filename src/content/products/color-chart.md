@@ -23,7 +23,7 @@ relatedTargets:
   - { label: "Reflectance panels", href: "/targets/reflectance-panel/", note: "Known reflectance in the infrared." }
 relatedGuides:
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Geometry, the other half of calibration." }
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Which substrate for which job." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "Which substrate for which job." }
 faq:
   - q: "Why use measured values and not the published values of the chart design?"
     a: "Published values for a chart design are averages. Every print run differs a little, and prints change with age. This chart comes with the measured reflectance and L*a*b* values of its own patches, so your color-correction matrix is fitted to the chart that is in front of the camera."

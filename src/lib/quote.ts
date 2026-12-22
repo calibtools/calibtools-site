@@ -7,7 +7,7 @@
  */
 
 export const MATERIALS = [
-  { id: 'composite', label: 'Aluminum composite', note: 'Printed, matte, rigid. Large sizes, lowest cost.' },
+  { id: 'aluminum', label: 'Aluminum plate', note: 'Printed, matte, rigid. Large sizes, lowest cost.' },
   { id: 'ceramic', label: 'Ceramic', note: 'Lithographed pattern, finest features, thermally stable.' },
   { id: 'glass', label: 'Glass', note: 'Lithographed pattern, very flat.' },
   { id: 'unsure', label: 'Not sure yet', note: 'Tell us how you use the target and we will suggest one.' },

@@ -26,7 +26,7 @@ import {
 } from '../ctdoc';
 import { board_svg, axes, dim_h, dim_v } from '../ctpattern';
 import { LEAD_TIME } from '../../lib/claims';
-import { CERAMIC_SIZES, COMPOSITE_SIZES } from '../../lib/boardSizes';
+import { CERAMIC_SIZES, ALUMINUM_SIZES } from '../../lib/boardSizes';
 
 // ── Front-matter parser ──────────────────────────────────────────────
 

@@ -58,7 +58,7 @@ describe('patternId', () => {
 
   it('gives every stock target its own ID', () => {
     const ids = CATALOG.map((e) => patternId({ ...base, ...specFromEntry(e) } as PatternSpec));
-    // Composite and ceramic boards never share a geometry, so all are distinct.
+    // Aluminum and ceramic boards never share a geometry, so all are distinct.
     expect(new Set(ids).size).toBe(CATALOG.length);
   });
 
@@ -122,12 +122,12 @@ describe('product page → generator', () => {
   });
 
   it('finds the stock target for the options selected on a product page', () => {
-    const e = entryForOptions('charuco-composite', { Size: '300×200', Dictionary: 'DICT_5X5_100' });
-    expect(e?.partNumber).toBe('CT-CHA-P-300X200-D5');
+    const e = entryForOptions('charuco-aluminum', { Size: '300×200', Dictionary: 'DICT_5X5_100' });
+    expect(e?.partNumber).toBe('CT-CHA-A-300X200-D5');
     // Spacing and the multiplication sign are normalized, as in the variant picker
-    expect(entryForOptions('aprilgrid-composite', { Size: '400x300' })?.partNumber).toBe('CT-APR-P-400X300-T36');
-    expect(entryForOptions('checkerboard-composite', { Size: '200×150', Pattern: 'Coarse' })?.partNumber).toBe('CT-CHT-P-200X150-C');
-    expect(entryForOptions('charuco-composite', { Size: '999×999', Dictionary: 'DICT_5X5_100' })).toBeUndefined();
+    expect(entryForOptions('aprilgrid-aluminum', { Size: '400x300' })?.partNumber).toBe('CT-APR-A-400X300-T36');
+    expect(entryForOptions('checkerboard-aluminum', { Size: '200×150', Pattern: 'Coarse' })?.partNumber).toBe('CT-CHT-A-200X150-C');
+    expect(entryForOptions('charuco-aluminum', { Size: '999×999', Dictionary: 'DICT_5X5_100' })).toBeUndefined();
     expect(entryForOptions('mounting-fixture', {})).toBeUndefined();
   });
 });

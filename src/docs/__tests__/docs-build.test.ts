@@ -133,11 +133,11 @@ describe('CT-IR full build', () => {
 describe('CT-DS build — no overflow', () => {
   const DS_CODES = [
     'CT-DS-CHA-C',
-    'CT-DS-CHA-P',
-    'CT-DS-CHT-P',
-    'CT-DS-APR-P',
-    'CT-DS-CIR-P',
-    'CT-DS-HAL-P',
+    'CT-DS-CHA-A',
+    'CT-DS-CHT-A',
+    'CT-DS-APR-A',
+    'CT-DS-CIR-A',
+    'CT-DS-HAL-A',
     'CT-DS-ACC-A-FIX-14',
   ];
 
@@ -162,9 +162,9 @@ describe('CT-DS build — no overflow', () => {
     expect(result.pages).toBe(4);
   });
 
-  it('CT-DS-CHA-P renders 3 pages', async () => {
-    const outBase = join(tmp, 'CT-DS-CHA-P-count');
-    const result = await buildDS({ code: 'CT-DS-CHA-P', outBase });
+  it('CT-DS-CHA-A renders 3 pages', async () => {
+    const outBase = join(tmp, 'CT-DS-CHA-A-count');
+    const result = await buildDS({ code: 'CT-DS-CHA-A', outBase });
     expect(result.pages).toBe(3);
   });
 });
@@ -174,11 +174,11 @@ describe('CT-DS build — no overflow', () => {
 describe('CT-DS PDF title matches markdown source', () => {
   const DS_CODES = [
     'CT-DS-CHA-C',
-    'CT-DS-CHA-P',
-    'CT-DS-CHT-P',
-    'CT-DS-APR-P',
-    'CT-DS-CIR-P',
-    'CT-DS-HAL-P',
+    'CT-DS-CHA-A',
+    'CT-DS-CHT-A',
+    'CT-DS-APR-A',
+    'CT-DS-CIR-A',
+    'CT-DS-HAL-A',
     'CT-DS-ACC-A-FIX-14',
   ];
 

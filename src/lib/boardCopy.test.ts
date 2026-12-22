@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { COMPOSITE_SIZES } from './boardSizes';
+import { ALUMINUM_SIZES } from './boardSizes';
 import { factoryScaleBar } from './factoryStrip';
 import { dictMarkerCount } from './dicts/dicts';
 import { CATALOG, specFromEntry } from './catalogPatterns';
@@ -14,15 +14,15 @@ import { patternFrame } from './boardDrawing';
 import type { PatternSpec } from './patterns';
 
 const ROOT = resolve(__dirname, '../..');
-const page = readFileSync(resolve(ROOT, 'src/content/products/charuco-composite.md'), 'utf-8');
-const sheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-CHA-P.md'), 'utf-8');
+const page = readFileSync(resolve(ROOT, 'src/content/products/charuco-aluminum.md'), 'utf-8');
+const sheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-CHA-A.md'), 'utf-8');
 
-const boards = COMPOSITE_SIZES.map((g) => {
+const boards = ALUMINUM_SIZES.map((g) => {
   const [boardW, boardH] = g.label.split(' × ').map(Number);
   return { ...g, boardW, boardH, ox: (boardW - g.cols * g.square) / 2, oy: (boardH - g.rows * g.square) / 2 };
 });
 
-describe('ChArUco composite: margin', () => {
+describe('ChArUco aluminum: margin', () => {
   it('every stock size has at least half a square of white on every side, and none has a full square on all sides', () => {
     for (const b of boards) {
       expect(Math.min(b.ox, b.oy), b.label).toBeGreaterThanOrEqual(b.square / 2);
@@ -40,7 +40,7 @@ describe('ChArUco composite: margin', () => {
   });
 });
 
-describe('ChArUco composite: marking', () => {
+describe('ChArUco aluminum: marking', () => {
   it('names the label line under the pattern and the 100 mm scale bar above it', () => {
     expect(page.includes('a label line under the pattern'), 'a label line under the pattern').toBe(true);
     expect(page.includes('100 mm scale bar above it'), '100 mm scale bar above it').toBe(true);
@@ -56,7 +56,7 @@ describe('ChArUco composite: marking', () => {
   });
 });
 
-describe('ChArUco composite: DICT_4X4_50', () => {
+describe('ChArUco aluminum: DICT_4X4_50', () => {
   it('is offered only where the grid fits its 50 markers, and both texts say so', () => {
     const fits = boards.filter((b) => Math.floor((b.rows * b.cols) / 2) <= dictMarkerCount('DICT_4X4_50')!).map((b) => b.label);
     expect(fits).toEqual(['200 × 150', '300 × 200']);
@@ -65,10 +65,10 @@ describe('ChArUco composite: DICT_4X4_50', () => {
   });
 });
 
-describe('AprilGrid composite: margin', () => {
-  const aprPage = readFileSync(resolve(ROOT, 'src/content/products/aprilgrid-composite.md'), 'utf-8');
-  const aprSheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-APR-P.md'), 'utf-8');
-  const apr = CATALOG.filter((e) => e.handle === 'aprilgrid-composite').map((e) => {
+describe('AprilGrid aluminum: margin', () => {
+  const aprPage = readFileSync(resolve(ROOT, 'src/content/products/aprilgrid-aluminum.md'), 'utf-8');
+  const aprSheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-APR-A.md'), 'utf-8');
+  const apr = CATALOG.filter((e) => e.handle === 'aprilgrid-aluminum').map((e) => {
     const m = /-(\d+)X(\d+)-/.exec(e.partNumber)!;
     const f = patternFrame({ ...GENERATOR_DEFAULT, ...specFromEntry(e) } as PatternSpec);
     const W = Number(m[1]), H = Number(m[2]);

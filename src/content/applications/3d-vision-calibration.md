@@ -9,7 +9,7 @@ summary: "A 3D sensor has to get both the image geometry and the reported depth 
 products:
   - "depth-camera-target"
   - "charuco-ceramic"
-  - "charuco-composite"
+  - "charuco-aluminum"
   - "multi-camera-target"
   - "nir-calibration-target"
 links:
@@ -21,9 +21,9 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
 selection:
-  - { scenario: "Stereo or structured-light intrinsics", pattern: "ChArUco", size: "110 × 85 to 400 × 300 mm", material: "Ceramic or composite" }
+  - { scenario: "Stereo or structured-light intrinsics", pattern: "ChArUco", size: "110 × 85 to 400 × 300 mm", material: "Ceramic or aluminum" }
   - { scenario: "Depth accuracy check", pattern: "Step block, 3 or 5 steps", size: "100 × 100 mm", material: "Metal or ceramic" }
-  - { scenario: "ToF camera", pattern: "ChArUco, NIR-uniform", size: "300 × 200 to 600 × 400 mm", material: "Composite" }
+  - { scenario: "ToF camera", pattern: "ChArUco, NIR-uniform", size: "300 × 200 to 600 × 400 mm", material: "Aluminum" }
   - { scenario: "Projector–camera", pattern: "Checkerboard or ChArUco", size: "Sized to the projection", material: "Ceramic (matte)" }
 faq:
   - { q: "Does a warped calibration board matter for a 3D scanner?", a: "Yes. Any bend becomes depth error the calibration cannot remove. Use a flat, rigid board, and keep plastic boards away from heat." }

@@ -81,17 +81,17 @@ export const COMPANY_ADDRESS = '1209 Mountain Road Pl NE, Ste N, Albuquerque, NM
 /** Ceramic feature accuracy (lithography on alumina). */
 export const CERAMIC_ACCURACY = '\u00B12 \u00B5m';
 
-/** Composite feature tolerance (UV flatbed on aluminum composite). */
-export const COMPOSITE_TOLERANCE = '\u00B10.3 mm + 0.2 mm/m';
+/** Aluminum feature tolerance (printed pattern on 6 mm 6061-T651 aluminum plate). */
+export const ALUMINUM_TOLERANCE = '\u00B10.3 mm + 0.2 mm/m';
 
-/** Composite flatness specification. */
-export const COMPOSITE_FLATNESS = '\u22640.5 mm per meter (three-point support)';
+/** Aluminum flatness specification. */
+export const ALUMINUM_FLATNESS = '\u22640.5 mm per meter (three-point support)';
 
 /** Ceramic flatness specification. */
 export const CERAMIC_FLATNESS = '\u226420 \u00B5m over the pattern area';
 
-/** Composite CTE in µm/(m·K). */
-export const COMPOSITE_CTE_UM_PER_M_K = 24;
+/** Aluminum CTE in µm/(m·K). */
+export const ALUMINUM_CTE_UM_PER_M_K = 24;
 
 /** Ceramic CTE in µm/(m·K). */
 export const CERAMIC_CTE_UM_PER_M_K = 7.2;

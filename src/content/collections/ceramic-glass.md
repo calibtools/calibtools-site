@@ -49,8 +49,8 @@ With every ceramic target you get:
 
 ## FAQ
 
-**When do I need ceramic instead of composite?**
-When you need sub-pixel accuracy, work at high magnification, or run at temperatures composite can't take (ceramic: −50 to +200 °C). Typical jobs: metrology, medical imaging, semiconductor inspection.
+**When do I need ceramic instead of aluminum?**
+When you need sub-pixel accuracy, work at high magnification, or run at temperatures aluminum can't take (ceramic: −50 to +200 °C). Typical jobs: metrology, medical imaging, semiconductor inspection.
 
 **Can I get an accredited calibration certificate?**
 Every target is measured before it ships. A certificate is not required for most applications. For regulated environments, contact us about third-party calibration certificates; lead time depends on the accredited lab.

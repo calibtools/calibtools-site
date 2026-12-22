@@ -16,8 +16,8 @@ compat:
   - { tool: "Kalibr", note: "Checkerboard or circle-grid target for thermal-visible extrinsics" }
   - { tool: "MATLAB", note: "Camera Calibrator app" }
 relatedTargets:
-  - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-composite/", note: "The same pattern for the visible camera." }
-  - { label: "Circle grid, aluminum", href: "/targets/circlegrid-composite/", note: "Dot centers that hold up in soft images." }
+  - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-aluminum/", note: "The same pattern for the visible camera." }
+  - { label: "Circle grid, aluminum", href: "/targets/circlegrid-aluminum/", note: "Dot centers that hold up in soft images." }
   - { label: "NIR calibration target", href: "/targets/nir-calibration-target/", note: "For 850 and 940 nm cameras." }
   - { label: "Multi-camera target", href: "/targets/multi-camera-target/", note: "Several faces for cameras around a rig." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Holds a board on a tripod or lab post." }

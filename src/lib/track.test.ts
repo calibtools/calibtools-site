@@ -5,7 +5,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('track', () => {
   it('does nothing without gtag (no consent, no tag, or on the server)', () => {
-    expect(() => track('generate_lead', { material: 'Aluminum composite' })).not.toThrow();
+    expect(() => track('generate_lead', { material: 'Aluminum plate' })).not.toThrow();
     vi.stubGlobal('window', {});
     expect(() => track('add_to_cart', { quantity: 1 })).not.toThrow();
   });

@@ -39,7 +39,7 @@ async function main() {
 
   // Example row
   ws.addRow({
-    product_handle: 'charuco-composite-a3',
+    product_handle: 'charuco-aluminum-a3',
     rating: 5,
     title: 'Excellent flatness',
     body: 'Used this board for a six-camera automotive rig. Corner detection was consistent across all views.',

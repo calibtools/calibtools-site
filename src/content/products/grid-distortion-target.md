@@ -20,9 +20,9 @@ relatedTargets:
   - { label: "USAF 1951 and glass targets", href: "/targets/resolution-targets-glass/", note: "Resolution and scale on glass." }
   - { label: "Line-scan target", href: "/targets/line-scan-target/", note: "Long strips for line-scan cameras." }
   - { label: "Backlit target", href: "/targets/backlit-target/", note: "Calibration patterns on a light source." }
-  - { label: "Circle grid, aluminum", href: "/targets/circlegrid-composite/", note: "Dot grids for larger fields." }
+  - { label: "Circle grid, aluminum", href: "/targets/circlegrid-aluminum/", note: "Dot grids for larger fields." }
 relatedGuides:
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "Reading residuals." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "When you need the full camera model." }
 faq:
@@ -74,7 +74,7 @@ The plate should cover the whole field with a margin. Distortion is largest in t
 
 On a small field, a few micrometers on the target are a visible fraction of a pixel. Lithographed chrome on glass places features far more exactly than print and keeps its size as the temperature changes.
 
-Glass also works with light from behind, which is how most telecentric measuring stations are lit. The [substrate guide](/calibacademy/composite-ceramic-or-glass/) shows where print stops being good enough.
+Glass also works with light from behind, which is how most telecentric measuring stations are lit. The [substrate guide](/calibacademy/aluminum-ceramic-or-glass/) shows where print stops being good enough.
 
 ## Using it
 

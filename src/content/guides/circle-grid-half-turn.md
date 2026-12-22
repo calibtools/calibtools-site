@@ -6,7 +6,7 @@ updated: 2026-12-21
 readingTime: "9 min"
 keyRule: "A symmetric circle grid is numbered from whichever of its four corners is nearest the top-left of the image, so the numbering changes every quarter turn of the board. Every one of those numberings is still a pose of the flat board, so one camera calibrates fine; a pair whose cameras number the board from different corners does not. An asymmetric grid with an odd number of rows is numbered the same way in every view. One with an even number of rows is numbered from the offset row in half the views, including the upright ones, and that numbering is not a pose: the RMS goes to 30 px and the focal length is wrong by half."
 related: ["calibration-software-target-compatibility", "charuco-vs-checkerboard-vs-aprilgrid", "circle-grid-center-bias", "stereo-camera-calibration", "opencv-camera-calibration", "corner-detection-troubleshooting", "hand-eye-calibration-opencv"]
-products: ["circlegrid-composite", "multi-camera-target"]
+products: ["circlegrid-aluminum", "multi-camera-target"]
 sampleFiles: []
 faq:
   - q: "Why does my stereo calibration fail with a symmetric circle grid when each camera calibrates fine on its own?"

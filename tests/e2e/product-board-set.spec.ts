@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('product page: board set UI', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
   });
 

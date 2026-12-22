@@ -47,7 +47,7 @@ if (process.argv.includes('--pngs')) {
   writeFileSync('src/assets/guides/opencv-steps-views-vs-model-error.svg', opencvStepsFigureSvg(JSON.parse(readFileSync('docs/content/experiments/opencv-steps/results/sessions.json', 'utf8')).results));
   writeFileSync('src/assets/guides/usaf-three-bars-by-bar-width.svg', usafThreeBarsFigureSvg(JSON.parse(readFileSync('docs/content/experiments/usaf-reading/results/looks.json', 'utf8'))));
   writeFileSync('src/assets/guides/board-motion-rms-vs-model-error.svg', boardMotionFigureSvg(boardMotionRowsFromGuide(readFileSync('src/content/guides/how-still-calibration-board.md', 'utf8'))));
-  writeFileSync('src/assets/guides/substrate-rms-vs-model-error.svg', substrateFigureSvg(substrateRowsFromGuide(readFileSync('src/content/guides/composite-ceramic-or-glass.md', 'utf8'))));
+  writeFileSync('src/assets/guides/substrate-rms-vs-model-error.svg', substrateFigureSvg(substrateRowsFromGuide(readFileSync('src/content/guides/aluminum-ceramic-or-glass.md', 'utf8'))));
   writeFileSync('src/assets/guides/image-count-rms-vs-model-error.svg', imageCountFigureSvg(imageCountRowsFromGuide(readFileSync('src/content/guides/how-many-calibration-images.md', 'utf8'))));
   writeFileSync('src/assets/guides/stereo-depth-error-by-session.svg', stereoDepthFigureSvg(stereoFigureRows(JSON.parse(readFileSync('docs/content/experiments/stereo/results/sessions.json', 'utf8')).cases)));
   writeFileSync('src/assets/guides/board-tilt-rms-vs-model-error.svg', boardTiltFigureSvg(boardTiltRowsFromGuide(readFileSync('src/content/guides/calibration-board-tilt-angle.md', 'utf8'))));

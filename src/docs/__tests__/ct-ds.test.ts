@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseFrontMatter, _parseDatasheet, charucoCornerCount, charucoMarkerCount } from '../build/ct-ds';
 import { Doc } from '../ctdoc';
-import { COMPOSITE_SIZES, CERAMIC_SIZES } from '../../lib/boardSizes';
+import { ALUMINUM_SIZES, CERAMIC_SIZES } from '../../lib/boardSizes';
 import { markerForSquare } from '../../lib/boardSizes';
 import { kalibrYaml, ros2Yaml, opencvJson } from '../../lib/exportConfig';
 import type { PatternSpec } from '../../lib/patterns';
@@ -16,7 +16,7 @@ const CHA_C_MD = readFileSync(
 );
 
 const CHA_P_MD = readFileSync(
-  resolve(process.cwd(), 'docs/datasheets/CT-DS-CHA-P.md'),
+  resolve(process.cwd(), 'docs/datasheets/CT-DS-CHA-A.md'),
   'utf-8',
 );
 
@@ -43,9 +43,9 @@ describe('parseFrontMatter', () => {
     expect(meta.material).toBe('C');
   });
 
-  it('correctly reads CT-DS-CHA-P.md front matter', () => {
+  it('correctly reads CT-DS-CHA-A.md front matter', () => {
     const { meta } = parseFrontMatter(CHA_P_MD);
-    expect(meta.code).toBe('CT-DS-CHA-P');
+    expect(meta.code).toBe('CT-DS-CHA-A');
     expect(meta.family).toBe('CHA');
     expect(meta.material).toBe('P');
   });
@@ -216,7 +216,7 @@ describe('charucoCornerCount / charucoMarkerCount', () => {
 
   it('corners = (rows-1)(cols-1) and markers = floor(rows*cols/2) for every CHA-P ordering row', () => {
     const CHA_P_MD = readFileSync(
-      resolve(process.cwd(), 'docs/datasheets/CT-DS-CHA-P.md'),
+      resolve(process.cwd(), 'docs/datasheets/CT-DS-CHA-A.md'),
       'utf-8',
     );
     const ds = _parseDatasheet(CHA_P_MD);
@@ -245,7 +245,7 @@ describe('charucoCornerCount / charucoMarkerCount', () => {
 // ── Marker-size consistency: boardSizes.ts is the single source of truth ──
 
 describe('marker-size consistency with boardSizes.ts', () => {
-  it('CT-DS-CHA-P.md ordering table marker sizes match COMPOSITE_SIZES', () => {
+  it('CT-DS-CHA-A.md ordering table marker sizes match ALUMINUM_SIZES', () => {
     const ds = _parseDatasheet(CHA_P_MD);
     expect(ds.ordering).not.toBeNull();
     for (const row of ds.ordering!.rows) {
@@ -255,8 +255,8 @@ describe('marker-size consistency with boardSizes.ts', () => {
       expect(match, `cannot parse square/marker from "${geomCol}"`).not.toBeNull();
       const sq = Number(match![1]);
       const mk = Number(match![2]);
-      const expected = COMPOSITE_SIZES.find((s) => s.square === sq);
-      expect(expected, `no COMPOSITE_SIZES entry for square=${sq}`).toBeDefined();
+      const expected = ALUMINUM_SIZES.find((s) => s.square === sq);
+      expect(expected, `no ALUMINUM_SIZES entry for square=${sq}`).toBeDefined();
       expect(mk).toBe(expected!.marker);
     }
   });
@@ -277,7 +277,7 @@ describe('marker-size consistency with boardSizes.ts', () => {
   });
 
   it('exported config files use markerForSquare for every board size', () => {
-    for (const bs of [...COMPOSITE_SIZES, ...CERAMIC_SIZES]) {
+    for (const bs of [...ALUMINUM_SIZES, ...CERAMIC_SIZES]) {
       const spec: PatternSpec = {
         type: 'ChArUco', rows: 7, cols: 10,
         square: bs.square, marker: bs.marker,
@@ -295,12 +295,12 @@ describe('marker-size consistency with boardSizes.ts', () => {
     }
   });
 
-  it('CT-DS-CHA-P.md does not quote a ratio range that excludes any composite size', () => {
+  it('CT-DS-CHA-A.md does not quote a ratio range that excludes any aluminum size', () => {
     const ratioMatch = CHA_P_MD.match(/(\d+\.\d+)[–-](\d+\.\d+)/);
     if (ratioMatch) {
       const lo = Number(ratioMatch[1]);
       const hi = Number(ratioMatch[2]);
-      for (const bs of COMPOSITE_SIZES) {
+      for (const bs of ALUMINUM_SIZES) {
         const ratio = Math.round(bs.ratio * 100) / 100;
         expect(ratio).toBeGreaterThanOrEqual(lo);
         expect(ratio).toBeLessThanOrEqual(hi);
@@ -308,8 +308,8 @@ describe('marker-size consistency with boardSizes.ts', () => {
     }
   });
 
-  it('CT-DS-CHA-C.md does not quote a composite-only marker ratio range', () => {
-    // Ceramic 150×100 has ratio 0.76, outside the composite range 0.72–0.75.
+  it('CT-DS-CHA-C.md does not quote an aluminum-only marker ratio range', () => {
+    // Ceramic 150×100 has ratio 0.76, outside the aluminum range 0.72–0.75.
     // CHA-C.md must not include a "0.72–0.75" range statement.
     expect(CHA_C_MD).not.toMatch(/0\.72[–-]0\.75/);
   });
@@ -318,8 +318,8 @@ describe('marker-size consistency with boardSizes.ts', () => {
 describe('Ordering section keeps its notes and sub-headings', () => {
   const load = (code: string) => _parseDatasheet(readFileSync(resolve(process.cwd(), `docs/datasheets/${code}.md`), 'utf-8'));
 
-  it('ChArUco composite: the table says "see below" and the note that explains {DICT} follows it', () => {
-    const blocks = load('CT-DS-CHA-P').orderingBlocks;
+  it('ChArUco aluminum: the table says "see below" and the note that explains {DICT} follows it', () => {
+    const blocks = load('CT-DS-CHA-A').orderingBlocks;
     expect(blocks.map((b) => b.kind)).toEqual(['table', 'note', 'note']);
     const table = blocks[0] as { kind: 'table'; rows: string[][] };
     expect(table.rows[0]).toContain('see below');
@@ -328,15 +328,15 @@ describe('Ordering section keeps its notes and sub-headings', () => {
   });
 
   it('circle grid: two tables, each under its own sub-heading, and no header row parsed as data', () => {
-    const blocks = load('CT-DS-CIR-P').orderingBlocks;
+    const blocks = load('CT-DS-CIR-A').orderingBlocks;
     expect(blocks.slice(0, 4).map((b) => b.kind)).toEqual(['heading', 'table', 'heading', 'table']);
     expect((blocks[0] as { text: string }).text).toBe('Symmetric (SYM)');
     expect((blocks[2] as { text: string }).text).toBe('Asymmetric (ASYM)');
-    for (const b of blocks) if (b.kind === 'table') for (const r of b.rows) expect(r[0]).toMatch(/^CT-CIR-P-/);
+    for (const b of blocks) if (b.kind === 'table') for (const r of b.rows) expect(r[0]).toMatch(/^CT-CIR-A-/);
   });
 
   it('every board datasheet has at least one note under its ordering table', () => {
-    for (const code of ['CT-DS-CHA-P', 'CT-DS-CHT-P', 'CT-DS-APR-P', 'CT-DS-CIR-P', 'CT-DS-HAL-P']) {
+    for (const code of ['CT-DS-CHA-A', 'CT-DS-CHT-A', 'CT-DS-APR-A', 'CT-DS-CIR-A', 'CT-DS-HAL-A']) {
       const blocks = load(code).orderingBlocks;
       expect(blocks.some((b) => b.kind === 'note'), code).toBe(true);
       expect(blocks.some((b) => b.kind === 'table'), code).toBe(true);
@@ -344,7 +344,7 @@ describe('Ordering section keeps its notes and sub-headings', () => {
   });
 
   it('the first table is still what the rest of the code reads as the ordering table', () => {
-    const ds = load('CT-DS-CHA-P');
+    const ds = load('CT-DS-CHA-A');
     expect(ds.ordering!.rows.length).toBe(5);
     expect(ds.ordering!.headers[0]).toBe('Part number');
   });

@@ -83,7 +83,7 @@ Boards from this generator are free to use for any purpose: internal, educationa
 
 A printed sheet is fine for a first test. Paper stretches with humidity and does not stay flat, and office printers scale slightly.
 
-For repeatable sub-pixel results a rigid, measured board is worth it. See the [ChArUco aluminum composite board](/targets/charuco-composite/) and the [ChArUco ceramic target](/targets/charuco-ceramic/).
+For repeatable sub-pixel results a rigid, measured board is worth it. See the [ChArUco aluminum plate board](/targets/charuco-aluminum/) and the [ChArUco ceramic target](/targets/charuco-ceramic/).
 
 ## Related guides
 

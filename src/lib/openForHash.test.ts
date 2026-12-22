@@ -30,7 +30,7 @@ describe('openDisclosuresFor', () => {
 describe('idFromHash', () => {
   it('reads and decodes the id', () => {
     expect(idFromHash('#faq')).toBe('faq');
-    expect(idFromHash('#CT-CHA-P-400X300')).toBe('CT-CHA-P-400X300');
+    expect(idFromHash('#CT-CHA-A-400X300')).toBe('CT-CHA-A-400X300');
     expect(idFromHash('#what%20is')).toBe('what is');
   });
 

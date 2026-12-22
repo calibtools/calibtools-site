@@ -268,29 +268,29 @@ test('Home H1 displays the home headline', async ({ page }) => {
   expect(text).toBe('CALIBRATION TARGETS AND TOOLS FOR MACHINE VISION');
 });
 
-test('Composite product page does not contain "micron"', async ({ page }) => {
-  await page.goto('/targets/charuco-composite/');
+test('Aluminum product page does not contain "micron"', async ({ page }) => {
+  await page.goto('/targets/charuco-aluminum/');
   const body = await page.locator('main').textContent();
   expect(body?.toLowerCase()).not.toContain('micron');
 });
 
-test('Composite collection page does not contain "micron"', async ({ page }) => {
-  await page.goto('/targets/collection/composite-boards/');
+test('Aluminum collection page does not contain "micron"', async ({ page }) => {
+  await page.goto('/targets/collection/aluminum-boards/');
   const body = await page.locator('main').textContent();
   expect(body?.toLowerCase()).not.toContain('micron');
 });
 
-test('Checkerboard composite product page does not contain "micron"', async ({ page }) => {
-  await page.goto('/targets/checkerboard-composite/');
+test('Checkerboard aluminum product page does not contain "micron"', async ({ page }) => {
+  await page.goto('/targets/checkerboard-aluminum/');
   const body = await page.locator('main').textContent();
   expect(body?.toLowerCase()).not.toContain('micron');
 });
 
-test('Composite product page screenshot 1440px', async ({ page }) => {
+test('Aluminum product page screenshot 1440px', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: 'screenshots/product-composite-1440.png', fullPage: true });
+  await page.screenshot({ path: 'screenshots/product-aluminum-1440.png', fullPage: true });
 });
 
 test('Ceramic collection screenshot 1440px', async ({ page }) => {

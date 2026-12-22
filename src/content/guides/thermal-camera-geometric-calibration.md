@@ -6,7 +6,7 @@ updated: 2026-11-30
 readingTime: "14 min"
 keyRule: "Stretch the radiometric frame from its full bit depth, call findChessboardCornersSB without CALIB_CB_NORMALIZE_IMAGE on the image enlarged two times, or use a grid of 20 mm dots; in our simulation those two were the only choices that stayed near 1 px of model error."
 related: ["opencv-camera-calibration", "corner-detection-troubleshooting", "calibration-target-size", "reprojection-error", "tof-depth-camera-calibration", "in-cabin-850-940nm-camera-calibration"]
-products: ["thermal-calibration-target", "circlegrid-composite", "checkerboard-composite"]
+products: ["thermal-calibration-target", "circlegrid-aluminum", "checkerboard-aluminum"]
 sampleFiles: []
 faq:
   - q: "Can I calibrate a thermal camera with a printed checkerboard?"

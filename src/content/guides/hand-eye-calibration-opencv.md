@@ -6,7 +6,7 @@ updated: 2026-11-27
 readingTime: "13 min"
 keyRule: "Turn the robot 30° or more between poses, about more than one axis, and take 15 to 20 of them. Then check the camera calibration and the square size: an error there does not show in the residual."
 related: ["opencv-camera-calibration", "calibration-target-size", "charuco-vs-checkerboard-vs-aprilgrid", "multi-board-marker-ids", "circle-grid-half-turn"]
-products: ["hand-eye-calibration-kit", "charuco-ceramic", "charuco-composite"]
+products: ["hand-eye-calibration-kit", "charuco-ceramic", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "How many robot poses do I need for hand-eye calibration?"
