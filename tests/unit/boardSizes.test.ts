@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
-  COMPOSITE_SIZES, CERAMIC_SIZES, APRILGRID_SIZES,
+  ALUMINUM_SIZES, CERAMIC_SIZES, APRILGRID_SIZES,
   markerCount, findCharucoSize, findAprilGridSize,
 } from '../../src/lib/boardSizes';
 
@@ -81,16 +81,16 @@ function parseAprilGridTable(filepath: string) {
 }
 
 describe('boardSizes vs datasheets', () => {
-  const chaPRows = parseCharucoTable('docs/datasheets/CT-DS-CHA-P.md');
+  const chaPRows = parseCharucoTable('docs/datasheets/CT-DS-CHA-A.md');
   const chaCRows = parseCharucoTable('docs/datasheets/CT-DS-CHA-C.md');
-  const aprRows = parseAprilGridTable('docs/datasheets/CT-DS-APR-P.md');
+  const aprRows = parseAprilGridTable('docs/datasheets/CT-DS-APR-A.md');
 
   it('CHA-P datasheet has expected row count', () => {
-    expect(chaPRows.length).toBe(COMPOSITE_SIZES.length);
+    expect(chaPRows.length).toBe(ALUMINUM_SIZES.length);
   });
 
   it.each(chaPRows)('CHA-P $label matches boardSizes', (ds) => {
-    const bs = COMPOSITE_SIZES.find(s => s.label === ds.label);
+    const bs = ALUMINUM_SIZES.find(s => s.label === ds.label);
     expect(bs, `missing boardSize for ${ds.label}`).toBeDefined();
     expect(bs!.rows).toBe(ds.rows);
     expect(bs!.cols).toBe(ds.cols);

@@ -35,7 +35,7 @@ function makeTempXlsx(rows) {
 
 function goodRow(overrides = {}) {
   return {
-    product_handle: 'charuco-composite-a3',
+    product_handle: 'charuco-aluminum-a3',
     rating: 5,
     title: 'Great board',
     body: 'Used this board for a six-camera automotive rig. Corner detection was consistent.',

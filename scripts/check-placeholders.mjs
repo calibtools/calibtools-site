@@ -6,7 +6,7 @@
  * markdown, txt, json, svg, xml, and PDF files for placeholder patterns.
  *
  * Also enforces claims rules:
- * - No "µm" within the same sentence as "composite" on composite product/collection pages.
+ * - No "µm" within the same sentence as "aluminum" on aluminum product/collection pages.
  * - No "DAkkS" or "measured" within the same sentence as "±2 µm" anywhere.
  *
  * Exit 1 on any hit. No allowlist.
@@ -41,18 +41,18 @@ function sentences(text) {
 /**
  * Check claims rules on visible text, returning error strings.
  * @param {string} text - Visible text
- * @param {string} filePath - Relative file path (for composite detection)
+ * @param {string} filePath - Relative file path (for aluminum detection)
  */
 function checkClaims(text, filePath) {
   const errors = [];
-  const isComposite = /composite/i.test(filePath);
+  const isAluminum = /aluminum/i.test(filePath);
 
   for (const sent of sentences(text)) {
     const lower = sent.toLowerCase();
 
-    // No µm in same sentence as "composite" on composite pages
-    if (isComposite && lower.includes('composite') && /µm|μm/.test(sent)) {
-      errors.push(`Claims: "µm" in same sentence as "composite": "${sent.trim().slice(0, 80)}..."`);
+    // No µm in same sentence as "aluminum" on aluminum pages
+    if (isAluminum && lower.includes('aluminum') && /µm|μm/.test(sent)) {
+      errors.push(`Claims: "µm" in same sentence as "aluminum": "${sent.trim().slice(0, 80)}..."`);
     }
 
     // No "DAkkS" or "measured" in same sentence as "±2 µm"

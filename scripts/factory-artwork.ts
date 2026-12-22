@@ -4,7 +4,7 @@
  * drawing (dimensions, tolerances, marker ID map) and the OpenCV JSON.
  *
  * Usage:
- *   pnpm exec tsx scripts/factory-artwork.ts --pn CT-CHA-P-400X300-D5 --mark B2647 [--rev A] [--out out/factory]
+ *   pnpm exec tsx scripts/factory-artwork.ts --pn CT-CHA-A-400X300-D5 --mark B2647 [--rev A] [--out out/factory]
  *
  * --mark is printed on the label line: the batch number for standard boards (B + YYWW of the
  * production order, e.g. B2647) or the quotation number for custom boards (e.g. QT-20261121-01).
@@ -19,19 +19,19 @@ import { resolve } from 'node:path';
 import opentype from 'opentype.js';
 import { chromium } from '@playwright/test';
 import { parse } from '../src/lib/partNumber';
-import { COMPOSITE_SIZES } from '../src/lib/boardSizes';
+import { ALUMINUM_SIZES } from '../src/lib/boardSizes';
 import { renderCharucoSvg } from '../src/lib/renderCharuco';
 import { opencvJson } from '../src/lib/exportConfig';
 import { wordmarkSvgGroup, WORDMARK_VB, WORDMARK_ASPECT } from '../src/lib/exportBrand';
 import type { PatternSpec } from '../src/lib/patterns';
-import { COMPOSITE_FLATNESS, COMPOSITE_TOLERANCE } from '../src/lib/claims';
+import { ALUMINUM_FLATNESS, ALUMINUM_TOLERANCE } from '../src/lib/claims';
 import { factoryScaleBar, factoryScaleBarRect } from '../src/lib/factoryStrip';
 
 // ---------------------------------------------------------------------------
 // Arguments
 // ---------------------------------------------------------------------------
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => (a.startsWith('--') ? [a.slice(2), arr[i + 1]] : [])).filter((p) => p.length));
-const PN = args.pn ?? 'CT-CHA-P-400X300-D5';
+const PN = args.pn ?? 'CT-CHA-A-400X300-D5';
 const REV = args.rev ?? 'A';
 const MARK = args.mark ?? '';        // batch number (standard) or quotation number (custom)
 if (!/^(B\d{4}|QT-\d{8}-\d{2})$/.test(MARK)) {
@@ -45,9 +45,9 @@ mkdirSync(OUT, { recursive: true });
 const parsed = parse(PN);
 if (!parsed.ok || !parsed.value) throw new Error(`Bad part number ${PN}: ${parsed.errors.join('; ')}`);
 const { family, material, size, variant } = parsed.value;
-if (family !== 'CHA' || material !== 'P') throw new Error('This script covers composite ChArUco boards (CT-CHA-P-…) for now.');
+if (family !== 'CHA' || material !== 'A') throw new Error('This script covers aluminum ChArUco boards (CT-CHA-A-…) for now.');
 const [boardW, boardH] = size.split('X').map(Number);
-const geom = COMPOSITE_SIZES.find((g) => g.label === `${boardW} × ${boardH}`);
+const geom = ALUMINUM_SIZES.find((g) => g.label === `${boardW} × ${boardH}`);
 if (!geom) throw new Error(`No catalog geometry for ${boardW} × ${boardH}`);
 const DICTS: Record<string, string> = { D4: 'DICT_4X4_50', D5: 'DICT_5X5_100', D6: 'DICT_6X6_250', T36: 'DICT_APRILTAG_36h11' };
 const dict = DICTS[variant];
@@ -154,10 +154,10 @@ const rows: string[][] = [
   ['Square / marker', `${spec.square} mm / ${spec.marker} mm (ratio ${(spec.marker / spec.square).toFixed(3)})`],
   ['Dictionary', `${dict}, ${whiteSquares} markers, IDs 0–${whiteSquares - 1}, row-major over white squares (OpenCV ≥ 4.6 layout)`],
   ['Pattern area', `${patW} × ${patH} mm, centered; margins ${ox} mm (left/right), ${oy} mm (top/bottom)`],
-  ['Board', `${boardW} × ${boardH} × 6 mm aluminum composite (Al / LDPE / Al), matte white face`],
+  ['Board', `${boardW} × ${boardH} × 6 mm 6061-T651 aluminum plate, matte white face`],
   ['Print', 'UV flatbed, matte black, no scaling; artwork file is 1:1 mm'],
-  ['Feature tolerance', COMPOSITE_TOLERANCE],
-  ['Flatness', COMPOSITE_FLATNESS],
+  ['Feature tolerance', ALUMINUM_TOLERANCE],
+  ['Flatness', ALUMINUM_FLATNESS],
   ['Acceptance', `10 squares = ${10 * spec.square} mm ±1 mm on both axes; no visible gap under a straightedge along each edge and both diagonals`],
   ['Verification', 'Before dispatch: 10-square accumulated length measured on both axes, straightedge check on all edges and both diagonals; values recorded on the inspection report shipped with the board'],
   ['Files supplied', 'This drawing, opencv.json (CharucoBoard parameters), marker ID table (CSV), datasheet and inspection report'],

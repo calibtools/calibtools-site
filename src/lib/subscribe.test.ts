@@ -41,7 +41,7 @@ describe('notify-only tags', () => {
   });
 
   it('other tags and no tag stay newsletter signups', () => {
-    for (const t of ['', 'revision:charuco-composite', 'notify:', 'xnotify:plumbline']) expect(isNotifyOnly(cleanTag(t))).toBe(false);
+    for (const t of ['', 'revision:charuco-aluminum', 'notify:', 'xnotify:plumbline']) expect(isNotifyOnly(cleanTag(t))).toBe(false);
     expect(isNotifyOnly(cleanTag(undefined))).toBe(false);
   });
 

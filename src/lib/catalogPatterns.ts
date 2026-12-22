@@ -31,7 +31,7 @@ const spaced = (w: number, h: number) => `${w} × ${h}`;
 
 const entries: CatalogEntry[] = [];
 
-// ChArUco, aluminum composite (CT-DS-CHA-P)
+// ChArUco, aluminum plate (CT-DS-CHA-A)
 for (const [w, h, rows, cols, square, marker] of [
   [200, 150, 5, 7, 25, 18], [300, 200, 7, 10, 25, 18], [400, 300, 9, 12, 30, 22],
   [600, 400, 9, 14, 40, 30], [800, 600, 11, 15, 50, 37],
@@ -41,7 +41,7 @@ for (const [w, h, rows, cols, square, marker] of [
     // numbers and the store does not offer them (data/part-numbers.csv).
     if (sfx === 'D4' && Math.floor((rows * cols) / 2) > 50) continue;
     entries.push({
-      partNumber: `CT-CHA-P-${w}X${h}-${sfx}`, handle: 'charuco-composite',
+      partNumber: `CT-CHA-A-${w}X${h}-${sfx}`, handle: 'charuco-aluminum',
       options: { size: tight(w, h), dictionary: opt },
       spec: { type: 'ChArUco', rows, cols, square, marker, dict, startId: 0 },
     });
@@ -61,26 +61,26 @@ for (const [w, h, rows, cols, square, marker] of [
   }
 }
 
-// Checkerboard, aluminum composite (CT-DS-CHT-P): fine and coarse grids
+// Checkerboard, aluminum plate (CT-DS-CHT-A): fine and coarse grids
 for (const [w, h, fr, fc, fs, cr, cc, cs] of [
   [200, 150, 7, 10, 18, 5, 7, 25], [300, 200, 9, 14, 20, 7, 10, 25], [400, 300, 11, 15, 25, 8, 11, 35],
   [600, 400, 12, 18, 30, 9, 14, 40], [800, 600, 13, 18, 42, 11, 15, 50],
 ] as const) {
-  entries.push({ partNumber: `CT-CHT-P-${w}X${h}-F`, handle: 'checkerboard-composite', options: { size: tight(w, h), pattern: 'Fine' }, spec: { type: 'Checkerboard', rows: fr, cols: fc, square: fs } });
-  entries.push({ partNumber: `CT-CHT-P-${w}X${h}-C`, handle: 'checkerboard-composite', options: { size: tight(w, h), pattern: 'Coarse' }, spec: { type: 'Checkerboard', rows: cr, cols: cc, square: cs } });
+  entries.push({ partNumber: `CT-CHT-A-${w}X${h}-F`, handle: 'checkerboard-aluminum', options: { size: tight(w, h), pattern: 'Fine' }, spec: { type: 'Checkerboard', rows: fr, cols: fc, square: fs } });
+  entries.push({ partNumber: `CT-CHT-A-${w}X${h}-C`, handle: 'checkerboard-aluminum', options: { size: tight(w, h), pattern: 'Coarse' }, spec: { type: 'Checkerboard', rows: cr, cols: cc, square: cs } });
 }
 
-// AprilGrid, aluminum composite (CT-DS-APR-P): AprilTag 36h11, spacing ratio 0.3
+// AprilGrid, aluminum plate (CT-DS-APR-A): AprilTag 36h11, spacing ratio 0.3
 for (const [w, h, rows, cols, tag] of [
   [200, 150, 4, 6, 25], [300, 200, 5, 7, 30], [400, 300, 6, 8, 35], [600, 400, 6, 10, 45], [800, 600, 9, 12, 50],
 ] as const) {
   entries.push({
-    partNumber: `CT-APR-P-${w}X${h}-T36`, handle: 'aprilgrid-composite', options: { size: spaced(w, h) },
+    partNumber: `CT-APR-A-${w}X${h}-T36`, handle: 'aprilgrid-aluminum', options: { size: spaced(w, h) },
     spec: { type: 'AprilGrid (Kalibr)', rows, cols, square: tag, tagSpacing: 0.3, aprilFamily: '36h11', startId: 0 },
   });
 }
 
-// Circle grids, aluminum composite (CT-DS-CIR-P): spacing = pitch.
+// Circle grids, aluminum plate (CT-DS-CIR-A): spacing = pitch.
 // rows × cols are positions of the square lattice the renderer walks. A symmetric grid fills
 // every position. An asymmetric grid fills every other one, checkerboard-wise, so a lattice of
 // R × C holds R rows of C / 2 circles; OpenCV's pattern size for it is (C / 2, R). R is odd so
@@ -90,8 +90,8 @@ for (const [w, h, sr, sc, ar, ac, d, pitch] of [
   [200, 150, 5, 8, 5, 8, 12, 20], [300, 200, 7, 12, 7, 12, 14, 22], [400, 300, 10, 14, 9, 14, 17, 25],
   [600, 400, 11, 18, 11, 18, 20, 30], [800, 600, 16, 22, 15, 22, 22, 33],
 ] as const) {
-  entries.push({ partNumber: `CT-CIR-P-${w}X${h}-SYM`, handle: 'circlegrid-composite', options: { size: spaced(w, h), layout: 'Symmetric' }, spec: { type: 'Symmetric circles', rows: sr, cols: sc, square: pitch, circleDiameter: d } });
-  entries.push({ partNumber: `CT-CIR-P-${w}X${h}-ASY`, handle: 'circlegrid-composite', options: { size: spaced(w, h), layout: 'Asymmetric' }, spec: { type: 'Asymmetric circles', rows: ar, cols: ac, square: pitch, circleDiameter: d } });
+  entries.push({ partNumber: `CT-CIR-A-${w}X${h}-SYM`, handle: 'circlegrid-aluminum', options: { size: spaced(w, h), layout: 'Symmetric' }, spec: { type: 'Symmetric circles', rows: sr, cols: sc, square: pitch, circleDiameter: d } });
+  entries.push({ partNumber: `CT-CIR-A-${w}X${h}-ASY`, handle: 'circlegrid-aluminum', options: { size: spaced(w, h), layout: 'Asymmetric' }, spec: { type: 'Asymmetric circles', rows: ar, cols: ac, square: pitch, circleDiameter: d } });
 }
 
 export const CATALOG: readonly CatalogEntry[] = entries;
@@ -134,11 +134,11 @@ function sameGeometry(s: PatternSpec, e: CatalogEntry): boolean {
 
 /** Pattern types that have stock targets, and the families searched for "closest". */
 const FAMILY: Partial<Record<PatternSpec['type'], string[]>> = {
-  ChArUco: ['charuco-composite', 'charuco-ceramic'],
-  Checkerboard: ['checkerboard-composite'],
-  'AprilGrid (Kalibr)': ['aprilgrid-composite'],
-  'Symmetric circles': ['circlegrid-composite'],
-  'Asymmetric circles': ['circlegrid-composite'],
+  ChArUco: ['charuco-aluminum', 'charuco-ceramic'],
+  Checkerboard: ['checkerboard-aluminum'],
+  'AprilGrid (Kalibr)': ['aprilgrid-aluminum'],
+  'Symmetric circles': ['circlegrid-aluminum'],
+  'Asymmetric circles': ['circlegrid-aluminum'],
 };
 
 export interface CatalogMatch {

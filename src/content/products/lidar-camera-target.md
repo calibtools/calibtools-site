@@ -16,7 +16,7 @@ compat:
   - { tool: "ROS / ROS 2", note: "Point-cloud and image topics from your own extrinsic pipeline" }
   - { tool: "Autoware / MATLAB", note: "Use the hole and marker positions from the datasheet as target geometry" }
 relatedTargets:
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "For the camera intrinsics, before the joint step." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "For the camera intrinsics, before the joint step." }
   - { label: "Radar-camera target", href: "/targets/radar-camera-target/", note: "When the vehicle also carries a radar." }
   - { label: "Multi-camera target", href: "/targets/multi-camera-target/", note: "Several faces for cameras around a rig." }
   - { label: "Depth and ToF targets", href: "/targets/depth-camera-target/", note: "Step blocks to check reported distances." }
@@ -76,7 +76,7 @@ The panel is aluminum honeycomb because a large panel has to stay flat and still
 - Place the panel well in front of the background, with open space behind it. A wall directly behind the holes leaves too small a jump in distance.
 - Keep the whole panel inside the camera image and inside the LiDAR's field of view.
 - Capture the panel at several positions and angles across the shared field, not only in the center.
-- Calibrate the camera intrinsics first, with a [ChArUco board](/targets/charuco-composite/), and keep them fixed.
+- Calibrate the camera intrinsics first, with a [ChArUco board](/targets/charuco-aluminum/), and keep them fixed.
 
 The [LiDAR-camera guide](/calibacademy/lidar-camera-calibration/) goes through the method and how to check the result.
 

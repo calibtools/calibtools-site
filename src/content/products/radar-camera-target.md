@@ -16,7 +16,7 @@ compat:
   - { tool: "OpenCV", note: "ArUco marker detection for the camera pose" }
 relatedTargets:
   - { label: "LiDAR-camera target", href: "/targets/lidar-camera-target/", note: "Markers and holes for a LiDAR and a camera." }
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "For the camera intrinsics, before the joint step." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "For the camera intrinsics, before the joint step." }
   - { label: "Multi-camera target", href: "/targets/multi-camera-target/", note: "Several faces for cameras around a rig." }
   - { label: "Thermal calibration target", href: "/targets/thermal-calibration-target/", note: "When the sensor set includes a thermal camera." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Holds a board on a tripod." }
@@ -63,7 +63,7 @@ Larger is not always better. At short range a strong reflector can saturate the 
 - Raise it off the ground. Reflections from the floor arrive together with the direct signal and shift the measured position.
 - Point the open side roughly at the radar. It does not need to be exact.
 - Move it to many positions: left, right, near and far. A radar measures distance well and direction less well, so spread matters more than the number of captures.
-- Calibrate the camera intrinsics first, with a [ChArUco board](/targets/charuco-composite/).
+- Calibrate the camera intrinsics first, with a [ChArUco board](/targets/charuco-aluminum/).
 
 ## What you receive
 

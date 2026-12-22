@@ -43,8 +43,8 @@ describe('form options', () => {
     expect(isCountry('DE')).toBe(true);
     expect(isCountry('XX')).toBe(false);
   });
-  it('offers composite, ceramic, glass and not sure', () => {
-    expect(MATERIALS.map((m) => m.id)).toEqual(['composite', 'ceramic', 'glass', 'unsure']);
+  it('offers aluminum, ceramic, glass and not sure', () => {
+    expect(MATERIALS.map((m) => m.id)).toEqual(['aluminum', 'ceramic', 'glass', 'unsure']);
   });
 });
 

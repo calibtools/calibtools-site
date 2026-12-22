@@ -1,6 +1,6 @@
 ---
 seoTitle: "Mounts and accessories for calibration targets"
-seoDescription: "Fixtures that hold your Calib.Tools board square and still, so your captures repeat from one session to the next. ¼″-20 thread, fits composite and ceramic."
+seoDescription: "Fixtures that hold your Calib.Tools board square and still, so your captures repeat from one session to the next. ¼″-20 thread, fits aluminum and ceramic."
 title: "Mounts & Accessories"
 description: "Fixtures that hold your board square and still."
 sellingPoints:
@@ -16,7 +16,7 @@ brandNote: "A good board on a wobbly mount still gives you a bad calibration. St
 
 ## Overview
 
-Accessories for your Calib.Tools targets. The Target Mounting Fixture, ¼″-20, clamps any of our boards by the edge, composite or ceramic, and holds it steady on a tripod or lab post.
+Accessories for your Calib.Tools targets. The Target Mounting Fixture, ¼″-20, clamps any of our boards by the edge, aluminum or ceramic, and holds it steady on a tripod or lab post.
 
 ## Specifications
 

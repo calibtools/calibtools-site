@@ -50,17 +50,17 @@ export const targetsMega: MegaMenuColumn[] = [
   {
     heading: 'By pattern',
     items: [
-      { label: 'Checkerboard targets', href: '/targets/checkerboard-composite/' },
-      { label: 'ChArUco boards', href: '/targets/charuco-composite/' },
-      { label: 'AprilGrid boards', href: '/targets/aprilgrid-composite/' },
-      { label: 'Circle grid targets', href: '/targets/circlegrid-composite/' },
-      { label: 'HALCON calibration plates', href: '/targets/halcon-composite/' },
+      { label: 'Checkerboard targets', href: '/targets/checkerboard-aluminum/' },
+      { label: 'ChArUco boards', href: '/targets/charuco-aluminum/' },
+      { label: 'AprilGrid boards', href: '/targets/aprilgrid-aluminum/' },
+      { label: 'Circle grid targets', href: '/targets/circlegrid-aluminum/' },
+      { label: 'HALCON calibration plates', href: '/targets/halcon-aluminum/' },
     ],
   },
   {
     heading: 'By material',
     items: [
-      { label: 'Composite targets', href: '/targets/collection/composite-boards/' },
+      { label: 'Aluminum targets', href: '/targets/collection/aluminum-boards/' },
       { label: 'Ceramic & glass targets', href: '/targets/collection/ceramic-glass/' },
       { label: 'ChArUco ceramic', href: '/targets/charuco-ceramic/' },
       { label: 'LiDAR & image quality', href: '/targets/collection/lidar-image-quality/' },
@@ -120,7 +120,7 @@ export const footerGroups: FooterGroup[] = [
     items: [
       { label: 'All targets', href: '/targets/' },
       { label: 'Targets by application', href: '/applications/' },
-      { label: 'Aluminum Composite Targets', href: '/targets/collection/composite-boards/' },
+      { label: 'Aluminum Targets', href: '/targets/collection/aluminum-boards/' },
       { label: 'Ceramic & Glass Targets', href: '/targets/collection/ceramic-glass/' },
       { label: 'LiDAR & Image Quality Targets', href: '/targets/collection/lidar-image-quality/' },
       { label: 'Multi-Sensor & Specialty Targets', href: '/targets/collection/multi-sensor/' },

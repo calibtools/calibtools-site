@@ -4,30 +4,30 @@
  * From md each tile takes five shared rows, `md:rows-5` (image, label, title, description, price), so the
  * same line of text sits at the same height in every tile of a row, whatever wraps or is missing.
  * Board outlines are drawn to scale, and only for collections whose sizes are in boardSizes.ts.
- * Category images: the board faces are the generated patterns composited into the scene, not drawn by the image
+ * Category images: the board faces are the generated patterns aluminumd into the scene, not drawn by the image
  * model; a collection without an image shows its outline instead.
  */
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import compositeImg from '@/assets/categories/composite-boards.webp';
+import aluminumImg from '@/assets/categories/aluminum-boards.webp';
 import ceramicImg from '@/assets/categories/ceramic-glass.webp';
 import lidarIqImg from '@/assets/categories/lidar-image-quality.webp';
 import multiSensorImg from '@/assets/categories/multi-sensor.webp';
 import mountsImg from '@/assets/products/mounting-fixture/01-hero.webp';
 import { formatCardPrice, type Collection } from '@/lib/shopify';
 import { toScaleOutlines } from '@/lib/boardDrawing';
-import { COMPOSITE_SIZES, CERAMIC_SIZES } from '@/lib/boardSizes';
+import { ALUMINUM_SIZES, CERAMIC_SIZES } from '@/lib/boardSizes';
 
 interface Props { collections: Collection[] }
 const { collections } = Astro.props;
 
 const outlines: Record<string, { svg: string; caption: string }> = {
-  'composite-boards': toScaleOutlines([COMPOSITE_SIZES[0], COMPOSITE_SIZES[2], COMPOSITE_SIZES[4]].map((s) => s.label), 10),
+  'aluminum-boards': toScaleOutlines([ALUMINUM_SIZES[0], ALUMINUM_SIZES[2], ALUMINUM_SIZES[4]].map((s) => s.label), 10),
   'ceramic-glass': toScaleOutlines(CERAMIC_SIZES.slice(0, 3).map((s) => s.label), 2.5),
 };
 
 const images: Record<string, { src: ImageMetadata; alt: string }> = {
-  'composite-boards': { src: compositeImg, alt: '400 by 300 mm aluminum composite ChArUco board CT-CHA-P-400X300-D6 standing on a small stand, seen from the front left.' },
+  'aluminum-boards': { src: aluminumImg, alt: '400 by 300 mm aluminum plate ChArUco board CT-CHA-A-400X300-D6 standing on a small stand, seen from the front left.' },
   'ceramic-glass': { src: ceramicImg, alt: '150 by 100 mm white ceramic ChArUco plate lying flat, seen from the front left, with a steel rule along its front edge.' },
   'lidar-image-quality': { src: lidarIqImg, alt: 'Three square matte reflectance panels side by side: dark gray, mid gray and near white.' },
   'multi-sensor': { src: multiSensorImg, alt: 'Example layout of a LiDAR-camera target: a square panel with four ArUco markers and four circular holes cut through it.' },

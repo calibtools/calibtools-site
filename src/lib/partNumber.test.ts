@@ -6,12 +6,12 @@ import { parseCsv, checkRegistry } from '../../scripts/check-part-numbers';
 
 describe('partNumber.parse', () => {
   it.each([
-    'CT-CHT-P-300X200-F',
-    'CT-CHA-P-800X600-D6',
+    'CT-CHT-A-300X200-F',
+    'CT-CHA-A-800X600-D6',
     'CT-CHA-C-110X85-D5',
-    'CT-APR-P-600X400-T36',
-    'CT-CIR-P-400X300-ASY',
-    'CT-HAL-P-300X200-STD',
+    'CT-APR-A-600X400-T36',
+    'CT-CIR-A-400X300-ASY',
+    'CT-HAL-A-300X200-STD',
     'CT-CIR-G-200X150-SYM-NEG',
     'CT-LDR-M-300X300-R50-905',
     'CT-IQC-L-A3-ESFR',
@@ -21,10 +21,10 @@ describe('partNumber.parse', () => {
     'CT-SVC-CERT-ILAC',
     'CT-SVC-RECAL',
     'CT-KIT-X-001',
-    'CT-CHA-P-1200X900-D6-LG',
+    'CT-CHA-A-1200X900-D6-LG',
     // v5 codes (2026-11-06)
-    'CT-ARU-P-300X200-D6',
-    'CT-ARU-P-200X150-T36',
+    'CT-ARU-A-300X200-D6',
+    'CT-ARU-A-200X150-T36',
     'CT-GRD-G-100X100-XG',
     'CT-DEP-C-100X100-ST5',
     'CT-LSC-G-600X30',
@@ -32,8 +32,8 @@ describe('partNumber.parse', () => {
     'CT-RDR-H-600X400-FUS',
     'CT-CIR-C-150X100-CON',
     'CT-RES-G-76X76-STAR-NEG',
-    'CT-IRT-P-600X400-TOF',
-    'CT-CHA-P-300X200-D6-SFR',
+    'CT-IRT-A-600X400-TOF',
+    'CT-CHA-A-300X200-D6-SFR',
   ])('accepts %s and round-trips', (pn) => {
     const r = parse(pn);
     expect(r.errors).toEqual([]);
@@ -41,31 +41,31 @@ describe('partNumber.parse', () => {
   });
 
   it.each([
-    ['ct-cha-p-300x200-d6', 'upper case'],
+    ['ct-cha-a-300x200-d6', 'upper case'],
     ['CHA-P-300X200-D6', 'CT-'],
     ['CT-CHA-O-300X200-D6', 'material'],
     ['CT-CHA-Q-300X200-D6', 'material'],
-    ['CT-CHA-P-300200-D6', 'size'],
-    ['CT-CHA-P-300X200-6X6', 'variant'],
-    ['CT-CIR-P-300X200-ASYM', 'variant'],
-    ['CT-CHT-P-300X200-F-LG-NEG', 'order'],
-    ['CT-CHT-P-300X200-F-905', 'wavelength'],
-    ['CT-CHA-P-0300X200-D6', 'leading zeros'],
+    ['CT-CHA-A-300200-D6', 'size'],
+    ['CT-CHA-A-300X200-6X6', 'variant'],
+    ['CT-CIR-A-300X200-ASYM', 'variant'],
+    ['CT-CHT-A-300X200-F-LG-NEG', 'order'],
+    ['CT-CHT-A-300X200-F-905', 'wavelength'],
+    ['CT-CHA-A-0300X200-D6', 'leading zeros'],
     ['CT-ACC-FIX-14', 'accessory'],
-    ['CT-CHA-P-300X200-D6 ', 'A–Z'],
+    ['CT-CHA-A-300X200-D6 ', 'A–Z'],
     ['CT-CHA-X-300X200-D6', 'material X'],
-    ['CT-CHA-P-A3-D6', 'size form'],
-    ['CT-CHT-P-D25-F', 'size form'],
-    ['CT-CHA-P-200X300-D6', 'width ≥ height'],
+    ['CT-CHA-A-A3-D6', 'size form'],
+    ['CT-CHT-A-D25-F', 'size form'],
+    ['CT-CHA-A-200X300-D6', 'width ≥ height'],
     ['CT-LDR-M-300X300-R5-905-1550', 'mutually exclusive'],
     ['CT-RES-G-L0100-SCL', 'leading zeros'],
     ['CT-LDR-M-300X300-R05', 'leading zeros'],
-    ['CT-CHT-P-300X200-G0X0', 'zero count'],
+    ['CT-CHT-A-300X200-G0X0', 'zero count'],
     ['CT-KIT-X-000', 'kit format'],
     ['CT-SVC-0-0', 'service type'],
     ['CT-ACC-M-FIXFIX', 'accessory'],
     ['CT-ACC-M-BOX10', 'accessory type'],
-    ['CT-CHT-P-300X200-F-SFR', 'option SFR only for CHA'],
+    ['CT-CHT-A-300X200-F-SFR', 'option SFR only for CHA'],
     ['CT-GRD-G-100X100-ST3', 'variant'],
     ['CT-LSC-G-600X30-XG-LG-NEG-SFR', 'format'],
     ['CT-RDR-M-A3-TRI', 'size form'],
@@ -77,7 +77,7 @@ describe('partNumber.parse', () => {
 
   it('core strips options and fileStem lower-cases', () => {
     expect(core('CT-CIR-G-200X150-SYM-NEG')).toBe('CT-CIR-G-200X150-SYM');
-    expect(fileStem('CT-CHA-P-300X200-D6')).toBe('ct-cha-p-300x200-d6');
+    expect(fileStem('CT-CHA-A-300X200-D6')).toBe('ct-cha-a-300x200-d6');
   });
 });
 

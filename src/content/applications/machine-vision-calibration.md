@@ -7,10 +7,10 @@ order: 6
 audience: "For vision-system builders, HALCON and OpenCV users and inspection-line integrators."
 summary: "Inspection systems turn pixels into millimeters. The target sets the scale, so its geometry has to be known and stable."
 products:
-  - "halcon-composite"
-  - "circlegrid-composite"
+  - "halcon-aluminum"
+  - "circlegrid-aluminum"
   - "charuco-ceramic"
-  - "checkerboard-composite"
+  - "checkerboard-aluminum"
   - "line-scan-target"
   - "resolution-chart"
   - "grid-distortion-target"
@@ -28,7 +28,7 @@ links:
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
 selection:
-  - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Composite" }
+  - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Aluminum" }
   - { scenario: "Small field, high accuracy", pattern: "ChArUco or circle grid", size: "110 × 85 to 230 × 140 mm", material: "Alumina ceramic" }
   - { scenario: "Telecentric lens", pattern: "Circle grid or checkerboard", size: "Sized to the field", material: "Ceramic" }
   - { scenario: "Line-scan camera", pattern: "Line or dot strip", size: "300 to 800 mm long", material: "Chrome on glass" }

@@ -21,8 +21,8 @@ describe('large-format sizes (owner decision 2026-11-21)', () => {
     expect(fromLabel(`${eur}151.95`)).toBe(`From ${eur}151.95`);
   });
   it('hands the product, size and part number to the quote form', () => {
-    const href = largeFormatQuoteHref('ChArUco target', { title: '800×600 / DICT_6X6_250', sku: 'CT-CHA-P-800X600-D6' });
-    expect(decodeURIComponent(href)).toBe('/quote/?product=ChArUco target — 800×600 / DICT_6X6_250 (CT-CHA-P-800X600-D6)');
+    const href = largeFormatQuoteHref('ChArUco target', { title: '800×600 / DICT_6X6_250', sku: 'CT-CHA-A-800X600-D6' });
+    expect(decodeURIComponent(href)).toBe('/quote/?product=ChArUco target — 800×600 / DICT_6X6_250 (CT-CHA-A-800X600-D6)');
   });
   it('every place that shows a variant price or a cart button reads the rule', () => {
     expect(read('src/islands/VariantPicker.tsx')).toMatch(/isLargeFormatVariant\(variant\)/);

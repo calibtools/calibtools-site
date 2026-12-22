@@ -95,7 +95,7 @@ A board that fills about 60 % of the frame is a good start: large enough for sha
 
 The [target size guide](/calibacademy/calibration-target-size/) shows the test data behind these numbers.
 
-The recommendation uses the stock [ChArUco composite board](/targets/charuco-composite/) sizes, and the [ceramic target](/targets/charuco-ceramic/) sizes when the field is too small for any composite board. The same layout can be printed free from the [pattern generator](/tools/generator/charuco/).
+The recommendation uses the stock [ChArUco aluminum board](/targets/charuco-aluminum/) sizes, and the [ceramic target](/targets/charuco-ceramic/) sizes when the field is too small for any aluminum board. The same layout can be printed free from the [pattern generator](/tools/generator/charuco/).
 
 ## Beyond visible light
 

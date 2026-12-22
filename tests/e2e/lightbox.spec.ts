@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PRODUCT_URL = '/targets/charuco-composite/';
+const PRODUCT_URL = '/targets/charuco-aluminum/';
 
 test.describe('lightbox: desktop (1440)', () => {
   test.beforeEach(async ({ page }) => {

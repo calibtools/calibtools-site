@@ -16,7 +16,7 @@ compat:
   - { tool: "HALCON", note: "Corner point tuple for set_calib_data_calib_object" }
 relatedTargets:
   - { label: "NIR calibration target", href: "/targets/nir-calibration-target/", note: "Reflective boards for 850 and 940 nm." }
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "The standard front-lit board." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "The standard front-lit board." }
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "Lithographed plate for small fields." }
   - { label: "Depth and ToF targets", href: "/targets/depth-camera-target/", note: "Boards and step blocks for depth cameras." }
   - { label: "Grid distortion target", href: "/targets/grid-distortion-target/", note: "Glass grids, often used on a back light." }
@@ -68,7 +68,7 @@ If one station serves both kinds of camera, say so. A light that covers both ban
 
 ## Pattern and size
 
-The pattern is a checkerboard or a ChArUco layout, in planned sizes from A4 to A2. Choose as you would for a front-lit board: [ChArUco](/targets/charuco-composite/) if the target is sometimes cut off by the image edge, checkerboard if it is always fully in view.
+The pattern is a checkerboard or a ChArUco layout, in planned sizes from A4 to A2. Choose as you would for a front-lit board: [ChArUco](/targets/charuco-aluminum/) if the target is sometimes cut off by the image edge, checkerboard if it is always fully in view.
 
 The plate should fill a good part of the image at your working distance. The [FOV calculator](/tools/fov/) gives the field for your lens.
 

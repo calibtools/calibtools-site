@@ -4,9 +4,9 @@ import { test, expect } from '@playwright/test';
 // Product page with images: gallery + captions
 // ---------------------------------------------------------------------------
 
-test.describe('product page with local images: charuco-composite', () => {
+test.describe('product page with local images: charuco-aluminum', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
   });
 
   test('gallery renders with data-gallery attribute', async ({ page }) => {
@@ -68,7 +68,7 @@ test.describe('product page without local images: render fallback', () => {
     // All current products have local images, so we check that
     // a product page at least renders without errors.
     // The render pipeline fallback is verified by the existing test suite.
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
   });
 });
@@ -79,7 +79,7 @@ test.describe('product page without local images: render fallback', () => {
 
 test.describe('layout stability', () => {
   test('product page images have explicit dimensions', async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
     const images = page.locator('[data-gallery] img');
     const count = await images.count();
     for (let i = 0; i < count; i++) {
@@ -115,7 +115,7 @@ test.describe('image transfer size', () => {
       }
     });
 
-    await page.goto('/targets/charuco-composite/', { waitUntil: 'networkidle' });
+    await page.goto('/targets/charuco-aluminum/', { waitUntil: 'networkidle' });
 
     // Allow 600 KB
     expect(totalImageBytes).toBeLessThanOrEqual(600 * 1024);

@@ -49,12 +49,12 @@ export interface ProductData {
 // ── Handle → datasheet path mapping ───────────────────────────────────
 
 const HANDLE_TO_DATASHEET: Record<string, string> = {
-  'checkerboard-composite': 'CT-DS-CHT-P.md',
-  'charuco-composite': 'CT-DS-CHA-P.md',
+  'checkerboard-aluminum': 'CT-DS-CHT-A.md',
+  'charuco-aluminum': 'CT-DS-CHA-A.md',
   'charuco-ceramic': 'CT-DS-CHA-C.md',
-  'aprilgrid-composite': 'CT-DS-APR-P.md',
-  'circlegrid-composite': 'CT-DS-CIR-P.md',
-  'halcon-composite': 'CT-DS-HAL-P.md',
+  'aprilgrid-aluminum': 'CT-DS-APR-A.md',
+  'circlegrid-aluminum': 'CT-DS-CIR-A.md',
+  'halcon-aluminum': 'CT-DS-HAL-A.md',
   'mounting-fixture': 'CT-DS-ACC-A-FIX-14.md',
   'certificate-ilac': 'CT-SV-CERT-ILAC.md',
 };

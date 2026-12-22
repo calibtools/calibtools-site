@@ -17,24 +17,24 @@ VIEWS = 20
 
 # ChArUco boards from the shop: plate long x short side, squares across x down, square side. All in mm.
 BOARDS = {
-    "composite-200": dict(material="composite", plate=(200, 150), squares=(7, 5), square=25.0),
-    "composite-300": dict(material="composite", plate=(300, 200), squares=(10, 7), square=25.0),
-    "composite-800": dict(material="composite", plate=(800, 600), squares=(15, 11), square=50.0),
+    "aluminum-200": dict(material="aluminum", plate=(200, 150), squares=(7, 5), square=25.0),
+    "aluminum-300": dict(material="aluminum", plate=(300, 200), squares=(10, 7), square=25.0),
+    "aluminum-800": dict(material="aluminum", plate=(800, 600), squares=(15, 11), square=50.0),
     "ceramic-230": dict(material="ceramic", plate=(230, 140), squares=(14, 8), square=15.0),
 }
 
-# Published limits. Composite: any corner within 0.3 mm + 0.2 mm per meter of the nominal grid, flat to
+# Published limits. Aluminum: any corner within 0.3 mm + 0.2 mm per meter of the nominal grid, flat to
 # 0.5 mm per meter. Ceramic: 2 um (a target, not yet measured on production boards), flat to 20 um.
 def position_limit(name):
     b = BOARDS[name]
-    return 0.3 + 0.2 * b["plate"][0] / 1000 if b["material"] == "composite" else 0.002
+    return 0.3 + 0.2 * b["plate"][0] / 1000 if b["material"] == "aluminum" else 0.002
 
 def flatness_limit(name):
     b = BOARDS[name]
-    return 0.5 * b["plate"][0] / 1000 if b["material"] == "composite" else 0.020
+    return 0.5 * b["plate"][0] / 1000 if b["material"] == "aluminum" else 0.020
 
-EXPANSION = {"composite": 24e-6, "ceramic": 7.2e-6}   # per degree C
-THICKNESS = {"composite": 6.0, "ceramic": 3.0}        # mm
+EXPANSION = {"aluminum": 24e-6, "ceramic": 7.2e-6}   # per degree C
+THICKNESS = {"aluminum": 6.0, "ceramic": 3.0}        # mm
 
 
 def nominal(name):

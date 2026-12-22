@@ -9,7 +9,7 @@ family: CHA
 material: C
 ---
 
-Read with CT-UM-GEN and the ChArUco composite quick start (same detection workflow).
+Read with CT-UM-GEN and the ChArUco aluminum quick start (same detection workflow).
 
 ## 1. Handle it like optics, not like a board
 

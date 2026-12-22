@@ -4,8 +4,8 @@ import { drawingForPartNumber } from './boardDrawing';
 
 describe('wrapTitle', () => {
   it('breaks at spaces and keeps every word', () => {
-    const lines = wrapTitle('ChArUco Calibration Target, Aluminum Composite', 19);
-    expect(lines).toEqual(['ChArUco Calibration', 'Target, Aluminum', 'Composite']);
+    const lines = wrapTitle('ChArUco Calibration Target, Aluminum Plate', 19);
+    expect(lines).toEqual(['ChArUco Calibration', 'Target, Aluminum', 'Plate']);
     for (const l of lines) expect(l.length).toBeLessThanOrEqual(19);
   });
   it('keeps a single long word whole', () => {
@@ -37,7 +37,7 @@ describe('ogSvg', () => {
     expect(svg).not.toMatch(/micron|precision/i);
   });
   it('places a line drawing when given one', () => {
-    const withDrawing = ogSvg({ label: 'Calibration target', title: 'ChArUco', drawing: drawingForPartNumber('CT-CHA-P-400X300-D5')! });
+    const withDrawing = ogSvg({ label: 'Calibration target', title: 'ChArUco', drawing: drawingForPartNumber('CT-CHA-A-400X300-D5')! });
     expect(withDrawing.match(/<svg /g)!.length).toBeGreaterThanOrEqual(2);
     expect(withDrawing).toContain('data-dim');
   });

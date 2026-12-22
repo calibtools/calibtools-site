@@ -43,8 +43,8 @@ const JSON_OUT = opt('--json');
 const TOLERANCE = 1;
 /* Longest product title and description in the store on 2026-11-13 */
 const LONG = {
-  title: 'Checkerboard Calibration Target, Aluminum Composite',
-  copy: 'HALCON calibration plate on rigid aluminum composite, in the layout that gen_caltab describes: equal black marks in a regular grid, inside a black frame with a triangular corner mark. The number of marks and their spacing are agreed with you before the plate is made; a .descr file in the same format comes with the plate.',
+  title: 'Checkerboard Calibration Target, Aluminum Plate',
+  copy: 'HALCON calibration plate on rigid aluminum plate, in the layout that gen_caltab describes: equal black marks in a regular grid, inside a black frame with a triangular corner mark. The number of marks and their spacing are agreed with you before the plate is made; a .descr file in the same format comes with the plate.',
 };
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
 

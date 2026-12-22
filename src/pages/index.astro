@@ -8,7 +8,7 @@ import { tools } from '@/lib/tools';
 import { getCollections } from '@/lib/shopify';
 import { getCollection } from 'astro:content';
 import { getAllPublishedReviews } from '@/lib/reviews';
-import { TAGLINE, HOME_HEADLINE, RETURNS_LINE, COMPOSITE_TOLERANCE, COMPOSITE_FLATNESS, CERAMIC_ACCURACY, LEAD_TIME_WEEKS, RETURN_WINDOW_DAYS } from '@/lib/claims';
+import { TAGLINE, HOME_HEADLINE, RETURNS_LINE, ALUMINUM_TOLERANCE, ALUMINUM_FLATNESS, CERAMIC_ACCURACY, LEAD_TIME_WEEKS, RETURN_WINDOW_DAYS } from '@/lib/claims';
 import CollectionTiles from '@/components/CollectionTiles.astro';
 import { drawingForPartNumber } from '@/lib/boardDrawing';
 import { partNumberIndex } from '@/lib/partNumberLookup';
@@ -33,22 +33,22 @@ const fovBoard = recommendBoard(fovOut.hCoverage, fovOut.vCoverage, fovOut.gsd);
 
 /* Part numbers → product pages, for the "Have a part number?" box */
 const pnIndex = partNumberIndex(partNumbersCsv);
-const PN_EXAMPLE = 'CT-CHA-P-400X300-D5';
+const PN_EXAMPLE = 'CT-CHA-A-400X300-D5';
 
 /* Shortcuts by pattern */
 const patternChips = [
-  ['Checkerboard', '/targets/checkerboard-composite/'],
-  ['ChArUco', '/targets/charuco-composite/'],
-  ['AprilGrid', '/targets/aprilgrid-composite/'],
-  ['Circle grid', '/targets/circlegrid-composite/'],
-  ['HALCON', '/targets/halcon-composite/'],
+  ['Checkerboard', '/targets/checkerboard-aluminum/'],
+  ['ChArUco', '/targets/charuco-aluminum/'],
+  ['AprilGrid', '/targets/aprilgrid-aluminum/'],
+  ['Circle grid', '/targets/circlegrid-aluminum/'],
+  ['HALCON', '/targets/halcon-aluminum/'],
 ];
 
 /* Key numbers: values from claims.ts, each with its condition */
-const [flatValue, flatCond = ''] = COMPOSITE_FLATNESS.replace(')', '').split(' (');
+const [flatValue, flatCond = ''] = ALUMINUM_FLATNESS.replace(')', '').split(' (');
 const keyNumbers = [
-  { label: 'Feature position, composite', value: COMPOSITE_TOLERANCE, cond: 'any corner to nominal grid, at 20 °C' },
-  { label: 'Flatness, composite', value: flatValue, cond: flatCond },
+  { label: 'Feature position, aluminum', value: ALUMINUM_TOLERANCE, cond: 'any corner to nominal grid, at 20 °C' },
+  { label: 'Flatness, aluminum', value: flatValue, cond: flatCond },
   { label: 'Feature accuracy, ceramic', value: CERAMIC_ACCURACY, cond: 'target value at 20 °C; method to be published' },
   { label: 'Lead time', value: `${LEAD_TIME_WEEKS}`, cond: 'made to order' },
 ];
@@ -186,7 +186,7 @@ const featuredReviews = allReviews
         </table>
         <p class="m-0 text-[15px] leading-relaxed text-ink-muted">{RETURN_WINDOW_DAYS}-day returns: {RETURNS_LINE} <a href="/returns/" class="underline decoration-1 underline-offset-[3px]">Returns and warranty</a></p>
         <div class="flex flex-wrap gap-3">
-          <a href={`/targets/charuco-composite/?size=400x300&dictionary=DICT_5X5_100`} class="btn-md btn-primary">See this board</a>
+          <a href={`/targets/charuco-aluminum/?size=400x300&dictionary=DICT_5X5_100`} class="btn-md btn-primary">See this board</a>
           <a href="/files/" class="btn-md btn-secondary">Sample files</a>
         </div>
       </div>

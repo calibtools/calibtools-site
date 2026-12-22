@@ -10,8 +10,8 @@ import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const PAGES = [
-  '/', '/targets/', '/targets/collection/composite-boards/',
-  '/targets/charuco-composite/', '/targets/charuco-ceramic/', '/targets/ir-board/',
+  '/', '/targets/', '/targets/collection/aluminum-boards/',
+  '/targets/charuco-aluminum/', '/targets/charuco-ceramic/', '/targets/ir-board/',
   '/tools/', '/tools/generator/charuco/', '/tools/fov/',
   '/calibacademy/', '/calibacademy/multi-board-marker-ids/',
   '/quote/', '/faq/', '/cart/',
@@ -381,7 +381,7 @@ for (const path of PAGES) {
 // ── Product page: floating Add to cart hidden when in-page button visible ──
 test('floating ATC hidden while in-page ATC visible @ 375', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/targets/charuco-composite/', { waitUntil: 'networkidle' });
+  await page.goto('/targets/charuco-aluminum/', { waitUntil: 'networkidle' });
   // Wait for React hydration and IntersectionObserver to fire
   await page.waitForTimeout(500);
 

@@ -6,7 +6,7 @@ updated: 2026-11-30
 readingTime: "14 min"
 keyRule: "Take the board's position from the amplitude image and the intrinsics, never from the depth channel; then the depth channel can be checked against it. In our simulation a table of that check at 0.25 m steps cut a depth error of up to 29.5 mm to 3.0 mm."
 related: ["opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "calibration-target-size", "reprojection-error", "thermal-camera-geometric-calibration", "lidar-camera-calibration", "in-cabin-850-940nm-camera-calibration"]
-products: ["depth-camera-target", "nir-calibration-target", "charuco-composite"]
+products: ["depth-camera-target", "nir-calibration-target", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "Which image do I calibrate a ToF camera on?"

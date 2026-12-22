@@ -6,7 +6,7 @@ updated: 2026-11-27
 readingTime: "8 min"
 keyRule: "Twenty well-spread images gave a lens model within 0.5 px everywhere; ten gave about 1 px; beyond thirty, more images did not help. Sixty images of the board in the middle of the frame were worse than three spread out. The RMS in the report was 0.10 px in every case, so it cannot tell you when to stop."
 related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-still-calibration-board", "charuco-vs-checkerboard-vs-aprilgrid", "stereo-camera-calibration", "calibration-board-tilt-angle", "opencv-distortion-model", "recalibrate-after-refocusing"]
-products: ["charuco-composite"]
+products: ["charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "How many images do I need to calibrate a camera?"
@@ -42,7 +42,7 @@ With fewer than ten images, fixing the third radial term (`CALIB_FIX_K3`) and th
 ## The test
 
 - **Camera.** 1280 × 960 px, focal length 1500 px, one radial distortion term (k1 = −0.12), no noise in the model. The true lens is simple, which matters for the parameter section below.
-- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-composite/).
+- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-aluminum/).
 - **Images.** Every pixel is traced through the true lens onto the board, 0.8 px blur and 2 gray levels of noise are added. Corners come from OpenCV's `CharucoDetector`; across the pool the worst corner was 0.57 px from the truth; in half the views all corners were within 0.2 px, in 90 % within 0.3 px.
 - **Views.** 400 "spread" views: the whole board in the image, its long side 28 to 50 % of the image width when seen square-on, tilted 10 to 40° about a random axis, anywhere in the frame. 120 "middle" views: near the center, tilted 0 to 8°.
 - **Sessions.** For each count, 20 sessions draw that many views at random from the pool and run `calibrateCamera` with default flags. 60 spread views are never drawn; they are the held-out set.

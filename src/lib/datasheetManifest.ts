@@ -32,7 +32,7 @@ export interface DatasheetEntry {
   url: string;
   /** First page as a small picture; absent until docs:build has made one. */
   thumbUrl?: string;
-  /** Product name from the datasheet markdown frontmatter (e.g. "ChArUco Calibration Target, Aluminum Composite"). */
+  /** Product name from the datasheet markdown frontmatter (e.g. "ChArUco Calibration Target, Aluminum Plate"). */
   name: string;
 }
 
@@ -62,7 +62,7 @@ function readDatasheetTitle(code: string): string {
 
 /**
  * Parse family + material from a datasheet code.
- * CT-DS-CHA-P        → { family: 'CHA', material: 'P' }
+ * CT-DS-CHA-A        → { family: 'CHA', material: 'A' }
  * CT-DS-ACC-A-FIX-14 → { family: 'ACC', material: 'A' }
  */
 function parseFamilyMaterial(code: string): { family: string; material: string } | null {
@@ -111,19 +111,19 @@ export function getDatasheetManifest(): DatasheetEntry[] {
  * Handle → family-material mapping for matching datasheets to product pages.
  */
 const HANDLE_TO_FAMILY_MATERIAL: Record<string, { family: string; material: string }> = {
-  'charuco-composite': { family: 'CHA', material: 'P' },
+  'charuco-aluminum': { family: 'CHA', material: 'A' },
   'charuco-ceramic': { family: 'CHA', material: 'C' },
-  'checkerboard-composite': { family: 'CHT', material: 'P' },
+  'checkerboard-aluminum': { family: 'CHT', material: 'A' },
   'checkerboard-ceramic': { family: 'CHT', material: 'C' },
-  'aprilgrid-composite': { family: 'APR', material: 'P' },
-  'circlegrid-composite': { family: 'CIR', material: 'P' },
-  'halcon-composite': { family: 'HAL', material: 'P' },
+  'aprilgrid-aluminum': { family: 'APR', material: 'A' },
+  'circlegrid-aluminum': { family: 'CIR', material: 'A' },
+  'halcon-aluminum': { family: 'HAL', material: 'A' },
   'mounting-fixture': { family: 'ACC', material: 'A' },
 };
 
 /**
  * Find a datasheet URL for a product handle.
- * Returns the URL path (e.g. /files/datasheets/CT-DS-CHA-P.pdf) or null.
+ * Returns the URL path (e.g. /files/datasheets/CT-DS-CHA-A.pdf) or null.
  */
 export function findDatasheetUrl(handle: string): string | null {
   const manifest = getDatasheetManifest();

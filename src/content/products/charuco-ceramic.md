@@ -10,7 +10,7 @@ chips:
   - "±2 µm (target)"
   - "3 mm alumina"
   - "110–230 mm"
-story: "When you calibrate high-magnification optics or run measurement-grade vision, a printed board becomes the largest error in your chain. Here we lithograph the pattern in chrome on white alumina ceramic, with a ±2 µm target for feature position at 20 °C. We will publish the measurement method with the first production boards.\n\nAlumina expands about a third as much as aluminum composite, doesn't take up moisture and is inert to common solvents. Your target stays the same size from one session to the next."
+story: "When you calibrate high-magnification optics or run measurement-grade vision, a printed board becomes the largest error in your chain. Here we lithograph the pattern in chrome on white alumina ceramic, with a ±2 µm target for feature position at 20 °C. We will publish the measurement method with the first production boards.\n\nAlumina expands about a third as much as aluminum plate, doesn't take up moisture and is inert to common solvents. Your target stays the same size from one session to the next."
 skus:
   - partNumber: "CT-CHA-C-110X85"
     title: "ChArUco 7 × 10, 10 mm squares, 110 × 85 mm, 54 corners"
@@ -21,19 +21,19 @@ skus:
   - partNumber: "CT-CHA-C-230X140"
     title: "ChArUco 8 × 14, 15 mm squares, 230 × 140 mm, 91 corners"
 relatedTargets:
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "The same pattern for fields from 0.3 to 1.3 m." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "The same pattern for fields from 0.3 to 1.3 m." }
   - { label: "Glass resolution and scale targets", href: "/targets/resolution-targets-glass/", note: "Chrome on glass for microscopes and lens benches." }
   - { label: "Grid distortion target", href: "/targets/grid-distortion-target/", note: "Chrome-on-glass dot grid for distortion mapping." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Soft jaws that hold a ceramic plate by its edges." }
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "Board and flange adapter for a camera on a robot." }
 relatedGuides:
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per marker bit." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Load the board file and run the calibration." }
 faq:
-  - q: "When do I need ceramic and not a composite board?"
-    a: "Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, a composite board's tolerance spans more than one pixel and the target becomes part of your error."
+  - q: "When do I need ceramic and not an aluminum board?"
+    a: "Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, an aluminum board's tolerance spans more than one pixel and the target becomes part of your error."
   - q: "How accurate is the pattern?"
     a: "The pattern is lithographed in chrome on alumina with a ±2 µm target for the position of any feature at 20 °C. This is a target value; we will publish the measurement method with the first production plates. Flatness is 20 µm or better over the pattern area."
   - q: "Can the plate be backlit?"
@@ -41,7 +41,7 @@ faq:
   - q: "How do I mount a plate without holes?"
     a: "Without bending it: in the soft jaws of the ¼″ mounting fixture, on three support points, or on a vacuum chuck. The plate is 3 mm thick and has no holes. A clamp that forces it against an uneven surface gives away its flatness."
   - q: "Does temperature still matter with ceramic?"
-    a: "At this level, yes. Alumina expands about 7.2 µm per meter per °C, less than a third of aluminum composite, and takes up no moisture. Over the 230 mm plate 1 °C is about 1.7 µm, close to the target tolerance itself. Let the plate settle in the room and note the temperature with your calibration."
+    a: "At this level, yes. Alumina expands about 7.2 µm per meter per °C, less than a third of aluminum plate, and takes up no moisture. Over the 230 mm plate 1 °C is about 1.7 µm, close to the target tolerance itself. Let the plate settle in the room and note the temperature with your calibration."
   - q: "Which sizes and dictionaries are there?"
     a: "Four plates from 110 × 85 to 230 × 140 mm, with 10 to 15 mm squares, in D6 (DICT_6X6_250, the default) or D5 (DICT_5X5_100). Larger plates up to 400 × 400 mm and other grids are made to order with a one-time setup charge."
   - q: "How do I avoid reflections on the chrome?"
@@ -52,11 +52,11 @@ faq:
 
 A printed board is held to a few tenths of a millimeter. That is well under a pixel when a pixel covers half a millimeter on the board, and several pixels when it covers 40 µm.
 
-Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, a composite board's tolerance spans more than one pixel, and the target is part of your error.
+Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, an aluminum board's tolerance spans more than one pixel, and the target is part of your error.
 
 On this plate the pattern is lithographed in chrome on alumina ceramic, with a ±2 µm target for the position of any feature at 20 °C. This is a target value; we will publish the measurement method with the first production plates.
 
-The [substrate guide](/calibacademy/composite-ceramic-or-glass/) works through the comparison with numbers. For fields wider than about 400 mm, the [composite ChArUco board](/targets/charuco-composite/) carries the same pattern at a size that fills the image.
+The [substrate guide](/calibacademy/aluminum-ceramic-or-glass/) works through the comparison with numbers. For fields wider than about 400 mm, the [aluminum ChArUco board](/targets/charuco-aluminum/) carries the same pattern at a size that fills the image.
 
 ## Choosing a size
 
@@ -78,7 +78,7 @@ The plate is offered with **D6** (DICT_6X6_250, the default) and **D5** (DICT_5X
 
 ## Temperature
 
-Alumina expands about 7.2 µm per meter per °C, less than a third of aluminum composite. It takes up no moisture, so the plate does not change size with humidity.
+Alumina expands about 7.2 µm per meter per °C, less than a third of aluminum plate. It takes up no moisture, so the plate does not change size with humidity.
 
 At this level temperature still counts. Over the 230 mm plate, 1 °C is about 1.7 µm, close to the target tolerance itself. Let the plate settle in the room before a careful run, and note the temperature with your calibration.
 

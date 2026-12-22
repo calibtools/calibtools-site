@@ -26,18 +26,18 @@ for b in lab.BOARDS:                                           # each board at i
     for k in IN_PLANE: row(b, k, lab.position_limit(b), note="/limit")
     for k in SHAPE: row(b, k, lab.flatness_limit(b), note="/limit")
 for f in (0.25, 0.5):                                          # does half the deviation cost half as much?
-    for k in ("stretch", "curve", "random"): row("composite-300", k, lab.position_limit("composite-300") * f, note=f"/x{f}")
-    row("composite-300", "bow", lab.flatness_limit("composite-300") * f, note=f"/x{f}")
-row("composite-300", None, 0.0, release=True)                  # the release-object method
-for k in IN_PLANE: row("composite-300", k, lab.position_limit("composite-300"), release=True, note="/limit")
-for k in SHAPE: row("composite-300", k, lab.flatness_limit("composite-300"), release=True, note="/limit")
+    for k in ("stretch", "curve", "random"): row("aluminum-300", k, lab.position_limit("aluminum-300") * f, note=f"/x{f}")
+    row("aluminum-300", "bow", lab.flatness_limit("aluminum-300") * f, note=f"/x{f}")
+row("aluminum-300", None, 0.0, release=True)                  # the release-object method
+for k in IN_PLANE: row("aluminum-300", k, lab.position_limit("aluminum-300"), release=True, note="/limit")
+for k in SHAPE: row("aluminum-300", k, lab.flatness_limit("aluminum-300"), release=True, note="/limit")
 row("ceramic-230", None, 0.0, release=True)
 row("ceramic-230", "bow", lab.flatness_limit("ceramic-230"), release=True, note="/limit")
 for n in (8, 12):                                              # fewer views
-    row("composite-300", None, 0.0, count=n); row("composite-300", None, 0.0, release=True, count=n)
-    row("composite-300", "bow", lab.flatness_limit("composite-300"), count=n, note="/limit")
-    row("composite-300", "bow", lab.flatness_limit("composite-300"), release=True, count=n, note="/limit")
-for b in ("composite-300", "composite-800", "ceramic-230"):    # temperature
+    row("aluminum-300", None, 0.0, count=n); row("aluminum-300", None, 0.0, release=True, count=n)
+    row("aluminum-300", "bow", lab.flatness_limit("aluminum-300"), count=n, note="/limit")
+    row("aluminum-300", "bow", lab.flatness_limit("aluminum-300"), release=True, count=n, note="/limit")
+for b in ("aluminum-300", "aluminum-800", "ceramic-230"):    # temperature
     row(b, "warm", 10.0, note="/10C")
     row(b, "gradient", 1.0, note="/1C")
 

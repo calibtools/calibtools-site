@@ -8,7 +8,7 @@ describe('splitSpecValue', () => {
   });
   it('splits a long value at its first comma', () => {
     expect(splitSpecValue('≤ 0.5 mm per meter, three-point support')).toEqual({ value: '≤ 0.5 mm per meter', cond: 'three-point support' });
-    expect(splitSpecValue('Aluminum / LDPE / aluminum composite, 6 mm')).toEqual({ value: 'Aluminum / LDPE / aluminum composite', cond: '6 mm' });
+    expect(splitSpecValue('6061-T651 precision aluminum plate, 6 mm')).toEqual({ value: '6061-T651 precision aluminum plate', cond: '6 mm' });
   });
   it('leaves short values whole', () => {
     expect(splitSpecValue('200–800 mm')).toEqual({ value: '200–800 mm', cond: '' });

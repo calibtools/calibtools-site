@@ -14,7 +14,7 @@ describe('product facts for structured data', () => {
   it('takes the values from the spec table when the page has one, not from the chips', () => {
     const data = { decideSpecs: ['Feature position tolerance', 'Substrate', 'Flatness'], chips: ['±0.3 mm + 0.2 mm/m', '6 mm', '200–800 mm'] };
     const keySpecs = [
-      { label: 'Substrate', value: 'Aluminum / LDPE / aluminum composite, 6 mm' },
+      { label: 'Substrate', value: '6061-T651 precision aluminum plate, 6 mm' },
       { label: 'Flatness', value: '≤ 0.5 mm per meter, board supported on three points' },
     ];
     const f = productFacts(data, { madeToOrder: true, keySpecs });

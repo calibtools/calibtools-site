@@ -5,8 +5,8 @@ date: 2026-11-07
 updated: 2026-11-27
 readingTime: "10 min"
 keyRule: "Big enough that every marker bit is 3 px or more in the image, and about 60 % of the frame width as a starting point. Then move it: what decides the result is whether corners reach every part of the frame across the whole set."
-related: ["how-many-calibration-images", "opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "reprojection-error", "multi-board-marker-ids", "composite-ceramic-or-glass", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv", "circle-grid-center-bias", "recalibrate-after-refocusing"]
-products: ["charuco-composite", "charuco-ceramic", "checkerboard-composite"]
+related: ["how-many-calibration-images", "opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "reprojection-error", "multi-board-marker-ids", "aluminum-ceramic-or-glass", "calibration-board-tilt-angle", "opencv-distortion-model", "fisheye-camera-calibration-opencv", "circle-grid-center-bias", "recalibrate-after-refocusing"]
+products: ["charuco-aluminum", "charuco-ceramic", "checkerboard-aluminum"]
 sampleFiles: []
 faq:
   - q: "Is a bigger calibration board always better?"
@@ -138,17 +138,17 @@ A sensor 8.8 mm wide behind a 12 mm lens at 800 mm sees 587 mm. The [FOV calcula
 | 150 × 100 | 250 mm wide | ceramic |
 | 185 × 110 | 310 mm wide | ceramic |
 | 230 × 140 | 380 mm wide | ceramic |
-| 200 × 150 | 330 mm wide | composite |
-| 300 × 200 | 500 mm wide | composite |
-| 400 × 300 | 670 mm wide | composite |
-| 600 × 400 | 1000 mm wide | composite |
-| 800 × 600 | 1330 mm wide | composite |
+| 200 × 150 | 330 mm wide | aluminum |
+| 300 × 200 | 500 mm wide | aluminum |
+| 400 × 300 | 670 mm wide | aluminum |
+| 600 × 400 | 1000 mm wide | aluminum |
+| 800 × 600 | 1330 mm wide | aluminum |
 
 **3. Check the marker bits.** Pixels per millimeter is the image width in pixels over the width seen. With a 2448 px image, 2448 / 587 = 4.2 px per mm. A 15 mm marker is then 63 px wide, or 7.8 px per bit. Anything from 3 up decodes.
 
 **4. If the board has to be small, plan where it goes.** A board at 20 % of the frame width works when the images put it in every part of the frame, edges and corners included. It needs more care, and more images help: see [how many images](/calibacademy/how-many-calibration-images/).
 
-For views wider than about 1.3 m, two or more boards with separate marker IDs can stand in for one huge panel; see [the multi-board guide](/calibacademy/multi-board-marker-ids/). For how flat each substrate stays, see [composite, ceramic or glass](/calibacademy/composite-ceramic-or-glass/).
+For views wider than about 1.3 m, two or more boards with separate marker IDs can stand in for one huge panel; see [the multi-board guide](/calibacademy/multi-board-marker-ids/). For how flat each substrate stays, see [aluminum, ceramic or glass](/calibacademy/aluminum-ceramic-or-glass/).
 
 ## What we got wrong
 
@@ -227,7 +227,7 @@ The reprojection error is lower for the second session. Its camera model was off
 
 ## What this test is not
 
-- **Simulation.** Rendered images of a flat board. A real large board bends more than a small one, and that works against the gain from size; [composite, ceramic or glass](/calibacademy/composite-ceramic-or-glass/) measures it.
+- **Simulation.** Rendered images of a flat board. A real large board bends more than a small one, and that works against the gain from size; [aluminum, ceramic or glass](/calibacademy/aluminum-ceramic-or-glass/) measures it.
 - **No focus.** In the model a small board close up and a large board far away are the same picture. A real lens is focused at one distance, and a board far from it is blurred.
 - **One lens.** 46° across with mild distortion. Wide-angle and fisheye lenses were not tested.
 - **One blur level.** The pixel sizes at which markers stop decoding move with focus, contrast and detector settings.

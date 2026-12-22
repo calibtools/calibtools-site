@@ -6,7 +6,7 @@ faq:
   - q: "What input format does it accept?"
     a: "OpenCV-style JSON with camera_matrix, dist_coeffs, per_view_errors and image dimensions. The format matches the output of cv::calibrateCamera."
   - q: "What is a good reprojection error?"
-    a: "Below 0.3 px is excellent for composite boards. Below 0.1 px is achievable with ceramic targets. Above 1 px usually indicates a problem."
+    a: "Below 0.3 px is excellent for aluminum boards. Below 0.1 px is achievable with ceramic targets. Above 1 px usually indicates a problem."
   - q: "What do the findings mean?"
     a: "Each finding has a severity (info, warning, error) and a plain-language explanation. Warnings suggest improvements; errors indicate problems that should be fixed before using the calibration."
   - q: "Does it recalibrate my camera?"
@@ -31,4 +31,4 @@ After calibrating with 15 images of a ChArUco board, paste your OpenCV JSON resu
 
 ## Related guides
 
-- [Composite board datasheet](/files/datasheets/CT-DS-CHA-P.pdf) — feature tolerance and flatness of the board
+- [Aluminum board datasheet](/files/datasheets/CT-DS-CHA-A.pdf) — feature tolerance and flatness of the board

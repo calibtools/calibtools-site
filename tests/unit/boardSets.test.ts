@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  COMPOSITE_SIZES, CERAMIC_SIZES, APRILGRID_SIZES,
+  ALUMINUM_SIZES, CERAMIC_SIZES, APRILGRID_SIZES,
   markerCount,
 } from '../../src/lib/boardSizes';
 import { computeSetBoards } from '../../src/lib/exportSet';
@@ -13,7 +13,7 @@ import type { PatternSpec } from '../../src/lib/patterns';
 
 const CHARUCO_DICTS = ['DICT_4X4_50', 'DICT_5X5_100', 'DICT_6X6_250'] as const;
 
-function charucoSpec(size: typeof COMPOSITE_SIZES[number] | typeof CERAMIC_SIZES[number], dict: string): PatternSpec {
+function charucoSpec(size: typeof ALUMINUM_SIZES[number] | typeof CERAMIC_SIZES[number], dict: string): PatternSpec {
   return {
     type: 'ChArUco', rows: size.rows, cols: size.cols,
     square: size.square, marker: size.marker,
@@ -29,8 +29,8 @@ function aprilGridSpec(size: typeof APRILGRID_SIZES[number]): PatternSpec {
   };
 }
 
-describe('ChArUco composite: marker counts per size × dictionary', () => {
-  for (const size of COMPOSITE_SIZES) {
+describe('ChArUco aluminum: marker counts per size × dictionary', () => {
+  for (const size of ALUMINUM_SIZES) {
     const mc = markerCount('charuco', size.rows, size.cols);
     it(`${size.label} needs ${mc} markers`, () => {
       expect(mc).toBe(Math.floor((size.rows * size.cols) / 2));
@@ -80,10 +80,10 @@ describe('AprilGrid: marker counts per size', () => {
 
 describe('set ID ranges are non-overlapping and correct length', () => {
   const testCases = [
-    { name: 'CHA-P 200×150 set of 2', spec: charucoSpec(COMPOSITE_SIZES[0], 'DICT_6X6_250'), count: 2, expectedMc: 17 },
-    { name: 'CHA-P 200×150 set of 3', spec: charucoSpec(COMPOSITE_SIZES[0], 'DICT_6X6_250'), count: 3, expectedMc: 17 },
-    { name: 'CHA-P 200×150 set of 4', spec: charucoSpec(COMPOSITE_SIZES[0], 'DICT_6X6_250'), count: 4, expectedMc: 17 },
-    { name: 'CHA-P 800×600 set of 2', spec: charucoSpec(COMPOSITE_SIZES[4], 'DICT_6X6_250'), count: 2, expectedMc: 82 },
+    { name: 'CHA-P 200×150 set of 2', spec: charucoSpec(ALUMINUM_SIZES[0], 'DICT_6X6_250'), count: 2, expectedMc: 17 },
+    { name: 'CHA-P 200×150 set of 3', spec: charucoSpec(ALUMINUM_SIZES[0], 'DICT_6X6_250'), count: 3, expectedMc: 17 },
+    { name: 'CHA-P 200×150 set of 4', spec: charucoSpec(ALUMINUM_SIZES[0], 'DICT_6X6_250'), count: 4, expectedMc: 17 },
+    { name: 'CHA-P 800×600 set of 2', spec: charucoSpec(ALUMINUM_SIZES[4], 'DICT_6X6_250'), count: 2, expectedMc: 82 },
     { name: 'APR-P 300×200 set of 2', spec: aprilGridSpec(APRILGRID_SIZES[1]), count: 2, expectedMc: 35 },
     { name: 'APR-P 800×600 set of 4', spec: aprilGridSpec(APRILGRID_SIZES[4]), count: 4, expectedMc: 108 },
   ];
@@ -111,13 +111,13 @@ describe('set ID ranges are non-overlapping and correct length', () => {
   }
 
   it('CHA-P 200×150 set of 2 → IDs 0–16, 17–33', () => {
-    const boards = computeSetBoards(charucoSpec(COMPOSITE_SIZES[0], 'DICT_6X6_250'), 2);
+    const boards = computeSetBoards(charucoSpec(ALUMINUM_SIZES[0], 'DICT_6X6_250'), 2);
     expect(boards[0].idRange).toEqual({ min: 0, max: 16, count: 17 });
     expect(boards[1].idRange).toEqual({ min: 17, max: 33, count: 17 });
   });
 
   it('CHA-P 800×600 set of 2 → IDs 0–81, 82–163', () => {
-    const boards = computeSetBoards(charucoSpec(COMPOSITE_SIZES[4], 'DICT_6X6_250'), 2);
+    const boards = computeSetBoards(charucoSpec(ALUMINUM_SIZES[4], 'DICT_6X6_250'), 2);
     expect(boards[0].idRange).toEqual({ min: 0, max: 81, count: 82 });
     expect(boards[1].idRange).toEqual({ min: 82, max: 163, count: 82 });
   });
@@ -146,7 +146,7 @@ describe('impossible variant list (DICT_4X4_50 with large boards)', () => {
   }
 
   // Verify all other combos are valid
-  const allSizes = [...COMPOSITE_SIZES, ...CERAMIC_SIZES];
+  const allSizes = [...ALUMINUM_SIZES, ...CERAMIC_SIZES];
   for (const size of allSizes) {
     const mc = markerCount('charuco', size.rows, size.cols);
     for (const dict of ['DICT_5X5_100', 'DICT_6X6_250'] as const) {

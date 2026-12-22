@@ -1,75 +1,75 @@
 {
-  "generated": "2026-11-22T15:31:22.166Z",
-  "inputHash": "509290fbd1b1fa1d80f2efcce27f8dec60da7624f2264007153ed0ad997e1492",
+  "generated": "2026-12-22T13:40:59.344Z",
+  "inputHash": "d5a7e5b62d65bf73ffd29288e9eaca516158c8e1bb49cc711b41e18b6320d7d6",
   "files": [
     {
       "code": "CT-DS-CHA-C",
       "path": "public/files/datasheets/CT-DS-CHA-C.pdf",
-      "sha256": "38fe95d1b59f1497cd781d3ea59ff1271f91d28a9f7afa65f5904fdf929862fd",
+      "sha256": "eca7893aedd2f5c19be85d5cdfbc6124cae14c99465725a95c598141898e2aa2",
       "pages": 4,
       "thumb": {
         "path": "public/files/datasheets/CT-DS-CHA-C-thumb.webp",
-        "pdfSha256": "38fe95d1b59f1497cd781d3ea59ff1271f91d28a9f7afa65f5904fdf929862fd"
+        "pdfSha256": "eca7893aedd2f5c19be85d5cdfbc6124cae14c99465725a95c598141898e2aa2"
       }
     },
     {
-      "code": "CT-DS-CHA-P",
-      "path": "public/files/datasheets/CT-DS-CHA-P.pdf",
-      "sha256": "72b2566dc5a781d10628ac6915ba299eb00b42c738fcc55a69409672f8d21146",
+      "code": "CT-DS-CHA-A",
+      "path": "public/files/datasheets/CT-DS-CHA-A.pdf",
+      "sha256": "50ed0ff68d680ef4181c4c22832b653b6576c3e55954b09aed7f27430ddca0f9",
       "pages": 3,
       "thumb": {
-        "path": "public/files/datasheets/CT-DS-CHA-P-thumb.webp",
-        "pdfSha256": "72b2566dc5a781d10628ac6915ba299eb00b42c738fcc55a69409672f8d21146"
+        "path": "public/files/datasheets/CT-DS-CHA-A-thumb.webp",
+        "pdfSha256": "50ed0ff68d680ef4181c4c22832b653b6576c3e55954b09aed7f27430ddca0f9"
       }
     },
     {
-      "code": "CT-DS-CHT-P",
-      "path": "public/files/datasheets/CT-DS-CHT-P.pdf",
-      "sha256": "958ca463588462138dd4b1aa0059a0e487ad2c4a92e8159b5aa2b7feefeba8df",
+      "code": "CT-DS-CHT-A",
+      "path": "public/files/datasheets/CT-DS-CHT-A.pdf",
+      "sha256": "57b36d07e1c532aab1c87bdf51be240ea32fd1c0e0a9c1c0a7f0869ae59bd99d",
       "pages": 3,
       "thumb": {
-        "path": "public/files/datasheets/CT-DS-CHT-P-thumb.webp",
-        "pdfSha256": "958ca463588462138dd4b1aa0059a0e487ad2c4a92e8159b5aa2b7feefeba8df"
+        "path": "public/files/datasheets/CT-DS-CHT-A-thumb.webp",
+        "pdfSha256": "57b36d07e1c532aab1c87bdf51be240ea32fd1c0e0a9c1c0a7f0869ae59bd99d"
       }
     },
     {
-      "code": "CT-DS-APR-P",
-      "path": "public/files/datasheets/CT-DS-APR-P.pdf",
-      "sha256": "c66dc65bf3abfd94801c7fed829826aed52ac71defb5c602435ade4f3e579787",
+      "code": "CT-DS-APR-A",
+      "path": "public/files/datasheets/CT-DS-APR-A.pdf",
+      "sha256": "1257adc5cdb329f073d8f3a40730842f5f5f58bce1ad30401e8147e214e7b520",
       "pages": 3,
       "thumb": {
-        "path": "public/files/datasheets/CT-DS-APR-P-thumb.webp",
-        "pdfSha256": "c66dc65bf3abfd94801c7fed829826aed52ac71defb5c602435ade4f3e579787"
+        "path": "public/files/datasheets/CT-DS-APR-A-thumb.webp",
+        "pdfSha256": "1257adc5cdb329f073d8f3a40730842f5f5f58bce1ad30401e8147e214e7b520"
       }
     },
     {
-      "code": "CT-DS-CIR-P",
-      "path": "public/files/datasheets/CT-DS-CIR-P.pdf",
-      "sha256": "f09f9c5cf48a8e6a8a5e9bc29e2504200fb7b47d818e7884e634d04f69c16c84",
+      "code": "CT-DS-CIR-A",
+      "path": "public/files/datasheets/CT-DS-CIR-A.pdf",
+      "sha256": "4a6f3bedcaec2bd5707d2cf95a5f8e0e3f3b7cd0706e429be83428bec8ef2d3f",
       "pages": 3,
       "thumb": {
-        "path": "public/files/datasheets/CT-DS-CIR-P-thumb.webp",
-        "pdfSha256": "f09f9c5cf48a8e6a8a5e9bc29e2504200fb7b47d818e7884e634d04f69c16c84"
+        "path": "public/files/datasheets/CT-DS-CIR-A-thumb.webp",
+        "pdfSha256": "4a6f3bedcaec2bd5707d2cf95a5f8e0e3f3b7cd0706e429be83428bec8ef2d3f"
       }
     },
     {
-      "code": "CT-DS-HAL-P",
-      "path": "public/files/datasheets/CT-DS-HAL-P.pdf",
-      "sha256": "7d8dcc017b10258d5799a00bc8f00bc57aef9e5593909a40015057e2f74efe10",
+      "code": "CT-DS-HAL-A",
+      "path": "public/files/datasheets/CT-DS-HAL-A.pdf",
+      "sha256": "826973a391c25f8fde743053b8818c9b0e9ced809c2a7fa59485da1cb2ec3f07",
       "pages": 3,
       "thumb": {
-        "path": "public/files/datasheets/CT-DS-HAL-P-thumb.webp",
-        "pdfSha256": "7d8dcc017b10258d5799a00bc8f00bc57aef9e5593909a40015057e2f74efe10"
+        "path": "public/files/datasheets/CT-DS-HAL-A-thumb.webp",
+        "pdfSha256": "826973a391c25f8fde743053b8818c9b0e9ced809c2a7fa59485da1cb2ec3f07"
       }
     },
     {
       "code": "CT-DS-ACC-A-FIX-14",
       "path": "public/files/datasheets/CT-DS-ACC-A-FIX-14.pdf",
-      "sha256": "348e18dfe109b1b5d256ac0c748b7048ae39d74d7586281fb1e357ffba25c1cd",
+      "sha256": "a8011a1fa9751a2245b1de18492dfec1ed753f4cb67d0b8c9b16e0a5b4e51c2b",
       "pages": 1,
       "thumb": {
         "path": "public/files/datasheets/CT-DS-ACC-A-FIX-14-thumb.webp",
-        "pdfSha256": "348e18dfe109b1b5d256ac0c748b7048ae39d74d7586281fb1e357ffba25c1cd"
+        "pdfSha256": "a8011a1fa9751a2245b1de18492dfec1ed753f4cb67d0b8c9b16e0a5b4e51c2b"
       }
     }
   ]

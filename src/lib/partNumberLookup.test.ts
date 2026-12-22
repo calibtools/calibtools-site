@@ -22,26 +22,26 @@ describe('part number lookup (home page box)', () => {
   });
 
   it('preselects the variant for stock pattern targets', () => {
-    expect(resolvePartNumber('CT-CHA-P-400X300-D5', index)).toBe('/targets/charuco-composite/?size=400%C3%97300&dictionary=DICT_5X5_100');
-    expect(resolvePartNumber('CT-CHT-P-200X150-C', index)).toBe('/targets/checkerboard-composite/?size=200%C3%97150&pattern=Coarse');
-    expect(resolvePartNumber('CT-HAL-P-300X200-STD', index)).toBe('/targets/halcon-composite/?size=300x200');
+    expect(resolvePartNumber('CT-CHA-A-400X300-D5', index)).toBe('/targets/charuco-aluminum/?size=400%C3%97300&dictionary=DICT_5X5_100');
+    expect(resolvePartNumber('CT-CHT-A-200X150-C', index)).toBe('/targets/checkerboard-aluminum/?size=200%C3%97150&pattern=Coarse');
+    expect(resolvePartNumber('CT-HAL-A-300X200-STD', index)).toBe('/targets/halcon-aluminum/?size=300x200');
     expect(resolvePartNumber('CT-ACC-M-FIX14', index)).toBe('/targets/mounting-fixture/');
   });
 
   it('is forgiving about case, spaces and the multiplication sign', () => {
-    expect(normalizePartNumber('  ct-cha-p-400×300-d5 ')).toBe('CT-CHA-P-400X300-D5');
-    expect(resolvePartNumber('ct-cha-p 400 x 300 d5', index)).toBe(resolvePartNumber('CT-CHA-P-400X300-D5', index));
-    expect(resolvePartNumber('CHA-P-400X300-D5', index)).toBe(resolvePartNumber('CT-CHA-P-400X300-D5', index));
+    expect(normalizePartNumber('  ct-cha-a-400×300-d5 ')).toBe('CT-CHA-A-400X300-D5');
+    expect(resolvePartNumber('ct-cha-a 400 x 300 d5', index)).toBe(resolvePartNumber('CT-CHA-A-400X300-D5', index));
+    expect(resolvePartNumber('CHA-A-400X300-D5', index)).toBe(resolvePartNumber('CT-CHA-A-400X300-D5', index));
   });
 
   it('accepts a part number without the variant when the size is unambiguous about the product', () => {
-    expect(resolvePartNumber('CT-CHA-P-400X300', index)).toBe('/targets/charuco-composite/?size=400x300');
-    expect(resolvePartNumber('CT-APR-P-600X400', index)).toBe('/targets/aprilgrid-composite/?size=600x400');
+    expect(resolvePartNumber('CT-CHA-A-400X300', index)).toBe('/targets/charuco-aluminum/?size=400x300');
+    expect(resolvePartNumber('CT-APR-A-600X400', index)).toBe('/targets/aprilgrid-aluminum/?size=600x400');
   });
 
   it('returns nothing for unknown or empty input', () => {
     expect(resolvePartNumber('', index)).toBeUndefined();
-    expect(resolvePartNumber('CT-CHA-P-999X999-D5', index)).toBeUndefined();
+    expect(resolvePartNumber('CT-CHA-A-999X999-D5', index)).toBeUndefined();
     expect(resolvePartNumber('<script>', index)).toBeUndefined();
     expect(resolvePartNumber('CT-SVC-CERT-ILAC', index)).toBeUndefined();
   });

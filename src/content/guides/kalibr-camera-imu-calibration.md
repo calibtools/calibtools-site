@@ -6,7 +6,7 @@ updated: 2026-11-27
 readingTime: "13 min"
 keyRule: "Move the rig, not the grid, and turn it about all three axes while you move it: without rotation the IMU's position cannot be found. Stamp both sensors from one clock, and let the time offset be estimated."
 related: ["opencv-camera-calibration", "charuco-vs-checkerboard-vs-aprilgrid", "hand-eye-calibration-opencv", "calibration-software-target-compatibility", "fisheye-camera-calibration-opencv"]
-products: ["aprilgrid-composite", "charuco-composite"]
+products: ["aprilgrid-aluminum", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "Which target does Kalibr want for camera-IMU calibration?"
@@ -147,7 +147,7 @@ tagSpacing: 0.3       # gap / tagSize
 
 ![A 3 by 4 AprilGrid with tag IDs 0 to 3 in the bottom row and 8 to 11 at the top. The origin is the bottom-left corner of tag 0, x points right, y points up. tagSize is the side of one tag; the gap is tagSpacing times tagSize.](../../assets/guides/kalibr-aprilgrid-frame.svg)
 
-Kalibr places each tag by its ID: the lowest ID at the bottom left, then left to right, then upward. The [AprilGrid generator](/tools/generator/aprilgrid/) writes this file for the grid you print, and the [AprilGrid board](/targets/aprilgrid-composite/) ships to a stated tag size.
+Kalibr places each tag by its ID: the lowest ID at the bottom left, then left to right, then upward. The [AprilGrid generator](/tools/generator/aprilgrid/) writes this file for the grid you print, and the [AprilGrid board](/targets/aprilgrid-aluminum/) ships to a stated tag size.
 
 **2. IMU file.** Topic, rate and the four noise values, in continuous-time units. These are the example values of Kalibr's documentation and of our simulation.
 

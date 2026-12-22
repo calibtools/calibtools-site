@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/targets/', '/tools/', '/targets/charuco-composite/', '/faq/'];
+const PAGES = ['/', '/targets/', '/tools/', '/targets/charuco-aluminum/', '/faq/'];
 
 /** Selector for elements using the btn sizing system. */
 const BTN_SEL = '[class*="btn-md"]';

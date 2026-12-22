@@ -160,7 +160,7 @@ describe('POST /api/subscribe: each failure has its own reference', () => {
 
   it('a failed tag does not fail a newsletter signup, where the tag is an extra', async () => {
     shop.fail.tag = true;
-    const r = await post({ email: 'eng@example-robotics.com', tag: 'revision:charuco-composite' });
+    const r = await post({ email: 'eng@example-robotics.com', tag: 'revision:charuco-aluminum' });
     expect(r.data).toEqual({ ok: true, state: 'SUBSCRIBED' });
   });
 

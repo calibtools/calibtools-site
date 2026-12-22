@@ -12,7 +12,7 @@ describe('processUnitFor', () => {
   });
 
   it('keeps materials and processes apart', () => {
-    expect(processUnitFor('CT-CHT-P-300X200-F')?.id).toBe('PU-P-UV-A');
+    expect(processUnitFor('CT-CHT-A-300X200-F')?.id).toBe('PU-A-UV-A');
     expect(processUnitFor('CT-CHT-G-100X100-F')?.id).toBe('PU-G-CR-A');
     expect(processUnitFor('CT-CHT-W-300X200-F')?.id).toBe('PU-W-CR-A');
     expect(processUnitFor('CT-CHT-F-50X50-F')?.id).toBe('PU-F-CR-A');

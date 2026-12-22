@@ -1,96 +1,96 @@
 [
   {
-    "handle": "checkerboard-composite",
+    "handle": "checkerboard-aluminum",
     "file": "01-hero.webp",
     "kind": "ai",
-    "alt": "Calib.Tools 400 by 300 mm aluminum composite checkerboard calibration board, 15 by 11 squares of 25 mm, seen from straight above with a steel rule along its lower edge."
+    "alt": "Calib.Tools 400 by 300 mm aluminum plate checkerboard calibration board, 15 by 11 squares of 25 mm, seen from straight above with a steel rule along its lower edge."
   },
   {
-    "handle": "checkerboard-composite",
+    "handle": "checkerboard-aluminum",
     "file": "02-edge.webp",
     "kind": "ai",
     "alt": "Corner of the Calib.Tools checkerboard calibration board seen from low down, showing the 6 mm edge: white aluminum skins on a black core."
   },
   {
-    "handle": "checkerboard-composite",
+    "handle": "checkerboard-aluminum",
     "file": "03-label.webp",
     "kind": "ai",
     "alt": "Lower-left corner of the Calib.Tools checkerboard calibration board with the printed line that gives part number, pattern size and batch number."
   },
   {
-    "handle": "checkerboard-composite",
+    "handle": "checkerboard-aluminum",
     "file": "04-in-use.webp",
     "kind": "ai",
     "alt": "Calib.Tools checkerboard calibration board standing on a workbench in front of a camera on a small tripod."
   },
   {
-    "handle": "charuco-composite",
+    "handle": "charuco-aluminum",
     "file": "01-hero.webp",
     "kind": "ai",
-    "alt": "Calib.Tools 400 by 300 mm aluminum composite ChArUco calibration board, 12 by 9 squares of 30 mm with 22 mm DICT_6X6_250 markers, seen from straight above with a steel rule along its lower edge."
+    "alt": "Calib.Tools 400 by 300 mm aluminum plate ChArUco calibration board, 12 by 9 squares of 30 mm with 22 mm DICT_6X6_250 markers, seen from straight above with a steel rule along its lower edge."
   },
   {
-    "handle": "charuco-composite",
+    "handle": "charuco-aluminum",
     "file": "02-edge.webp",
     "kind": "ai",
     "alt": "Corner of the Calib.Tools ChArUco calibration board seen from low down, showing the 6 mm edge: white aluminum skins on a black core."
   },
   {
-    "handle": "charuco-composite",
+    "handle": "charuco-aluminum",
     "file": "03-label.webp",
     "kind": "ai",
     "alt": "Lower-left corner of the Calib.Tools ChArUco calibration board with the printed line that gives part number, pattern size, dictionary, start ID and batch number."
   },
   {
-    "handle": "charuco-composite",
+    "handle": "charuco-aluminum",
     "file": "04-in-use.webp",
     "kind": "ai",
     "alt": "Calib.Tools ChArUco calibration board held upright on an optical table in front of two industrial cameras."
   },
   {
-    "handle": "aprilgrid-composite",
+    "handle": "aprilgrid-aluminum",
     "file": "01-hero.webp",
     "kind": "ai",
-    "alt": "Calib.Tools 400 by 300 mm aluminum composite AprilGrid calibration board, 8 by 6 tags of the tag36h11 family in the Kalibr layout with ID 0 at the bottom left, seen from straight above with a steel rule along its lower edge."
+    "alt": "Calib.Tools 400 by 300 mm aluminum plate AprilGrid calibration board, 8 by 6 tags of the tag36h11 family in the Kalibr layout with ID 0 at the bottom left, seen from straight above with a steel rule along its lower edge."
   },
   {
-    "handle": "aprilgrid-composite",
+    "handle": "aprilgrid-aluminum",
     "file": "02-edge.webp",
     "kind": "ai",
     "alt": "Corner of the Calib.Tools AprilGrid calibration board seen from low down, showing the 6 mm edge: white aluminum skins on a black core."
   },
   {
-    "handle": "aprilgrid-composite",
+    "handle": "aprilgrid-aluminum",
     "file": "03-label.webp",
     "kind": "ai",
     "alt": "Lower-left corner of the Calib.Tools AprilGrid calibration board with the X and Y axis mark and the printed line that gives part number and pattern size."
   },
   {
-    "handle": "aprilgrid-composite",
+    "handle": "aprilgrid-aluminum",
     "file": "04-in-use.webp",
     "kind": "ai",
     "alt": "Calib.Tools AprilGrid calibration board fixed to a wall while a camera with an IMU is moved by hand in front of it."
   },
   {
-    "handle": "halcon-composite",
+    "handle": "halcon-aluminum",
     "file": "01-hero.webp",
     "kind": "ai",
-    "alt": "Calib.Tools aluminum composite HALCON calibration plate with 9 by 7 round marks inside a black frame that has a triangle in its top-left corner, seen from straight above with a steel rule along its lower edge."
+    "alt": "Calib.Tools aluminum plate HALCON calibration plate with 9 by 7 round marks inside a black frame that has a triangle in its top-left corner, seen from straight above with a steel rule along its lower edge."
   },
   {
-    "handle": "halcon-composite",
+    "handle": "halcon-aluminum",
     "file": "02-edge.webp",
     "kind": "ai",
     "alt": "Corner of the Calib.Tools HALCON calibration plate seen from low down, showing the 6 mm edge: white aluminum skins on a black core."
   },
   {
-    "handle": "halcon-composite",
+    "handle": "halcon-aluminum",
     "file": "03-corner.webp",
     "kind": "ai",
     "alt": "Close-up of the frame corner with the black triangle that tells HALCON which way round the plate is."
   },
   {
-    "handle": "halcon-composite",
+    "handle": "halcon-aluminum",
     "file": "04-in-use.webp",
     "kind": "ai",
     "alt": "Calib.Tools HALCON calibration plate lying under a downward-facing industrial camera between two bar lights."
@@ -120,25 +120,25 @@
     "alt": "Calib.Tools ceramic ChArUco calibration plate lying on a granite base under a downward-facing industrial camera on a column stand."
   },
   {
-    "handle": "circlegrid-composite",
+    "handle": "circlegrid-aluminum",
     "file": "01-hero.webp",
     "kind": "ai",
-    "alt": "Calib.Tools 400 by 300 mm aluminum composite circle grid calibration board, 14 by 10 circles at 25 mm pitch, seen from straight above with a steel rule along its lower edge."
+    "alt": "Calib.Tools 400 by 300 mm aluminum plate circle grid calibration board, 14 by 10 circles at 25 mm pitch, seen from straight above with a steel rule along its lower edge."
   },
   {
-    "handle": "circlegrid-composite",
+    "handle": "circlegrid-aluminum",
     "file": "02-edge.webp",
     "kind": "ai",
     "alt": "Corner of the Calib.Tools circle grid calibration board seen from low down, showing the 6 mm edge: white aluminum skins on a black core."
   },
   {
-    "handle": "circlegrid-composite",
+    "handle": "circlegrid-aluminum",
     "file": "03-label.webp",
     "kind": "ai",
     "alt": "Lower-left corner of the Calib.Tools circle grid calibration board with the printed line that gives part number, circle count, pitch and batch number."
   },
   {
-    "handle": "circlegrid-composite",
+    "handle": "circlegrid-aluminum",
     "file": "04-in-use.webp",
     "kind": "ai",
     "alt": "Calib.Tools circle grid calibration board standing on an optical table in a dim lab, facing a camera in the foreground."
@@ -279,7 +279,7 @@
     "handle": "brand",
     "file": "dark/hero-three-boards.webp",
     "kind": "ai",
-    "alt": "Calib.Tools three calibration boards on a dark surface — a checkerboard, a ChArUco composite board and a ceramic ChArUco plate — with brand markings and coordinate axes in the margins."
+    "alt": "Calib.Tools three calibration boards on a dark surface — a checkerboard, a ChArUco aluminum board and a ceramic ChArUco plate — with brand markings and coordinate axes in the margins."
   },
   {
     "handle": "brand",
@@ -291,13 +291,13 @@
     "handle": "brand",
     "file": "dark/og-default.webp",
     "kind": "ai",
-    "alt": "Calib.Tools three calibration boards on a dark table — checkerboard, ChArUco composite and ceramic — used as the default Open Graph social sharing image."
+    "alt": "Calib.Tools three calibration boards on a dark table — checkerboard, ChArUco aluminum and ceramic — used as the default Open Graph social sharing image."
   },
   {
     "handle": "brand",
-    "file": "dark/family-composite.webp",
+    "file": "dark/family-aluminum.webp",
     "kind": "ai",
-    "alt": "Calib.Tools composite checkerboard and ChArUco calibration boards side by side on a dark surface with brand markings in the bottom margins."
+    "alt": "Calib.Tools aluminum checkerboard and ChArUco calibration boards side by side on a dark surface with brand markings in the bottom margins."
   },
   {
     "handle": "brand",
@@ -321,7 +321,7 @@
     "handle": "brand",
     "file": "dark/hero-boards-tight.webp",
     "kind": "ai",
-    "alt": "Calib.Tools three calibration boards cropped tight — checkerboard, ChArUco composite and ceramic plate with brand markings, on a dark surface."
+    "alt": "Calib.Tools three calibration boards cropped tight — checkerboard, ChArUco aluminum and ceramic plate with brand markings, on a dark surface."
   },
   {
     "handle": "brand",

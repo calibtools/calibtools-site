@@ -7,8 +7,8 @@ order: 2
 audience: "For vehicle plants, Tier 1 production lines and calibration-station integrators."
 summary: "On a production line the target is fixed in the station and used thousands of times. Flatness, size and repeatability matter more than anything else."
 products:
-  - "charuco-composite"
-  - "checkerboard-composite"
+  - "charuco-aluminum"
+  - "checkerboard-aluminum"
   - "lidar-camera-target"
   - "radar-camera-target"
   - "multi-camera-target"
@@ -20,8 +20,8 @@ links:
   - { label: "Pattern generator", href: "/tools/generator/" }
   - { label: "Request a quote", href: "/quote/" }
 selection:
-  - { scenario: "Front camera static calibration", pattern: "Checkerboard or ChArUco", size: "Up to 1200 × 800 mm on request", material: "Aluminum composite" }
-  - { scenario: "Surround-view cameras", pattern: "ChArUco panels, one per camera", size: "600 × 400 to 800 × 600 mm", material: "Aluminum composite" }
+  - { scenario: "Front camera static calibration", pattern: "Checkerboard or ChArUco", size: "Up to 1200 × 800 mm on request", material: "Aluminum plate" }
+  - { scenario: "Surround-view cameras", pattern: "ChArUco panels, one per camera", size: "600 × 400 to 800 × 600 mm", material: "Aluminum plate" }
   - { scenario: "LiDAR alignment", pattern: "Markers + cut-out holes", size: "600 × 400 mm and up", material: "Aluminum honeycomb" }
   - { scenario: "Radar alignment", pattern: "Trihedral reflector", size: "100–150 mm", material: "Metal" }
 faq:

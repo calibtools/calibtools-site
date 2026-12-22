@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('family page: composite-boards', () => {
+test.describe('family page: aluminum-boards', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/targets/collection/composite-boards/');
+    await page.goto('/targets/collection/aluminum-boards/');
   });
 
   test('renders breadcrumb with collection title', async ({ page }) => {
     const breadcrumb = page.locator('nav[aria-label="Breadcrumb"]');
     await expect(breadcrumb).toBeVisible();
     await expect(breadcrumb).toContainText('Calibration targets');
-    await expect(breadcrumb).toContainText('Composite boards');
+    await expect(breadcrumb).toContainText('Aluminum boards');
   });
 
   test('renders product groups with IDs', async ({ page }) => {
@@ -71,14 +71,14 @@ test.describe('family page: composite-boards', () => {
 
   test('screenshot at 1440', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/targets/collection/composite-boards/');
+    await page.goto('/targets/collection/aluminum-boards/');
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: 'screenshots/family-1440.png', fullPage: true });
   });
 
   test('screenshot at 390', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/targets/collection/composite-boards/');
+    await page.goto('/targets/collection/aluminum-boards/');
     await page.waitForLoadState('networkidle');
     await page.screenshot({ path: 'screenshots/family-390.png', fullPage: true });
   });
@@ -88,7 +88,7 @@ test.describe('family page: mobile accordion', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('accordion renders on mobile', async ({ page }) => {
-    await page.goto('/targets/collection/composite-boards/');
+    await page.goto('/targets/collection/aluminum-boards/');
     const accordion = page.locator('details[data-tab]');
     const count = await accordion.count();
     // Should have at least one accordion item on mobile
@@ -105,7 +105,7 @@ test.describe('family page: mobile accordion', () => {
 
 test.describe('family page: add to cart from purchase table', () => {
   test('row-level add opens drawer', async ({ page }) => {
-    await page.goto('/targets/collection/composite-boards/');
+    await page.goto('/targets/collection/aluminum-boards/');
 
     // Find an add-to-cart button in the purchase table
     const addBtn = page.locator('button[aria-label*="Add"]').first();

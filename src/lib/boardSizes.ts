@@ -3,7 +3,7 @@
  *
  * Every file that needs square/marker sizes or grid dimensions must import
  * from here.  Values come from the ordering tables in the datasheets
- * (CT-DS-CHA-P, CT-DS-CHA-C, CT-DS-APR-P) and are checked by unit tests
+ * (CT-DS-CHA-A, CT-DS-CHA-C, CT-DS-APR-A) and are checked by unit tests
  * that parse those tables directly.
  *
  * Integer-mm rounding causes the marker-to-square ratio to vary by size,
@@ -38,8 +38,8 @@ export interface AprilGridSize {
   gap: number;
 }
 
-/** Composite (CT-CHA-P / CT-CHT-P) board sizes. */
-export const COMPOSITE_SIZES: BoardSize[] = [
+/** Aluminum (CT-CHA-A / CT-CHT-A) board sizes. */
+export const ALUMINUM_SIZES: BoardSize[] = [
   { label: '200 × 150', rows: 5,  cols: 7,  square: 25, marker: 18,   ratio: 18 / 25 },
   { label: '300 × 200', rows: 7,  cols: 10, square: 25, marker: 18,   ratio: 18 / 25 },
   { label: '400 × 300', rows: 9,  cols: 12, square: 30, marker: 22,   ratio: 22 / 30 },
@@ -55,10 +55,10 @@ export const CERAMIC_SIZES: BoardSize[] = [
   { label: '230 × 140', rows: 8, cols: 14, square: 15,   marker: 11,   ratio: 11 / 15 },
 ];
 
-/** All ChArUco sizes (composite + ceramic). */
-export const ALL_CHARUCO_SIZES: BoardSize[] = [...COMPOSITE_SIZES, ...CERAMIC_SIZES];
+/** All ChArUco sizes (aluminum + ceramic). */
+export const ALL_CHARUCO_SIZES: BoardSize[] = [...ALUMINUM_SIZES, ...CERAMIC_SIZES];
 
-/** AprilGrid composite (CT-APR-P) board sizes. */
+/** AprilGrid aluminum (CT-APR-A) board sizes. */
 export const APRILGRID_SIZES: AprilGridSize[] = [
   { label: '200 × 150', rows: 4, cols: 6,  tagSize: 25, gap: 7.5 },
   { label: '300 × 200', rows: 5, cols: 7,  tagSize: 30, gap: 9 },

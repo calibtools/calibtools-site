@@ -30,7 +30,7 @@ export function extractInternalLinks(md: string): string[] {
   return out;
 }
 
-/** Row anchor for a part number: dictionary placeholder removed, e.g. CT-CHA-P-400X300. */
+/** Row anchor for a part number: dictionary placeholder removed, e.g. CT-CHA-A-400X300. */
 export function skuAnchor(partNumber: string): string {
   return partNumber.replace(/-\{[A-Z0-9|]+\}$/, '').trim();
 }

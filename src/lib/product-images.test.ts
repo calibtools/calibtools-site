@@ -15,8 +15,8 @@ const PRODUCTS_DIR = resolve(__dirname, '../assets/products');
 // ---------------------------------------------------------------------------
 
 describe('getProductImages', () => {
-  it('returns images for checkerboard-composite in images.json order', () => {
-    const images = getProductImages('checkerboard-composite');
+  it('returns images for checkerboard-aluminum in images.json order', () => {
+    const images = getProductImages('checkerboard-aluminum');
     expect(images.length).toBe(4);
     expect(images.map((i) => i.file)).toEqual([
       '01-hero.webp',
@@ -49,7 +49,7 @@ describe('getProductImages', () => {
   });
 
   it('preserves alt text from images.json', () => {
-    const images = getProductImages('checkerboard-composite');
+    const images = getProductImages('checkerboard-aluminum');
     expect(images[0].alt).toContain('checkerboard calibration board');
   });
 });
@@ -57,12 +57,12 @@ describe('getProductImages', () => {
 describe('handlesWithImages', () => {
   it('returns all handles that have catalog images', () => {
     const handles = handlesWithImages();
-    expect(handles).toContain('checkerboard-composite');
-    expect(handles).toContain('charuco-composite');
-    expect(handles).toContain('aprilgrid-composite');
-    expect(handles).toContain('halcon-composite');
+    expect(handles).toContain('checkerboard-aluminum');
+    expect(handles).toContain('charuco-aluminum');
+    expect(handles).toContain('aprilgrid-aluminum');
+    expect(handles).toContain('halcon-aluminum');
     expect(handles).toContain('charuco-ceramic');
-    expect(handles).toContain('circlegrid-composite');
+    expect(handles).toContain('circlegrid-aluminum');
     expect(handles).toContain('resolution-chart');
     expect(handles).toContain('mounting-fixture');
     expect(handles).toContain('certificate-ilac');

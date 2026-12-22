@@ -6,7 +6,7 @@ updated: 2026-11-28
 readingTime: "14 min"
 keyRule: "Find the holes by walking along the LiDAR's scan lines, not by gridding the cloud. Then accuracy is set by the camera side and by the number of placements: ten placements gave about 0.05° and 3 mm in simulation with 32 lines or more."
 related: ["hand-eye-calibration-opencv", "kalibr-camera-imu-calibration", "opencv-camera-calibration", "tof-depth-camera-calibration"]
-products: ["lidar-camera-target", "radar-camera-target", "charuco-composite"]
+products: ["lidar-camera-target", "radar-camera-target", "charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "Does a hole target work with a 16-line LiDAR?"

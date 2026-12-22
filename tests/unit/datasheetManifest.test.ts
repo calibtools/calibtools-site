@@ -13,12 +13,12 @@ import { resolve } from 'node:path';
 import { findDatasheetUrl, getDatasheetManifest } from '../../src/lib/datasheetManifest';
 
 const BOARD_HANDLES = [
-  'charuco-composite',
+  'charuco-aluminum',
   'charuco-ceramic',
-  'checkerboard-composite',
-  'aprilgrid-composite',
-  'circlegrid-composite',
-  'halcon-composite',
+  'checkerboard-aluminum',
+  'aprilgrid-aluminum',
+  'circlegrid-aluminum',
+  'halcon-aluminum',
 ];
 
 const ACCESSORY_HANDLES = ['mounting-fixture'];
@@ -43,7 +43,7 @@ describe('datasheetManifest', () => {
     it(`${handle} resolves to an existing PDF`, () => {
       const url = findDatasheetUrl(handle);
       expect(url, `findDatasheetUrl('${handle}') returned null`).toBeTruthy();
-      // url is like /files/datasheets/CT-DS-CHA-P.pdf → public/files/datasheets/CT-DS-CHA-P.pdf
+      // url is like /files/datasheets/CT-DS-CHA-A.pdf → public/files/datasheets/CT-DS-CHA-A.pdf
       const onDisk = resolve(`public${url}`);
       expect(existsSync(onDisk), `PDF not found: ${onDisk}`).toBe(true);
     });

@@ -75,7 +75,7 @@ Markers from this generator are free to use for any purpose: internal, education
 
 ## Paper or a rigid board?
 
-Printed markers are fine for pose estimation and quick tests. For camera calibration, where the marker positions have to be known to a fraction of a millimeter, use a rigid board: the [ChArUco composite board](/targets/charuco-composite/) combines ArUco markers with chessboard corners.
+Printed markers are fine for pose estimation and quick tests. For camera calibration, where the marker positions have to be known to a fraction of a millimeter, use a rigid board: the [ChArUco aluminum board](/targets/charuco-aluminum/) combines ArUco markers with chessboard corners.
 
 ## Related
 

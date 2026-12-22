@@ -11,7 +11,7 @@ const page = `<html><head><title>ChArUco board · Calib.Tools</title><script typ
   <h1><${SVG} viewBox="0 0 1 1"></${SVG}>ChArUco board, aluminum</h1>
   <a href="#reviews">Reviews</a> <a href="/faq/">FAQ</a>
   <ul class="m-0 flex list-none md:hidden"><li>CT-MOBILE-CARD</li></ul>
-  <table class="w-full"><tbody><tr><td class="x">Flatness</td><td>≤ 0.5 mm per meter</td></tr><tr><td>Substrate</td><td>Aluminum composite</td></tr></tbody></table>
+  <table class="w-full"><tbody><tr><td class="x">Flatness</td><td>≤ 0.5 mm per meter</td></tr><tr><td>Substrate</td><td>Aluminum plate</td></tr></tbody></table>
   <table><tbody><tr><td>Size</td><td>Squares</td><td>Corners</td></tr><tr><td>200 × 150</td><td>5 × 7</td><td>24</td></tr></tbody></table>
   <header><p>Every corner carries a marker ID.</p></header>
   <pre><code># (cols, rows) in meters</code></pre>
@@ -33,9 +33,9 @@ describe('Markdown versions of pages', () => {
   });
 
   it('turns the page into Markdown with absolute links, tables, the source URL and the update date', () => {
-    const md = pageMarkdown(page, { url: 'https://calib.tools/targets/charuco-composite/', lastmod: '2026-11-18' });
+    const md = pageMarkdown(page, { url: 'https://calib.tools/targets/charuco-aluminum/', lastmod: '2026-11-18' });
     expect(md.startsWith('# ChArUco board, aluminum\n')).toBe(true);
-    expect(md).toContain('Source: https://calib.tools/targets/charuco-composite/');
+    expect(md).toContain('Source: https://calib.tools/targets/charuco-aluminum/');
     expect(md).toContain('Last updated: 2026-11-18');
     expect(md).toContain('[ChArUco](https://calib.tools/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/)');
     expect(md).toContain('| Size | Tolerance |');
@@ -43,7 +43,7 @@ describe('Markdown versions of pages', () => {
     expect(md).not.toMatch(/Add to cart|console\.log|Home\]|© Calib/);
     expect(md).toContain('Board on a bench');
     expect(md).toContain('[FOV & resolution calculator](https://calib.tools/tools/fov/)');
-    expect(md).toContain('[Reviews](https://calib.tools/targets/charuco-composite/#reviews)');
+    expect(md).toContain('[Reviews](https://calib.tools/targets/charuco-aluminum/#reviews)');
     expect(md).toContain('FAQ <https://calib.tools/faq/>');
     expect(md).toContain('Every corner carries a marker ID.');
     expect(md).toContain('## Pattern');
@@ -63,7 +63,7 @@ describe('Markdown versions of pages', () => {
   });
 
   it('serves Markdown only when the request asks for it before HTML', () => {
-    const req = (accept: string, path = '/targets/charuco-composite/') =>
+    const req = (accept: string, path = '/targets/charuco-aluminum/') =>
       new Request(`https://calib.tools${path}`, { headers: { accept } });
     expect(wantsMarkdown(req('text/markdown'))).toBe(true);
     expect(wantsMarkdown(req('text/markdown, text/html;q=0.9'))).toBe(true);

@@ -1,7 +1,7 @@
 /**
  * Product FAQ data: questions that belong to one product. General questions (tolerances, shipping, custom sizes,
  * certificates, OpenCV) live on /faq/ only; a product page without its own questions links there. Repeating the
- * same six answers on every product page made the pages near-duplicates of each other, and put composite and
+ * same six answers on every product page made the pages near-duplicates of each other, and put aluminum and
  * ceramic tolerances on products made of neither.
  */
 

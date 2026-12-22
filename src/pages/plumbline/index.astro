@@ -32,7 +32,7 @@ const barsSvg = errorBarsFigureSvg(errors, { label: `Bar chart of the reprojecti
 const barsOutSvg = errorBarsFigureSvg(errorsAfter, { leftOut: out, label: `The same bar chart with images ${outNames} drawn as outlines: they are left out of the calibration, and the error of the set falls from ${SAMPLE.rmsPx.toFixed(3)} to ${kept.rmsPx.toFixed(3)} px` });
 const coverageSvg = coverageMapFigureSvg(grid, `Coverage map: ${covered} percent of the image has corners; the cells along the edges are empty`);
 
-const BOARD_PN = 'CT-CHA-P-400X300-D6';
+const BOARD_PN = 'CT-CHA-A-400X300-D6';
 const boardSvg = drawingForPartNumber(BOARD_PN);
 
 const faqs = [
@@ -197,7 +197,7 @@ const faqLd = {
       {boardSvg && (
         <figure class="card p-5 order-2 m-0 flex flex-col gap-3 lg:order-1">
           <div class="mx-auto w-full max-w-[440px] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" set:html={boardSvg} />
-          <figcaption class="text-[13px] text-ink-muted">A ChArUco board, drawn from the same geometry as the board itself: <a href="/targets/charuco-composite/" class="whitespace-nowrap">{BOARD_PN}</a>.</figcaption>
+          <figcaption class="text-[13px] text-ink-muted">A ChArUco board, drawn from the same geometry as the board itself: <a href="/targets/charuco-aluminum/" class="whitespace-nowrap">{BOARD_PN}</a>.</figcaption>
         </figure>
       )}
       <div class="order-1 flex flex-col gap-5 lg:order-2">

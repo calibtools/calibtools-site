@@ -9,7 +9,7 @@ family: ACC
 material: A
 ---
 
-Edge clamp that holds any Calib.Tools target on a tripod, light stand or arm with a standard ¼″-20 thread. Soft jaws protect ceramic and glass; the clamp spans the full jaw width so composite boards are not point-loaded.
+Edge clamp that holds any Calib.Tools target on a tripod, light stand or arm with a standard ¼″-20 thread. Soft jaws protect ceramic and glass; the clamp spans the full jaw width so aluminum boards are not point-loaded.
 
 ## Specifications
 
@@ -20,7 +20,7 @@ Edge clamp that holds any Calib.Tools target on a tripod, light stand or arm wit
 | Jaw opening | 2 – 16 mm (covers 3 mm ceramic to 15 mm honeycomb) |
 | Jaw width | 120 mm |
 | Thread | ¼″-20 UNC, 7 mm deep; 3/8″-16 adapter bushing included |
-| Max board | 800 × 600 mm composite (3.2 kg) when clamped on the long edge; 400 × 300 mm hand-held |
+| Max board | 800 × 600 mm aluminum (3.2 kg) when clamped on the long edge; 400 × 300 mm hand-held |
 | Load rating | 5 kg static, vertical |
 | Weight | 180 g |
 | Operating temperature | −20 to +60 °C |

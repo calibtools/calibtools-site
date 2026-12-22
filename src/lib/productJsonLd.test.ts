@@ -13,12 +13,12 @@ const v = (id: number, size: string, dict: string, price = '357.00'): Variant =>
   selectedOptions: [{ name: 'Size', value: size }, { name: 'Dictionary', value: dict }],
 });
 
-const base = 'https://calib.tools/targets/charuco-composite/';
+const base = 'https://calib.tools/targets/charuco-aluminum/';
 
 describe('variantUrl', () => {
   it('appends the numeric variant id, matching the Shopping link format', () => {
     expect(variantUrl(base, 'gid://shopify/ProductVariant/59617607516508'))
-      .toBe('https://calib.tools/targets/charuco-composite/?variant=59617607516508');
+      .toBe('https://calib.tools/targets/charuco-aluminum/?variant=59617607516508');
   });
   it('falls back to the product URL when the id is not a Shopify variant gid', () => {
     expect(variantUrl(base, 'fallback-1')).toBe(base);
@@ -35,14 +35,14 @@ describe('variesByFor', () => {
 describe('variantJsonLd', () => {
   const ld = variantJsonLd({
     variant: v(222, '800×600', 'DICT_5X5_100'),
-    productTitle: 'ChArUco Calibration Target, Aluminum Composite',
+    productTitle: 'ChArUco Calibration Target, Aluminum Plate',
     productUrl: base,
-    groupId: 'charuco-composite',
+    groupId: 'charuco-aluminum',
     priceValidUntil: '2027-11-15',
   });
 
   it('links the variant to its group', () => {
-    expect(ld.inProductGroupWithID).toBe('charuco-composite');
+    expect(ld.inProductGroupWithID).toBe('charuco-aluminum');
   });
   it('carries the values of the properties the group varies by', () => {
     expect(ld.size).toBe('800×600');
@@ -56,7 +56,7 @@ describe('variantJsonLd', () => {
   });
   it('keeps the sku and a readable name', () => {
     expect(ld.sku).toBe('CT-CHA-222');
-    expect(ld.name).toBe('ChArUco Calibration Target, Aluminum Composite — 800×600 / DICT_5X5_100');
+    expect(ld.name).toBe('ChArUco Calibration Target, Aluminum Plate — 800×600 / DICT_5X5_100');
   });
   it('omits size and pattern when the variant has no such option', () => {
     const fixture = variantJsonLd({
@@ -69,7 +69,7 @@ describe('variantJsonLd', () => {
 });
 
 describe('merchant listing fields on each variant', () => {
-  const args = { variant: v(1, '300×200', 'DICT_6X6_250'), productTitle: 'ChArUco', productUrl: base, groupId: 'charuco-composite', priceValidUntil: '2027-01-01' };
+  const args = { variant: v(1, '300×200', 'DICT_6X6_250'), productTitle: 'ChArUco', productUrl: base, groupId: 'charuco-aluminum', priceValidUntil: '2027-01-01' };
   it('carries the group pictures and description', () => {
     const ld = variantJsonLd({ ...args, image: ['https://calib.tools/a.webp'], description: 'A board.' });
     expect(ld.image).toEqual(['https://calib.tools/a.webp']);

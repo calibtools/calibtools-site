@@ -27,7 +27,7 @@ function unit(material: Material, process: string, grade: string, label: string)
 }
 
 export const PROCESS_UNITS: readonly ProcessUnit[] = [
-  unit('P', 'UV', 'A', 'Aluminum composite, UV direct print'),
+  unit('A', 'UV', 'A', 'Aluminum plate, UV direct print'),
   unit('C', 'CR', 'A', 'Alumina ceramic, chrome photolithography'),
   unit('G', 'CR', 'A', 'Soda-lime glass, chrome photolithography'),
   unit('W', 'CR', 'A', 'Opal glass, chrome photolithography'),

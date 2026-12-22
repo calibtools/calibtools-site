@@ -8,8 +8,8 @@ audience: "For camera-module makers, lens makers and ISP tuning teams."
 summary: "Module and lens testing measures sharpness, distortion and alignment. Charts have to be sized to the field and printed finely enough."
 products:
   - "resolution-chart"
-  - "charuco-composite"
-  - "checkerboard-composite"
+  - "charuco-aluminum"
+  - "checkerboard-aluminum"
   - "charuco-ceramic"
   - "color-chart"
   - "grayscale-oecf-chart"
@@ -23,7 +23,7 @@ links:
 selection:
   - { scenario: "MTF / SFR", pattern: "ISO 12233 slanted-edge chart", size: "A3 to A1", material: "Printed chart" }
   - { scenario: "Small field of view", pattern: "Resolution chart sized to the field", size: "On request", material: "Film or glass" }
-  - { scenario: "Distortion and intrinsics", pattern: "ChArUco or checkerboard", size: "Sized to the field", material: "Ceramic or composite" }
+  - { scenario: "Distortion and intrinsics", pattern: "ChArUco or checkerboard", size: "Sized to the field", material: "Ceramic or aluminum" }
   - { scenario: "Limiting resolution", pattern: "USAF 1951", size: "Sized to the field", material: "Glass or film" }
 faq:
   - { q: "How small can an MTF chart be?", a: "Edges should still span many pixels in the image. For small fields of view the chart has to be made at a finer scale, often on film or glass, rather than printed smaller." }

@@ -16,8 +16,8 @@ compat:
   - { tool: "ROS 2", note: "camera_calibration" }
   - { tool: "MATLAB", note: "Camera Calibrator app; detectCharucoBoardPoints (R2024a or later)" }
 relatedTargets:
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "The standard board for visible light." }
-  - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-composite/", note: "The simplest pattern." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "The standard board for visible light." }
+  - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-aluminum/", note: "The simplest pattern." }
   - { label: "Depth and ToF targets", href: "/targets/depth-camera-target/", note: "Boards and step blocks for depth cameras." }
   - { label: "Thermal calibration target", href: "/targets/thermal-calibration-target/", note: "For long-wave infrared cameras." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Holds a board on a tripod or lab post." }
@@ -69,7 +69,7 @@ The surface is matte for that reason. Even so, tilt the board a little away from
 
 ## Pattern and size
 
-The planned range is ChArUco or checkerboard, from 300 × 200 to 600 × 400 mm. The choice between them is the same as in visible light: a ChArUco board still works when part of it is outside the image, a [checkerboard](/targets/checkerboard-composite/) needs to be fully in view.
+The planned range is ChArUco or checkerboard, from 300 × 200 to 600 × 400 mm. The choice between them is the same as in visible light: a ChArUco board still works when part of it is outside the image, a [checkerboard](/targets/checkerboard-aluminum/) needs to be fully in view.
 
 Cameras for driver and occupant monitoring have wide lenses and short working distances. A board that fills a good part of the image at that distance is smaller than you might expect; the [FOV calculator](/tools/fov/) gives the field for your lens.
 

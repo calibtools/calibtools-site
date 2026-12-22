@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('Buy now still reaches Shopify checkout', async ({ page }) => {
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
 
   // Wait for the React island to hydrate
   const buyBtn = page.getByRole('button', { name: 'Buy now' });
@@ -18,7 +18,7 @@ test('Buy now still reaches Shopify checkout', async ({ page }) => {
 });
 
 test('add-ons appear and can be checked', async ({ page }) => {
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
 
   const buyBtn = page.getByRole('button', { name: 'Buy now' });
   await expect(buyBtn).toBeEnabled({ timeout: 10_000 });
@@ -42,7 +42,7 @@ test('add-ons appear and can be checked', async ({ page }) => {
 });
 
 test('Add to cart opens drawer with correct line', async ({ page }) => {
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
 
   // Wait for hydration
   const addBtn = page.getByRole('button', { name: 'Add to cart' });
@@ -74,7 +74,7 @@ test('Add to cart opens drawer with correct line', async ({ page }) => {
 
 test('Add fixture as second line, then remove one', async ({ page }) => {
   // Clear cart by clearing localStorage first
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
   await page.evaluate(() => localStorage.removeItem('calib-cart-id'));
   await page.reload();
 

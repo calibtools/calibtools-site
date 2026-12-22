@@ -85,7 +85,7 @@ Tags from this generator are free to use for any purpose: internal, educational 
 
 ## Paper or a rigid board?
 
-Printed tags are fine for localization and quick tests. For camera calibration, where the tag positions have to be known to a fraction of a millimeter, use a rigid board: the [AprilGrid composite board](/targets/aprilgrid-composite/) carries tag36h11 tags in the Kalibr layout.
+Printed tags are fine for localization and quick tests. For camera calibration, where the tag positions have to be known to a fraction of a millimeter, use a rigid board: the [AprilGrid aluminum board](/targets/aprilgrid-aluminum/) carries tag36h11 tags in the Kalibr layout.
 
 ## Related
 

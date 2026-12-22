@@ -43,7 +43,7 @@ describe('part number → description mapping', () => {
   };
   const MATERIAL_MAP: Record<string, string> = {
     C: 'ceramic',
-    P: 'composite',
+    A: 'aluminum',
     G: 'glass',
   };
 
@@ -60,7 +60,7 @@ describe('part number → description mapping', () => {
   it('CT-CHA-C serial renders ceramic description', () => {
     const { description } = parsePartNumber('CT-CHA-C-200150-1007');
     expect(description).toBe('ChArUco calibration target, ceramic');
-    expect(description).not.toContain('composite');
+    expect(description).not.toContain('aluminum');
   });
 
   it('CT-CHA-C serial maps to CT-DS-CHA-C datasheet', () => {
@@ -68,9 +68,9 @@ describe('part number → description mapping', () => {
     expect(datasheetCode).toBe('CT-DS-CHA-C');
   });
 
-  it('CT-CHA-P serial renders composite description', () => {
-    const { description } = parsePartNumber('CT-CHA-P-300X200-D6');
-    expect(description).toBe('ChArUco calibration target, composite');
+  it('CT-CHA-A serial renders aluminum description', () => {
+    const { description } = parsePartNumber('CT-CHA-A-300X200-D6');
+    expect(description).toBe('ChArUco calibration target, aluminum');
   });
 });
 

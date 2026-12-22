@@ -38,7 +38,7 @@ test('marketing switched off: nothing is requested from Meta, no fbq, no _fbp', 
   const seen = await watch(page);
   await store(page, false);
   await page.goto('/');
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
   await page.waitForTimeout(1500);
   expect(seen).toEqual([]);
   expect(await queue(page)).toBeNull();
@@ -78,7 +78,7 @@ test('switching marketing on loads the pixel on the same page, without a reload'
 
 test('product page sends ViewContent with a variant number, value and currency', async ({ page }) => {
   await watch(page);
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
   // A build without Storefront access (local fallback data) has no variants, so there is nothing to report.
   const hasVariants = await page.evaluate(() => /"variants":\[1,\[\[/.test(document.querySelector('astro-island[component-url*="VariantPicker"]')?.getAttribute('props') ?? ''));
   test.skip(!hasVariants, 'this build has no Shopify variants; checked on the preview deployment instead');
@@ -100,7 +100,7 @@ test('Turn off: the next page asks Meta for nothing and Meta cookies are gone', 
   await page.locator('button[data-consent-act="choose"]').click();
   await Promise.all([page.waitForEvent('load'), page.locator('button.btn[data-consent-act="reject"]').click()]);
   seen.length = 0;
-  await page.goto('/targets/charuco-composite/');
+  await page.goto('/targets/charuco-aluminum/');
   await page.waitForTimeout(1500);
   expect(seen).toEqual([]);
   expect(await queue(page)).toBeNull();

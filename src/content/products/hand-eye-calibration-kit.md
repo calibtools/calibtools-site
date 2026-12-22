@@ -17,8 +17,8 @@ compat:
   - { tool: "HALCON", note: "Corner point tuple with calibrate_hand_eye" }
 relatedTargets:
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "The plate used in the kit, on its own." }
-  - { label: "ChArUco, aluminum", href: "/targets/charuco-composite/", note: "Larger boards for cameras that sit further away." }
-  - { label: "AprilGrid, aluminum", href: "/targets/aprilgrid-composite/", note: "If your stack already detects AprilTag." }
+  - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "Larger boards for cameras that sit further away." }
+  - { label: "AprilGrid, aluminum", href: "/targets/aprilgrid-aluminum/", note: "If your stack already detects AprilTag." }
   - { label: "Multi-camera target", href: "/targets/multi-camera-target/", note: "Several faces for cameras around a cell." }
   - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Holds the plate on a tripod or post for eye-in-hand." }
 relatedGuides:
@@ -35,7 +35,7 @@ faq:
   - q: "How many robot poses do I need?"
     a: "15 to 20 poses with 30° or more of rotation between them, about more than one axis. In our simulation, rotations of about 5° left 2.1 mm of error and about 31° left 0.16 mm; poses that only translate, or turn about one axis, gave no usable result."
   - q: "Which plate size for a wrist camera?"
-    a: "A camera on a robot wrist usually works at 0.2 to 0.6 m, where a ceramic plate of 110 to 230 mm fits the field. For a camera that watches the whole cell from further away, tell us the distance; a larger composite board on the same adapter may be the better choice."
+    a: "A camera on a robot wrist usually works at 0.2 to 0.6 m, where a ceramic plate of 110 to 230 mm fits the field. For a camera that watches the whole cell from further away, tell us the distance; a larger aluminum board on the same adapter may be the better choice."
   - q: "How is the ceramic plate held?"
     a: "By its edges. Ceramic has no mounting holes, so the adapter and the mounting fixture clamp the plate and do not screw into it."
 ---
@@ -46,7 +46,7 @@ Hand-eye calibration finds where the camera sits relative to the robot. You move
 
 The solver only learns from rotation. The [hand-eye guide](/calibacademy/hand-eye-calibration-opencv/) measures it: 15 to 20 poses with 30° or more of rotation between them, about more than one axis.
 
-At those angles a board is often cut off by the image edge or by the gripper. A ChArUco board still returns identified corners when only part of it is visible, so those poses count. With a [checkerboard](/targets/checkerboard-composite/) they would be lost.
+At those angles a board is often cut off by the image edge or by the gripper. A ChArUco board still returns identified corners when only part of it is visible, so those poses count. With a [checkerboard](/targets/checkerboard-aluminum/) they would be lost.
 
 The target also has to be rigid and stay exactly where it is. Any shift between poses goes straight into the result.
 
@@ -72,7 +72,7 @@ These are target values. This kit is made to order, and we confirm the plate siz
 
 Use the same rule as for any ChArUco board: fill about 60 % of the image at your working distance and keep each marker bit at least 3 px across. The [FOV calculator](/tools/fov/) gives the field of view for your sensor, lens and distance.
 
-A camera on a robot wrist usually works at 0.2 to 0.6 m, where a ceramic plate of 110 to 230 mm fits the field. For a camera that watches the whole cell from further away, tell us the distance; a larger [composite board](/targets/charuco-composite/) on the same adapter may be the better choice.
+A camera on a robot wrist usually works at 0.2 to 0.6 m, where a ceramic plate of 110 to 230 mm fits the field. For a camera that watches the whole cell from further away, tell us the distance; a larger [aluminum board](/targets/charuco-aluminum/) on the same adapter may be the better choice.
 
 ## Software
 

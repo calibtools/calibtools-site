@@ -1,8 +1,8 @@
 {
   "invite:abc-already-sent": {
     "email": "sent@example.com",
-    "handle": "charuco-composite",
-    "productTitle": "ChArUco composite board",
+    "handle": "charuco-aluminum",
+    "productTitle": "ChArUco aluminum board",
     "token": "abc-already-sent",
     "sent": true,
     "used": false,
@@ -11,8 +11,8 @@
   },
   "invite:def-already-used": {
     "email": "used@example.com",
-    "handle": "checkerboard-composite",
-    "productTitle": "Checkerboard composite board",
+    "handle": "checkerboard-aluminum",
+    "productTitle": "Checkerboard aluminum board",
     "token": "def-already-used",
     "sent": false,
     "used": true,
@@ -31,8 +31,8 @@
   },
   "invite:jkl-future": {
     "email": "future@example.com",
-    "handle": "charuco-composite",
-    "productTitle": "ChArUco composite board",
+    "handle": "charuco-aluminum",
+    "productTitle": "ChArUco aluminum board",
     "token": "jkl-future",
     "sent": false,
     "used": false,
@@ -41,8 +41,8 @@
   },
   "invite:mno-expired": {
     "email": "expired@example.com",
-    "handle": "checkerboard-composite",
-    "productTitle": "Checkerboard composite board",
+    "handle": "checkerboard-aluminum",
+    "productTitle": "Checkerboard aluminum board",
     "token": "mno-expired",
     "sent": false,
     "used": false,

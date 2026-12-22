@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path';
 
 const LIGHTHOUSE = 'lighthouse@13.6.0';
 const PORT = 4399;
-const PAGES = ['/', '/targets/', '/targets/charuco-composite/', '/tools/generator/'];
+const PAGES = ['/', '/targets/', '/targets/charuco-aluminum/', '/tools/generator/'];
 const MIN_A11Y = 95, MIN_PERF = 90;
 const ROOT = resolve(import.meta.dirname, '..');
 

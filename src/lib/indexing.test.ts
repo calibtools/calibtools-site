@@ -7,7 +7,7 @@ const read = (p: string) => readFileSync(resolve(__dirname, '../..', p), 'utf-8'
 describe('old collection addresses', () => {
   const lines = read('public/_redirects').split('\n').filter((l) => l.startsWith('/targets/') && l.includes('/targets/collection/'));
   it('each old address redirects with and without the trailing slash', () => {
-    expect(lines).toHaveLength(8);
+    expect(lines).toHaveLength(10);
     for (const from of ['ceramic-glass', 'lidar-image-quality', 'composite', 'mounts']) {
       expect(lines.some((l) => l.startsWith(`/targets/${from}/ `))).toBe(true);
       expect(lines.some((l) => l.startsWith(`/targets/${from} `))).toBe(true);

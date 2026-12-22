@@ -7,9 +7,9 @@ import { kindOf, checkGeometry, checkDetection } from './check-image-batch.mjs';
 
 describe('kindOf', () => {
   it('reads the kind from the file name or folder', () => {
-    expect(kindOf('category-composite-boards.webp').kind).toBe('category');
+    expect(kindOf('category-aluminum-boards.webp').kind).toBe('category');
     expect(kindOf('categories/ceramic-glass.webp').kind).toBe('category');
-    expect(kindOf('charuco-composite/01-hero.webp').kind).toBe('product');
+    expect(kindOf('charuco-aluminum/01-hero.webp').kind).toBe('product');
     expect(kindOf('04-in-use.webp').kind).toBe('product');
     expect(kindOf('applications/robotics-calibration.webp').kind).toBe('application');
     expect(kindOf('app-research-education-calibration.webp').kind).toBe('application');

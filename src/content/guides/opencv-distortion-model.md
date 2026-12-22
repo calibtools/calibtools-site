@@ -6,7 +6,7 @@ updated: 2026-12-04
 readingTime: "9 min"
 keyRule: "For a lens up to about 60° across, the default five terms are enough and extra terms only add noise. From about 90° on, pass CALIB_RATIONAL_MODEL: on our 108° lens the default model was 5.6 px off at the worst point and 8 terms were 0.9 px. For a fisheye use cv2.fisheye with CALIB_RECOMPUTE_EXTRINSIC: the default pinhole model was 1 px in RMS and 29 px wrong in the middle of the image. Whatever the model, it is only right where the board was; the choice does not rescue a session that kept the board in the middle."
 related: ["opencv-camera-calibration", "reprojection-error", "calibration-target-size", "how-many-calibration-images", "calibration-board-tilt-angle", "corner-detection-troubleshooting", "fisheye-camera-calibration-opencv", "recalibrate-after-refocusing", "stereo-fisheye-calibration"]
-products: ["charuco-composite"]
+products: ["charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "How many distortion coefficients do I need in OpenCV?"
@@ -58,7 +58,7 @@ Whatever the model, it is only right where the board was. Kept in the middle of 
 | Wide-angle | 600 px | 108° | division model, λ = −0.2, strong barrel |
 | Fisheye | 480 px | 167° | equisolid-angle, r = 2f sin(θ/2); the image corners are outside the image circle |
 
-- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250, the [ChArUco board](/targets/charuco-composite/) of the shop. It is held closer to the wider lenses so that the squares stay 25 px or more: 700 to 1250 mm for the standard lens, 330 to 600 mm for the wide lens, 260 to 480 mm for the fisheye.
+- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250, the [ChArUco board](/targets/charuco-aluminum/) of the shop. It is held closer to the wider lenses so that the squares stay 25 px or more: 700 to 1250 mm for the standard lens, 330 to 600 mm for the wide lens, 260 to 480 mm for the fisheye.
 - **Images.** Every pixel is traced through the true lens onto the board, 0.8 px blur and 2 gray levels of noise are added. Corners come from OpenCV's `CharucoDetector`.
 - **Views.** 150 per lens, the whole board in the image, tilted 10 to 40°, anywhere in the frame; the detector read 150 of 150 standard and wide views and 150 of 219 fisheye views. The detected corners reach 26° off axis on the standard lens, 61° on the wide lens and 75° on the fisheye. One more pool of 100 views on the wide lens keeps the board near the middle, reaching 36°.
 - **Sessions.** For each lens, 20 sessions draw 20 views at random from the first 120; the same draws are used for every model. The last 30 views of each lens are held out.

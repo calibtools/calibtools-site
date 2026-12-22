@@ -7,7 +7,7 @@ order: 1
 audience: "For autonomous-driving perception teams, Tier 1 sensor groups and test tracks."
 summary: "Perception stacks combine wide-angle cameras, LiDAR, radar and in-cabin NIR cameras. Each pair needs a target both sensors can see."
 products:
-  - "charuco-composite"
+  - "charuco-aluminum"
   - "lidar-camera-target"
   - "radar-camera-target"
   - "nir-calibration-target"
@@ -24,10 +24,10 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
 selection:
-  - { scenario: "Wide-angle or fisheye camera intrinsics", pattern: "ChArUco (partial views)", size: "600 × 400 to 800 × 600 mm", material: "Aluminum composite" }
+  - { scenario: "Wide-angle or fisheye camera intrinsics", pattern: "ChArUco (partial views)", size: "600 × 400 to 800 × 600 mm", material: "Aluminum plate" }
   - { scenario: "Camera–LiDAR extrinsics", pattern: "Markers + cut-out holes", size: "600 × 400 mm and up", material: "Aluminum honeycomb" }
-  - { scenario: "Radar–camera extrinsics", pattern: "Trihedral reflector in a marker frame", size: "100–150 mm reflector", material: "Metal + composite" }
-  - { scenario: "In-cabin DMS / OMS camera", pattern: "ChArUco, NIR-dark pattern", size: "300 × 200 to 600 × 400 mm", material: "Composite, NIR print" }
+  - { scenario: "Radar–camera extrinsics", pattern: "Trihedral reflector in a marker frame", size: "100–150 mm reflector", material: "Metal + aluminum" }
+  - { scenario: "In-cabin DMS / OMS camera", pattern: "ChArUco, NIR-dark pattern", size: "300 × 200 to 600 × 400 mm", material: "Aluminum, NIR print" }
 faq:
   - { q: "What size board do I need for a 120° camera?", a: "Large enough to fill a good part of the frame at your working distance, and coded so that views near the image edge still count. The FOV calculator gives you the field and a starting board size for your lens and distance." }
   - { q: "Does my LiDAR-camera tool need a borderless board?", a: "Some tools do, and some need an even/odd square count. Tell us which tool you use; we set the border, square count and hole pattern to match it." }

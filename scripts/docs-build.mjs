@@ -109,11 +109,11 @@ async function main() {
 
   const DS_CODES = [
     'CT-DS-CHA-C',
-    'CT-DS-CHA-P',
-    'CT-DS-CHT-P',
-    'CT-DS-APR-P',
-    'CT-DS-CIR-P',
-    'CT-DS-HAL-P',
+    'CT-DS-CHA-A',
+    'CT-DS-CHT-A',
+    'CT-DS-APR-A',
+    'CT-DS-CIR-A',
+    'CT-DS-HAL-A',
     'CT-DS-ACC-A-FIX-14',
   ];
 

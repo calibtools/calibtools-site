@@ -56,7 +56,7 @@ Patterns from this generator are free to use for any purpose: internal, educatio
 
 ## Paper or a rigid board?
 
-A paper print is fine for learning and quick checks. For results you rely on, the [circle grid on aluminum composite](/targets/circlegrid-composite/) stays flat and is measured before it ships.
+A paper print is fine for learning and quick checks. For results you rely on, the [circle grid on aluminum plate](/targets/circlegrid-aluminum/) stays flat and is measured before it ships.
 
 ## Related guides
 

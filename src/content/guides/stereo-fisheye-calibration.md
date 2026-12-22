@@ -6,7 +6,7 @@ updated: 2026-12-16
 readingTime: "11 min"
 keyRule: "cv2.fisheye.stereoCalibrate needs the same number of points in every pair, so ChArUco corners have to be cut to a common count or the call stops with an assertion. With that done, 20 pairs of a board spread over both images put depth 1 m away within 2.2 mm out to 45° off axis; 5 pairs gave 8.6 mm. Letting the stereo step refine the intrinsics beat fixing them (2.2 against 3.2 mm). A board held in the middle was fine within 45° and meters wrong beyond; the held-out row check caught it, the RMS did not. cv2.fisheye.stereoRectify returned a focal length of 0.001 px in 5 of 20 sessions; a projection matrix chosen by angle works every time."
 related: ["stereo-camera-calibration", "fisheye-camera-calibration-opencv", "opencv-distortion-model", "how-many-calibration-images", "in-cabin-850-940nm-camera-calibration", "kalibr-camera-imu-calibration", "reprojection-error"]
-products: ["charuco-composite", "multi-camera-target"]
+products: ["charuco-aluminum", "multi-camera-target"]
 sampleFiles: []
 faq:
   - q: "Why does cv2.fisheye.stereoCalibrate fail with an assertion from matrix_wrap.cpp?"
@@ -52,7 +52,7 @@ A projection matrix chosen by the angle you want to keep worked in every session
 ## The test
 
 - **Cameras.** Two 1280 × 960 px equisolid-angle fisheyes, r = 2 f sin(θ/2), 167° across the image, focal lengths 480 and 476 px, principal points a few pixels apart. That projection is not an OpenCV model, so no fit is exact by construction. The right camera sits 120.0 mm to the right, toed in 1.5°, rolled 0.3°, offset 1 mm in height and 2 mm in depth.
-- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250, 300 to 600 mm from the left camera. In the shop it is the [ChArUco board](/targets/charuco-composite/).
+- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250, 300 to 600 mm from the left camera. In the shop it is the [ChArUco board](/targets/charuco-aluminum/).
 - **Images.** Every pixel of each camera is traced through its true lens onto the board; 0.8 px blur and 2 gray levels of noise are added. Corners come from OpenCV's `CharucoDetector`; views with fewer than 12 corners are dropped. Across the pool the worst corner was 1.47 px from the truth, at the edge of the image circle; in 58 % of the pairs every corner was within 0.5 px.
 - **Pairs.** 300 "spread" pairs: whole board in both images, tilted 10 to 40°, anywhere in the overlap; the two cameras had 43 corners in common at the median and 5 at the least. 60 "middle" pairs: board centre within the middle third of the left frame. 150 "partial" pairs: the board runs out of at least one image, 12 corners or more still in each. 100 pairs at one distance, 420 to 480 mm.
 - **Solver.** Per camera `cv2.fisheye.calibrate` on its own views with `CALIB_RECOMPUTE_EXTRINSIC | CALIB_FIX_SKEW | CALIB_USE_INTRINSIC_GUESS`, then `cv2.fisheye.stereoCalibrate` on the common corners, cut to the smallest count in the session, with the same flags, so that the stereo step refines the intrinsics. Where a row says otherwise, that is the only change. 60 spread pairs are never drawn; they are the held-out set.

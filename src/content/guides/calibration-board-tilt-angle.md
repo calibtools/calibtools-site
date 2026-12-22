@@ -6,7 +6,7 @@ updated: 2026-12-02
 readingTime: "8 min"
 keyRule: "Tilt the board 15 to 45° in most views, about both axes. Views under 5° cannot separate the focal length from the distance: twenty of them put the focal length anywhere from 1462 to 3465 px, with the lowest RMS of the whole test. Two tilted views among twenty flat ones pin the focal length; six bring the lens model under 1 px. Past 60° the corners get worse and so does the model."
 related: ["how-many-calibration-images", "opencv-camera-calibration", "reprojection-error", "how-still-calibration-board", "calibration-target-size", "corner-detection-troubleshooting", "opencv-distortion-model", "recalibrate-after-refocusing"]
-products: ["charuco-composite"]
+products: ["charuco-aluminum"]
 sampleFiles: []
 faq:
   - q: "How much should I tilt the calibration board?"
@@ -42,7 +42,7 @@ Past 60° the trend turns. Corners on the far edge of the board are foreshortene
 ## The test
 
 - **Camera.** 1280 × 960 px, focal length 1500 px, one radial distortion term (k1 = −0.12). The same camera as in the [image-count guide](/calibacademy/how-many-calibration-images/).
-- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-composite/).
+- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-aluminum/).
 - **Images.** Every pixel is traced through the true lens onto the board, 0.8 px blur and 2 gray levels of noise are added. Corners come from OpenCV's `CharucoDetector`.
 - **Views.** Six bands of tilt about a random axis in the board plane: 0 to 5°, 5 to 15°, 15 to 30°, 30 to 45°, 45 to 60° and 60 to 70°. 150 views per band, the whole board in the image, its long side 28 to 50 % of the image width, anywhere in the frame. One more band of 150 views tilted 20 to 40° about the vertical image axis only.
 - **Sessions.** For each band, 20 sessions draw 20 views at random from the first 120 of that band and run `calibrateCamera` with default flags. The last 30 views of the 5 to 15°, 15 to 30° and 30 to 45° bands are never drawn; they are the held-out set.

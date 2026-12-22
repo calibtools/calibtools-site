@@ -1,16 +1,16 @@
 /** The 100 mm scale bar printed on the boards: exactly 100 mm, on the board, clear of the pattern and of the edge. */
 import { describe, it, expect } from 'vitest';
 import { factoryScaleBar, factoryScaleBarRect, SCALE_BAR_MM } from './factoryStrip';
-import { COMPOSITE_SIZES } from './boardSizes';
+import { ALUMINUM_SIZES } from './boardSizes';
 
-const boards = COMPOSITE_SIZES.map((g) => {
+const boards = ALUMINUM_SIZES.map((g) => {
   const [boardW, boardH] = g.label.split(' × ').map(Number);
   const patW = g.cols * g.square, patH = g.rows * g.square;
   return { label: g.label, boardW, boardH, ox: (boardW - patW) / 2, oy: (boardH - patH) / 2, patW, patH };
 });
 
 describe('factoryScaleBar', () => {
-  it('covers the five composite sizes', () => {
+  it('covers the five aluminum sizes', () => {
     expect(boards.map((b) => b.label)).toEqual(['200 × 150', '300 × 200', '400 × 300', '600 × 400', '800 × 600']);
   });
 

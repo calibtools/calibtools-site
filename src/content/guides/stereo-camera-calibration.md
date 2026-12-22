@@ -6,7 +6,7 @@ updated: 2026-11-30
 readingTime: "9 min"
 keyRule: "Twenty pairs of a ChArUco board spread over both images put depth 1 m away within 2 mm; five pairs gave 12 mm. The baseline was right to 0.05 mm from five pairs on. What hurt most: the board held in the middle (123 mm), a board that moved 1 mm between the two exposures (13 mm, and the RMS shows it), and a square size entered 1 % wrong (1 % on every distance)."
 related: ["opencv-camera-calibration", "how-many-calibration-images", "reprojection-error", "calibration-target-size", "multi-board-marker-ids", "hand-eye-calibration-opencv", "recalibrate-after-refocusing", "stereo-fisheye-calibration", "circle-grid-half-turn"]
-products: ["charuco-composite", "multi-camera-target"]
+products: ["charuco-aluminum", "multi-camera-target"]
 sampleFiles: []
 faq:
   - q: "How many image pairs does stereo calibration need?"
@@ -42,7 +42,7 @@ Letting `stereoCalibrate` refine the intrinsics was better than fixing them, whe
 ## The test
 
 - **Cameras.** Two 1280 × 960 px cameras, focal lengths 1500 and 1485 px, one radial term each (k1 = −0.12 and −0.10), principal points a few pixels apart, as two units of the same model would be. The right camera sits 120.0 mm to the right, toed in 1.5°, rolled 0.3°, and offset by 1 mm in height and 2 mm in depth.
-- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-composite/).
+- **Board.** A 10 × 7 ChArUco board, 30 mm squares, 22 mm markers, DICT_6X6_250. In the shop it is the [ChArUco board](/targets/charuco-aluminum/).
 - **Images.** Every pixel of each camera is traced through its true lens onto the board; 0.8 px blur and 2 gray levels of noise are added. Corners come from OpenCV's `CharucoDetector`. Across the pool the worst corner was 0.68 px from the truth; in 84 % of the pairs every corner was within 0.3 px.
 - **Pairs.** 300 "spread" pairs: whole board in both images, long side 28 to 50 % of the image width square-on, tilted 10 to 40°, anywhere in the overlap. 60 "middle" pairs: near the center, tilted at most 8°. 200 "partial" pairs: the board runs out of at least one image, 40 % or more of its corners still inside. 100 pairs at one distance, 0.95 to 1.05 m.
 - **Solver.** Per camera `calibrateCamera` on its own views, then `stereoCalibrate` on the corners common to both images with `CALIB_USE_INTRINSIC_GUESS`, so that the stereo step refines the intrinsics. Where a row says otherwise, that is the only change. 60 spread pairs are never drawn; they are the held-out set.

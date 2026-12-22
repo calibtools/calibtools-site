@@ -12,10 +12,10 @@ import { patternFrame } from './boardDrawing';
 import type { PatternSpec } from './patterns';
 
 const ROOT = resolve(__dirname, '../..');
-const sheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-APR-P.md'), 'utf-8');
-const page = readFileSync(resolve(ROOT, 'src/content/products/aprilgrid-composite.md'), 'utf-8');
+const sheet = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-APR-A.md'), 'utf-8');
+const page = readFileSync(resolve(ROOT, 'src/content/products/aprilgrid-aluminum.md'), 'utf-8');
 
-const boards = CATALOG.filter((e) => e.handle === 'aprilgrid-composite').map((e) => {
+const boards = CATALOG.filter((e) => e.handle === 'aprilgrid-aluminum').map((e) => {
   const m = /-(\d+)X(\d+)-/.exec(e.partNumber)!;
   const spec = { ...GENERATOR_DEFAULT, ...specFromEntry(e) } as PatternSpec;
   const f = patternFrame(spec);
@@ -30,7 +30,7 @@ describe('AprilGrid stock boards', () => {
   });
 
   it('the 600 × 400 board is 6 × 10 tags of 45 mm: 31.25 mm above and below, 14.25 mm left and right', () => {
-    const b = boards.find((x) => x.pn === 'CT-APR-P-600X400-T36')!;
+    const b = boards.find((x) => x.pn === 'CT-APR-A-600X400-T36')!;
     expect([b.spec.rows, b.spec.cols, b.spec.square]).toEqual([6, 10, 45]);
     expect(b.my).toBeCloseTo(31.25, 6);
     expect(b.mx).toBeCloseTo(14.25, 6);

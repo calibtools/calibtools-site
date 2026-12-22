@@ -49,7 +49,7 @@ export type Family = keyof typeof FAMILIES;
 
 /** Single-letter material codes. I, O and Q are never used (confusable with 1 / 0). */
 export const MATERIALS = {
-  P: 'Aluminum composite',
+  A: '6061-T651 aluminum plate',
   C: 'Alumina ceramic',
   G: 'Soda-lime glass',
   W: 'Opal (white) glass',

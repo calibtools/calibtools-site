@@ -8,8 +8,8 @@ test.use({ browserName: 'chromium' });
  */
 test.describe('board set ID ranges (CART-1b)', () => {
 
-  test('charuco-composite 200×150 set of 2 → IDs 0–16, 17–33', async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+  test('charuco-aluminum 200×150 set of 2 → IDs 0–16, 17–33', async ({ page }) => {
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
 
     // Select 200 × 150 size (click the radio label containing the text)
@@ -26,12 +26,12 @@ test.describe('board set ID ranges (CART-1b)', () => {
     await expect(idTexts.nth(1)).toContainText('IDs 17\u201333');
   });
 
-  test('charuco-composite 200×150 set of 2 then add again → continuation IDs 34–50, 51–67', async ({ page }) => {
+  test('charuco-aluminum 200×150 set of 2 then add again → continuation IDs 34–50, 51–67', async ({ page }) => {
     // This test verifies that adding the same set to an existing cart
     // produces continuation IDs.  Since we cannot mock the cart API in
     // e2e, we verify that the second set display (4 boards total)
     // produces correct consecutive ranges.
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
 
     const sizeLabel = page.locator('label', { hasText: /200\s*[×x]\s*150/ });
@@ -47,8 +47,8 @@ test.describe('board set ID ranges (CART-1b)', () => {
     await expect(idTexts.nth(3)).toContainText('IDs 51\u201367');
   });
 
-  test('charuco-composite 800×600 DICT_6X6_250 set of 2 → IDs 0–81, 82–163', async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+  test('charuco-aluminum 800×600 DICT_6X6_250 set of 2 → IDs 0–81, 82–163', async ({ page }) => {
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
 
     // Select 800 × 600
@@ -68,8 +68,8 @@ test.describe('board set ID ranges (CART-1b)', () => {
     await expect(idTexts.nth(1)).toContainText('IDs 82\u2013163');
   });
 
-  test('charuco-composite 800×600 with DICT_4X4_50 is disabled', async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+  test('charuco-aluminum 800×600 with DICT_4X4_50 is disabled', async ({ page }) => {
+    await page.goto('/targets/charuco-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
 
     // Select 800 × 600
@@ -88,8 +88,8 @@ test.describe('board set ID ranges (CART-1b)', () => {
     }
   });
 
-  test('aprilgrid-composite 300×200 set of 2 → IDs 0–34, 35–69', async ({ page }) => {
-    await page.goto('/targets/aprilgrid-composite/');
+  test('aprilgrid-aluminum 300×200 set of 2 → IDs 0–34, 35–69', async ({ page }) => {
+    await page.goto('/targets/aprilgrid-aluminum/');
     await expect(page.locator('h1')).toBeVisible();
 
     // Select 300 × 200 size

@@ -5,7 +5,7 @@ import { summarize, sortReviews, type Review, type MaterialConnection } from './
 
 const makeReview = (overrides: Partial<Review> = {}): Review => ({
   id: crypto.randomUUID(),
-  handle: 'charuco-composite',
+  handle: 'charuco-aluminum',
   orderRefHash: 'abc123',
   stars: 5,
   title: 'Great board',

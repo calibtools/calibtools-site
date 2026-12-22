@@ -98,7 +98,7 @@ export function recommend(a: WizardAnswers): Recommendation {
     material = 'aluminum';
     if (square > 20) square = 20;
     marker = markerForSquare(square);
-    reasoning.push('High accuracy requires a rigid, dimensionally stable target. Aluminum composite recommended.');
+    reasoning.push('High accuracy requires a rigid, dimensionally stable target. Aluminum plate recommended.');
   } else if (a.accuracy === 'medium') {
     material = 'acrylic';
     reasoning.push('Medium accuracy: acrylic or foam board gives good flatness at lower cost.');
@@ -162,7 +162,7 @@ function smallestPaperFor(r: Pick<Recommendation, 'pattern' | 'rows' | 'cols' | 
 export const MATERIALS: Record<Material, { label: string; description: string }> = {
   paper: { label: 'Printed paper', description: 'Tape to a flat surface. Replace when worn.' },
   acrylic: { label: 'Acrylic / foam board', description: 'Lightweight, flat, and moisture-resistant.' },
-  aluminum: { label: 'Aluminum composite', description: 'Rigid and durable, flat to ≤ 0.5 mm per meter (see datasheet). Ships ready to use.' },
+  aluminum: { label: 'Aluminum plate', description: 'Rigid and durable, flat to ≤ 0.5 mm per meter (see datasheet). Ships ready to use.' },
   glass: { label: 'Glass plate', description: 'Very flat and dimensionally stable. Fragile.' },
 };
 

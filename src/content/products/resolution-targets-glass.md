@@ -22,7 +22,7 @@ relatedTargets:
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "Geometric calibration for small fields." }
 relatedGuides:
   - { label: "USAF 1951 lp/mm table", href: "/calibacademy/usaf-1951-lp-mm-table/", note: "Every group and element in lp/mm and µm." }
-  - { label: "Composite, ceramic or glass", href: "/calibacademy/composite-ceramic-or-glass/", note: "Why small fields need glass." }
+  - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "Why small fields need glass." }
 faq:
   - q: "How do I read lp/mm from a USAF 1951 target?"
     a: "Find the smallest element in which you can still count three separate bars, horizontal and vertical. Its group and element numbers give the resolution in line pairs per millimeter. In our simulation the reading was steady when the bars were more than about 1.3 px wide on the sensor, and varied by three to four elements when they were about 1 px."

@@ -7,7 +7,7 @@ date: 2026-10-24
 status: draft
 ---
 
-This manual covers all Calib.Tools planar calibration targets (composite, ceramic and glass). Product-specific values are in each target's datasheet (CT-DS-…).
+This manual covers all Calib.Tools planar calibration targets (aluminum, ceramic and glass). Product-specific values are in each target's datasheet (CT-DS-…).
 
 ## 1. What is in the box
 
@@ -19,14 +19,14 @@ Check the board on arrival: no dents on edges, no delamination, print intact. Re
 
 ## 2. Identification
 
-Every target carries, in the white margin around the pattern: brand · full part number (e.g. `CT-CHA-P-300X200-D6`) · pattern summary (columns × rows · square / marker size · dictionary) · batch number (`B` + year + week, e.g. `B2647`; custom targets carry the quotation number instead) · datasheet revision · a 100 mm scale bar.
+Every target carries, in the white margin around the pattern: brand · full part number (e.g. `CT-CHA-A-300X200-D6`) · pattern summary (columns × rows · square / marker size · dictionary) · batch number (`B` + year + week, e.g. `B2647`; custom targets carry the quotation number instead) · datasheet revision · a 100 mm scale bar.
 
 Quote your order number and the batch number in any support request.
 
 ## 3. Handling
 
 - Hold boards by the edges. Avoid touching the pattern with bare fingers; skin oils dull the matte surface over time.
-- Composite boards are rigid but can be dented by point loads: do not lean heavy objects against them or stand them on a corner.
+- Aluminum boards are rigid but can be dented by point loads: do not lean heavy objects against them or stand them on a corner.
 - Ceramic and glass targets are brittle: carry flat, two hands, never by one corner. Do not drop from any height.
 - Do not drill, cut or sand any target. Mounting holes and inserts are specified in the datasheet; custom mounting is available as a custom order.
 
@@ -70,21 +70,21 @@ Units are millimeters unless stated. The files encode the as-designed geometry. 
 
 ## 7. Cleaning
 
-- Composite (UV print): soft dry microfibre cloth; for marks, a cloth lightly dampened with water or isopropyl alcohol (≤ 70 %). No acetone, no abrasive pads, no solvents on the print.
+- Aluminum (UV print): soft dry microfibre cloth; for marks, a cloth lightly dampened with water or isopropyl alcohol (≤ 70 %). No acetone, no abrasive pads, no solvents on the print.
 - Ceramic / glass (chrome on substrate): lens tissue or microfibre with isopropyl alcohol. Do not scrub; the chrome layer is thin.
 - Never pressure-wash or immerse.
 
 ## 8. Storage
 
-Store flat, pattern up, in the original carton or a hard case (CT-ACC-M-CSE400), away from direct sunlight and heat sources. Composite: −20 to +60 °C storage. Ceramic / glass: any indoor environment; protect from impact. Do not stack boards pattern-to-pattern without interleaving.
+Store flat, pattern up, in the original carton or a hard case (CT-ACC-M-CSE400), away from direct sunlight and heat sources. Aluminum: −20 to +60 °C storage. Ceramic / glass: any indoor environment; protect from impact. Do not stack boards pattern-to-pattern without interleaving.
 
 ## 9. Re-inspection and calibration certificates
 
-Every board is measured before it ships. Re-inspection is recommended every 24 months for composite boards in regular use or after any suspected impact; ceramic and glass targets are dimensionally stable and need re-inspection only if damaged. For regulated environments, contact us about third-party calibration certificates; lead time depends on the accredited lab.
+Every board is measured before it ships. Re-inspection is recommended every 24 months for aluminum boards in regular use or after any suspected impact; ceramic and glass targets are dimensionally stable and need re-inspection only if damaged. For regulated environments, contact us about third-party calibration certificates; lead time depends on the accredited lab.
 
 ## 10. Warranty and returns
 
-Composite boards: 2 years against delamination, indoor print fading and warping within the stated operating conditions. Ceramic and glass targets: 2 years against coating defects. Excluded: mechanical damage after delivery, outdoor use beyond the stated lifetime, modification. Return conditions are at `calib.tools/returns/`.
+Aluminum boards: 2 years against delamination, indoor print fading and warping within the stated operating conditions. Ceramic and glass targets: 2 years against coating defects. Excluded: mechanical damage after delivery, outdoor use beyond the stated lifetime, modification. Return conditions are at `calib.tools/returns/`.
 
 ## 11. Support
 
@@ -92,4 +92,4 @@ hello@calib.tools · we reply within one business day. Include your order number
 
 ## 12. Disposal
 
-Composite boards: aluminum/polyethylene composite, recycle as mixed metal/plastic per local rules. Ceramic and glass: inert waste. Packaging: cardboard, recyclable.
+Aluminum boards: aluminum plate with a printed surface, recycle as aluminum per local rules. Ceramic and glass: inert waste. Packaging: cardboard, recyclable.

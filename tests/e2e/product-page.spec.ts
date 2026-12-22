@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('product page: charuco-composite', () => {
+test.describe('product page: charuco-aluminum', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/targets/charuco-composite/');
+    await page.goto('/targets/charuco-aluminum/');
   });
 
   test('spec table renders group headings', async ({ page }) => {

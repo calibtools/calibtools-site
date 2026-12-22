@@ -154,7 +154,7 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
     state = consent?.marketingState ?? 'SUBSCRIBED';
   }
 
-  // Apply optional tag (e.g. "revision:charuco-composite", "notify:plumbline")
+  // Apply optional tag (e.g. "revision:charuco-aluminum", "notify:plumbline")
   if (tag) {
     const id = customerId;
     const tagged = await step('S6', () => adminFetch(ctx.env, `

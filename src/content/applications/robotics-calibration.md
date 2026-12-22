@@ -8,9 +8,9 @@ audience: "For robotics research teams, humanoid and mobile-robot developers and
 summary: "Robots move cameras through steep, varied poses. The target has to stay identified when only part of it is in view."
 products:
   - "hand-eye-calibration-kit"
-  - "charuco-composite"
+  - "charuco-aluminum"
   - "charuco-ceramic"
-  - "aprilgrid-composite"
+  - "aprilgrid-aluminum"
   - "multi-camera-target"
   - "mounting-fixture"
 links:
@@ -24,10 +24,10 @@ links:
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/" }
 selection:
-  - { scenario: "Hand-eye, camera on the arm", pattern: "ChArUco, fixed in the cell", size: "200 × 150 to 400 × 300 mm", material: "Ceramic or composite" }
+  - { scenario: "Hand-eye, camera on the arm", pattern: "ChArUco, fixed in the cell", size: "200 × 150 to 400 × 300 mm", material: "Ceramic or aluminum" }
   - { scenario: "Hand-eye, board on the flange", pattern: "ChArUco with flange adapter", size: "200 × 150 to 300 × 200 mm", material: "Ceramic (light, stable)" }
-  - { scenario: "Camera–IMU (Kalibr)", pattern: "AprilGrid 36h11", size: "400 × 300 to 600 × 400 mm", material: "Aluminum composite" }
-  - { scenario: "Multi-camera rig", pattern: "Multi-face ChArUco", size: "300 mm faces", material: "Composite" }
+  - { scenario: "Camera–IMU (Kalibr)", pattern: "AprilGrid 36h11", size: "400 × 300 to 600 × 400 mm", material: "Aluminum plate" }
+  - { scenario: "Multi-camera rig", pattern: "Multi-face ChArUco", size: "300 mm faces", material: "Aluminum" }
 faq:
   - { q: "My reprojection error is tiny but the robot still misses by millimeters. Is it the board?", a: "Usually not. Hand-eye accuracy depends on the robot’s own accuracy and on how varied your poses are. Use more poses with large rotations; a rigid, measured board removes the target as a source of error." }
   - { q: "Which OpenCV version matches your ChArUco boards?", a: "Our boards follow the OpenCV 4.6 and later layout. If your code uses the older layout, set setLegacyPattern(True) or order the legacy layout." }

@@ -9,7 +9,7 @@
  *          understanding-focal-length-and-field-of-view/
  */
 
-import { COMPOSITE_SIZES, CERAMIC_SIZES, type BoardSize } from './boardSizes';
+import { ALUMINUM_SIZES, CERAMIC_SIZES, type BoardSize } from './boardSizes';
 
 /** Convert radians to degrees. */
 const rad2deg = (r: number) => (r * 180) / Math.PI;
@@ -200,10 +200,10 @@ function parseLabel(label: string): [number, number] {
  * Recommend a ChArUco board for a given coverage and GSD.
  *
  * Picks the board whose frame fill is closest to TARGET_FILL without
- * exceeding 0.9, preferring composite boards and using ceramic boards only
- * when no composite board fits. If every board is too large, returns the
+ * exceeding 0.9, preferring aluminum boards and using ceramic boards only
+ * when no aluminum board fits. If every board is too large, returns the
  * smallest.
- * Boards come from boardSizes.ts (composite + ceramic).
+ * Boards come from boardSizes.ts (aluminum + ceramic).
  */
 export function recommendBoard(
   hCoverage: number,
@@ -213,7 +213,7 @@ export function recommendBoard(
 ): BoardRecommendation {
   const all = [
     ...CERAMIC_SIZES.map((b) => ({ b, productPath: '/targets/charuco-ceramic/' })),
-    ...COMPOSITE_SIZES.map((b) => ({ b, productPath: '/targets/charuco-composite/' })),
+    ...ALUMINUM_SIZES.map((b) => ({ b, productPath: '/targets/charuco-aluminum/' })),
   ];
   const covLong = Math.max(hCoverage, vCoverage);
   const covShort = Math.min(hCoverage, vCoverage);
@@ -222,9 +222,9 @@ export function recommendBoard(
     const fill = Math.max(bw / covLong, bh / covShort);
     return { b, productPath, bw, bh, fill };
   });
-  // Prefer composite boards; fall back to ceramic only when no composite fits.
-  const fitComposite = scored.filter((s) => s.fill <= 0.9 && s.productPath.endsWith('composite/'));
-  const fitting = fitComposite.length ? fitComposite : scored.filter((s) => s.fill <= 0.9);
+  // Prefer aluminum boards; fall back to ceramic only when no aluminum fits.
+  const fitAluminum = scored.filter((s) => s.fill <= 0.9 && s.productPath.endsWith('aluminum/'));
+  const fitting = fitAluminum.length ? fitAluminum : scored.filter((s) => s.fill <= 0.9);
   const pick = fitting.length
     ? fitting.reduce((best, s) => (Math.abs(s.fill - TARGET_FILL) < Math.abs(best.fill - TARGET_FILL) ? s : best))
     : scored.reduce((best, s) => (s.fill < best.fill ? s : best));
