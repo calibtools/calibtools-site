@@ -179,10 +179,10 @@ describe('header navigation', () => {
     expect(headerGroups.some((g) => g.label === 'Guides')).toBe(false);
   });
 
-  it('footer carries the same names: Calib Academy first under Support, Plumbline under Tools', () => {
+  it('footer carries the same names: Calib Academy first under Support, Plumbline under Design & verify', () => {
     const col = (h: string) => footerGroups.find((g) => g.heading === h)!.items;
     expect(col('Support')[0]).toEqual({ label: ACADEMY_NAME, href: '/calibacademy/' });
-    expect(col('Tools').at(-1)).toEqual({ label: software.name, href: software.href });
+    expect(col('Design & verify').at(-1)).toEqual({ label: software.name, href: software.href });
     expect(footerGroups.flatMap((g) => g.items).some((i) => i.label === 'Guides')).toBe(false);
   });
 
