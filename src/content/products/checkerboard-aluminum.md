@@ -45,6 +45,7 @@ relatedGuides:
   - { label: "Why your board is not detected", href: "/calibacademy/corner-detection-troubleshooting/", note: "Simulated limits for blur, tilt and resolution." }
   - { label: "Which software reads which target?", href: "/calibacademy/calibration-software-target-compatibility/", note: "Squares or corners, and why one side should be odd." }
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/", note: "What a turn of the focus ring changes, and the one-view fix." }
+  - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/", note: "What a warm camera does to the calibration, and the board itself." }
 faq:
   - q: "Fine or Coarse grid?"
     a: "Fine has smaller squares and more corners per image, which constrains the distortion model better. Coarse has larger squares that stay detectable from further away or on a low-resolution sensor. Take Fine if its squares still reach 25 px in your image, and Coarse if they do not."

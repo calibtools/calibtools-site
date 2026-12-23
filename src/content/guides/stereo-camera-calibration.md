@@ -5,7 +5,7 @@ date: 2026-11-30
 updated: 2026-11-30
 readingTime: "9 min"
 keyRule: "Twenty pairs of a ChArUco board spread over both images put depth 1 m away within 2 mm; five pairs gave 12 mm. The baseline was right to 0.05 mm from five pairs on. What hurt most: the board held in the middle (123 mm), a board that moved 1 mm between the two exposures (13 mm, and the RMS shows it), and a square size entered 1 % wrong (1 % on every distance)."
-related: ["opencv-camera-calibration", "how-many-calibration-images", "reprojection-error", "calibration-target-size", "multi-board-marker-ids", "hand-eye-calibration-opencv", "recalibrate-after-refocusing", "stereo-fisheye-calibration", "circle-grid-half-turn"]
+related: ["opencv-camera-calibration", "how-many-calibration-images", "reprojection-error", "calibration-target-size", "multi-board-marker-ids", "hand-eye-calibration-opencv", "recalibrate-after-refocusing", "stereo-fisheye-calibration", "circle-grid-half-turn", "temperature-calibration-drift"]
 products: ["charuco-aluminum", "multi-camera-target"]
 sampleFiles: []
 faq:

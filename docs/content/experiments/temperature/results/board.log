@@ -1,0 +1,4 @@
+board +0.0%: rms 0.031, fx off +0.006 %, k1 -0.0999, worst model 0.24 px, distance +0.005 %
+board +0.05%: rms 0.031, fx off +0.012 %, k1 -0.1001, worst model 0.31 px, distance -0.037 %
+board +0.2%: rms 0.030, fx off -0.020 %, k1 -0.0988, worst model 0.44 px, distance -0.213 %
+board +1.0%: rms 0.030, fx off -0.008 %, k1 -0.1003, worst model 0.22 px, distance -1.002 %

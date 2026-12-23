@@ -27,6 +27,7 @@ links:
   - { label: "Circle grids: which corner is point 0?", href: "/calibacademy/circle-grid-half-turn/" }
   - { label: "Board not detected? Troubleshooting", href: "/calibacademy/corner-detection-troubleshooting/" }
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
+  - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/" }
 selection:
   - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Aluminum" }
   - { scenario: "Small field, high accuracy", pattern: "ChArUco or circle grid", size: "110 × 85 to 230 × 140 mm", material: "Alumina ceramic" }

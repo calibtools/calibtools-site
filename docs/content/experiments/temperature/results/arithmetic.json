@@ -1,0 +1,58 @@
+{
+ "dt_k": 10.0,
+ "board_mm": 400.0,
+ "range_mm": 1000.0,
+ "rows": [
+  {
+   "material": "Aluminum alloy",
+   "cte_ppm_per_k": 23.0,
+   "pct_per_10k": 0.023,
+   "board_mm_per_10k": 0.092,
+   "range_mm_at_1m_per_10k": 0.22999999999999998
+  },
+  {
+   "material": "Stainless steel",
+   "cte_ppm_per_k": 16.0,
+   "pct_per_10k": 0.016,
+   "board_mm_per_10k": 0.064,
+   "range_mm_at_1m_per_10k": 0.15999999999999998
+  },
+  {
+   "material": "Soda-lime glass",
+   "cte_ppm_per_k": 9.0,
+   "pct_per_10k": 0.009,
+   "board_mm_per_10k": 0.036,
+   "range_mm_at_1m_per_10k": 0.09
+  },
+  {
+   "material": "Alumina ceramic",
+   "cte_ppm_per_k": 7.0,
+   "pct_per_10k": 0.006999999999999999,
+   "board_mm_per_10k": 0.027999999999999997,
+   "range_mm_at_1m_per_10k": 0.06999999999999999
+  },
+  {
+   "material": "Borosilicate glass",
+   "cte_ppm_per_k": 3.3,
+   "pct_per_10k": 0.0032999999999999995,
+   "board_mm_per_10k": 0.013199999999999998,
+   "range_mm_at_1m_per_10k": 0.032999999999999995
+  },
+  {
+   "material": "Fused silica",
+   "cte_ppm_per_k": 0.5,
+   "pct_per_10k": 0.0005,
+   "board_mm_per_10k": 0.002,
+   "range_mm_at_1m_per_10k": 0.004999999999999999
+  },
+  {
+   "material": "Rigid PVC",
+   "cte_ppm_per_k": 60.0,
+   "pct_per_10k": 0.06,
+   "board_mm_per_10k": 0.24,
+   "range_mm_at_1m_per_10k": 0.6
+  }
+ ],
+ "barrel_pct_per_10k": 0.023,
+ "barrel_corner_px_per_10k": 0.184
+}

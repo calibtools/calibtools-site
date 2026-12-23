@@ -1,0 +1,19 @@
+61 of 61 frames with the board found; scale and shift against the first frame
+  min   scale ppm   shift x px   shift y px   fit RMS px
+    0          +0        -0.00        +0.00       0.000
+    5          +3        +0.00        -0.00       0.015
+   10         -12        +0.00        -0.00       0.014
+   15          -6        -0.00        -0.00       0.016
+   20          -0        -0.00        -0.00       0.016
+   25          -0        +0.00        +0.00       0.015
+   30          +8        -0.00        -0.00       0.016
+   35         -11        -0.00        -0.00       0.016
+   40          -7        -0.00        -0.00       0.015
+   45          -2        -0.00        -0.00       0.016
+   50         -23        -0.00        -0.00       0.015
+   55          +6        -0.00        -0.00       0.015
+   60          +4        +0.00        -0.00       0.015
+
+over the run the scale changed by +4 ppm (+0.000 %), the image shifted by (+0.00, -0.00) px
+frame-to-frame scatter of the scale: 7 ppm; a change under about three times that is not resolved
+no scale change beyond the scatter: the focal length held over this run

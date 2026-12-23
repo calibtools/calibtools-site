@@ -19,6 +19,7 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "Pattern generator", href: "/tools/generator/" }
   - { label: "Request a quote", href: "/quote/" }
+  - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/" }
 selection:
   - { scenario: "Front camera static calibration", pattern: "Checkerboard or ChArUco", size: "Up to 1200 × 800 mm on request", material: "Aluminum plate" }
   - { scenario: "Surround-view cameras", pattern: "ChArUco panels, one per camera", size: "600 × 400 to 800 × 600 mm", material: "Aluminum plate" }

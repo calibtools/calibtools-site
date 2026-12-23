@@ -31,6 +31,7 @@ relatedGuides:
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per marker bit." }
   - { label: "What reprojection error tells you", href: "/calibacademy/reprojection-error/", note: "And what a low value can hide." }
   - { label: "OpenCV camera calibration", href: "/calibacademy/opencv-camera-calibration/", note: "Load the board file and run the calibration." }
+  - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/", note: "Why a low-expansion board matters when distances are measured." }
 faq:
   - q: "When do I need ceramic and not an aluminum board?"
     a: "Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, an aluminum board's tolerance spans more than one pixel and the target becomes part of your error."

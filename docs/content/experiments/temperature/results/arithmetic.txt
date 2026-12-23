@@ -1,0 +1,9 @@
+Aluminum alloy        23.0 ppm/K  0.023 % per 10 K  0.092 mm on 400 mm  0.23 mm at 1 m
+Stainless steel       16.0 ppm/K  0.016 % per 10 K  0.064 mm on 400 mm  0.16 mm at 1 m
+Soda-lime glass        9.0 ppm/K  0.009 % per 10 K  0.036 mm on 400 mm  0.09 mm at 1 m
+Alumina ceramic        7.0 ppm/K  0.007 % per 10 K  0.028 mm on 400 mm  0.07 mm at 1 m
+Borosilicate glass     3.3 ppm/K  0.003 % per 10 K  0.013 mm on 400 mm  0.03 mm at 1 m
+Fused silica           0.5 ppm/K  0.001 % per 10 K  0.002 mm on 400 mm  0.00 mm at 1 m
+Rigid PVC             60.0 ppm/K  0.060 % per 10 K  0.240 mm on 400 mm  0.60 mm at 1 m
+
+aluminum barrel: lens-to-sensor distance, and so the focal length in pixels, changes 0.023 % per 10 K, 0.18 px at the corner of a 1280 x 960 image
