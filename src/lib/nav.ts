@@ -32,12 +32,14 @@ export interface NavGroup {
   items?: NavItem[];
   /** Mega-menu columns. */
   columns?: MegaMenuColumn[];
+  /** One link below the mega-menu columns (overview page). */
+  footer?: NavItem;
   /** Other page sections that light up this group (Calib Academy pages light up Support). */
   sections?: string[];
 }
 
 /** Groups whose first dropdown item is promoted (weight 600, rule below it). */
-export const PROMOTED_FIRST = new Set(['tools', 'support']);
+export const PROMOTED_FIRST = new Set(['support']);
 
 export interface FooterGroup {
   heading: string;
@@ -77,17 +79,17 @@ export const targetsMega: MegaMenuColumn[] = [
   },
 ];
 
-// ── Tools dropdown (generator first, separated, then other tools) ────
+// ── Design & verify mega-menu (the seven browser apps under /tools/) ──
+// Menu name changed from "Tools" on 2026-12-24 (owner decision). URLs and page titles are unchanged.
 
-const generatorTool = tools.find((t) => t.key === 'generator')!;
+const toolItem = (key: string): NavItem => {
+  const t = tools.find((x) => x.key === key)!;
+  return { label: t.title, href: t.href };
+};
 
-/** The first item (Pattern generator) is promoted with weight 600 and 8px separator after it. */
-export const toolsDropdown: NavItem[] = [
-  { label: generatorTool.title, href: generatorTool.href, description: generatorTool.body },
-  ...tools
-    .filter((t) => t.key !== 'generator')
-    .map((t) => ({ label: t.title, href: t.href, description: t.body })),
-  { label: 'All tools', href: '/tools/' },
+export const designVerifyMega: MegaMenuColumn[] = [
+  { heading: 'Design', items: ['generator', 'fov', 'wizard', 'convert'].map(toolItem) },
+  { heading: 'Verify', items: ['check', 'quality', 'capture'].map(toolItem) },
 ];
 
 // ── Support dropdown (Calib Academy first, separated like the generator in Tools) ──
@@ -106,7 +108,7 @@ export const supportDropdown: NavItem[] = [
 
 export const headerGroups: NavGroup[] = [
   { key: 'targets', label: 'Targets', columns: targetsMega },
-  { key: 'tools', label: 'Tools', items: toolsDropdown },
+  { key: 'tools', label: 'Design & verify', columns: designVerifyMega, footer: { label: 'All online apps', href: '/tools/' } },
   { key: 'applications', label: 'Applications', href: '/applications/' },
   { key: 'plumbline', label: software.name, href: software.href },
   { key: 'support', label: 'Support', items: supportDropdown, sections: ['guides'] },
@@ -128,7 +130,7 @@ export const footerGroups: FooterGroup[] = [
     ],
   },
   {
-    heading: 'Tools',
+    heading: 'Design & verify',
     items: [
       { label: 'Pattern generator', href: '/tools/generator/' },
       { label: 'FOV calculator', href: '/tools/fov/' },
