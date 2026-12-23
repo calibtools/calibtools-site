@@ -1,0 +1,30 @@
+s00 cold rms 0.029 model 0.25 | 0.1%: rms 0.029 dz -0.114% model 1.02 | 0.5%: rms 0.037 model 4.09 | pp 2.5 px: rms 0.024 model 0.35  11s
+s01 cold rms 0.027 model 0.12 | 0.1%: rms 0.026 dz -0.083% model 0.78 | 0.5%: rms 0.026 model 3.85 | pp 2.5 px: rms 0.029 model 0.20  21s
+s02 cold rms 0.030 model 1.64 | 0.1%: rms 0.035 dz -0.098% model 2.40 | 0.5%: rms 0.023 model 5.42 | pp 2.5 px: rms 0.023 model 1.79  31s
+s03 cold rms 0.028 model 0.24 | 0.1%: rms 0.028 dz -0.105% model 1.00 | 0.5%: rms 0.035 model 4.06 | pp 2.5 px: rms 0.031 model 0.38  39s
+s04 cold rms 0.031 model 0.43 | 0.1%: rms 0.031 dz -0.035% model 0.67 | 0.5%: rms 0.031 model 3.72 | pp 2.5 px: rms 0.030 model 0.48  49s
+s05 cold rms 0.031 model 0.32 | 0.1%: rms 0.029 dz -0.124% model 1.09 | 0.5%: rms 0.026 model 4.15 | pp 2.5 px: rms 0.036 model 0.44  59s
+s06 cold rms 0.026 model 0.36 | 0.1%: rms 0.031 dz -0.105% model 1.12 | 0.5%: rms 0.031 model 4.18 | pp 2.5 px: rms 0.030 model 0.51  69s
+s07 cold rms 0.024 model 0.37 | 0.1%: rms 0.021 dz -0.053% model 0.55 | 0.5%: rms 0.031 model 3.62 | pp 2.5 px: rms 0.028 model 0.44  79s
+s08 cold rms 0.024 model 0.10 | 0.1%: rms 0.030 dz -0.092% model 0.72 | 0.5%: rms 0.025 model 3.79 | pp 2.5 px: rms 0.026 model 0.25  89s
+s09 cold rms 0.028 model 1.18 | 0.1%: rms 0.032 dz -0.155% model 1.94 | 0.5%: rms 0.038 model 4.98 | pp 2.5 px: rms 0.023 model 1.33  99s
+s10 cold rms 0.031 model 0.11 | 0.1%: rms 0.034 dz -0.118% model 0.81 | 0.5%: rms 0.024 model 3.89 | pp 2.5 px: rms 0.022 model 0.19  110s
+s11 cold rms 0.029 model 0.43 | 0.1%: rms 0.027 dz -0.167% model 1.13 | 0.5%: rms 0.028 model 4.19 | pp 2.5 px: rms 0.028 model 0.49  119s
+s12 cold rms 0.031 model 0.41 | 0.1%: rms 0.030 dz -0.080% model 0.60 | 0.5%: rms 0.026 model 3.63 | pp 2.5 px: rms 0.029 model 0.43  129s
+s13 cold rms 0.030 model 0.66 | 0.1%: rms 0.034 dz -0.158% model 1.43 | 0.5%: rms 0.024 model 4.49 | pp 2.5 px: rms 0.026 model 0.73  139s
+s14 cold rms 0.028 model 0.51 | 0.1%: rms 0.030 dz -0.032% model 0.32 | 0.5%: rms 0.022 model 3.39 | pp 2.5 px: rms 0.035 model 0.61  148s
+s15 cold rms 0.028 model 0.17 | 0.1%: rms 0.025 dz -0.077% model 0.62 | 0.5%: rms 0.031 model 3.69 | pp 2.5 px: rms 0.036 model 0.31  158s
+s16 cold rms 0.029 model 0.38 | 0.1%: rms 0.032 dz -0.034% model 0.49 | 0.5%: rms 0.033 model 3.56 | pp 2.5 px: rms 0.024 model 0.46  168s
+s17 cold rms 0.027 model 0.31 | 0.1%: rms 0.025 dz -0.060% model 0.50 | 0.5%: rms 0.036 model 3.57 | pp 2.5 px: rms 0.031 model 0.44  179s
+s18 cold rms 0.032 model 1.32 | 0.1%: rms 0.022 dz -0.100% model 2.08 | 0.5%: rms 0.028 model 5.10 | pp 2.5 px: rms 0.036 model 1.44  189s
+s19 cold rms 0.026 model 0.20 | 0.1%: rms 0.024 dz -0.072% model 0.69 | 0.5%: rms 0.029 model 3.75 | pp 2.5 px: rms 0.023 model 0.28  199s
+
+medians over 20 sessions
+cold calibration: rms 0.028, worst model error 0.36 px
+f_0.05       old: rms 0.028 dz -0.043% model mean 0.21 worst 0.42 | refit 3: rms 0.028 model 0.74 | recal: model 0.66 pp move 1.5
+f_0.1        old: rms 0.030 dz -0.095% model mean 0.42 worst 0.80 | refit 3: rms 0.030 model 0.64 | recal: model 0.57 pp move 1.6
+f_0.25       old: rms 0.028 dz -0.244% model mean 1.07 worst 1.95 | refit 3: rms 0.028 model 0.42 | recal: model 0.57 pp move 2.1
+f_0.5        old: rms 0.028 dz -0.490% model mean 2.14 worst 3.87 | refit 3: rms 0.027 model 0.61 | recal: model 0.40 pp move 1.4
+f_1          old: rms 0.033 dz -0.979% model mean 4.26 worst 7.67 | refit 3: rms 0.028 model 0.58 | recal: model 0.62 pp move 1.7
+pp_2         old: rms 0.028 dz +0.008% model mean 0.12 worst 0.44 | refit 3: rms 0.028 model 0.90 | recal: model 0.39 pp move 3.4
+f_0.25_pp_2  old: rms 0.027 dz -0.241% model mean 1.07 worst 2.07 | refit 3: rms 0.027 model 0.86 | recal: model 0.42 pp move 2.5

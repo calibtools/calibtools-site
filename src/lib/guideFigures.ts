@@ -1091,6 +1091,34 @@ export function refocusFigureSvg(rows: RefocusRow[]): string {
   return rmsBesideLensErrorSvg(rows, REFOCUS_SCALE);
 }
 
+/* ---- Temperature guide: the report beside the model error for a calibration used after the focal length drifted ---- */
+
+export interface TemperatureSessionRow { cold: { rms: number; model: number[] }; cases: Record<string, { old: { rms: number; model: number[] }; touch_up: { rms_all: number; model: number[] } }> }
+export interface TemperatureRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+/** Medians over docs/content/experiments/temperature/results/drift.json. */
+export function temperatureRows(sessions: TemperatureSessionRow[]): TemperatureRow[] {
+  const row = (label: string, rms: number[], lens: number[]): TemperatureRow => {
+    const r = medianOf(rms), l = medianOf(lens);
+    return { label, rms: r, lensMax: l, rmsText: r.toFixed(3), lensText: l.toFixed(2) };
+  };
+  const old = (name: string, label: string) => row(label, sessions.map((s) => s.cases[name].old.rms), sessions.map((s) => s.cases[name].old.model[1]));
+  return [
+    row('Calibration on its own views', sessions.map((s) => s.cold.rms), sessions.map((s) => s.cold.model[1])),
+    old('f_0.1', 'Used after a 0.1 % focal-length drift'),
+    old('f_0.25', 'After 0.25 %'),
+    old('f_0.5', 'After 0.5 %'),
+    old('f_1', 'After 1 %'),
+    row('After 0.5 %, focal length refitted from 3 views', sessions.map((s) => s.cases['f_0.5'].touch_up.rms_all), sessions.map((s) => s.cases['f_0.5'].touch_up.model[1])),
+  ];
+}
+
+export const TEMPERATURE_SCALE = { rmsMax: 0.06, lensMax: 8, barMax: 232 };
+
+export function temperatureFigureSvg(rows: TemperatureRow[]): string {
+  return rmsBesideLensErrorSvg(rows, TEMPERATURE_SCALE);
+}
+
 /* ---- Stereo fisheye guide: worst depth error 1 m away, out to 65° off axis, for a few ways of calibrating the same pair ---- */
 
 export interface StereoFisheyeSession { failed?: boolean; worst: number }

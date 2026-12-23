@@ -5,7 +5,7 @@ date: 2026-10-22
 updated: 2026-11-26
 readingTime: "12 min"
 keyRule: "A board bowed by 0.5 mm per meter moved the camera model by about 3 px at every size, and the reprojection error barely showed it. Solve for the board with calibrateCameraRO, or use ceramic where it fits your field of view. Glass is for backlight."
-related: ["printed-target-costs-half-a-pixel", "calibration-target-size", "reprojection-error", "charuco-vs-checkerboard-vs-aprilgrid", "line-scan-camera-calibration"]
+related: ["printed-target-costs-half-a-pixel", "calibration-target-size", "reprojection-error", "charuco-vs-checkerboard-vs-aprilgrid", "line-scan-camera-calibration", "temperature-calibration-drift"]
 products: ["charuco-aluminum", "charuco-ceramic"]
 sampleFiles: ["datasheet"]
 faq:
