@@ -100,11 +100,11 @@ export const CERAMIC_CTE_UM_PER_M_K = 7.2;
 export const INSPECTION_CLAIM_SHORT = 'Measured before it ships';
 
 /**
- * Home page headline and browser title (owner decision 2026-11-11): says what we sell and for whom.
- * 48 characters; with the " · Calib.Tools" suffix it would pass the 60-character limit for a
+ * Home page headline and browser title (owner decision 2026-11-11; "tools" became "software" on 2026-12-24): says what we sell and for whom.
+ * 51 characters; with the " · Calib.Tools" suffix it would pass the 60-character limit for a
  * title, so the home page uses it without the suffix (search results show the site name anyway).
  */
-export const HOME_HEADLINE = 'Calibration targets and tools for Machine Vision';
+export const HOME_HEADLINE = 'Calibration targets and software for Machine Vision';
 
 /**
  * Primary tagline (owner decision 2026-11-11) — the line under the home headline, the home
