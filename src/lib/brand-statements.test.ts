@@ -78,7 +78,7 @@ describe('brand statements', () => {
 describe('home headline', () => {
   it('fits a browser title on its own', async () => {
     const { HOME_HEADLINE } = await import('./claims');
-    expect(HOME_HEADLINE).toBe('Calibration targets and tools for Machine Vision');
+    expect(HOME_HEADLINE).toBe('Calibration targets and software for Machine Vision');
     expect(HOME_HEADLINE.length).toBeLessThanOrEqual(60);
   });
 });
