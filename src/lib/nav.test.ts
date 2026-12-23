@@ -1,6 +1,26 @@
 import { describe, it, expect } from 'vitest';
-import { headerGroups, footerGroups, designVerifyMega } from './nav';
+import { existsSync } from 'node:fs';
+import { headerGroups, footerGroups, designVerifyMega, targetsMega } from './nav';
 import { tools } from './tools';
+
+describe('header groups', () => {
+  it('are Targets, Design & verify, Plumbline and Support; Applications sits inside Targets', () => {
+    expect(headerGroups.map((g) => g.key)).toEqual(['targets', 'tools', 'plumbline', 'support']);
+    expect(headerGroups.some((g) => g.label === 'Applications')).toBe(false);
+    expect(headerGroups.find((g) => g.key === 'targets')!.sections).toContain('applications');
+  });
+
+  it('Targets has a "By application" column: pages that exist, then the overview', () => {
+    expect(targetsMega.map((c) => c.heading)).toEqual(['By pattern', 'By material', 'By application', 'Accessories']);
+    const items = targetsMega[2].items;
+    expect(items.at(-1)).toEqual({ label: 'All applications', href: '/applications/' });
+    for (const i of items.slice(0, -1)) {
+      const slug = i.href.match(/^\/applications\/([a-z0-9-]+)\/$/)?.[1];
+      expect(slug, i.href).toBeTruthy();
+      expect(existsSync(`src/content/applications/${slug}.md`), i.href).toBe(true);
+    }
+  });
+});
 
 describe('Design & verify menu', () => {
   const group = headerGroups.find((g) => g.key === 'tools')!;

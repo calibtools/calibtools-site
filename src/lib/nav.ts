@@ -70,6 +70,17 @@ export const targetsMega: MegaMenuColumn[] = [
     ],
   },
   {
+    heading: 'By application',
+    items: [
+      { label: 'ADAS & autonomous driving', href: '/applications/adas-sensor-calibration/' },
+      { label: 'Robotics & hand-eye', href: '/applications/robotics-calibration/' },
+      { label: 'Drones, VIO & SLAM', href: '/applications/drone-vio-slam-calibration/' },
+      { label: 'Machine vision inspection', href: '/applications/machine-vision-calibration/' },
+      { label: '3D vision', href: '/applications/3d-vision-calibration/' },
+      { label: 'All applications', href: '/applications/' },
+    ],
+  },
+  {
     heading: 'Accessories',
     items: [
       { label: 'Target mounting fixture', href: '/targets/mounting-fixture/' },
@@ -107,9 +118,9 @@ export const supportDropdown: NavItem[] = [
 // ── Header groups (left to right) ────────────────────────────────────
 
 export const headerGroups: NavGroup[] = [
-  { key: 'targets', label: 'Targets', columns: targetsMega },
+  // Applications left the header on 2026-12-24 (owner decision); its pages light up Targets.
+  { key: 'targets', label: 'Targets', columns: targetsMega, sections: ['applications'] },
   { key: 'tools', label: 'Design & verify', columns: designVerifyMega, footer: { label: 'All online apps', href: '/tools/' } },
-  { key: 'applications', label: 'Applications', href: '/applications/' },
   { key: 'plumbline', label: software.name, href: software.href },
   { key: 'support', label: 'Support', items: supportDropdown, sections: ['guides'] },
 ];

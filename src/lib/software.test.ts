@@ -166,7 +166,7 @@ describe('error bar figure', () => {
 describe('header navigation', () => {
   it('puts Plumbline where Guides was, before Support', () => {
     const keys = headerGroups.map((g) => g.key);
-    expect(keys).toEqual(['targets', 'tools', 'applications', 'plumbline', 'support']);
+    expect(keys).toEqual(['targets', 'tools', 'plumbline', 'support']);
     const pl = headerGroups.find((g) => g.key === 'plumbline')!;
     expect(pl.label).toBe(software.name);
     expect(pl.href).toBe(software.href);
