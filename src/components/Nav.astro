@@ -31,7 +31,7 @@ const dark = theme === 'dark';
               <a
                 href={group.href}
                 class:list={[
-                  'inline-flex items-center gap-0.5 h-[var(--nav-btn-h)] px-[var(--nav-space-2)] min-[1210px]:px-[var(--nav-space-3)] text-[length:var(--nav-text-base)] font-medium whitespace-nowrap no-underline rounded transition-colors',
+                  'inline-flex items-center gap-0.5 h-[var(--nav-btn-h)] px-[var(--nav-space-2)] min-[1100px]:px-[var(--nav-space-3)] text-[length:var(--nav-text-base)] font-medium whitespace-nowrap no-underline rounded transition-colors',
                   isCurrent ? 'text-brand' : 'text-ink hover:text-brand',
                 ]}
               >
@@ -44,7 +44,7 @@ const dark = theme === 'dark';
               <button
                 type="button"
                 class:list={[
-                  'inline-flex items-center gap-0.5 h-[var(--nav-btn-h)] px-[var(--nav-space-2)] min-[1210px]:px-[var(--nav-space-3)] text-[length:var(--nav-text-base)] font-medium whitespace-nowrap rounded transition-colors',
+                  'inline-flex items-center gap-0.5 h-[var(--nav-btn-h)] px-[var(--nav-space-2)] min-[1100px]:px-[var(--nav-space-3)] text-[length:var(--nav-text-base)] font-medium whitespace-nowrap rounded transition-colors',
                   isCurrent ? 'text-brand' : 'text-ink hover:text-brand',
                 ]}
                 aria-expanded="false"
@@ -55,13 +55,13 @@ const dark = theme === 'dark';
               </button>
 
               {group.columns ? (
-                /* ── Mega-menu (Targets: three columns; Design & verify: two) ── */
+                /* ── Mega-menu (Targets: four columns; Design & verify: two) ── */
                 <div
-                  class:list={['absolute left-1/2 -translate-x-1/2 top-full pt-1 hidden', group.columns.length === 2 ? 'w-[480px]' : 'w-[660px]']}
+                  class:list={['absolute left-1/2 -translate-x-1/2 top-full pt-1 hidden', group.columns.length === 2 ? 'w-[480px]' : group.columns.length === 4 ? 'w-[860px]' : 'w-[660px]']}
                   data-nav-panel
                 >
                   <div class="border border-line-strong bg-sheet">
-                  <div class:list={['grid gap-0 p-[var(--nav-space-5)]', group.columns.length === 2 ? 'grid-cols-2' : 'grid-cols-3']} data-mega-grid>
+                  <div class:list={['grid gap-0 p-[var(--nav-space-5)]', group.columns.length === 2 ? 'grid-cols-2' : group.columns.length === 4 ? 'grid-cols-4' : 'grid-cols-3']} data-mega-grid>
                     {group.columns.map((col) => (
                       <div data-mega-col>
                         <div class="font-mono text-[length:var(--nav-text-xs)] font-medium uppercase tracking-[0.06em] text-ink-soft mb-[var(--nav-space-2)] whitespace-nowrap">{col.heading}</div>
@@ -124,11 +124,11 @@ const dark = theme === 'dark';
         })}
       </div>
 
-      {/* Below 1210 px the header is tightened, and below 1120 px the quote link gives way, so the logo keeps its full width. */}
-      <div class="flex items-center gap-[var(--nav-space-3)] min-[1210px]:gap-[var(--nav-space-6)]">
+      {/* Below 1100 px the header is tightened so the logo keeps its full width. */}
+      <div class="flex items-center gap-[var(--nav-space-3)] min-[1100px]:gap-[var(--nav-space-6)]">
         <a
           href="/quote/"
-          class="text-[length:var(--nav-text-base)] font-medium whitespace-nowrap no-underline text-ink hover:text-brand hover:underline underline-offset-4 decoration-brand min-h-[24px] hidden min-[1120px]:inline-flex items-center"
+          class="text-[length:var(--nav-text-base)] font-medium whitespace-nowrap no-underline text-ink hover:text-brand hover:underline underline-offset-4 decoration-brand min-h-[24px] inline-flex items-center"
         >
           Request a quote
         </a>
@@ -327,6 +327,13 @@ const dark = theme === 'dark';
     if (!btn || !panel) return;
     btn.setAttribute('aria-expanded', 'true');
     panel.classList.remove('hidden');
+    // Keep a wide panel inside the window: it is centered on its trigger, which can sit near the left edge.
+    panel.style.marginLeft = '';
+    const r = panel.getBoundingClientRect();
+    const edge = 16;
+    const vw = document.documentElement.clientWidth;
+    if (r.left < edge) panel.style.marginLeft = `${edge - r.left}px`;
+    else if (r.right > vw - edge) panel.style.marginLeft = `${vw - edge - r.right}px`;
     chevron?.classList.add('rotate-180');
     activeDisc = disc;
   }
