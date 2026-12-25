@@ -5,7 +5,7 @@ date: 2026-12-23
 updated: 2026-12-23
 readingTime: "9 min"
 keyRule: "Yes, by a fraction that depends on the camera, and the calibration report will not tell you. In our rendered sessions a 0.5 % focal-length drift left the reprojection error at 0.028 px while every single-view distance came out 0.5 % short and the model was 3.9 px wrong at the image corner. Drift under 0.1 % was inside the calibration's own 0.4 px and not worth touching. A 2.5 px principal-point move cost nothing in the intrinsics and 0.06° in every pose. The board's own expansion only scales distances: 0.023 % per 10 K for aluminum. Measure your camera's drift with a fixed board and the script below, calibrate after the same warm-up, and refit the focal length from three views when the scale has moved."
-related: ["recalibrate-after-refocusing", "opencv-camera-calibration", "reprojection-error", "aluminum-ceramic-or-glass", "stereo-camera-calibration", "how-still-calibration-board", "hand-eye-calibration-opencv", "how-many-calibration-images"]
+related: ["recalibrate-after-refocusing", "opencv-camera-calibration", "reprojection-error", "aluminum-ceramic-or-glass", "stereo-camera-calibration", "how-still-calibration-board", "hand-eye-calibration-opencv", "how-many-calibration-images", "calibration-working-distance"]
 products: ["checkerboard-aluminum", "charuco-ceramic"]
 sampleFiles: []
 faq:

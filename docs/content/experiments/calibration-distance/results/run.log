@@ -1,0 +1,17 @@
+near-450-650 20 default 16s solved 20 median worst 0.14 fx 1500.0 held near/mid/far dist% -0.003 +0.000 +0.004
+mid-700-1250 20 default 31s solved 20 median worst 0.60 fx 1499.2 held near/mid/far dist% -0.054 -0.051 -0.047
+fixed-950-1050 20 default 47s solved 20 median worst 0.72 fx 1499.1 held near/mid/far dist% -0.044 -0.040 -0.036
+far-1400-2000 20 default 63s solved 20 median worst 3.70 fx 1494.8 held near/mid/far dist% -0.328 -0.306 -0.292
+very-far-2200-2800 20 default 79s solved 20 median worst 759.20 fx 662.1 held near/mid/far dist% -49.712 -45.069 -45.559
+mid-blur-1.5 20 default 95s solved 20 median worst 0.46 fx 1500.3 held near/mid/far dist% +0.018 +0.020 +0.022
+mid-blur-2 20 default 110s solved 20 median worst 0.65 fx 1499.7 held near/mid/far dist% -0.027 -0.028 -0.021
+skip mid-blur-3 20 pool 9
+near-blur-3 20 default 126s solved 20 median worst 0.29 fx 1499.8 held near/mid/far dist% -0.016 -0.012 -0.009
+/tmp/cv4/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2820: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+far-middle-1400-2000 20 default 142s solved 20 median worst 2030.44 fx 1503.3 held near/mid/far dist% +1.803 +1.724 +0.441
+mixed-near-mid-far 20 default 157s solved 20 median worst 0.46 fx 1500.0 held near/mid/far dist% -0.005 -0.001 +0.003
+near-450-650 10 default 171s solved 20 median worst 0.24 fx 1499.9 held near/mid/far dist% -0.004 -0.002 +0.004
+far-1400-2000 10 default 185s solved 20 median worst 10.23 fx 1499.0 held near/mid/far dist% -0.005 +0.029 +0.033
+far-1400-2000 40 default 205s solved 20 median worst 2.40 fx 1497.7 held near/mid/far dist% -0.139 -0.110 -0.130
+very-far-2200-2800 20 fixed_k3_no_tangential 221s solved 20 median worst 753.02 fx 683.8 held near/mid/far dist% -48.287 -43.928 -44.450
