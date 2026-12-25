@@ -37,7 +37,7 @@ relatedTargets:
   - { label: "AprilGrid, aluminum", href: "/targets/aprilgrid-aluminum/", note: "The board Kalibr expects for camera-IMU calibration." }
   - { label: "Circle grid, aluminum", href: "/targets/circlegrid-aluminum/", note: "Dot centers that hold up in soft or dim images." }
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "Lithographed pattern for small fields of view." }
-  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps any board onto a tripod or lab post." }
+  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps boards up to 600 × 400 mm onto a tripod or lab post." }
 relatedGuides:
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule and pixels per square." }
@@ -110,7 +110,9 @@ The pattern is centered on the board. An edge strip carries the part number, the
 
 ## Mounting
 
-Every board has four M4 threaded holes on the rear. The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps any size, including the 200 × 150 mm board, onto a tripod or a lab post.
+Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
+
+The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps boards up to 600 × 400 mm, including the 200 × 150 mm board, onto a tripod or a lab post.
 
 Flatness is specified with the board resting on three points. Tighten mounting screws only until the board sits firmly; pulling it against an uneven surface can bend it.
 

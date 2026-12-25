@@ -51,7 +51,7 @@ faq:
   - q: "Can I use two ChArUco boards in the same image?"
     a: "Yes, if each board has its own ID range. In our simulation with OpenCV 4.8 and later, a single marker ID that appeared twice in an image made the detector return no corners for that image, without an error. Ask for a different start ID when you order a second board."
   - q: "How do I mount it?"
-    a: "Every board has four M4 threaded holes on the rear. The ¼″ mounting fixture clamps any size, including the 200 × 150 mm board, onto a tripod or lab post. Tighten screws only until the board sits firmly; flatness is specified with the board resting on three points."
+    a: "Screw it down by the M4 threaded holes on the rear: a 100 × 100 mm square of four on every size, and a second set of four on 200 × 100 mm from 400 × 300 mm up; screws may go in 3.5 mm at most. The ¼″ mounting fixture clamps boards up to 600 × 400 mm, including the 200 × 150 mm board, onto a tripod or lab post. Tighten screws only until the board sits firmly; flatness is specified with the board resting on three points."
   - q: "Does temperature change the board?"
     a: "Aluminum expands about 0.024 mm per meter per °C. On the 800 × 600 mm board, a 10 °C change moves the outer corners by about 0.19 mm, so let the board settle to room temperature before a precise run. For near-zero expansion at close range, the ceramic ChArUco target carries the same pattern."
   - q: "How do I know the parameters of a board years later?"
@@ -74,7 +74,7 @@ Pick the board that fills about 60 % of the image at your working distance, with
 
 The [FOV calculator](/tools/fov/) turns your sensor, lens and distance into a field of view and mm per pixel. The figures below assume the default DICT_6X6_250 dictionary, where a marker is 8 bits wide including its border.
 
-**[CT-CHA-A-200X150](#CT-CHA-A-200X150)**, 5 × 7 squares of 25 mm with 18 mm markers, 24 corners. At 60 % fill it suits a field about 330 mm wide. Keep the image scale at 0.75 mm per pixel or finer. It weighs about 0.5 kg; mount it by the four M4 holes on the rear or with the clamp fixture.
+**[CT-CHA-A-200X150](#CT-CHA-A-200X150)**, 5 × 7 squares of 25 mm with 18 mm markers, 24 corners. At 60 % fill it suits a field about 330 mm wide. Keep the image scale at 0.75 mm per pixel or finer. It weighs about 0.5 kg; mount it by the four M4 holes on the rear (100 × 100 mm) or with the clamp fixture.
 
 **[CT-CHA-A-300X200](#CT-CHA-A-300X200)**, 7 × 10 squares of 25 mm with 18 mm markers, 54 corners. It suits a field about 500 mm wide at the same 0.75 mm per pixel. At about 1.0 kg it can still be moved by hand in front of a fixed camera.
 
@@ -82,7 +82,7 @@ The [FOV calculator](/tools/fov/) turns your sensor, lens and distance into a fi
 
 **[CT-CHA-A-600X400](#CT-CHA-A-600X400)**, 9 × 14 squares of 40 mm with 30 mm markers, 104 corners. It suits a field about 1 m wide at 1.25 mm per pixel or finer, and weighs about 3.9 kg. Mount it on a stand or a robot flange rather than holding it.
 
-**[CT-CHA-A-800X600](#CT-CHA-A-800X600)**, 11 × 15 squares of 50 mm with 37 mm markers, 140 corners. It suits a field about 1.3 m wide at 1.54 mm per pixel or finer. At about 7.8 kg it belongs on a fixture, for wide rigs and longer working distances.
+**[CT-CHA-A-800X600](#CT-CHA-A-800X600)**, 11 × 15 squares of 50 mm with 37 mm markers, 140 corners. It suits a field about 1.3 m wide at 1.54 mm per pixel or finer. At about 7.8 kg it belongs on a stand, screwed down by the rear holes, for wide rigs and longer working distances.
 
 If two sizes both fit, the larger squares are easier to detect at steep angles and the smaller board is easier to move through many poses. Larger boards and other grids are a custom order; [ask for a quote](/quote/).
 
@@ -104,7 +104,9 @@ Grid size, square size, marker size and dictionary are printed on the label line
 
 ## Mounting
 
-Every board has four M4 threaded holes on the rear. The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps any size, including the 200 × 150 mm board, onto a tripod or lab post with a ¼″-20 screw.
+Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
+
+The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps boards up to 600 × 400 mm, including the 200 × 150 mm board, onto a tripod or lab post with a ¼″-20 screw.
 
 Flatness is specified with the board resting on three points. A mount that pulls the board hard against an uneven surface can bend it beyond that, so tighten screws only until the board sits firmly.
 

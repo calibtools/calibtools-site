@@ -46,7 +46,7 @@ Pattern area is centered with a white margin ≥ ½ square on all sides. The mar
 | Pattern | Direct UV print, matte, black on white; optical density ≥ 1.6 |
 | Flatness | ≤ 0.5 mm per meter, board supported on three points |
 | Rigidity (E·J) | ≈ 12 400 kN·cm²/m |
-| Mounting | 4 × M4 threaded holes on the rear (every size); ¼″ fixture CT-ACC-M-FIX14 clamps any size |
+| Mounting | M4 threaded holes on the rear, centered: 4 on 100 × 100 mm (every size), 4 more on 200 × 100 mm (400 × 300 and larger); blind, screw engagement max. 3.5 mm; ¼″ fixture CT-ACC-M-FIX14 for boards up to 600 × 400 mm |
 
 ### Environment
 
