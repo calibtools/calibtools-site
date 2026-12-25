@@ -153,7 +153,7 @@ describe('long-form batch 2 (C6)', () => {
   it('fixture figures match the datasheet', () => {
     const { body } = splitFrontmatter(readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8'));
     const ds = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-ACC-A-FIX-14.md'), 'utf-8');
-    for (const fact of ['120 mm', '180 g', '7 mm deep', '3.2 kg', '5 kg', '3 mm hex key']) {
+    for (const fact of ['120 mm', '180 g', '7 mm deep', '3.9 kg', '5 kg', '3 mm hex key']) {
       expect(ds, fact).toContain(fact);
       expect(body, fact).toContain(fact);
     }

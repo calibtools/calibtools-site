@@ -16,7 +16,7 @@ relatedTargets:
   - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-aluminum/", note: "Usable in HALCON as a point-based object." }
   - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "When the board is often partly hidden." }
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "For calibrate_hand_eye on a robot." }
-  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps any board onto a tripod or lab post." }
+  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps boards up to 600 × 400 mm onto a tripod or lab post." }
 relatedGuides:
   - { label: "How big should your target be?", href: "/calibacademy/calibration-target-size/", note: "The 60 % fill rule." }
   - { label: "Aluminum, ceramic or glass", href: "/calibacademy/aluminum-ceramic-or-glass/", note: "What a board at the limit of its tolerance does to the camera model." }
@@ -95,7 +95,7 @@ The board is 6 mm aluminum plate with a matte direct UV print, black on white. M
 
 Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
 
-Any size can be clamped by the edge with the [mounting fixture](/targets/mounting-fixture/).
+Boards up to 600 × 400 mm can be clamped by the edge with the [mounting fixture](/targets/mounting-fixture/); the 800 × 600 mm board is above its 5 kg rating.
 
 ## What we cannot offer yet
 

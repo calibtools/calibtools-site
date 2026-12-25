@@ -61,4 +61,4 @@ export const BACK_HOLE_SENTENCE =
 export const BACK_HOLE_DATASHEET_ROW =
   `${BACK_HOLE_THREAD} threaded holes on the rear, centered: 4 on ${span(GA)} (every size), 4 more on ${span(GB)} ` +
   `(${GB.minBoard[0]} × ${GB.minBoard[1]} and larger); blind, screw engagement max. ${BACK_HOLE_MAX_ENGAGEMENT_MM} mm; ` +
-  `¼″ fixture CT-ACC-M-FIX14 clamps any size`;
+  `¼″ fixture CT-ACC-M-FIX14 for boards up to 600 × 400 mm`;

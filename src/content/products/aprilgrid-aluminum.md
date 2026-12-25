@@ -27,7 +27,7 @@ relatedTargets:
   - { label: "Checkerboard, aluminum", href: "/targets/checkerboard-aluminum/", note: "The simplest pattern, when the whole board stays in view." }
   - { label: "Multi-camera target", href: "/targets/multi-camera-target/", note: "Several boards with separate ID ranges." }
   - { label: "Hand-eye calibration kit", href: "/targets/hand-eye-calibration-kit/", note: "Board and flange adapter for a camera on a robot." }
-  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps any board onto a tripod or lab post." }
+  - { label: "¼″ mounting fixture", href: "/targets/mounting-fixture/", note: "Clamps boards up to 600 × 400 mm onto a tripod or lab post." }
 relatedGuides:
   - { label: "Camera-IMU calibration with Kalibr", href: "/calibacademy/kalibr-camera-imu-calibration/", note: "Target file, recording, running, reading the result." }
   - { label: "ChArUco vs checkerboard vs AprilGrid", href: "/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/", note: "Which pattern for which job." }
@@ -104,7 +104,7 @@ For camera-IMU work the board must not move at all during the recording. Fix it 
 
 Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
 
-The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps any size onto a tripod or a lab post.
+The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps boards up to 600 × 400 mm onto a tripod or a lab post.
 
 ## Material and print
 
