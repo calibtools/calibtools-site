@@ -14,6 +14,7 @@ products:
   - "mounting-fixture"
 links:
   - { label: "Hand-eye calibration in OpenCV", href: "/calibacademy/hand-eye-calibration-opencv/" }
+  - { label: "Must you calibrate at the working distance?", href: "/calibacademy/calibration-working-distance/" }
   - { label: "Format converter", href: "/tools/convert/" }
   - { label: "Pattern generator", href: "/tools/generator/" }
   - { label: "Request a quote", href: "/quote/" }

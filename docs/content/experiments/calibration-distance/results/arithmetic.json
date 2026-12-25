@@ -1,0 +1,50 @@
+{
+ "f_px": 1500.0,
+ "square_mm": 30.0,
+ "marker_mm": 22.0,
+ "bits": 8,
+ "rows": [
+  {
+   "z_mm": 500,
+   "square_px": 90.0,
+   "marker_px": 66.0,
+   "px_per_bit": 8.25,
+   "board_width_pct": 70.0
+  },
+  {
+   "z_mm": 750,
+   "square_px": 60.0,
+   "marker_px": 44.0,
+   "px_per_bit": 5.5,
+   "board_width_pct": 47.0
+  },
+  {
+   "z_mm": 1000,
+   "square_px": 45.0,
+   "marker_px": 33.0,
+   "px_per_bit": 4.12,
+   "board_width_pct": 35.0
+  },
+  {
+   "z_mm": 1500,
+   "square_px": 30.0,
+   "marker_px": 22.0,
+   "px_per_bit": 2.75,
+   "board_width_pct": 23.0
+  },
+  {
+   "z_mm": 2000,
+   "square_px": 22.5,
+   "marker_px": 16.5,
+   "px_per_bit": 2.06,
+   "board_width_pct": 18.0
+  },
+  {
+   "z_mm": 2500,
+   "square_px": 18.0,
+   "marker_px": 13.2,
+   "px_per_bit": 1.65,
+   "board_width_pct": 14.0
+  }
+ ]
+}

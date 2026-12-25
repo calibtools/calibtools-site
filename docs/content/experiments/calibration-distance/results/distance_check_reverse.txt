@@ -1,0 +1,8 @@
+calibration folder: 20 images, board corner 1334 to 2040 mm away, RMS 0.178 px, fx 1495.0 fy 1494.8, c (644.6, 473.7)
+working folder: 20 images, board corner 448 to 752 mm away, RMS 0.041 px, fx 1500.0 fy 1500.0, c (640.0, 479.9)
+the two camera models differ by 1.30 px on average and 1.78 px at the worst pixel, after the best rotation between them
+focal length from the working folder over the calibration folder: +0.33 %
+calibration from the calibration folder, applied to the working folder: RMS 0.079 px (that folder's own calibration: 0.041)
+calibration from the working folder, applied to the calibration folder: RMS 0.178 px (that folder's own calibration: 0.178)
+the calibration you have fits the working-distance views worse than their own calibration: recalibrate, with the board nearer and tilted
+the folder whose squares cover more pixels usually gives the better model; the gap above says how far the other one is from it

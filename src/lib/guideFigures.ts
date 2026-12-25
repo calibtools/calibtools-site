@@ -1119,6 +1119,39 @@ export function temperatureFigureSvg(rows: TemperatureRow[]): string {
   return rmsBesideLensErrorSvg(rows, TEMPERATURE_SCALE);
 }
 
+/* ---- Working-distance guide: the report beside the model error for the board calibrated at different distances ---- */
+
+export interface WorkingDistanceSession { failed?: boolean; rms: number; model_worst: number }
+export interface WorkingDistanceCase { views: string; n: number; flags: string; sessions: WorkingDistanceSession[] }
+export interface WorkingDistanceRow { label: string; rms: number; lensMax: number; rmsText: string; lensText: string }
+
+export const WORKING_DISTANCE_FIGURE_ROWS: readonly { views: string; n: number; label: string }[] = [
+  { views: 'near-450-650', n: 20, label: 'Board 0.45 to 0.65 m away' },
+  { views: 'mid-700-1250', n: 20, label: 'Board 0.7 to 1.25 m away' },
+  { views: 'far-1400-2000', n: 20, label: 'Board 1.4 to 2 m away' },
+  { views: 'far-1400-2000', n: 40, label: 'Board 1.4 to 2 m away, 40 views' },
+  { views: 'mixed-near-mid-far', n: 20, label: 'Near, mid and far mixed' },
+  { views: 'far-middle-1400-2000', n: 20, label: 'Far board kept in the middle' },
+];
+
+/** Medians over the sessions of docs/content/experiments/calibration-distance/results/sessions.json, default flags. */
+export function workingDistanceRows(cases: WorkingDistanceCase[]): WorkingDistanceRow[] {
+  return WORKING_DISTANCE_FIGURE_ROWS.map(({ views, n, label }) => {
+    const c = cases.find((x) => x.views === views && x.n === n && x.flags === 'default');
+    if (!c) throw new Error(`no case ${views} ${n}`);
+    const ok = c.sessions.filter((s) => !s.failed);
+    const rms = medianOf(ok.map((s) => s.rms)), lensMax = medianOf(ok.map((s) => s.model_worst));
+    return { label, rms, lensMax, rmsText: rms.toFixed(3), lensText: lensMax > 1000 ? 'over 1000' : lensMax.toFixed(2) };
+  });
+}
+
+export const WORKING_DISTANCE_SCALE = { rmsMax: 0.25, lensMax: 4, barMax: 232 };
+
+/** The far board kept in the middle runs off the scale on purpose; its bar is clipped and the text says how far. */
+export function workingDistanceFigureSvg(rows: WorkingDistanceRow[]): string {
+  return rmsBesideLensErrorSvg(rows, WORKING_DISTANCE_SCALE);
+}
+
 /* ---- Stereo fisheye guide: worst depth error 1 m away, out to 65° off axis, for a few ways of calibrating the same pair ---- */
 
 export interface StereoFisheyeSession { failed?: boolean; worst: number }
