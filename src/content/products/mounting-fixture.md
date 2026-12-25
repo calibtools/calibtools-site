@@ -1,6 +1,6 @@
 ---
 seoDescription: "Clamp any Calib.Tools board, aluminum or ceramic, onto your tripod or lab post. Aluminum fixture with a ¼″-20 thread and soft jaws from 2 to 16 mm."
-summary: "¼″ fixture that clamps any of our boards onto your tripod or lab post"
+summary: "¼″ fixture that clamps boards up to 5 kg onto your tripod or lab post"
 decideSpecs:
   - "Material"
   - "Weight"
@@ -9,7 +9,7 @@ chips:
   - "¼″-20"
   - "2–16 mm jaws"
   - "≤ 600 × 400"
-story: "Your board needs to sit still and square to the camera while you capture. This fixture clamps any of our boards by the edge, aluminum or ceramic, and mounts on a standard ¼″-20 tripod screw or lab post.\n\nThe soft jaws hold ceramic without chipping it. Our ceramic targets have no mounting holes, so this is how you mount them."
+story: "Your board needs to sit still and square to the camera while you capture. This fixture clamps boards up to 5 kg by the edge, aluminum or ceramic, and mounts on a standard ¼″-20 tripod screw or lab post.\n\nThe soft jaws hold ceramic without chipping it. Our ceramic targets have no mounting holes, so this is how you mount them."
 relatedTargets:
   - { label: "ChArUco, aluminum", href: "/targets/charuco-aluminum/", note: "Boards from 200 × 150 to 600 × 400 mm." }
   - { label: "ChArUco, ceramic", href: "/targets/charuco-ceramic/", note: "No mounting holes; clamp it by the edge." }
