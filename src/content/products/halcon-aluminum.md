@@ -93,7 +93,9 @@ Every plate is measured before it ships. If your field of view is so small that 
 
 The board is 6 mm aluminum plate with a matte direct UV print, black on white. Matte matters here: a glossy reflection inside the frame breaks the bright field HALCON looks for.
 
-Every board has four M4 threaded holes on the back. Any size can be clamped by the edge with the [mounting fixture](/targets/mounting-fixture/).
+Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
+
+Any size can be clamped by the edge with the [mounting fixture](/targets/mounting-fixture/).
 
 ## What we cannot offer yet
 

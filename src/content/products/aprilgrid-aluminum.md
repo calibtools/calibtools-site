@@ -43,7 +43,7 @@ faq:
   - q: "Why not print the grid and measure the tags with a ruler?"
     a: "Because tagSize is the number that matters most: an error of 1 % in it is an error of 1 % in every distance Kalibr estimates. A print is fine for rehearsing the motion; the AprilGrid generator prints the same grid."
   - q: "How should the board be mounted for a recording?"
-    a: "So that it does not move at all. Fix it to a wall or a heavy stand; a board that sways on a light tripod shows up as noise in the result. Every board has four M4 threaded holes on the rear."
+    a: "So that it does not move at all. Fix it to a wall or a heavy stand; a board that sways on a light tripod shows up as noise in the result. The M4 threaded holes on the rear take a wall bracket or a stand plate."
   - q: "Can I use the board without Kalibr?"
     a: "Yes. OpenCV reads the tags with cv2.aruco.DICT_APRILTAG_36h11, and robotics stacks that already use AprilTag can detect it with their own detector. For a stereo or hand-eye calibration in OpenCV on the same rig, a ChArUco board is the better fit for that step."
 ---
@@ -102,7 +102,9 @@ The tag grid is centered on the board with a white margin of 6 to 31 mm, dependi
 
 For camera-IMU work the board must not move at all during the recording. Fix it to a wall or a heavy stand; a board that sways on a light tripod shows up as noise in the result.
 
-Every board has four M4 threaded holes on the rear. The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps any size onto a tripod or a lab post.
+Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
+
+The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps any size onto a tripod or a lab post.
 
 ## Material and print
 
