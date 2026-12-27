@@ -26,14 +26,25 @@ describe('getProductImages', () => {
     ]);
   });
 
-  it('returns images for mounting-fixture (3 images)', () => {
+  it('returns images for mounting-fixture (8 images)', () => {
     const images = getProductImages('mounting-fixture');
-    expect(images.length).toBe(3);
+    expect(images.length).toBe(8);
     expect(images.map((i) => i.file)).toEqual([
-      '01-hero.webp',
-      '02-mounted.webp',
-      '03-detail.webp',
+      '01-front.webp',
+      '02-fixed-jaw.webp',
+      '03-open-jaws.webp',
+      '04-underside.webp',
+      '05-knob.webp',
+      '06-on-tripod.webp',
+      '07-rear.webp',
+      '08-bench.webp',
     ]);
+  });
+
+  it('mounting-fixture pictures show the single clamp, not the old two-clamp rail', () => {
+    const alts = getProductImages('mounting-fixture').map((i) => i.alt).join(' ');
+    expect(alts).not.toMatch(/rail|two .*clamps|extrusion/i);
+    expect(alts).not.toMatch(/CALIB\.TOOLS/);
   });
 
   it('returns empty array for unknown handle (fallback to render pipeline)', () => {
