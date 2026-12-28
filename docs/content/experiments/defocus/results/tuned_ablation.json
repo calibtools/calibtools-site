@@ -1,0 +1,80 @@
+{
+ "opencv": "4.14.0",
+ "poses": 100,
+ "discs": {
+  "5": {
+   "default": {
+    "read": 81,
+    "corners_median": 38.0,
+    "corner_rms_median_px": 0.11186384105998297
+   },
+   "tryRefineMarkers": {
+    "read": 97,
+    "corners_median": 54.0,
+    "corner_rms_median_px": 0.12234311439737014
+   },
+   "errorCorrectionRate 1.0": {
+    "read": 96,
+    "corners_median": 49.5,
+    "corner_rms_median_px": 0.11393371732460314
+   },
+   "perspectiveRemovePixelPerCell 8, margin 0.3": {
+    "read": 92,
+    "corners_median": 45.0,
+    "corner_rms_median_px": 0.11245888475388169
+   },
+   "adaptiveThreshWinSizeMax 73": {
+    "read": 83,
+    "corners_median": 37.0,
+    "corner_rms_median_px": 0.11347715477731551
+   },
+   "polygonalApproxAccuracyRate 0.05": {
+    "read": 81,
+    "corners_median": 38.0,
+    "corner_rms_median_px": 0.11186384105998297
+   },
+   "all of the above": {
+    "read": 97,
+    "corners_median": 54.0,
+    "corner_rms_median_px": 0.11997082160355615
+   }
+  },
+  "7": {
+   "default": {
+    "read": 18,
+    "corners_median": 39.5,
+    "corner_rms_median_px": 0.11470760784847685
+   },
+   "tryRefineMarkers": {
+    "read": 47,
+    "corners_median": 54.0,
+    "corner_rms_median_px": 0.12375630884019914
+   },
+   "errorCorrectionRate 1.0": {
+    "read": 45,
+    "corners_median": 26.0,
+    "corner_rms_median_px": 0.12109587180712793
+   },
+   "perspectiveRemovePixelPerCell 8, margin 0.3": {
+    "read": 30,
+    "corners_median": 20.5,
+    "corner_rms_median_px": 0.11292534602585791
+   },
+   "adaptiveThreshWinSizeMax 73": {
+    "read": 20,
+    "corners_median": 33.0,
+    "corner_rms_median_px": 0.12925839337970707
+   },
+   "polygonalApproxAccuracyRate 0.05": {
+    "read": 18,
+    "corners_median": 39.5,
+    "corner_rms_median_px": 0.11470760784847685
+   },
+   "all of the above": {
+    "read": 79,
+    "corners_median": 54.0,
+    "corner_rms_median_px": 0.1364777675066352
+   }
+  }
+ }
+}
