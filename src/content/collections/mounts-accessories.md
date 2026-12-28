@@ -9,7 +9,7 @@ sellingPoints:
 color: gray
 pairsWith: []
 specsTable:
-  - { label: "Fixture thread", value: "¼″-20 UNC" }
+  - { label: "Fixture thread", value: "¼″-20 and 3/8″-16 UNC" }
   - { label: "Fixture material", value: "Anodized aluminum" }
 brandNote: "A good board on a wobbly mount still gives you a bad calibration. Start with something that holds still."
 ---
@@ -34,4 +34,4 @@ Each accessory comes with its datasheet.
 ## FAQ
 
 **Does the fixture fit my board?**
-It clamps any Calib.Tools board up to 800 × 600 mm, with jaws from 2 to 16 mm. The ¼″-20 UNC thread fits standard camera tripods and lab clamps.
+It clamps boards from 2 to 16 mm thick and up to 5 kg, which covers our aluminum boards up to 600 × 400 mm and our ceramic plates. The base takes ¼″-20 and 3/8″-16 screws, the threads on camera tripods and lab clamps.

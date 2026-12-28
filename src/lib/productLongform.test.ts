@@ -151,12 +151,26 @@ describe('long-form batch 2 (C6)', () => {
   });
 
   it('fixture figures match the datasheet', () => {
-    const { body } = splitFrontmatter(readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8'));
+    const raw = readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8');
+    const { body } = splitFrontmatter(raw);
     const ds = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-ACC-A-FIX-14.md'), 'utf-8');
-    for (const fact of ['120 mm', '180 g', '7 mm deep', '3.9 kg', '5 kg', '3 mm hex key']) {
+    for (const fact of ['120 mm', '385 g', '19 mm', '3.9 kg', '5 kg', '3/8″-16', 'TPU']) {
       expect(ds, fact).toContain(fact);
       expect(body, fact).toContain(fact);
     }
+    // Figures of the earlier draft design, and promises the design does not back
+    for (const stale of ['180 g', '15 mm', '7 mm deep', 'bushing', 'hex key', 'load rating', 'never clamp across', 'any Calib.Tools']) {
+      expect(ds, stale).not.toContain(stale);
+      expect(raw, stale).not.toContain(stale);
+    }
+    const collection = readFileSync(resolve(CONTENT, 'collections/mounts-accessories.md'), 'utf-8');
+    expect(collection).not.toMatch(/any Calib\.Tools board|800 × 600/);
+  });
+
+  it('fixture page tells the customer how much of the edge the jaws cover', () => {
+    const { body } = splitFrontmatter(readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8'));
+    expect(body).toMatch(/cover[^.]*19 mm/);
+    expect(body).toMatch(/margin/);
   });
 });
 
