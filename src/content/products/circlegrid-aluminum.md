@@ -124,7 +124,7 @@ The grid is centered with a white quiet zone of at least one circle pitch on eve
 
 Every board has M4 threaded holes on the rear, centered on the board: four on a 100 × 100 mm square on every size, and four more on a 200 × 100 mm rectangle on 400 × 300 mm and larger. The holes are blind; a screw may enter the board by no more than 3.5 mm.
 
-The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14) clamps boards up to 600 × 400 mm onto a tripod or a lab post.
+The [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX1416) clamps boards up to 600 × 400 mm onto a tripod or a lab post.
 
 ## Material and print
 

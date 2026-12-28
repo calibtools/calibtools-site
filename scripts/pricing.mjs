@@ -162,7 +162,7 @@ const SHOPIFY_VARIANTS = {
   'HAL-P-800X600': { shopifySkus: ['CT-HAL-A-800X600-STD'], oldUsd: null },
 
   // Accessories / services — 1 variant each
-  'CT-ACC-M-FIX14':   { shopifySkus: ['CT-ACC-M-FIX14'], oldUsd: 39 },
+  'CT-ACC-M-FIX1416':   { shopifySkus: ['CT-ACC-M-FIX1416'], oldUsd: 39 },
   'CT-SVC-CERT-ILAC': { shopifySkus: ['CT-SVC-CERT-ILAC'], oldUsd: 149 },
 };
 
@@ -219,7 +219,7 @@ const CATALOG = [
   { sku: 'CT-CHA-C-230X140', sizeKey: 'CHA-C-230X140', handle: 'charuco-ceramic', family: 'CHA-C', widthMm: 230, heightMm: 140, anchorEur: null, anchorSource: 'Power-law extrapolation from 110×85 + 150×100', note: `Extrapolated: €/cm² = ${CERAMIC_FIT.a.toFixed(2)} × area^${CERAMIC_FIT.b.toFixed(4)}` },
 
   // Mounting fixture — owner override
-  { sku: 'CT-ACC-M-FIX14', sizeKey: 'CT-ACC-M-FIX14', handle: 'mounting-fixture', family: 'ACC', widthMm: null, heightMm: null, anchorEur: null, anchorSource: 'Owner override (band €140–180)', note: 'Owner-set €163; different construction from calib.io MNTFIX01 @ €240' },
+  { sku: 'CT-ACC-M-FIX1416', sizeKey: 'CT-ACC-M-FIX1416', handle: 'mounting-fixture', family: 'ACC', widthMm: null, heightMm: null, anchorEur: null, anchorSource: 'Owner override (band €140–180)', note: 'Owner-set €163; different construction from calib.io MNTFIX01 @ €240' },
 
   // ILAC certificate — owner decision from Calibvision anchor
   { sku: 'CT-SVC-CERT-ILAC', sizeKey: 'CT-SVC-CERT-ILAC', handle: 'certificate-ilac', family: 'SVC', widthMm: null, heightMm: null, anchorEur: null, anchorSource: 'Calibvision CNAS cert ≈$260/PN → owner $307', note: 'Owner-set $307; EUR derived via ECB rate' },
@@ -240,7 +240,7 @@ function generateLadder() {
       pctAbove = item.anchorEur != null
         ? (((proposedEur - item.anchorEur) / item.anchorEur) * 100).toFixed(1)
         : null;
-    } else if (item.sku === 'CT-ACC-M-FIX14') {
+    } else if (item.sku === 'CT-ACC-M-FIX1416') {
       // Owner override: €163
       proposedEur = 163;
       proposedUsd = convertToUsd(163);
@@ -304,7 +304,7 @@ function ladderMarkdown({ rows, monotonicity }) {
     `- **Ceramic 110×85 + 150×100**: same ×1.175 rule from calib.io ceramic anchors.`,
     `- **Ceramic 185×110 + 230×140**: power-law extrapolation €/cm² = ${CERAMIC_FIT.a.toFixed(2)} × area^${CERAMIC_FIT.b.toFixed(4)}`,
     '  fitted through the two anchored ceramic points.',
-    '- **Fixture CT-ACC-M-FIX14**: owner-set €163 (band €140–180); different construction from calib.io MNTFIX01.',
+    '- **Fixture CT-ACC-M-FIX1416**: owner-set €163 (band €140–180); different construction from calib.io MNTFIX01.',
     '- **Certificate CT-SVC-CERT-ILAC**: owner-set $307 from Calibvision CNAS ≈$260 anchor; EUR derived.',
     '- **USD**: EUR × ECB rate, precise-rounded.',
     '',

@@ -204,7 +204,7 @@ export function parseDatasheet(md: string): DSParsed {
         }
       }
     } else {
-      // Flat table (like CT-ACC-M-FIX14)
+      // Flat table (like CT-ACC-M-FIX1416)
       const tbl = parseMarkdownTable(specSection);
       if (tbl) {
         specGroups.push({
@@ -400,7 +400,7 @@ function chaCSpecTables(): string {
       ['Surface', '<span class="mono">Ra \u2264 0.4 \u00b5m</span>; lapped, non-glare.'],
       ['Edges', '<span class="mono">0.5 mm</span> chamfer, ground.'],
       ['Weight', '<span class="mono">\u2248 11 kg/m\u00b2</span>; 150 \u00d7 100: <span class="mono">0.17 kg</span>.'],
-      ['Mounting', 'No holes. Use CT-ACC-M-FIX14 fixture, vacuum chuck or kinematic mount.'],
+      ['Mounting', 'No holes. Use CT-ACC-M-FIX1416 fixture, vacuum chuck or kinematic mount.'],
     ],
     '', undefined, ['28%', '72%'],
   );

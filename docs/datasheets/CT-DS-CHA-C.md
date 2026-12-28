@@ -42,7 +42,7 @@ Start ID 0, row-major, OpenCV ≥ 4.6 placement. Larger ceramic plates (up to 40
 | Surface | Lapped; Ra ≤ 0.4 µm |
 | Weight | ≈ 11 kg/m² (150 × 100: ≈ 0.17 kg) |
 | Edges | Ground, 0.5 mm chamfer |
-| Mounting | Supplied in a padded case; use CT-ACC-M-FIX14 soft-jaw fixture or a vacuum/three-point kinematic mount. No holes. |
+| Mounting | Supplied in a padded case; use CT-ACC-M-FIX1416 soft-jaw fixture or a vacuum/three-point kinematic mount. No holes. |
 
 ### Environment
 
@@ -60,7 +60,7 @@ Start ID 0, row-major, OpenCV ≥ 4.6 placement. Larger ceramic plates (up to 40
 | Measurement | Every board is measured before it ships (features, flatness, visual) |
 | Files | `.opencv.json`, `.ros2.yaml`, `.halcon.txt` (HALCON point tuple), `.dxf` |
 | Lead time | Made to order — 10–15 business days to dispatch |
-| Options | Fixture CT-ACC-M-FIX14 · custom NRE |
+| Options | Fixture CT-ACC-M-FIX1416 · custom NRE |
 
 ## Compliance and customs
 

@@ -92,7 +92,7 @@ describe('boardDrawingSvg', () => {
 
   it('returns nothing for a part number that is not a stock ChArUco board', () => {
     expect(drawingForPartNumber('CT-XXX-A-1X1')).toBeUndefined();
-    expect(drawingForPartNumber('CT-ACC-M-FIX14')).toBeUndefined();
+    expect(drawingForPartNumber('CT-ACC-M-FIX1416')).toBeUndefined();
   });
 
   it('rejects a pattern that does not fit on the board', () => {

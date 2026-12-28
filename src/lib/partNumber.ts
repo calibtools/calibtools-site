@@ -2,7 +2,7 @@
  * Calib.Tools part-number grammar (Part Numbering System v3).
  *
  * Board-type families:  CT-FFF-M-SIZE-VAR[-OPT[-OPT]]
- * Accessories:          CT-ACC-M-{TYPE}{SPEC}        e.g. CT-ACC-M-FIX14
+ * Accessories:          CT-ACC-M-{TYPE}{SPEC}        e.g. CT-ACC-M-FIX1416
  * Services:             CT-SVC-{TYPE}[-{SPEC}]       e.g. CT-SVC-CERT-ILAC
  * Kits:                 CT-KIT-X-{NNN}               e.g. CT-KIT-X-001
  *
@@ -158,7 +158,7 @@ export function parse(pn: string): ParseResult {
   if (family === 'ACC') {
     if (seg.length !== 4) errors.push('accessory format is CT-ACC-M-TYPESPEC');
     if (seg[2] && !(seg[2] in MATERIALS)) errors.push(`unknown material "${seg[2]}"`);
-    if (seg[3] && !/^[A-Z]{3}[1-9][0-9]{0,4}[A-Z]?$/.test(seg[3])) errors.push('accessory code is 3 letters + spec, e.g. FIX14');
+    if (seg[3] && !/^[A-Z]{3}[1-9][0-9]{0,4}[A-Z]?$/.test(seg[3])) errors.push('accessory code is 3 letters + spec, e.g. FIX1416');
     if (seg[3] && !(ACC_TYPES as readonly string[]).includes(seg[3].slice(0, 3))) errors.push('unknown accessory type');
     const value: PartNumber = { family, material: (seg[2] ?? '') as Material, size: '', variant: seg[3] ?? '', options: [] };
     return { ok: errors.length === 0, value, errors };

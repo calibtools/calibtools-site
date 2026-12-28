@@ -17,7 +17,7 @@ describe('partNumber.parse', () => {
     'CT-IQC-L-A3-ESFR',
     'CT-IQC-L-A3-NOIS',
     'CT-RES-G-L300-SCL',
-    'CT-ACC-M-FIX14',
+    'CT-ACC-M-FIX1416',
     'CT-SVC-CERT-ILAC',
     'CT-SVC-RECAL',
     'CT-KIT-X-001',

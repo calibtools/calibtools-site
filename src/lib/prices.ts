@@ -60,7 +60,7 @@ export const PRICE_LADDER: FallbackPrice[] = [
   { sku: 'CT-CHA-C-185X110', eur: 1306 },
   { sku: 'CT-CHA-C-230X140', eur: 1748 },
   // Fixture
-  { sku: 'CT-ACC-M-FIX14', eur: 163 },
+  { sku: 'CT-ACC-M-FIX1416', eur: 163 },
   // Certificate
   { sku: 'CT-SVC-CERT-ILAC', eur: 276 },
 ];

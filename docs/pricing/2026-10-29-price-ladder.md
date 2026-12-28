@@ -9,7 +9,7 @@ ECB EUR/USD reference rate: **1.1133** (2026-10-28)
 - **Ceramic 110×85 + 150×100**: same ×1.175 rule from calib.io ceramic anchors.
 - **Ceramic 185×110 + 230×140**: power-law extrapolation €/cm² = 44.67 × area^-0.3650
   fitted through the two anchored ceramic points.
-- **Fixture CT-ACC-M-FIX14**: owner-set €163 (band €140–180); different construction from calib.io MNTFIX01.
+- **Fixture CT-ACC-M-FIX1416**: owner-set €163 (band €140–180); different construction from calib.io MNTFIX01.
 - **Certificate CT-SVC-CERT-ILAC**: owner-set $307 from Calibvision CNAS ≈$260 anchor; EUR derived.
 - **USD**: EUR × ECB rate, precise-rounded.
 
@@ -51,7 +51,7 @@ ECB EUR/USD reference rate: **1.1133** (2026-10-28)
 | CT-CHA-C-150X100 | 150×100 | €915 | calib.io CCT150100F ceramic 150×100 | — | €1076 | $1198 | +17.6% | 7.1733 | Like-for-like; not yet in Shopify |
 | CT-CHA-C-185X110 | 185×110 | — | Power-law extrapolation from 110×85 + 150×100 | $239 | €1306 | $1454 | — | 6.4177 | Extrapolated: €/cm² = 44.67 × area^-0.3650 |
 | CT-CHA-C-230X140 | 230×140 | — | Power-law extrapolation from 110×85 + 150×100 | $299 | €1748 | $1946 | — | 5.4286 | Extrapolated: €/cm² = 44.67 × area^-0.3650 |
-| CT-ACC-M-FIX14 | — | — | Owner override (band €140–180) | $39 | €163 | $181 | — | — | Owner-set €163; different construction from calib.io MNTFIX01 @ €240 |
+| CT-ACC-M-FIX1416 | — | — | Owner override (band €140–180) | $39 | €163 | $181 | — | — | Owner-set €163; different construction from calib.io MNTFIX01 @ €240 |
 | CT-SVC-CERT-ILAC | — | — | Calibvision CNAS cert ≈$260/PN → owner $307 | $149 | €276 | $307 | — | — | Owner-set $307; EUR derived via ECB rate |
 
 ## Monotonicity check
