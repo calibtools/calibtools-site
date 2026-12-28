@@ -95,7 +95,7 @@ With a ring light or a flash close to the lens, tilt the plate a few degrees so 
 
 The plate is 3 mm thick with ground edges and a 0.5 mm chamfer, and it has no holes. It is supplied in a padded case. Hold it by the edges; ceramic is hard but can chip if it falls on a hard floor.
 
-Mount it without bending it: in the soft jaws of the [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX14), on three support points, or on a vacuum chuck. Flatness is 20 µm or better over the pattern area, and a clamp that forces the plate against an uneven surface gives that away.
+Mount it without bending it: in the soft jaws of the [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX1416), on three support points, or on a vacuum chuck. Flatness is 20 µm or better over the pattern area, and a clamp that forces the plate against an uneven surface gives that away.
 
 ## Measured before it ships
 

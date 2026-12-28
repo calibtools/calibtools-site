@@ -107,8 +107,9 @@ describe('parseDatasheet', () => {
     expect(ds.ordering!.rows.length).toBe(5);
   });
 
-  it('parses CT-ACC-M-FIX14 as a flat spec table', () => {
+  it('parses CT-ACC-M-FIX1416 as a flat spec table', () => {
     const ds = _parseDatasheet(ACC_FIX_MD);
+    expect(ACC_FIX_MD).toContain('| Part number | CT-ACC-M-FIX1416 |');
     expect(ds.specGroups.length).toBeGreaterThanOrEqual(1);
     const specs = ds.specGroups[0];
     expect(specs.rows.some((r) => r[0].includes('Jaw opening'))).toBe(true);

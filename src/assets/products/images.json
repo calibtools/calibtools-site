@@ -241,21 +241,51 @@
   },
   {
     "handle": "mounting-fixture",
-    "file": "01-hero.webp",
+    "file": "01-front.webp",
     "kind": "ai",
-    "alt": "Calib.Tools CT-ACC-M-FIX14 mounting fixture with two black anodized edge clamps, red thumb screws and an aluminum extrusion rail on a white background."
+    "alt": "Calib.Tools mounting fixture seen from the adjustment side: one black anodized clamp body with a red knurled thumb screw and the engraved wordmark, on a white background."
   },
   {
     "handle": "mounting-fixture",
-    "file": "02-mounted.webp",
+    "file": "02-fixed-jaw.webp",
     "kind": "ai",
-    "alt": "Calib.Tools mounting fixture on a tripod holding a 400 by 300 mm checkerboard calibration board by its top and bottom edges, seen from the front left."
+    "alt": "Fixed-jaw side of the mounting fixture with the Calib.Tools wordmark centered on the black body and the red knob behind it."
   },
   {
     "handle": "mounting-fixture",
-    "file": "03-detail.webp",
+    "file": "03-open-jaws.webp",
     "kind": "ai",
-    "alt": "Calib.Tools mounting fixture macro of a clamp with its gray rubber lip and red thumb screw gripping a board edge next to the engraved rail."
+    "alt": "Mounting fixture with the jaws open, showing the black pads along the full jaw width, two guide pins and the central adjustment screw."
+  },
+  {
+    "handle": "mounting-fixture",
+    "file": "04-underside.webp",
+    "kind": "ai",
+    "alt": "Underside of the mounting fixture with the threaded tripod insert in the center of the base."
+  },
+  {
+    "handle": "mounting-fixture",
+    "file": "05-knob.webp",
+    "kind": "ai",
+    "alt": "Close-up of the red diamond-knurled knob on its stainless steel screw between the two guide pins of the mounting fixture."
+  },
+  {
+    "handle": "mounting-fixture",
+    "file": "06-on-tripod.webp",
+    "kind": "ai",
+    "alt": "Checkerboard calibration board, 12 by 7 squares, held along its lower edge by the mounting fixture on a tripod ball head; a white margin stays clear between the bottom row of squares and the jaws."
+  },
+  {
+    "handle": "mounting-fixture",
+    "file": "07-rear.webp",
+    "kind": "ai",
+    "alt": "Rear of an aluminum calibration board clamped in the mounting fixture above a tripod ball head, seen from the adjustment side."
+  },
+  {
+    "handle": "mounting-fixture",
+    "file": "08-bench.webp",
+    "kind": "ai",
+    "alt": "Machine vision camera on an optical table facing a checkerboard held by the mounting fixture on a post; every square is clear of the jaws."
   },
   {
     "handle": "certificate-ilac",

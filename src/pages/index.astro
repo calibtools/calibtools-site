@@ -11,7 +11,7 @@ import { getAllPublishedReviews } from '@/lib/reviews';
 import { TAGLINE, HOME_HEADLINE, RETURNS_LINE, ALUMINUM_TOLERANCE, ALUMINUM_FLATNESS, CERAMIC_ACCURACY, LEAD_TIME_WEEKS, RETURN_WINDOW_DAYS } from '@/lib/claims';
 import CollectionTiles from '@/components/CollectionTiles.astro';
 import { drawingForPartNumber } from '@/lib/boardDrawing';
-import { partNumberIndex } from '@/lib/partNumberLookup';
+import { lookupIndex } from '@/lib/partNumberLookup';
 import partNumbersCsv from '../../data/part-numbers.csv?raw';
 import Stars from '@/components/Stars';
 
@@ -32,7 +32,7 @@ const fovOut = calculateFov(fovIn.sensorW, fovIn.sensorH, fovIn.focal, fovIn.dis
 const fovBoard = recommendBoard(fovOut.hCoverage, fovOut.vCoverage, fovOut.gsd);
 
 /* Part numbers → product pages, for the "Have a part number?" box */
-const pnIndex = partNumberIndex(partNumbersCsv);
+const pnIndex = lookupIndex(partNumbersCsv);
 const PN_EXAMPLE = 'CT-CHA-A-400X300-D5';
 
 /* Shortcuts by pattern */

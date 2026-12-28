@@ -13,7 +13,7 @@ import aluminumImg from '@/assets/categories/aluminum-boards.webp';
 import ceramicImg from '@/assets/categories/ceramic-glass.webp';
 import lidarIqImg from '@/assets/categories/lidar-image-quality.webp';
 import multiSensorImg from '@/assets/categories/multi-sensor.webp';
-import mountsImg from '@/assets/products/mounting-fixture/01-hero.webp';
+import mountsImg from '@/assets/products/mounting-fixture/01-front.webp';
 import { formatCardPrice, type Collection } from '@/lib/shopify';
 import { toScaleOutlines } from '@/lib/boardDrawing';
 import { ALUMINUM_SIZES, CERAMIC_SIZES } from '@/lib/boardSizes';
@@ -31,7 +31,7 @@ const images: Record<string, { src: ImageMetadata; alt: string }> = {
   'ceramic-glass': { src: ceramicImg, alt: '150 by 100 mm white ceramic ChArUco plate lying flat, seen from the front left, with a steel rule along its front edge.' },
   'lidar-image-quality': { src: lidarIqImg, alt: 'Three square matte reflectance panels side by side: dark gray, mid gray and near white.' },
   'multi-sensor': { src: multiSensorImg, alt: 'Example layout of a LiDAR-camera target: a square panel with four ArUco markers and four circular holes cut through it.' },
-  'mounts-accessories': { src: mountsImg, alt: 'Calib.Tools CT-ACC-M-FIX14 mounting fixture with two black anodized edge clamps and red thumb screws.' },
+  'mounts-accessories': { src: mountsImg, alt: 'Calib.Tools mounting fixture: a black anodized clamp with a red knurled thumb screw.' },
 };
 
 const tiles = await Promise.all(collections.map(async (c) => {

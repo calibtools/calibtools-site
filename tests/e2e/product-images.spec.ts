@@ -46,14 +46,14 @@ test.describe('product page with local images: charuco-aluminum', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Mounting fixture: 3 images
+// Mounting fixture: 8 images
 // ---------------------------------------------------------------------------
 
-test.describe('product page: mounting-fixture (3 images)', () => {
-  test('gallery shows 3 thumbnail images', async ({ page }) => {
+test.describe('product page: mounting-fixture (8 images)', () => {
+  test('gallery shows 8 thumbnail images', async ({ page }) => {
     await page.goto('/targets/mounting-fixture/');
     const thumbnails = page.locator('[data-gallery] [role="tab"]');
-    await expect(thumbnails).toHaveCount(3);
+    await expect(thumbnails).toHaveCount(8);
   });
 });
 

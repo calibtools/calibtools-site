@@ -34,7 +34,7 @@ Quote your order number and the batch number in any support request.
 
 Accuracy depends on the board staying flat during capture.
 
-- **Tripod / stand**: use the ¼″ mounting fixture (CT-ACC-M-FIX14) or an M4 insert plate where available. Clamp across the full edge, not at a point.
+- **Tripod / stand**: use the ¼″ mounting fixture (CT-ACC-M-FIX1416) or an M4 insert plate where available. Clamp across the full edge, not at a point.
 - **Wall / fixture**: mount on at least three points in one plane; do not bolt a board flat to a surface that is itself not flat.
 - **Robot**: use the ISO 9409-1-50 flange adapter (ACC-A-FLG-ISO50). Keep cable strain off the board.
 - **Hand-held**: acceptable for boards up to 400 × 300 mm. Hold at two opposite edges; keep the board still during exposure.

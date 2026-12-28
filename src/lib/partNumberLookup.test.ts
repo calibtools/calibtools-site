@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { normalizePartNumber, partNumberIndex, resolvePartNumber } from './partNumberLookup';
+import { lookupIndex, normalizePartNumber, partNumberIndex, resolvePartNumber } from './partNumberLookup';
 
 const csv = readFileSync(resolve(__dirname, '../../data/part-numbers.csv'), 'utf-8');
 const index = partNumberIndex(csv);
@@ -25,7 +25,29 @@ describe('part number lookup (home page box)', () => {
     expect(resolvePartNumber('CT-CHA-A-400X300-D5', index)).toBe('/targets/charuco-aluminum/?size=400%C3%97300&dictionary=DICT_5X5_100');
     expect(resolvePartNumber('CT-CHT-A-200X150-C', index)).toBe('/targets/checkerboard-aluminum/?size=200%C3%97150&pattern=Coarse');
     expect(resolvePartNumber('CT-HAL-A-300X200-STD', index)).toBe('/targets/halcon-aluminum/?size=300x200');
-    expect(resolvePartNumber('CT-ACC-M-FIX14', index)).toBe('/targets/mounting-fixture/');
+    expect(resolvePartNumber('CT-ACC-M-FIX1416', index)).toBe('/targets/mounting-fixture/');
+  });
+
+  it('still finds the fixture by the part number it was sold under before the rename', () => {
+    expect(index['CT-ACC-M-FIX1416']).toBe('mounting-fixture');
+    expect(index['CT-ACC-M-FIX14']).toBeUndefined();
+    const all = lookupIndex(csv);
+    expect(resolvePartNumber('CT-ACC-M-FIX14', all)).toBe('/targets/mounting-fixture/');
+    expect(resolvePartNumber('acc-m-fix14', all)).toBe('/targets/mounting-fixture/');
+    expect(resolvePartNumber('CT-ACC-M-FIX1416', all)).toBe('/targets/mounting-fixture/');
+  });
+
+  it('no product page, datasheet or manual still names the fixture CT-ACC-M-FIX14', () => {
+    const roots = ['src/content/products', 'docs/datasheets', 'docs/datasheets/common'];
+    const hits: string[] = [];
+    for (const dir of roots) {
+      for (const f of readdirSync(resolve(process.cwd(), dir))) {
+        if (!f.endsWith('.md')) continue;
+        const text = readFileSync(resolve(process.cwd(), dir, f), 'utf-8');
+        if (/CT-ACC-M-FIX14(?!16)/.test(text)) hits.push(`${dir}/${f}`);
+      }
+    }
+    expect(hits).toEqual([]);
   });
 
   it('is forgiving about case, spaces and the multiplication sign', () => {

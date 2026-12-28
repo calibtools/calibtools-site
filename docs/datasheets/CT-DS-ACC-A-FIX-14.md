@@ -9,13 +9,13 @@ family: ACC
 material: A
 ---
 
-Edge clamp that holds any Calib.Tools target on a tripod, light stand or arm with a standard ¼″-20 thread. Soft jaws protect ceramic and glass; the clamp spans the full jaw width so aluminum boards are not point-loaded.
+Edge clamp that holds targets up to 5 kg on a tripod, light stand or arm with a standard ¼″-20 thread. Soft jaws protect ceramic and glass; the clamp spans the full jaw width so aluminum boards are not point-loaded.
 
 ## Specifications
 
 | | |
 |---|---|
-| Part number | CT-ACC-M-FIX14 |
+| Part number | CT-ACC-M-FIX1416 |
 | Material | Anodised aluminum 6061, black; TPU soft jaws (Shore 70A) |
 | Jaw opening | 2 – 16 mm (covers 3 mm ceramic to 15 mm honeycomb) |
 | Jaw width | 120 mm |

@@ -16,7 +16,7 @@ brandNote: "A good board on a wobbly mount still gives you a bad calibration. St
 
 ## Overview
 
-Accessories for your Calib.Tools targets. The Target Mounting Fixture, ¼″-20, clamps any of our boards by the edge, aluminum or ceramic, and holds it steady on a tripod or lab post.
+Accessories for your Calib.Tools targets. The Target Mounting Fixture, ¼″-20, clamps boards up to 5 kg by the edge, aluminum or ceramic, and holds it steady on a tripod or lab post.
 
 ## Specifications
 
