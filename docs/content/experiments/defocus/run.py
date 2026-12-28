@@ -1,0 +1,34 @@
+"""20 calibration sessions of 20 views for every band, defocus disc and detector that read at least 20 views.
+Run after pool.py: python run.py  (about 6 minutes). Writes results/sessions.json."""
+import json, time, numpy as np, cv2
+import lab
+
+SESSIONS, VIEWS = 20, 20
+P = np.load("results/pool.npz", allow_pickle=True)
+summary = json.load(open("results/pool_summary.json"))
+out = {"opencv": cv2.__version__, "sessions": SESSIONS, "views": VIEWS, "cases": []}
+t0 = time.time()
+for band, b in summary["bands"].items():
+    for disc_s in b["discs"]:
+        disc = int(disc_s)
+        for det in lab.DETECTORS:
+            sel = np.where((P["band"] == band) & (P["disc"] == disc) & (P["det"] == det))[0]
+            views = [(P["ids"][i], P["corners"][i]) for i in sel if P["ids"][i] is not None]
+            case = dict(band=band, disc=disc, det=det, read=len(views), of=int(len(sel)), sessions=[])
+            if len(views) >= VIEWS:
+                for s in range(SESSIONS):
+                    rng = np.random.default_rng(1000 * disc + s + (50000 if band.startswith("near") else 0))   # same seed for every detector: when all read every view, they calibrate from the same views
+                    pick = rng.choice(len(views), VIEWS, replace=False)
+                    objs = [lab.OBJ[views[i][0]] for i in pick]; imgs = [views[i][1] for i in pick]
+                    rms, K2, d2, _, _ = cv2.calibrateCamera(objs, imgs, (lab.W, lab.H), None, None)
+                    mean, worst = lab.model_error(K2, d2)
+                    case["sessions"].append(dict(rms=float(rms), fx=float(K2[0, 0]), fy=float(K2[1, 1]), cx=float(K2[0, 2]), cy=float(K2[1, 2]),
+                                                 k1=float(d2.ravel()[0]), model_mean=min(mean, 1e6), model_worst=min(worst, 1e6),
+                                                 corners=int(sum(len(o) for o in objs))))
+            ok = case["sessions"]
+            print(f"{band} disc {disc:2d} {det:15s} read {len(views):3d}/{len(sel)}",
+                  (f"rms {np.median([x['rms'] for x in ok]):.3f} fx {np.median([x['fx'] for x in ok]):.1f} "
+                   f"model worst {np.median([x['model_worst'] for x in ok]):.2f} mean {np.median([x['model_mean'] for x in ok]):.3f}" if ok else "no calibration"),
+                  f"{time.time() - t0:.0f}s", flush=True)
+            out["cases"].append(case)
+json.dump(out, open("results/sessions.json", "w"), indent=1)

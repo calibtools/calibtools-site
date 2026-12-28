@@ -5,7 +5,7 @@ date: 2026-12-25
 updated: 2026-12-25
 readingTime: "9 min"
 keyRule: "No. A pinhole camera's intrinsics do not depend on how far the board was, so calibrate where the board covers the most pixels and keep the focus where the camera works. In our rendered sessions the calibration from a board 0.45 to 0.65 m away was 0.14 px wrong at its worst pixel and measured distances at 1.7 m to within 0.004 %; the calibration from the same board at 1.4 to 2 m was 3.70 px wrong and measured 0.29 % short, at 1.7 m as much as at 0.5 m. The far board still has to visit the corners of the image: held in the middle it left the model unconstrained there. Out of focus is the one cost of calibrating nearer: a 2 px blur lost 39 % of the views to the marker reader, 3 px nearly all of them, on 43 px squares."
-related: ["recalibrate-after-refocusing", "calibration-target-size", "how-many-calibration-images", "calibration-board-tilt-angle", "opencv-camera-calibration", "reprojection-error", "corner-detection-troubleshooting", "temperature-calibration-drift"]
+related: ["recalibrate-after-refocusing", "calibration-target-size", "how-many-calibration-images", "calibration-board-tilt-angle", "opencv-camera-calibration", "reprojection-error", "corner-detection-troubleshooting", "temperature-calibration-drift", "checkerboard-vs-charuco-out-of-focus"]
 products: ["charuco-aluminum", "checkerboard-aluminum"]
 sampleFiles: []
 faq:

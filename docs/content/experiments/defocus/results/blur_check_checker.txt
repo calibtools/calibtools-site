@@ -1,0 +1,13 @@
+/tmp/defocus/checker/view_00.png: SB, legacy; square 31 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_01.png: SB, legacy; square 48 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_02.png: SB, legacy; square 45 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_03.png: SB, legacy; square 38 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_04.png: SB, legacy; square 43 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_05.png: SB, legacy; square 50 px; edge 10-90 % width 7.5 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_06.png: SB, legacy; square 36 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+/tmp/defocus/checker/view_07.png: SB, legacy; square 46 px; edge 10-90 % width 7.4 px (sigma 2.9 px) from 48 edges
+
+8 of 8 images measured: squares 44 px, edge width 7.4 px, a defocus disc of about 11 px, 25 % of a square
+findChessboardCornersSB: 8 of 8 images; findChessboardCorners: 8 of 8
+on rendered boards SB read every view and calibrated within 0.7 px up to a disc of half a square, and read none at 40 px; the legacy reader degraded past a third of a square
+the blur is within what the readers tolerated in our test
