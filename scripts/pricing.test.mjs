@@ -165,12 +165,13 @@ describe('owner decisions', () => {
     expect(eur).toBeLessThan(285);
   });
 
-  it('fixture USD from €163 × ECB rate has good last digit', () => {
-    const usd = convertToUsd(163);
-    const lastDigit = ((usd % 10) + 10) % 10;
+  it('fixture EUR derived from the owner-set $374 has good last digit', () => {
+    const rawEur = 374 / ECB_EURUSD;
+    const eur = preciseRound(rawEur, rawEur - 3, rawEur + 3);
+    const lastDigit = ((eur % 10) + 10) % 10;
     expect([1, 2, 3, 4, 6, 7, 8]).toContain(lastDigit);
-    expect(usd).toBeGreaterThan(175);
-    expect(usd).toBeLessThan(190);
+    expect(eur).toBeGreaterThan(330);
+    expect(eur).toBeLessThan(342);
   });
 });
 
