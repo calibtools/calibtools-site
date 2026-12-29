@@ -1251,3 +1251,57 @@ export function halfTurnFigureSvg(rows: HalfTurnRow[]): string {
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- Defocus guide: views read by each board reader as the defocus disc grows, mid band of the defocus test ---- */
+
+export interface DefocusReaderCount { read: number; of: number }
+export type DefocusDiscTable = Record<string, Record<string, DefocusReaderCount>>;
+export const DEFOCUS_FIGURE_DISCS = [0, 3, 5, 7, 10, 14, 20, 28];
+export const DEFOCUS_FIGURE_READERS: [string, string][] = [
+  ['charuco6', 'ChArUco, 6 × 6 dictionary'],
+  ['charuco6-tuned', 'ChArUco, 6 × 6, tuned reader'],
+  ['charuco4', 'ChArUco, 4 × 4 dictionary'],
+  ['checker-sb', 'Checkerboard, SB reader'],
+  ['checker-legacy', 'Checkerboard, legacy reader'],
+];
+export interface DefocusRow { label: string; pct: number[] }
+
+/** Share of the 100 mid-band views each reader returned a board from, per defocus disc, from pool_summary.json. */
+export function defocusRows(discs: DefocusDiscTable): DefocusRow[] {
+  return DEFOCUS_FIGURE_READERS.map(([key, label]) => ({
+    label,
+    pct: DEFOCUS_FIGURE_DISCS.map((d) => {
+      const c = discs[String(d)]?.[key];
+      if (!c) throw new Error(`no count for ${key} at ${d} px`);
+      return (100 * c.read) / c.of;
+    }),
+  }));
+}
+
+/** Five readers by eight disc sizes: a cell per combination, ink when 95 % or more of the views were read, red below that, paper when none. */
+export function defocusFigureSvg(rows: DefocusRow[], squarePx: number): string {
+  const W = 640, x0 = 236, colW = 50, cellW = 44, rowH = 34, top = 112;
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">Views in which the board was read</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">By reader and by defocus disc, 100 views each, ${squarePx.toFixed(0)} px squares</text>`;
+  o += `<text x="20" y="${top - 28}" font-size="13" fill="${MUTED}">Reader</text>`;
+  o += `<text x="${x0}" y="${top - 28}" font-size="13" fill="${MUTED}">Defocus disc, px</text>`;
+  DEFOCUS_FIGURE_DISCS.forEach((d, j) => {
+    o += `<text x="${x0 + j * colW + cellW / 2}" y="${top - 10}" text-anchor="middle" font-size="13" fill="${INK}" ${MONO}>${d}</text>`;
+  });
+  o += `<line x1="20" y1="${top - 4}" x2="${W - 20}" y2="${top - 4}" stroke="${LINE}" stroke-width="0.8"/>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 19}" font-size="13" fill="${INK}">${r.label}</text>`;
+    r.pct.forEach((v, j) => {
+      const x = x0 + j * colW, fill = v >= 95 ? INK : v > 0 ? RED : '#F4F3EF', ink = v > 0 ? '#fff' : MUTED;
+      o += `<rect x="${x}" y="${y + 3}" width="${cellW}" height="24" fill="${fill}"/>`;
+      o += `<text x="${x + cellW / 2}" y="${y + 19}" text-anchor="middle" font-size="12.5" fill="${ink}" ${MONO}>${v.toFixed(0)}</text>`;
+    });
+  });
+  const yl = top + rows.length * rowH + 16;
+  o += `<rect x="20" y="${yl - 11}" width="12" height="12" fill="${INK}"/><text x="38" y="${yl}" font-size="13" fill="${INK}">95 % or more of the views</text>`;
+  o += `<rect x="226" y="${yl - 11}" width="12" height="12" fill="${RED}"/><text x="244" y="${yl}" font-size="13" fill="${INK}">some views</text>`;
+  o += `<rect x="344" y="${yl - 11}" width="12" height="12" fill="#F4F3EF" stroke="${LINE}" stroke-width="0.6"/><text x="362" y="${yl}" font-size="13" fill="${INK}">none</text>`;
+  const H = yl + 14;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}

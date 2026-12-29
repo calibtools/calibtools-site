@@ -1,0 +1,16 @@
+disc 5 default                                       read  81/100 corners 38
+disc 5 tryRefineMarkers                              read  97/100 corners 54
+disc 5 errorCorrectionRate 1.0                       read  96/100 corners 50
+disc 5 perspectiveRemovePixelPerCell 8, margin 0.3   read  92/100 corners 45
+disc 5 adaptiveThreshWinSizeMax 73                   read  83/100 corners 37
+disc 5 polygonalApproxAccuracyRate 0.05              read  81/100 corners 38
+disc 5 all of the above                              read  97/100 corners 54
+20s
+disc 7 default                                       read  18/100 corners 40
+disc 7 tryRefineMarkers                              read  47/100 corners 54
+disc 7 errorCorrectionRate 1.0                       read  45/100 corners 26
+disc 7 perspectiveRemovePixelPerCell 8, margin 0.3   read  30/100 corners 20
+disc 7 adaptiveThreshWinSizeMax 73                   read  20/100 corners 33
+disc 7 polygonalApproxAccuracyRate 0.05              read  18/100 corners 40
+disc 7 all of the above                              read  79/100 corners 54
+39s

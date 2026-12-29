@@ -1,0 +1,14 @@
+mid-700-1250 disc 0 charuco6:100/100 charuco6-tuned:98/100 charuco4:100/100 checker-sb:100/100 checker-legacy:100/100 33s
+mid-700-1250 disc 3 charuco6:100/100 charuco6-tuned:99/100 charuco4:100/100 checker-sb:100/100 checker-legacy:100/100 67s
+mid-700-1250 disc 5 charuco6:86/100 charuco6-tuned:97/100 charuco4:98/100 checker-sb:100/100 checker-legacy:100/100 101s
+mid-700-1250 disc 7 charuco6:19/100 charuco6-tuned:85/100 charuco4:53/100 checker-sb:100/100 checker-legacy:100/100 134s
+mid-700-1250 disc 10 charuco6:0/100 charuco6-tuned:13/100 charuco4:9/100 checker-sb:100/100 checker-legacy:100/100 168s
+mid-700-1250 disc 14 charuco6:0/100 charuco6-tuned:0/100 charuco4:0/100 checker-sb:100/100 checker-legacy:100/100 205s
+mid-700-1250 disc 20 charuco6:0/100 charuco6-tuned:0/100 charuco4:0/100 checker-sb:100/100 checker-legacy:99/100 252s
+mid-700-1250 disc 28 charuco6:0/100 charuco6-tuned:0/100 charuco4:0/100 checker-sb:100/100 checker-legacy:80/100 382s
+near-450-650 disc 0 charuco6:60/60 charuco6-tuned:59/60 charuco4:60/60 checker-sb:60/60 checker-legacy:60/60 403s
+near-450-650 disc 10 charuco6:56/60 charuco6-tuned:59/60 charuco4:60/60 checker-sb:60/60 checker-legacy:60/60 424s
+near-450-650 disc 20 charuco6:0/60 charuco6-tuned:2/60 charuco4:0/60 checker-sb:60/60 checker-legacy:59/60 447s
+near-450-650 disc 28 charuco6:0/60 charuco6-tuned:0/60 charuco4:0/60 checker-sb:60/60 checker-legacy:54/60 480s
+near-450-650 disc 40 charuco6:0/60 charuco6-tuned:0/60 charuco4:0/60 checker-sb:0/60 checker-legacy:14/60 560s
+done 560s

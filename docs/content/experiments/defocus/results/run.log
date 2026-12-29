@@ -1,0 +1,65 @@
+mid-700-1250 disc  0 charuco6        read 100/100 rms 0.112 fx 1499.0 model worst 1.18 mean 0.352 2s
+mid-700-1250 disc  0 charuco6-tuned  read  98/100 rms 0.108 fx 1499.7 model worst 0.97 mean 0.204 4s
+mid-700-1250 disc  0 charuco4        read 100/100 rms 0.113 fx 1499.0 model worst 1.07 mean 0.347 7s
+mid-700-1250 disc  0 checker-sb      read 100/100 rms 0.051 fx 1500.5 model worst 0.63 mean 0.167 9s
+mid-700-1250 disc  0 checker-legacy  read 100/100 rms 0.072 fx 1499.5 model worst 0.58 mean 0.180 11s
+mid-700-1250 disc  3 charuco6        read 100/100 rms 0.107 fx 1499.5 model worst 0.67 mean 0.211 13s
+mid-700-1250 disc  3 charuco6-tuned  read  99/100 rms 0.106 fx 1499.4 model worst 0.69 mean 0.252 15s
+mid-700-1250 disc  3 charuco4        read 100/100 rms 0.106 fx 1499.6 model worst 0.72 mean 0.177 18s
+mid-700-1250 disc  3 checker-sb      read 100/100 rms 0.053 fx 1499.9 model worst 0.42 mean 0.113 20s
+mid-700-1250 disc  3 checker-legacy  read 100/100 rms 0.065 fx 1499.4 model worst 0.45 mean 0.191 22s
+mid-700-1250 disc  5 charuco6        read  86/100 rms 0.103 fx 1498.9 model worst 0.87 mean 0.402 24s
+mid-700-1250 disc  5 charuco6-tuned  read  97/100 rms 0.126 fx 1499.1 model worst 1.06 mean 0.364 26s
+mid-700-1250 disc  5 charuco4        read  98/100 rms 0.126 fx 1500.2 model worst 1.17 mean 0.354 28s
+mid-700-1250 disc  5 checker-sb      read 100/100 rms 0.048 fx 1500.4 model worst 0.55 mean 0.184 30s
+mid-700-1250 disc  5 checker-legacy  read 100/100 rms 0.066 fx 1499.6 model worst 0.46 mean 0.228 33s
+mid-700-1250 disc  7 charuco6        read  19/100 no calibration 34s
+mid-700-1250 disc  7 charuco6-tuned  read  85/100 rms 0.137 fx 1499.7 model worst 1.74 mean 0.445 36s
+mid-700-1250 disc  7 charuco4        read  53/100 rms 0.131 fx 1499.0 model worst 1.82 mean 0.590 37s
+mid-700-1250 disc  7 checker-sb      read 100/100 rms 0.052 fx 1500.0 model worst 0.67 mean 0.179 39s
+mid-700-1250 disc  7 checker-legacy  read 100/100 rms 0.060 fx 1499.7 model worst 0.54 mean 0.113 41s
+mid-700-1250 disc 10 charuco6        read   0/100 no calibration 42s
+mid-700-1250 disc 10 charuco6-tuned  read  13/100 no calibration 42s
+mid-700-1250 disc 10 charuco4        read   9/100 no calibration 43s
+mid-700-1250 disc 10 checker-sb      read 100/100 rms 0.051 fx 1499.9 model worst 0.51 mean 0.191 45s
+mid-700-1250 disc 10 checker-legacy  read 100/100 rms 0.064 fx 1500.1 model worst 0.31 mean 0.113 48s
+mid-700-1250 disc 14 charuco6        read   0/100 no calibration 48s
+mid-700-1250 disc 14 charuco6-tuned  read   0/100 no calibration 48s
+mid-700-1250 disc 14 charuco4        read   0/100 no calibration 49s
+mid-700-1250 disc 14 checker-sb      read 100/100 rms 0.050 fx 1499.9 model worst 0.60 mean 0.134 51s
+mid-700-1250 disc 14 checker-legacy  read 100/100 rms 0.073 fx 1499.9 model worst 0.50 mean 0.125 53s
+mid-700-1250 disc 20 charuco6        read   0/100 no calibration 54s
+mid-700-1250 disc 20 charuco6-tuned  read   0/100 no calibration 54s
+mid-700-1250 disc 20 charuco4        read   0/100 no calibration 54s
+mid-700-1250 disc 20 checker-sb      read 100/100 rms 0.059 fx 1500.6 model worst 0.68 mean 0.276 57s
+mid-700-1250 disc 20 checker-legacy  read  99/100 rms 0.206 fx 1501.7 model worst 3.55 mean 0.684 59s
+mid-700-1250 disc 28 charuco6        read   0/100 no calibration 59s
+mid-700-1250 disc 28 charuco6-tuned  read   0/100 no calibration 60s
+mid-700-1250 disc 28 charuco4        read   0/100 no calibration 60s
+mid-700-1250 disc 28 checker-sb      read 100/100 rms 0.132 fx 1500.5 model worst 2.53 mean 0.460 63s
+mid-700-1250 disc 28 checker-legacy  read  80/100 rms 1.830 fx 1501.0 model worst 20.92 mean 5.108 65s
+near-450-650 disc  0 charuco6        read  60/60 rms 0.045 fx 1500.2 model worst 0.21 mean 0.054 66s
+near-450-650 disc  0 charuco6-tuned  read  59/60 rms 0.043 fx 1500.1 model worst 0.16 mean 0.051 67s
+near-450-650 disc  0 charuco4        read  60/60 rms 0.045 fx 1500.3 model worst 0.37 mean 0.079 69s
+near-450-650 disc  0 checker-sb      read  60/60 rms 0.037 fx 1499.9 model worst 0.18 mean 0.028 70s
+near-450-650 disc  0 checker-legacy  read  60/60 rms 0.026 fx 1500.1 model worst 0.20 mean 0.046 72s
+near-450-650 disc 10 charuco6        read  56/60 rms 0.049 fx 1499.6 model worst 0.62 mean 0.134 73s
+near-450-650 disc 10 charuco6-tuned  read  59/60 rms 0.078 fx 1499.9 model worst 1.08 mean 0.117 75s
+near-450-650 disc 10 charuco4        read  60/60 rms 0.061 fx 1499.9 model worst 0.93 mean 0.078 76s
+near-450-650 disc 10 checker-sb      read  60/60 rms 0.035 fx 1500.0 model worst 0.17 mean 0.032 78s
+near-450-650 disc 10 checker-legacy  read  60/60 rms 0.033 fx 1500.1 model worst 0.13 mean 0.040 79s
+near-450-650 disc 20 charuco6        read   0/60 no calibration 80s
+near-450-650 disc 20 charuco6-tuned  read   2/60 no calibration 80s
+near-450-650 disc 20 charuco4        read   0/60 no calibration 80s
+near-450-650 disc 20 checker-sb      read  60/60 rms 0.046 fx 1500.1 model worst 0.44 mean 0.117 82s
+near-450-650 disc 20 checker-legacy  read  59/60 rms 0.188 fx 1500.8 model worst 0.92 mean 0.302 83s
+near-450-650 disc 28 charuco6        read   0/60 no calibration 83s
+near-450-650 disc 28 charuco6-tuned  read   0/60 no calibration 83s
+near-450-650 disc 28 charuco4        read   0/60 no calibration 84s
+near-450-650 disc 28 checker-sb      read  60/60 rms 0.106 fx 1500.1 model worst 0.92 mean 0.179 85s
+near-450-650 disc 28 checker-legacy  read  54/60 rms 2.116 fx 1502.4 model worst 15.02 mean 2.019 86s
+near-450-650 disc 40 charuco6        read   0/60 no calibration 87s
+near-450-650 disc 40 charuco6-tuned  read   0/60 no calibration 87s
+near-450-650 disc 40 charuco4        read   0/60 no calibration 87s
+near-450-650 disc 40 checker-sb      read   0/60 no calibration 87s
+near-450-650 disc 40 checker-legacy  read  14/60 no calibration 88s

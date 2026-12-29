@@ -1,0 +1,14 @@
+/tmp/defocus/charuco/view_00.png: legacy; square 31 px; edge 10-90 % width 7.3 px (sigma 2.9 px) from 26 edges
+/tmp/defocus/charuco/view_01.png: SB, legacy; square 48 px; edge 10-90 % width 7.3 px (sigma 2.8 px) from 26 edges
+/tmp/defocus/charuco/view_02.png: SB, legacy; square 46 px; edge 10-90 % width 7.2 px (sigma 2.8 px) from 26 edges
+/tmp/defocus/charuco/view_03.png: legacy; square 38 px; edge 10-90 % width 7.2 px (sigma 2.8 px) from 26 edges
+/tmp/defocus/charuco/view_04.png: SB, legacy; square 43 px; edge 10-90 % width 7.3 px (sigma 2.9 px) from 26 edges
+/tmp/defocus/charuco/view_05.png: SB, legacy; square 50 px; edge 10-90 % width 7.1 px (sigma 2.8 px) from 26 edges
+/tmp/defocus/charuco/view_06.png: legacy; square 36 px; edge 10-90 % width 7.2 px (sigma 2.8 px) from 26 edges
+/tmp/defocus/charuco/view_07.png: SB, legacy; square 46 px; edge 10-90 % width 7.3 px (sigma 2.8 px) from 26 edges
+
+8 of 8 images measured: squares 44 px, edge width 7.2 px, a defocus disc of about 11 px, 25 % of a square
+markers 32 px, 4.0 px per bit; the disc is 2.7 bits wide
+ChArUco reader: 0 of 8 images. On rendered boards it read nearly every view with the disc under 1.4 bits, lost most by 2 and all by 2.7
+the checkerboard readers see this board but the markers pull their corners 0.3 to 1 px: do not calibrate a ChArUco board from them
+too blurred for the marker reader and not for a checkerboard: stop down, bring the board nearer the focus, or calibrate with a checkerboard of the same size

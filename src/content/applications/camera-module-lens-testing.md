@@ -20,6 +20,7 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "Quality analyzer", href: "/tools/quality/" }
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/" }
+  - { label: "Out of focus: checkerboard or ChArUco?", href: "/calibacademy/checkerboard-vs-charuco-out-of-focus/" }
 selection:
   - { scenario: "MTF / SFR", pattern: "ISO 12233 slanted-edge chart", size: "A3 to A1", material: "Printed chart" }
   - { scenario: "Small field of view", pattern: "Resolution chart sized to the field", size: "On request", material: "Film or glass" }

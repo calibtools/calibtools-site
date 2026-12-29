@@ -47,6 +47,7 @@ relatedGuides:
   - { label: "Do you need to recalibrate after refocusing?", href: "/calibacademy/recalibrate-after-refocusing/", note: "What a turn of the focus ring changes, and the one-view fix." }
   - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/", note: "What a warm camera does to the calibration, and the board itself." }
   - { label: "Must you calibrate at the working distance?", href: "/calibacademy/calibration-working-distance/", note: "Why a near board calibrates better and reads through more blur." }
+  - { label: "Out of focus: checkerboard or ChArUco?", href: "/calibacademy/checkerboard-vs-charuco-out-of-focus/", note: "The checkerboard calibrated through a 20 px defocus disc; markers did not." }
 faq:
   - q: "Fine or Coarse grid?"
     a: "Fine has smaller squares and more corners per image, which constrains the distortion model better. Coarse has larger squares that stay detectable from further away or on a low-resolution sensor. Take Fine if its squares still reach 25 px in your image, and Coarse if they do not."

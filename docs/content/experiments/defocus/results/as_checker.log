@@ -1,0 +1,12 @@
+disc  0 charuco6-as-checker-sb       read  67/100 corner rms 0.146 rms 0.486 fx 1494.7 model worst 4.72 18s
+disc  0 charuco6-as-checker-legacy   read 100/100 corner rms 0.476 rms 0.461 fx 1499.7 model worst 4.76 18s
+disc  5 charuco6-as-checker-sb       read  64/100 corner rms 0.154 rms 0.400 fx 1497.6 model worst 3.14 36s
+disc  5 charuco6-as-checker-legacy   read 100/100 corner rms 0.279 rms 0.335 fx 1504.4 model worst 3.58 37s
+disc  7 charuco6-as-checker-sb       read  59/100 corner rms 0.167 rms 0.452 fx 1501.2 model worst 3.14 58s
+disc  7 charuco6-as-checker-legacy   read 100/100 corner rms 0.633 rms 0.588 fx 1503.2 model worst 8.85 58s
+disc 10 charuco6-as-checker-sb       read  53/100 corner rms 0.325 rms 0.491 fx 1501.4 model worst 2.25 83s
+disc 10 charuco6-as-checker-legacy   read 100/100 corner rms 1.000 rms 0.927 fx 1501.0 model worst 8.91 83s
+disc 14 charuco6-as-checker-sb       read  45/100 corner rms 0.669 rms 0.652 fx 1493.2 model worst 5.36 115s
+disc 14 charuco6-as-checker-legacy   read  96/100 corner rms 1.524 rms 1.465 fx 1487.8 model worst 22.14 115s
+disc 20 charuco6-as-checker-sb       read  39/100 corner rms 1.133 rms 1.091 fx 1480.8 model worst 17.58 198s
+disc 20 charuco6-as-checker-legacy   read  81/100 corner rms 7.140 rms 6.717 fx 1445.3 model worst 100.87 199s
