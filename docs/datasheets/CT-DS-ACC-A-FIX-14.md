@@ -13,12 +13,14 @@ Edge clamp that mounts a calibration target on a tripod head or optical post. Th
 
 ## Specifications
 
+### Clamp and adapter plate
+
 | | |
 |---|---|
 | Part number | CT-ACC-M-FIX1416 |
 | Rated static load | 5 kg (11.0 lb), target vertical and directly edge-clamped |
 | Jaw opening | 2 – 16 mm between the contact pads |
-| Jaw width | 120 mm |
+| Jaw width | 120 mm contact width |
 | Insertion depth | approx. 19 mm to the bottom pad |
 | Mounting thread | 3/8″-16 UNC female; ¼″-20 UNC female with the preinstalled bushing |
 | Material | 6061-T6 aluminum, matte black anodized; TPU pads, nominal Shore 70A |

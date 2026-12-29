@@ -186,6 +186,22 @@ describe('long-form batch 2 (C6)', () => {
     }
   });
 
+  it('the fixture datasheet rows reach the page: a titled spec group, and every decide-spec is one of its rows', () => {
+    const raw = readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8');
+    const ds = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-ACC-A-FIX-14.md'), 'utf-8');
+    const spec = ds.slice(ds.indexOf('## Specifications'), ds.indexOf('## Instructions'));
+    expect(spec).toMatch(/^### .+$/m);
+    const decide = [...raw.slice(raw.indexOf('decideSpecs:'), raw.indexOf('chips:')).matchAll(/- "([^"]+)"/g)].map((m) => m[1]);
+    expect(decide.length).toBe(3);
+    for (const label of decide) expect(spec, label).toContain(`| ${label} | `);
+  });
+
+  it('no page offers the fixture under its former name', () => {
+    const picker = readFileSync(resolve(ROOT, 'src/islands/VariantPicker.tsx'), 'utf-8');
+    expect(picker).not.toContain('Target Mounting Fixture, ¼″-20 {');
+    expect(picker).toContain('Calibration Target Mounting Fixture, ¼″-20 and 3/8″-16');
+  });
+
   it('the rear plate fits the hole group every aluminum catalog board carries, within the screw depth limit', () => {
     const { body } = splitFrontmatter(readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8'));
     const a = BACK_HOLE_GROUPS[0];

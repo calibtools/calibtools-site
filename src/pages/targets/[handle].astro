@@ -559,7 +559,7 @@ const quickLinks = hasLongform
         <VariantPicker
           client:load
           product={product}
-          fixtureVariantId={fixtureVariantId}
+          fixtureVariantId={isAccessory ? undefined : fixtureVariantId}
           fixturePrice={fixturePrice}
         />
       )}

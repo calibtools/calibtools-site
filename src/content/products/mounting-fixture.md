@@ -14,7 +14,7 @@ facts:
   - { label: "Model", value: "CT-ACC-M-FIX1416" }
   - { label: "Rated static load", value: "5 kg (11.0 lb), target vertical and directly edge-clamped" }
   - { label: "Jaw opening", value: "2 – 16 mm between the contact pads" }
-  - { label: "Jaw width", value: "120 mm" }
+  - { label: "Jaw width", value: "120 mm contact width" }
   - { label: "Insertion depth", value: "approx. 19 mm to the bottom pad" }
   - { label: "Mounting thread", value: "3/8″-16 UNC female; ¼″-20 UNC female with the preinstalled bushing" }
   - { label: "Material", value: "6061-T6 aluminum, matte black anodized; TPU pads, nominal Shore 70A" }
