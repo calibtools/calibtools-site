@@ -54,5 +54,5 @@ CT-CHA-C-185X110-D6,active,CHA,C,185X110,D6,,"ChArUco Calibration Target, Alumin
 CT-CHA-C-185X110-D5,active,CHA,C,185X110,D5,,"ChArUco Calibration Target, Alumina Ceramic",charuco-ceramic,CHA-C-185110-5X5,
 CT-CHA-C-230X140-D6,active,CHA,C,230X140,D6,,"ChArUco Calibration Target, Alumina Ceramic",charuco-ceramic,CHA-C-230140-6X6,
 CT-CHA-C-230X140-D5,active,CHA,C,230X140,D5,,"ChArUco Calibration Target, Alumina Ceramic",charuco-ceramic,CHA-C-230140-5X5,
-CT-ACC-M-FIX1416,active,ACC,M,,FIX1416,,"Target Mounting Fixture, ¼″-20",mounting-fixture,CT-ACC-M-FIX14,sold as CT-ACC-M-FIX14 until 2026-12
+CT-ACC-M-FIX1416,active,ACC,M,,FIX1416,,"Calibration Target Mounting Fixture, ¼″-20 and 3/8″-16",mounting-fixture,CT-ACC-M-FIX14,sold as CT-ACC-M-FIX14 until 2026-12
 CT-SVC-CERT-ILAC,draft,SVC,,,CERT-ILAC,,"Calibration Certificate, ILAC Accredited Laboratory",certificate-ilac,SVC-CERT-ILAC,

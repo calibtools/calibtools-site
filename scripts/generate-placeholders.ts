@@ -57,7 +57,7 @@ const productHandles = [
   { handle: 'checkerboard-aluminum', title: 'Checkerboard Calibration Target, Aluminum Plate' },
   { handle: 'charuco-aluminum', title: 'ChArUco Calibration Target, Aluminum Plate' },
   { handle: 'charuco-ceramic', title: 'ChArUco Calibration Target, Alumina Ceramic' },
-  { handle: 'mounting-fixture', title: 'Target Mounting Fixture, ¼″-20' },
+  { handle: 'mounting-fixture', title: 'Calibration Target Mounting Fixture, ¼″-20 and 3/8″-16' },
   { handle: 'certificate-ilac', title: 'Calibration certificate' },
   { handle: 'aprilgrid-aluminum', title: 'AprilGrid Calibration Target, Aluminum Plate' },
   { handle: 'circlegrid-aluminum', title: 'Circle Grid Calibration Target, Aluminum Plate' },

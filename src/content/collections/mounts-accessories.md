@@ -1,11 +1,11 @@
 ---
 seoTitle: "Mounts and accessories for calibration targets"
-seoDescription: "Fixtures that hold your Calib.Tools board square and still, so your captures repeat from one session to the next. ¼″-20 thread, fits aluminum and ceramic."
+seoDescription: "Fixtures that hold your calibration target square and still on a tripod head or optical post. ¼″-20 and 3/8″-16 threads, rear adapter plate included."
 title: "Mounts & Accessories"
 description: "Fixtures that hold your board square and still."
 sellingPoints:
   - "Holds your board square and still, so your captures repeat session to session"
-  - "Standard ¼″-20 thread — fits your tripod, lab post or clamp"
+  - "¼″-20 and 3/8″-16 threads — fits your tripod head or optical post"
 color: gray
 pairsWith: []
 specsTable:
@@ -16,7 +16,7 @@ brandNote: "A good board on a wobbly mount still gives you a bad calibration. St
 
 ## Overview
 
-Accessories for your Calib.Tools targets. The Target Mounting Fixture, ¼″-20, clamps boards up to 5 kg by the edge, aluminum or ceramic, and holds it steady on a tripod or lab post.
+Accessories for your Calib.Tools targets. The Calibration Target Mounting Fixture, ¼″-20 and 3/8″-16, grips a blank edge of your target and holds it on a tripod head or optical post. A rear adapter plate for 6 mm aluminum boards with a narrow border is included.
 
 ## Specifications
 
@@ -34,4 +34,4 @@ Each accessory comes with its datasheet.
 ## FAQ
 
 **Does the fixture fit my board?**
-It clamps boards from 2 to 16 mm thick and up to 5 kg, which covers our aluminum boards up to 600 × 400 mm and our ceramic plates. The base takes ¼″-20 and 3/8″-16 screws, the threads on camera tripods and lab clamps.
+The jaws take targets from 2 to 16 mm thick, and the fixture is rated for a static load of 5 kg with the target vertical. Direct clamping needs about 19 mm of clear border on the clamped edge; a 6 mm aluminum board with a narrower border mounts on the included rear adapter plate. The base takes ¼″-20 and 3/8″-16 studs.

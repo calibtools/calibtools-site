@@ -30,6 +30,11 @@ catalog pages from the Storefront API and links into the cart.
   It never merges on a failed check.
 - Keep command output short (`head`, `cut -c`, `--jq`). Start from a fresh `origin/main`.
 - Keep pages static; use `client:load` islands only for interactive tools.
+- Any change to a page follows current SEO and GEO practice (owner rule 2026-12-29): the page opens with a self-contained
+  answer that names the product or topic and its key facts; headings say what the section answers; facts sit in text or
+  tables, not only in images; `seoTitle` and `seoDescription` are set; FAQ answers, structured data and the Markdown
+  version stay in step with the visible page. Look up current search guidance before a larger rewrite. Nothing written
+  only for machines goes on the visible page.
 - No new runtime dependency without a one-line reason in the PR. Never jsPDF; use pdf-lib.
 - Analytics and marketing tags only through `src/lib/tags.ts` and the consent banner (`src/lib/consent.ts`):
   on by default for every visitor with an opt-out under Options / Privacy settings, Global Privacy Control

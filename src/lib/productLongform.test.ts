@@ -10,6 +10,7 @@ import {
   extractFrontmatterHrefs,
 } from './productLongform';
 import { tools } from './tools';
+import { BACK_HOLE_GROUPS, BACK_HOLE_THREAD, BACK_HOLE_MAX_ENGAGEMENT_MM, backHoleGroups } from './backHoles';
 
 const ROOT = resolve(__dirname, '../..');
 const CONTENT = resolve(ROOT, 'src/content');
@@ -154,12 +155,12 @@ describe('long-form batch 2 (C6)', () => {
     const raw = readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8');
     const { body } = splitFrontmatter(raw);
     const ds = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-ACC-A-FIX-14.md'), 'utf-8');
-    for (const fact of ['120 mm', '385 g', '19 mm', '3.9 kg', '5 kg', '3/8″-16', 'TPU']) {
+    for (const fact of ['120 mm', '374 g', '634 g', '19 mm', '5 kg (11.0 lb)', '3/8″-16', 'TPU', 'Shore 70A', 'ZJ-01', '120 × 250 × 5 mm', '100 × 100 mm', '120 × 50 × 30 mm', '−20 to +60 °C', 'M4 × 8 mm', '3 mm hex key', '3.5 mm']) {
       expect(ds, fact).toContain(fact);
       expect(body, fact).toContain(fact);
     }
-    // Figures of the earlier draft design, and promises the design does not back
-    for (const stale of ['180 g', '15 mm', '7 mm deep', 'bushing', 'hex key', 'load rating', 'never clamp across', 'any Calib.Tools']) {
+    // Figures of earlier designs, and promises the design does not back
+    for (const stale of ['180 g', '385 g', '15 mm deep', '7 mm deep', 'load rating of', 'never clamp across', 'any Calib.Tools', 'without chipping', 'Replacement jaws', '3.9 kg', 'two fixtures']) {
       expect(ds, stale).not.toContain(stale);
       expect(raw, stale).not.toContain(stale);
     }
@@ -167,10 +168,38 @@ describe('long-form batch 2 (C6)', () => {
     expect(collection).not.toMatch(/any Calib\.Tools board|800 × 600/);
   });
 
-  it('fixture page tells the customer how much of the edge the jaws cover', () => {
+  it('fixture page says how much clear border direct clamping needs and offers the rear plate', () => {
+    const raw = readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8');
+    const { body } = splitFrontmatter(raw);
+    expect(body).toMatch(/approximately 19 mm of clear space/);
+    expect(raw).toMatch(/less than about 19 mm of clear border[^"]*ZJ-01 rear plate/);
+    expect(body).toMatch(/rating applies to a stationary, vertically mounted target held directly by the jaws/);
+  });
+
+  it('fixture facts for the structured data are the datasheet rows, word for word', () => {
+    const raw = readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8');
+    const ds = readFileSync(resolve(ROOT, 'docs/datasheets/CT-DS-ACC-A-FIX-14.md'), 'utf-8');
+    const facts = [...raw.matchAll(/^  - \{ label: "([^"]+)", value: "([^"]+)" \}$/gm)];
+    expect(facts.length).toBeGreaterThanOrEqual(8);
+    for (const [, label, value] of facts) {
+      expect(ds, label).toContain(label === 'Model' ? `| Part number | ${value} |` : `| ${label} | ${value} |`);
+    }
+  });
+
+  it('the rear plate fits the hole group every aluminum catalog board carries, within the screw depth limit', () => {
     const { body } = splitFrontmatter(readFileSync(resolve(CONTENT, 'products/mounting-fixture.md'), 'utf-8'));
-    expect(body).toMatch(/cover[^.]*19 mm/);
-    expect(body).toMatch(/margin/);
+    const a = BACK_HOLE_GROUPS[0];
+    expect(body).toContain(`Four ${BACK_HOLE_THREAD} blind tapped holes on a centered ${a.spanX} × ${a.spanY} mm square`);
+    expect(body).toContain(`with a maximum of ${BACK_HOLE_MAX_ENGAGEMENT_MM} mm`);
+    for (const [w, h] of [[200, 150], [300, 200], [400, 300]]) {
+      expect(backHoleGroups(w, h).some((g) => g.id === 'A')).toBe(true);
+      expect(body).toContain(`| ${w} × ${h} × 6 mm |`);
+    }
+    // Mounted height minus board height minus clearance is the 30 mm clamp body, on every row
+    for (const m of body.matchAll(/\| \d+ × (\d+) × 6 mm \| ([\d.]+) mm \| ([\d.]+) mm \| ([\d.]+) mm \|/g)) {
+      expect(Number(m[2]) - Number(m[1]) - Number(m[3])).toBeCloseTo(30, 2);
+      expect(Number(m[3]) - Number(m[4])).toBeCloseTo(5.5, 2);
+    }
   });
 });
 
