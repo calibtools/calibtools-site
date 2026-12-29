@@ -273,7 +273,7 @@
     "handle": "mounting-fixture",
     "file": "06-on-tripod.webp",
     "kind": "ai",
-    "alt": "Checkerboard calibration board, 12 by 7 squares, held along its lower edge by the mounting fixture on a tripod ball head; a white margin stays clear between the bottom row of squares and the jaws."
+    "alt": "Checkerboard calibration board, 12 by 7 squares, held along its lower edge by the mounting fixture on a tripod ball head."
   },
   {
     "handle": "mounting-fixture",
@@ -285,7 +285,7 @@
     "handle": "mounting-fixture",
     "file": "08-bench.webp",
     "kind": "ai",
-    "alt": "Machine vision camera on an optical table facing a checkerboard held by the mounting fixture on a post; every square is clear of the jaws."
+    "alt": "Machine vision camera on an optical table facing a checkerboard held by the mounting fixture on a post."
   },
   {
     "handle": "certificate-ilac",
