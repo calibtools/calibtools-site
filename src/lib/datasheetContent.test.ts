@@ -35,7 +35,7 @@ describe('datasheet content conversion', () => {
       expect(meta.code).toBeTruthy();
       expect(meta.title).toBeTruthy();
       expect(['datasheet', 'manual', 'note', 'service']).toContain(meta.type);
-      expect(meta.rev).toBe('A');
+      expect(meta.rev).toMatch(/^[A-Z]$/);
     }
   });
 

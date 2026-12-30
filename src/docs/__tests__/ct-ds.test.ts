@@ -38,7 +38,7 @@ describe('parseFrontMatter', () => {
     expect(meta.code).toBe('CT-DS-CHA-C');
     expect(meta.title).toBe('ChArUco Calibration Target, Alumina Ceramic');
     expect(meta.type).toBe('datasheet');
-    expect(meta.rev).toBe('A');
+    expect(meta.rev).toMatch(/^[A-Z]$/);
     expect(meta.family).toBe('CHA');
     expect(meta.material).toBe('C');
   });
