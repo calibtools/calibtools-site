@@ -90,3 +90,5 @@ For repeatable sub-pixel results a rigid, measured board is worth it. See the [C
 - [ChArUco vs checkerboard vs AprilGrid](/calibacademy/charuco-vs-checkerboard-vs-aprilgrid/) — when to use each pattern
 
 - [Multiple boards in one rig](/calibacademy/multi-board-marker-ids/) — keeping marker IDs distinct
+
+- [ChArUco corners: refine with cornerSubPix?](/calibacademy/charuco-corner-refinement/) — what the marker size does to the corner, and the refinement that fixes it

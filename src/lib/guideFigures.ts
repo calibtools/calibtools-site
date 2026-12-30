@@ -1305,3 +1305,62 @@ export function defocusFigureSvg(rows: DefocusRow[], squarePx: number): string {
   const H = yl + 14;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- ChArUco refinement guide: corner error by marker size and reader, mid band of the refinement test ---- */
+
+export interface RefineCount { read: number; of: number; corner_rms_median_px: number | null }
+export type RefineReaderTable = Record<string, RefineCount>;
+export const REFINE_FIGURE_BOARDS: [string, string][] = [['mk15', '0.50'], ['mk18', '0.60'], ['mk22', '0.73'], ['mk25', '0.83']];
+export const REFINE_FIGURE_READERS: [string, string][] = [
+  ['default', 'Detector as it comes'],
+  ['accurate', 'Detector, 0.001 px accuracy'],
+  ['default+subpix11', 'Then cornerSubPix, 11 × 11'],
+  ['default+subpix21', 'Then cornerSubPix, 21 × 21'],
+  ['masked+subpix21', 'Markers painted out, then 21 × 21'],
+];
+export interface RefineRow { label: string; err: number[] }
+
+/** Median per-view corner RMS, in px against the true corners, for each ChArUco reader and marker size, plus the two
+ *  checkerboard readers as single-value rows; from pool_summary.json of the sharp mid band. */
+export function refineRows(readers: RefineReaderTable): { rows: RefineRow[]; checker: RefineRow[] } {
+  const get = (key: string) => { const c = readers[key]; if (!c || c.corner_rms_median_px == null) throw new Error(`no corner error for ${key}`); return c.corner_rms_median_px; };
+  return {
+    rows: REFINE_FIGURE_READERS.map(([key, label]) => ({ label, err: REFINE_FIGURE_BOARDS.map(([b]) => get(`${b}/${key}`)) })),
+    checker: [['checker-sb', 'Checkerboard, SB reader'], ['checker-legacy21', 'Checkerboard, cornerSubPix 21 × 21']].map(([key, label]) => ({ label, err: [get(`checker/${key}`)] })),
+  };
+}
+
+/** Five readers by four marker sizes, then the checkerboard rows: a cell per combination with the corner error in it;
+ *  ink at or under 0.05 px, paper to 0.15, red above. */
+export function refineFigureSvg(data: { rows: RefineRow[]; checker: RefineRow[] }, squarePx: number): string {
+  const W = 640, x0 = 300, colW = 78, cellW = 70, rowH = 34, top = 112;
+  const cellFill = (v: number) => (v <= 0.05 ? INK : v <= 0.15 ? '#F4F3EF' : RED);
+  const cellInk = (v: number) => (v <= 0.05 || v > 0.15 ? '#fff' : INK);
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">ChArUco corner error against the true corner</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">Median over 100 sharp views, ${squarePx.toFixed(0)} px squares, by reader and marker size</text>`;
+  o += `<text x="20" y="${top - 28}" font-size="13" fill="${MUTED}">Reader</text>`;
+  o += `<text x="${x0}" y="${top - 28}" font-size="13" fill="${MUTED}">Marker / square</text>`;
+  REFINE_FIGURE_BOARDS.forEach(([, ratio], j) => {
+    o += `<text x="${x0 + j * colW + cellW / 2}" y="${top - 10}" text-anchor="middle" font-size="13" fill="${INK}" ${MONO}>${ratio}</text>`;
+  });
+  o += `<line x1="20" y1="${top - 4}" x2="${W - 20}" y2="${top - 4}" stroke="${LINE}" stroke-width="0.8"/>`;
+  const cellAt = (x: number, y: number, v: number, w = cellW) => `<rect x="${x}" y="${y + 3}" width="${w}" height="24" fill="${cellFill(v)}"${v > 0.05 && v <= 0.15 ? ` stroke="${LINE}" stroke-width="0.6"` : ''}/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-size="12.5" fill="${cellInk(v)}" ${MONO}>${v.toFixed(3)} px</text>`;
+  data.rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 19}" font-size="13" fill="${INK}">${r.label}</text>`;
+    r.err.forEach((v, j) => { o += cellAt(x0 + j * colW, y, v); });
+  });
+  const y1 = top + data.rows.length * rowH + 6;
+  o += `<line x1="20" y1="${y1}" x2="${W - 20}" y2="${y1}" stroke="${LINE}" stroke-width="0.8"/>`;
+  data.checker.forEach((r, i) => {
+    const y = y1 + 4 + i * rowH;
+    o += `<text x="20" y="${y + 19}" font-size="13" fill="${INK}">${r.label}</text>`;
+    o += cellAt(x0, y, r.err[0], colW * 3 + cellW);
+  });
+  const yl = y1 + 4 + data.checker.length * rowH + 16;
+  o += `<rect x="20" y="${yl - 11}" width="12" height="12" fill="${INK}"/><text x="38" y="${yl}" font-size="13" fill="${INK}">0.05 px or better</text>`;
+  o += `<rect x="186" y="${yl - 11}" width="12" height="12" fill="#F4F3EF" stroke="${LINE}" stroke-width="0.6"/><text x="204" y="${yl}" font-size="13" fill="${INK}">to 0.15 px</text>`;
+  o += `<rect x="304" y="${yl - 11}" width="12" height="12" fill="${RED}"/><text x="322" y="${yl}" font-size="13" fill="${INK}">over 0.15 px</text>`;
+  const H = yl + 14;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}

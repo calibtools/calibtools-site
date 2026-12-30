@@ -5,7 +5,7 @@ date: 2026-12-28
 updated: 2026-12-28
 readingTime: "10 min"
 keyRule: "A plain checkerboard. When the board has to sit away from the focus, a checkerboard keeps calibrating long after a ChArUco board stops being read. In our rendered test with 41 px squares the ChArUco reader lost views at a 5 px defocus disc and read nothing at 10 px, about 2.7 marker bits; cv2.findChessboardCornersSB read every view through a 28 px disc and the calibration stayed within 0.7 px to 20 px, half a square. A tuned ChArUco reader, with tryRefineMarkers and a full error-correction rate, bought one step, to 7 px. Reading a blurred ChArUco board as a checkerboard is not a rescue: the markers pull the corners 0.3 to 1 px. Do not turn the focus ring to fix it; that changes the camera you are calibrating."
-related: ["calibration-working-distance", "recalibrate-after-refocusing", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "calibration-target-size", "opencv-camera-calibration", "how-many-calibration-images"]
+related: ["calibration-working-distance", "recalibrate-after-refocusing", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "calibration-target-size", "opencv-camera-calibration", "how-many-calibration-images", "charuco-corner-refinement"]
 products: ["checkerboard-aluminum", "charuco-aluminum"]
 sampleFiles: []
 faq:
