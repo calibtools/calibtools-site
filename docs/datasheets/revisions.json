@@ -1,0 +1,57 @@
+{
+  "CT-DS-ACC-A-FIX-14": {
+    "rev": "B",
+    "date": "2026-12-29",
+    "sha256": "97fad409fedb64c49cb9d8a9855b665034cad2e77bfbe5ff28695c7b969318b0"
+  },
+  "CT-DS-APR-A": {
+    "rev": "A",
+    "date": "2026-10-29",
+    "sha256": "17e2631dc352ad630235de8ef68ac27ddf391a0d9b9825b07f8922dc449da146"
+  },
+  "CT-DS-CHA-A": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "b4f86a9139b2786643ce7317f39e9617c300ba7a026659e072e4bf34f24af448"
+  },
+  "CT-DS-CHA-C": {
+    "rev": "B",
+    "date": "2026-12-30",
+    "sha256": "b2ae1514ff7a599839bc78845e7c8e1ce13240bc0c4c9274ae458883e186a8e2"
+  },
+  "CT-DS-CHT-A": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "3974ec5c266029141263fd628b16caf540eccf04ef92232529474ebe61b89b9a"
+  },
+  "CT-DS-CIR-A": {
+    "rev": "A",
+    "date": "2026-10-29",
+    "sha256": "7da277d35d1b4e33d285d6c61f73aef5d90eee07374f42155831df18dae92351"
+  },
+  "CT-DS-HAL-A": {
+    "rev": "A",
+    "date": "2026-11-11",
+    "sha256": "ad238693d453e5421ab2b0c0f4da9e3d2f55dd757d602cfdd08abff6c58b48d4"
+  },
+  "CT-SV-CERT-ILAC": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "ef249574f6fa306b94fa61e77565088fca19d07e73ec109124c97eb8dfef138a"
+  },
+  "CT-UM-CHA-A": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "aa5ebbf3e5dc5e378904f3914f7f611b4d3587162c05d66048ba29fd10c39fbf"
+  },
+  "CT-UM-CHA-C": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "6814846d7de3d40b745466523b05c287e88e5b66d18202db7364ff543759a3f2"
+  },
+  "CT-UM-CHT-A": {
+    "rev": "A",
+    "date": "2026-10-24",
+    "sha256": "5bc78161fcc2e0fe546a3078cf7e9df415881f15ca21874afc4c9260bc9f6155"
+  }
+}

@@ -2,8 +2,8 @@
 code: CT-DS-ACC-A-FIX-14
 title: Calibration Target Mounting Fixture, ¼″-20 and 3/8″-16
 type: datasheet
-rev: A
-date: 2026-10-24
+rev: B
+date: 2026-12-29
 status: draft
 family: ACC
 material: A
@@ -48,3 +48,4 @@ RoHS-compliant. HS 9031 90 (parts and accessories).
 | Rev | Date | Change |
 |---|---|---|
 | A | 2026-10 | First issue |
+| B | 2026-12-29 | Rear plate and bushing added; current design figures |

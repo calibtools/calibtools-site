@@ -14,7 +14,7 @@ describe('getProductData', () => {
     if (!data) return;
 
     expect(data.datasheetCode).toBe('CT-DS-CHA-C');
-    expect(data.rev).toBe('A');
+    expect(data.rev).toBe('B');
   });
 
   it('positioning is first sentence and ≤ 25 words', () => {
