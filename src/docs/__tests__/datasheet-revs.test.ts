@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-// @ts-expect-error plain .mjs script without types
 import { readDocuments, problems } from '../../../scripts/record-datasheet-revs.mjs';
 
 type Doc = { code: string; rev: string; date: string; historyRevs: string[]; sha256: string };
