@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { variantUrl } from '@/lib/productJsonLd';
 import { FileText, ShoppingCart, Loader2, Minus, Plus } from '@/lib/icons';
 import {
   cartCreate, cartLinesAdd, dispatchCartUpdated,
@@ -155,7 +156,7 @@ export default function PurchaseTable({ product, datasheetUrl: fallbackUrl }: Pr
                 <tr key={v.id} className="border-b border-line hover:bg-ground-alt/50">
                   <td className="py-3 px-3">
                     <a
-                      href={`${product.url}?variant=${encodeURIComponent(v.id)}`}
+                      href={variantUrl(product.url, v.id)}
                       className="font-mono text-[13px] text-brand-dark hover:text-brand no-underline min-h-[24px] inline-flex items-center"
                     >
                       {v.sku || v.title}
@@ -248,7 +249,7 @@ export default function PurchaseTable({ product, datasheetUrl: fallbackUrl }: Pr
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
                   <a
-                    href={`${product.url}?variant=${encodeURIComponent(v.id)}`}
+                    href={variantUrl(product.url, v.id)}
                     className="font-mono text-[13px] text-brand-dark hover:text-brand no-underline min-h-[44px] inline-flex items-center"
                   >
                     {v.sku || v.title}

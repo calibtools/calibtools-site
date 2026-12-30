@@ -701,7 +701,7 @@ const FALLBACK_COLLECTIONS: Collection[] = [
 
 /**
  * Option selections a product page starts with: first variant, then
- * ?variant=<numeric id> (Shopify and Google Shopping links), then per-option
+ * ?variant=<numeric id or full Shopify id> (Shopify, Google Shopping and our own table links), then per-option
  * params such as ?size=300x200&dictionary=DICT_6X6_250.
  */
 export function initialSelections(product: Product, search: string): Record<string, string> {
@@ -713,9 +713,9 @@ export function initialSelections(product: Product, search: string): Record<stri
   }
   const params = new URLSearchParams(search);
   const variantParam = params.get('variant');
-  const linked = variantParam && /^\d+$/.test(variantParam)
-    ? product.variants.find((v) => v.id.endsWith(`/${variantParam}`))
-    : undefined;
+  // Numeric id, or the full Shopify id (gid://shopify/ProductVariant/<id>) that older links carry
+  const variantNumber = variantParam ? /^(?:gid:\/\/shopify\/ProductVariant\/)?(\d+)$/.exec(variantParam)?.[1] : undefined;
+  const linked = variantNumber ? product.variants.find((v) => v.id.endsWith(`/${variantNumber}`)) : undefined;
   if (linked) for (const opt of linked.selectedOptions) sel[opt.name] = opt.value;
   const normalize = (s: string) => s.toLowerCase().replace(/×/g, 'x').replace(/\s+/g, '');
   for (const opt of product.options) {
