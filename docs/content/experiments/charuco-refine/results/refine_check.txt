@@ -1,0 +1,25 @@
+/tmp/charuco-refine/view_00.png: 54 corners, square 30 px, gap 4.0 px, moved median 0.026 max 0.09 px
+/tmp/charuco-refine/view_01.png: 54 corners, square 47 px, gap 6.3 px, moved median 0.035 max 0.12 px
+/tmp/charuco-refine/view_02.png: 54 corners, square 44 px, gap 5.8 px, moved median 0.025 max 0.09 px
+/tmp/charuco-refine/view_03.png: 54 corners, square 37 px, gap 4.9 px, moved median 0.025 max 0.12 px
+/tmp/charuco-refine/view_04.png: 54 corners, square 41 px, gap 5.5 px, moved median 0.026 max 0.10 px
+/tmp/charuco-refine/view_05.png: 54 corners, square 49 px, gap 6.6 px, moved median 0.035 max 0.12 px
+/tmp/charuco-refine/view_06.png: 54 corners, square 35 px, gap 4.7 px, moved median 0.022 max 0.11 px
+/tmp/charuco-refine/view_07.png: 54 corners, square 45 px, gap 6.0 px, moved median 0.036 max 0.13 px
+/tmp/charuco-refine/view_08.png: 54 corners, square 25 px, gap 3.3 px, moved median 0.026 max 0.08 px
+/tmp/charuco-refine/view_09.png: 54 corners, square 40 px, gap 5.3 px, moved median 0.026 max 0.12 px
+/tmp/charuco-refine/view_10.png: 54 corners, square 40 px, gap 5.3 px, moved median 0.032 max 0.13 px
+/tmp/charuco-refine/view_11.png: 54 corners, square 35 px, gap 4.7 px, moved median 0.017 max 0.09 px
+/tmp/charuco-refine/view_12.png: 54 corners, square 35 px, gap 4.7 px, moved median 0.030 max 0.11 px
+/tmp/charuco-refine/view_13.png: 54 corners, square 38 px, gap 5.1 px, moved median 0.023 max 0.09 px
+/tmp/charuco-refine/view_14.png: 54 corners, square 37 px, gap 4.9 px, moved median 0.028 max 0.15 px
+/tmp/charuco-refine/view_15.png: 54 corners, square 35 px, gap 4.6 px, moved median 0.027 max 0.16 px
+/tmp/charuco-refine/view_16.png: 54 corners, square 35 px, gap 4.7 px, moved median 0.029 max 0.10 px
+/tmp/charuco-refine/view_17.png: 54 corners, square 40 px, gap 5.3 px, moved median 0.022 max 0.08 px
+/tmp/charuco-refine/view_18.png: 54 corners, square 41 px, gap 5.4 px, moved median 0.019 max 0.10 px
+/tmp/charuco-refine/view_19.png: 54 corners, square 31 px, gap 4.1 px, moved median 0.021 max 0.12 px
+20 images: corners moved median 0.026 px, 90 % under 0.068, max 0.16
+detector corners : RMS 0.047 px, fx 1499.4 fy 1499.4, c (640.7, 479.8), k1 -0.1203
+refined corners  : RMS 0.027 px, fx 1500.1 fy 1500.1, c (639.9, 480.0), k1 -0.1201
+the two camera models differ by 0.21 px on average and 0.88 px at the worst pixel, after the best rotation between them
+the refined corners fit the model much better: the detector's corners were the larger part of your residual
