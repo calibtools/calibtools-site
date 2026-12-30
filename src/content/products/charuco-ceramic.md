@@ -37,7 +37,7 @@ faq:
   - q: "When do I need ceramic and not an aluminum board?"
     a: "Work out how much of the board one pixel covers: the width of your field of view divided by the image width in pixels. When that is below about 0.1 mm, an aluminum board's tolerance spans more than one pixel and the target becomes part of your error."
   - q: "How accurate is the pattern?"
-    a: "The pattern is lithographed in chrome on alumina with a ±2 µm target for the position of any feature at 20 °C. This is a target value; we will publish the measurement method with the first production plates. Flatness is 20 µm or better over the pattern area."
+    a: "The pattern is lithographed in chrome on alumina with a ±2 µm target for the position of any feature at 20 °C. This is a target value; we will publish the measurement method with the first production plates. The flatness target is 20 µm over the pattern area."
   - q: "Can the plate be backlit?"
     a: "No. Alumina is opaque, and the blue-black chrome pattern on the lapped white surface is meant for front lighting. For transmitted light use a glass target."
   - q: "How do I mount a plate without holes?"
@@ -96,7 +96,7 @@ With a ring light or a flash close to the lens, tilt the plate a few degrees so 
 
 The plate is 3 mm thick with ground edges and a 0.5 mm chamfer, and it has no holes. It is supplied in a padded case. Hold it by the edges; ceramic is hard but can chip if it falls on a hard floor.
 
-Mount it without bending it: in the soft jaws of the [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX1416), on three support points, or on a vacuum chuck. Flatness is 20 µm or better over the pattern area, and a clamp that forces the plate against an uneven surface gives that away.
+Mount it without bending it: in the soft jaws of the [¼″ mounting fixture](/targets/mounting-fixture/) (CT-ACC-M-FIX1416), on three support points, or on a vacuum chuck. The flatness target is 20 µm over the pattern area, and a clamp that forces the plate against an uneven surface gives that away.
 
 ## Measured before it ships
 

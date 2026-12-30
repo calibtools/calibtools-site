@@ -2,14 +2,14 @@
 code: CT-DS-CHA-C
 title: ChArUco Calibration Target, Alumina Ceramic
 type: datasheet
-rev: A
-date: 2026-10-24
+rev: B
+date: 2026-12-30
 status: draft
 family: CHA
 material: C
 ---
 
-Lithographed chrome pattern on a white alumina ceramic substrate. Feature accuracy two orders of magnitude better than printed boards, thermally stable, chemically inert. For metrology-grade camera calibration, high-magnification optics, and any setup where the target itself must not be the error budget.
+Lithographed chrome pattern on a white alumina ceramic substrate. Target feature accuracy two orders of magnitude finer than printed boards, thermally stable, chemically inert. For metrology-grade camera calibration, high-magnification optics, and any setup where the target itself must not be the error budget.
 
 ## Ordering
 
@@ -29,8 +29,8 @@ Start ID 0, row-major, OpenCV ≥ 4.6 placement. Larger ceramic plates (up to 40
 | | |
 |---|---|
 | Feature position accuracy | ±2 µm (target; any feature to nominal, at 20 °C; measurement method to be published) |
-| Edge definition | ≤ 1 µm |
-| Orthogonality | ±0.002° |
+| Edge definition | ≤ 1 µm (target) |
+| Orthogonality | ±0.002° (target) |
 
 ### Physical
 
@@ -38,8 +38,8 @@ Start ID 0, row-major, OpenCV ≥ 4.6 placement. Larger ceramic plates (up to 40
 |---|---|
 | Substrate | Alumina ceramic (Al₂O₃ ≥ 96 %), white, 3 mm |
 | Pattern | Chrome, blue-black, lithographed; low gloss |
-| Flatness | ≤ 20 µm over the pattern area |
-| Surface | Lapped; Ra ≤ 0.4 µm |
+| Flatness | ≤ 20 µm over the pattern area (target) |
+| Surface | Lapped; Ra ≤ 0.4 µm (target) |
 | Weight | ≈ 11 kg/m² (150 × 100: ≈ 0.17 kg) |
 | Edges | Ground, 0.5 mm chamfer |
 | Mounting | Supplied in a padded case; use CT-ACC-M-FIX1416 soft-jaw fixture or a vacuum/three-point kinematic mount. No holes. |
@@ -71,3 +71,4 @@ RoHS-compliant. HS 9031 80. Fragile — ships in a hard case inside a padded car
 | Rev | Date | Change |
 |---|---|---|
 | A | 2026-10 | First issue, planning values |
+| B | 2026-12-30 | Edge definition, orthogonality, flatness and surface roughness marked as target values |

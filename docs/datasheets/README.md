@@ -19,6 +19,12 @@ material: P               # SKU material code (second segment)
 ---
 ```
 
+## Revisions
+
+When the text of a document changes, raise `rev` to the next letter, set `date` to the day of the change and add a row
+to its revision history. Then run `node scripts/record-datasheet-revs.mjs`. `docs/datasheets/revisions.json` records
+the revision, date and text hash of every document; a test and `--check` fail when text changes under an old revision.
+
 ## Conventions
 
 - One file per product family × material combination for datasheets.

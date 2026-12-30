@@ -14,7 +14,7 @@ specsTable:
   - { label: "Thickness", value: "3 mm" }
   - { label: "Pattern", value: "Chrome, blue-black, lithographed, low gloss" }
   - { label: "Feature tolerance", value: "±2 µm (target, at 20 °C)" }
-  - { label: "Flatness", value: "≤ 20 µm over the pattern area" }
+  - { label: "Flatness", value: "≤ 20 µm over the pattern area (target)" }
   - { label: "Thermal expansion", value: "≈ 7.2 µm/(m·°C)" }
   - { label: "Operating temperature", value: "−50 to +200 °C" }
 brandNote: "We make these for the jobs where a printed board would be the weakest link in your chain — and we tell you what we measured."

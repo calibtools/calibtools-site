@@ -67,3 +67,5 @@ pnpm install · pnpm dev · pnpm build · pnpm test · pnpm check
 ## Roadmap (from docs/plan.md)
 All T1–T7 tools are live. See docs/plan.md for acceptance criteria.
 Customer PDFs are generated from src/docs/ (port of docs/design/customer-docs/_source); do not edit the Python reference.
+A datasheet whose text changes gets the next revision letter, the day's date and a revision-history row, then
+`node scripts/record-datasheet-revs.mjs` (owner decision 2026-12-30; `docs/datasheets/revisions.json`).
