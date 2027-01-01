@@ -5,7 +5,7 @@ date: 2026-12-30
 updated: 2026-12-30
 readingTime: "9 min"
 keyRule: "Do not run cornerSubPix on the raw image after the ChArUco detector. The detector already refines each corner in a window that stops short of the nearest marker, which is why its corners on a board with 0.73 markers per square came out at 0.050 px against 0.023 for a checkerboard in our rendered test. A second pass in a larger window pulls the corners toward the markers, 0.24 px at 0.73 and 0.54 at 0.83. Paint the detected markers white first, then refine in a 21 × 21 window: 0.024 px for every marker size, the same as the checkerboard. If you change nothing else, set cornerRefinementMinAccuracy to 0.001; the default 0.1 stops the detector's own refinement early."
-related: ["checkerboard-vs-charuco-out-of-focus", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "reprojection-error", "opencv-camera-calibration", "calibration-target-size", "how-many-calibration-images"]
+related: ["checkerboard-vs-charuco-out-of-focus", "charuco-vs-checkerboard-vs-aprilgrid", "corner-detection-troubleshooting", "reprojection-error", "opencv-camera-calibration", "calibration-target-size", "how-many-calibration-images", "cornersubpix-window-size"]
 products: ["charuco-aluminum", "charuco-ceramic"]
 sampleFiles: []
 faq:

@@ -31,6 +31,7 @@ links:
   - { label: "Must you calibrate at the working distance?", href: "/calibacademy/calibration-working-distance/" }
   - { label: "Out of focus: checkerboard or ChArUco?", href: "/calibacademy/checkerboard-vs-charuco-out-of-focus/" }
   - { label: "ChArUco corners: refine with cornerSubPix?", href: "/calibacademy/charuco-corner-refinement/" }
+  - { label: "cornerSubPix: how big should the window be?", href: "/calibacademy/cornersubpix-window-size/" }
 selection:
   - { scenario: "HALCON measurement setup", pattern: "HALCON calibration plate", size: "Sized to the field", material: "Aluminum" }
   - { scenario: "Small field, high accuracy", pattern: "ChArUco or circle grid", size: "110 × 85 to 230 × 140 mm", material: "Alumina ceramic" }

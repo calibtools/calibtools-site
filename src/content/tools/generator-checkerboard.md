@@ -72,3 +72,4 @@ For results you rely on, the [checkerboard on aluminum plate](/targets/checkerbo
 - [OpenCV camera calibration](/calibacademy/opencv-camera-calibration/) — the whole procedure
 - [Do you need to recalibrate after refocusing?](/calibacademy/recalibrate-after-refocusing/) — what the focus ring changes
 - [Out of focus: checkerboard or ChArUco?](/calibacademy/checkerboard-vs-charuco-out-of-focus/) — the board to bring when it cannot be in focus
+- [cornerSubPix: how big should the window be?](/calibacademy/cornersubpix-window-size/) — the refinement window that fits your squares and your blur

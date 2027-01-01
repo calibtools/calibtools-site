@@ -43,6 +43,7 @@ relatedGuides:
   - { label: "Must you calibrate at the working distance?", href: "/calibacademy/calibration-working-distance/", note: "Calibrate where the board fills the frame, then measure anywhere." }
   - { label: "Out of focus: checkerboard or ChArUco?", href: "/calibacademy/checkerboard-vs-charuco-out-of-focus/", note: "Markers need the defocus disc under about 1.4 bits; a checkerboard does not." }
   - { label: "ChArUco corners: refine with cornerSubPix?", href: "/calibacademy/charuco-corner-refinement/", note: "Paint the markers out, then refine: checkerboard-grade corners." }
+  - { label: "cornerSubPix: how big should the window be?", href: "/calibacademy/cornersubpix-window-size/", note: "Wider than the blur, narrower than a square; what each limit costs." }
 faq:
   - q: "Which board size fits my camera?"
     a: "The one that fills about 60 % of the image at your working distance, with each square at least 25 px across and each marker bit at least 3 px. The 300 × 200 mm board suits a field about 500 mm wide, the 600 × 400 mm board a field about 1 m wide. The FOV calculator gives the field for your sensor, lens and distance."

@@ -21,6 +21,7 @@ links:
   - { label: "FOV calculator", href: "/tools/fov/" }
   - { label: "ChArUco generator", href: "/tools/generator/charuco/" }
   - { label: "ChArUco corners: refine with cornerSubPix?", href: "/calibacademy/charuco-corner-refinement/" }
+  - { label: "cornerSubPix: how big should the window be?", href: "/calibacademy/cornersubpix-window-size/" }
 selection:
   - { scenario: "Stereo or structured-light intrinsics", pattern: "ChArUco", size: "110 × 85 to 400 × 300 mm", material: "Ceramic or aluminum" }
   - { scenario: "Depth accuracy check", pattern: "Step block, 3 or 5 steps", size: "100 × 100 mm", material: "Metal or ceramic" }

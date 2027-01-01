@@ -1364,3 +1364,64 @@ export function refineFigureSvg(data: { rows: RefineRow[]; checker: RefineRow[] 
   const H = yl + 14;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
 }
+
+/* ---- cornerSubPix window guide: checkerboard corner error by window and condition ---- */
+
+export interface WindowCount { read: number; of: number; corner_rms_median_px: number | null }
+export type WindowBands = Record<string, { square_px_median: number; discs: Record<string, Record<string, WindowCount>> }>;
+/** Columns of the figure: band, disc, label. */
+export const WINDOW_FIGURE_CONDITIONS: [string, string, string][] = [
+  ['far-1400-2000', '0', 'sharp'], ['mid-700-1250', '0', 'sharp'], ['mid-700-1250', '5', '5 px disc'],
+  ['mid-700-1250', '10', '10 px disc'], ['mid-700-1250', '14', '14 px disc'], ['near-450-650', '20', '20 px disc'],
+];
+export const WINDOW_FIGURE_READERS: [string, string][] = [
+  ['raw', 'findChessboardCorners alone'], ['win5', '5 × 5'], ['win7', '7 × 7'], ['win11', '11 × 11'], ['win15', '15 × 15'],
+  ['win21', '21 × 21'], ['win31', '31 × 31'], ['win41', '41 × 41'],
+];
+export interface WindowFigureRow { label: string; err: number[] }
+export interface WindowFigureCol { label: string; squarePx: number }
+
+/** Median per-view corner RMS against the true corners for each window at each condition, from pool_summary.json. */
+export function windowRows(bands: WindowBands): { rows: WindowFigureRow[]; cols: WindowFigureCol[] } {
+  const get = (band: string, disc: string, key: string) => {
+    const c = bands[band]?.discs[disc]?.[key]; if (!c || c.corner_rms_median_px == null) throw new Error(`no corner error for ${band} ${disc} ${key}`); return c.corner_rms_median_px;
+  };
+  return {
+    cols: WINDOW_FIGURE_CONDITIONS.map(([band, , label]) => ({ label, squarePx: bands[band].square_px_median })),
+    rows: WINDOW_FIGURE_READERS.map(([key, label]) => ({ label, err: WINDOW_FIGURE_CONDITIONS.map(([band, disc]) => get(band, disc, key)) })),
+  };
+}
+
+/** Eight readers by six conditions: a cell per combination with the corner error in it; ink at or under 0.05 px, paper to
+ *  0.15, red above; errors over 1 px are shown as whole pixels. */
+export function windowFigureSvg(data: { rows: WindowFigureRow[]; cols: WindowFigureCol[] }): string {
+  const W = 680, x0 = 212, colW = 76, cellW = 70, rowH = 34, top = 126;
+  const cellFill = (v: number) => (v <= 0.05 ? INK : v <= 0.15 ? '#F4F3EF' : RED);
+  const cellInk = (v: number) => (v <= 0.05 || v > 0.15 ? '#fff' : INK);
+  const fmt = (v: number) => (v >= 1 ? `${v.toFixed(1)} px` : `${v.toFixed(3)} px`);
+  let o = `<text x="20" y="28" font-size="16" font-weight="600" fill="${INK}">Checkerboard corner error by cornerSubPix window</text>`;
+  o += `<text x="20" y="49" font-size="13.5" fill="${INK}">Median over 60 to 80 rendered views, against the true corner</text>`;
+  o += `<text x="20" y="${top - 42}" font-size="13" fill="${MUTED}">Window</text>`;
+  o += `<text x="${x0}" y="${top - 42}" font-size="13" fill="${MUTED}">Squares, blur</text>`;
+  data.cols.forEach((c, j) => {
+    const x = x0 + j * colW + cellW / 2;
+    o += `<text x="${x}" y="${top - 24}" text-anchor="middle" font-size="12.5" fill="${INK}" ${MONO}>${c.squarePx.toFixed(0)} px</text>`;
+    o += `<text x="${x}" y="${top - 9}" text-anchor="middle" font-size="12" fill="${INK}">${c.label}</text>`;
+  });
+  o += `<line x1="20" y1="${top - 4}" x2="${W - 20}" y2="${top - 4}" stroke="${LINE}" stroke-width="0.8"/>`;
+  data.rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    o += `<text x="20" y="${y + 19}" font-size="13" fill="${INK}">${r.label}</text>`;
+    r.err.forEach((v, j) => {
+      const x = x0 + j * colW;
+      o += `<rect x="${x}" y="${y + 3}" width="${cellW}" height="24" fill="${cellFill(v)}"${v > 0.05 && v <= 0.15 ? ` stroke="${LINE}" stroke-width="0.6"` : ''}/>`;
+      o += `<text x="${x + cellW / 2}" y="${y + 19}" text-anchor="middle" font-size="12.5" fill="${cellInk(v)}" ${MONO}>${fmt(v)}</text>`;
+    });
+  });
+  const yl = top + data.rows.length * rowH + 16;
+  o += `<rect x="20" y="${yl - 11}" width="12" height="12" fill="${INK}"/><text x="38" y="${yl}" font-size="13" fill="${INK}">0.05 px or better</text>`;
+  o += `<rect x="186" y="${yl - 11}" width="12" height="12" fill="#F4F3EF" stroke="${LINE}" stroke-width="0.6"/><text x="204" y="${yl}" font-size="13" fill="${INK}">to 0.15 px</text>`;
+  o += `<rect x="304" y="${yl - 11}" width="12" height="12" fill="${RED}"/><text x="322" y="${yl}" font-size="13" fill="${INK}">over 0.15 px</text>`;
+  const H = yl + 14;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Geist, system-ui, sans-serif" role="img"><rect width="${W}" height="${H}" fill="#fff"/>${o}</svg>`;
+}

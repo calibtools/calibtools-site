@@ -48,6 +48,7 @@ relatedGuides:
   - { label: "Does temperature change camera calibration?", href: "/calibacademy/temperature-calibration-drift/", note: "What a warm camera does to the calibration, and the board itself." }
   - { label: "Must you calibrate at the working distance?", href: "/calibacademy/calibration-working-distance/", note: "Why a near board calibrates better and reads through more blur." }
   - { label: "Out of focus: checkerboard or ChArUco?", href: "/calibacademy/checkerboard-vs-charuco-out-of-focus/", note: "The checkerboard calibrated through a 20 px defocus disc; markers did not." }
+  - { label: "cornerSubPix: how big should the window be?", href: "/calibacademy/cornersubpix-window-size/", note: "Half-width at least the blur, side under a square; 21 × 21 as the default." }
 faq:
   - q: "Fine or Coarse grid?"
     a: "Fine has smaller squares and more corners per image, which constrains the distortion model better. Coarse has larger squares that stay detectable from further away or on a low-resolution sensor. Take Fine if its squares still reach 25 px in your image, and Coarse if they do not."
