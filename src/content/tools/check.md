@@ -41,4 +41,5 @@ A good photo reads all 35 markers and all 54 inner corners. If some are missing,
 
 - [Why your calibration board is not detected](/calibacademy/corner-detection-troubleshooting/) — simulated limits for marker size, blur, tilt, exposure and glare, and the board-definition mistakes
 - [ChArUco corners: refine with cornerSubPix?](/calibacademy/charuco-corner-refinement/) — how accurate the detected corners are, and how to refine them without pulling them toward the markers
+- [cornerSubPix: how big should the window be?](/calibacademy/cornersubpix-window-size/) — the two pixel counts that set the refinement window
 - [Aluminum board datasheet](/files/datasheets/CT-DS-CHA-A.pdf) — feature tolerance and flatness of the board

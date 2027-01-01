@@ -1,0 +1,1499 @@
+{
+ "opencv": "4.14.0",
+ "bands": {
+  "far-1400-2000": {
+   "square_px_median": 25.197758925403445,
+   "discs": {
+    "0": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 3,
+      "corner_rms_median_px": 0.08867898317824374,
+      "corner_rms_p90_px": 0.0974623428887465,
+      "border_rms_median_px": 0.08829712496902195,
+      "inner_rms_median_px": 0.08782407246953287,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9570987654320988,
+      "views_over_1px": 0,
+      "views_over_0p1px": 52,
+      "corner_rms_median_px": 0.14306434682701152,
+      "corner_rms_p90_px": 0.2115799738627219,
+      "border_rms_median_px": 0.11728201072496743,
+      "inner_rms_median_px": 0.15637272802211583,
+      "move_from_raw_median_px": 0.6342628002166748
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 1,
+      "corner_rms_median_px": 0.07468821605491287,
+      "corner_rms_p90_px": 0.08794218660085378,
+      "border_rms_median_px": 0.07371976624164622,
+      "inner_rms_median_px": 0.07382878207958538,
+      "move_from_raw_median_px": 0.05971275269985199
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.0478865337029276,
+      "corner_rms_p90_px": 0.05704854309984823,
+      "border_rms_median_px": 0.04773833305151599,
+      "inner_rms_median_px": 0.04731995569240449,
+      "move_from_raw_median_px": 0.05874534696340561
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03302440873185264,
+      "corner_rms_p90_px": 0.04440672782529105,
+      "border_rms_median_px": 0.033993542992954436,
+      "inner_rms_median_px": 0.03156180113701875,
+      "move_from_raw_median_px": 0.06301766633987427
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.025826018732444268,
+      "corner_rms_p90_px": 0.03895572889526165,
+      "border_rms_median_px": 0.02731284754488087,
+      "inner_rms_median_px": 0.025630638126905844,
+      "move_from_raw_median_px": 0.06458680331707001
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.025021641943698963,
+      "corner_rms_p90_px": 0.033619138953906696,
+      "border_rms_median_px": 0.02456505249054865,
+      "inner_rms_median_px": 0.02466013986079723,
+      "move_from_raw_median_px": 0.06496438384056091
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 2,
+      "corner_rms_median_px": 0.022886646429483654,
+      "corner_rms_p90_px": 0.033705199918505464,
+      "border_rms_median_px": 0.022335219903571384,
+      "inner_rms_median_px": 0.023346590317646312,
+      "move_from_raw_median_px": 0.06639319658279419
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 33,
+      "views_over_0p1px": 33,
+      "corner_rms_median_px": 3.224322019717568,
+      "corner_rms_p90_px": 12.92639834097925,
+      "border_rms_median_px": 3.6418505997146413,
+      "inner_rms_median_px": 2.5859485464096355,
+      "move_from_raw_median_px": 0.13587704300880432
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03233604248872794,
+      "corner_rms_p90_px": 0.043977356977437765,
+      "border_rms_median_px": 0.03288166780328538,
+      "inner_rms_median_px": 0.031369296214242226,
+      "move_from_raw_median_px": 0.05912154167890549
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.029270308686327302,
+      "corner_rms_p90_px": 0.038667502752848096,
+      "border_rms_median_px": 0.030081103372347207,
+      "inner_rms_median_px": 0.0288355093196005,
+      "move_from_raw_median_px": 0.06647644937038422
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 17,
+      "corner_rms_median_px": 0.06711171952148359,
+      "corner_rms_p90_px": 0.1410978250701152,
+      "border_rms_median_px": 0.06997788026686169,
+      "inner_rms_median_px": 0.05186229830649762,
+      "move_from_raw_median_px": null
+     }
+    },
+    "3": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.18019045983238344,
+      "corner_rms_p90_px": 0.20100619665159378,
+      "border_rms_median_px": 0.17915404821175396,
+      "inner_rms_median_px": 0.1802331798721756,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9891975308641975,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.1901179756048556,
+      "corner_rms_p90_px": 0.2319008681780952,
+      "border_rms_median_px": 0.1824066843994409,
+      "inner_rms_median_px": 0.18667182768032692,
+      "move_from_raw_median_px": 0.7441838383674622
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 56,
+      "corner_rms_median_px": 0.11639202344776797,
+      "corner_rms_p90_px": 0.14286613320083547,
+      "border_rms_median_px": 0.11408168994608987,
+      "inner_rms_median_px": 0.11739915661156895,
+      "move_from_raw_median_px": 0.15423499047756195
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.052023983093276174,
+      "corner_rms_p90_px": 0.05772558781891967,
+      "border_rms_median_px": 0.05156025860216655,
+      "inner_rms_median_px": 0.052270727332637504,
+      "move_from_raw_median_px": 0.1444225162267685
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03237443835998775,
+      "corner_rms_p90_px": 0.03671598203819318,
+      "border_rms_median_px": 0.032136299630208184,
+      "inner_rms_median_px": 0.032740682056044086,
+      "move_from_raw_median_px": 0.1463138610124588
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.025785758361463483,
+      "corner_rms_p90_px": 0.03183755486406925,
+      "border_rms_median_px": 0.025848222294101067,
+      "inner_rms_median_px": 0.026339639674730693,
+      "move_from_raw_median_px": 0.14866527915000916
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.022537607295746078,
+      "corner_rms_p90_px": 0.02754721139502102,
+      "border_rms_median_px": 0.022139518512002354,
+      "inner_rms_median_px": 0.022873219311538746,
+      "move_from_raw_median_px": 0.1494278460741043
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 1,
+      "views_over_0p1px": 2,
+      "corner_rms_median_px": 0.020773495146143135,
+      "corner_rms_p90_px": 0.026986936734711586,
+      "border_rms_median_px": 0.020639272292428852,
+      "inner_rms_median_px": 0.021060212457204568,
+      "move_from_raw_median_px": 0.15193071961402893
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 33,
+      "views_over_0p1px": 35,
+      "corner_rms_median_px": 4.662784438228082,
+      "corner_rms_p90_px": 13.145232443376836,
+      "border_rms_median_px": 5.3596205787397615,
+      "inner_rms_median_px": 3.90147879910958,
+      "move_from_raw_median_px": 0.29984283447265625
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.033325019119935934,
+      "corner_rms_p90_px": 0.0377246114409584,
+      "border_rms_median_px": 0.033380740869303586,
+      "inner_rms_median_px": 0.03287480942495545,
+      "move_from_raw_median_px": 0.14429092407226562
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03137966872762772,
+      "corner_rms_p90_px": 0.03536126196910841,
+      "border_rms_median_px": 0.03119784149491462,
+      "inner_rms_median_px": 0.031394950292309,
+      "move_from_raw_median_px": 0.1471957564353943
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 19,
+      "corner_rms_median_px": 0.07027601405037347,
+      "corner_rms_p90_px": 0.1505588096774084,
+      "border_rms_median_px": 0.07360004879125247,
+      "inner_rms_median_px": 0.05683523985195512,
+      "move_from_raw_median_px": null
+     }
+    },
+    "5": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.4446642757061807,
+      "corner_rms_p90_px": 0.7124427045733719,
+      "border_rms_median_px": 0.43404601144115107,
+      "inner_rms_median_px": 0.43331022107482214,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9925925925925926,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.4500980487814145,
+      "corner_rms_p90_px": 0.7124427045733719,
+      "border_rms_median_px": 0.4398625725839276,
+      "inner_rms_median_px": 0.4400290349028354,
+      "move_from_raw_median_px": 0.6925489902496338
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.8935185185185185,
+      "views_over_1px": 1,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.6108359269819905,
+      "corner_rms_p90_px": 0.788206759650731,
+      "border_rms_median_px": 0.5989272423996334,
+      "inner_rms_median_px": 0.602908795330583,
+      "move_from_raw_median_px": 1.0942550897598267
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 34,
+      "corner_rms_median_px": 0.10156870417151578,
+      "corner_rms_p90_px": 0.11416277520658101,
+      "border_rms_median_px": 0.10170022244226484,
+      "inner_rms_median_px": 0.09997887905720548,
+      "move_from_raw_median_px": 0.3565601706504822
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03766545105413024,
+      "corner_rms_p90_px": 0.04138906020785506,
+      "border_rms_median_px": 0.03840285914102465,
+      "inner_rms_median_px": 0.037496963733459204,
+      "move_from_raw_median_px": 0.3523065447807312
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.026933353428647264,
+      "corner_rms_p90_px": 0.02917893330561933,
+      "border_rms_median_px": 0.02674878238872746,
+      "inner_rms_median_px": 0.026806032238846353,
+      "move_from_raw_median_px": 0.35435330867767334
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.020965472142859327,
+      "corner_rms_p90_px": 0.022451460667093887,
+      "border_rms_median_px": 0.02109534747361997,
+      "inner_rms_median_px": 0.02036096765641876,
+      "move_from_raw_median_px": 0.35248279571533203
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 1,
+      "views_over_0p1px": 3,
+      "corner_rms_median_px": 0.016719634762792986,
+      "corner_rms_p90_px": 0.022367448545382595,
+      "border_rms_median_px": 0.016881282964819888,
+      "inner_rms_median_px": 0.01677324420951509,
+      "move_from_raw_median_px": 0.3565404415130615
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 34,
+      "views_over_0p1px": 35,
+      "corner_rms_median_px": 6.648917238920595,
+      "corner_rms_p90_px": 13.961341139275927,
+      "border_rms_median_px": 6.639975258125547,
+      "inner_rms_median_px": 6.666016618842015,
+      "move_from_raw_median_px": 1.1394503116607666
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.039625545681053434,
+      "corner_rms_p90_px": 0.04332231816815493,
+      "border_rms_median_px": 0.0392180496289912,
+      "inner_rms_median_px": 0.03927593608327605,
+      "move_from_raw_median_px": 0.3381288945674896
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.036522641537097805,
+      "corner_rms_p90_px": 0.04046726442027291,
+      "border_rms_median_px": 0.037033806441787484,
+      "inner_rms_median_px": 0.03610228866498072,
+      "move_from_raw_median_px": 0.35379689931869507
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 18,
+      "corner_rms_median_px": 0.07242141334806684,
+      "corner_rms_p90_px": 0.14992189256328076,
+      "border_rms_median_px": 0.07611932410535122,
+      "inner_rms_median_px": 0.055874154800958156,
+      "move_from_raw_median_px": null
+     }
+    }
+   }
+  },
+  "mid-700-1250": {
+   "square_px_median": 42.48852690836404,
+   "discs": {
+    "0": {
+     "raw": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 2,
+      "corner_rms_median_px": 0.08567348183852516,
+      "corner_rms_p90_px": 0.0947199165987643,
+      "border_rms_median_px": 0.08746588108264274,
+      "inner_rms_median_px": 0.08633085842381653,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 80,
+      "unchanged_share": 0.9625,
+      "views_over_1px": 0,
+      "views_over_0p1px": 62,
+      "corner_rms_median_px": 0.14718535180384928,
+      "corner_rms_p90_px": 0.2124766798399259,
+      "border_rms_median_px": 0.11544253148234401,
+      "inner_rms_median_px": 0.12882515206914544,
+      "move_from_raw_median_px": 0.6283941268920898
+     },
+     "win5": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.0700463404955422,
+      "corner_rms_p90_px": 0.08059164699960986,
+      "border_rms_median_px": 0.07055749274899409,
+      "inner_rms_median_px": 0.06924192516467875,
+      "move_from_raw_median_px": 0.06333651393651962
+     },
+     "win7": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.04402005871531692,
+      "corner_rms_p90_px": 0.05318840749477734,
+      "border_rms_median_px": 0.04333929072175573,
+      "inner_rms_median_px": 0.042361355629546966,
+      "move_from_raw_median_px": 0.06285249441862106
+     },
+     "win11": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.031039321999399676,
+      "corner_rms_p90_px": 0.04032079828444776,
+      "border_rms_median_px": 0.03114009219394587,
+      "inner_rms_median_px": 0.03037213577432781,
+      "move_from_raw_median_px": 0.06611976027488708
+     },
+     "win15": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.026277571604832465,
+      "corner_rms_p90_px": 0.03725193458120824,
+      "border_rms_median_px": 0.026648915752644435,
+      "inner_rms_median_px": 0.02580914406744787,
+      "move_from_raw_median_px": 0.06692344695329666
+     },
+     "win21": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.0238520777953611,
+      "corner_rms_p90_px": 0.03364899978267239,
+      "border_rms_median_px": 0.02429309513969077,
+      "inner_rms_median_px": 0.02360497460748762,
+      "move_from_raw_median_px": 0.06750617921352386
+     },
+     "win31": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.022334023809223218,
+      "corner_rms_p90_px": 0.02900032137620765,
+      "border_rms_median_px": 0.02307125957624119,
+      "inner_rms_median_px": 0.022300807078071472,
+      "move_from_raw_median_px": 0.0677165612578392
+     },
+     "win41": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 1,
+      "corner_rms_median_px": 0.022302471295187712,
+      "corner_rms_p90_px": 0.0282220938869765,
+      "border_rms_median_px": 0.022958006716353046,
+      "inner_rms_median_px": 0.02229366385041518,
+      "move_from_raw_median_px": 0.06852289289236069
+     },
+     "win11-loose": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03034633217926761,
+      "corner_rms_p90_px": 0.039153133796973605,
+      "border_rms_median_px": 0.03031966363706417,
+      "inner_rms_median_px": 0.02994941344843363,
+      "move_from_raw_median_px": 0.0617164745926857
+     },
+     "win11-zero1": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02731964973403947,
+      "corner_rms_p90_px": 0.03556269836955856,
+      "border_rms_median_px": 0.02719648429755928,
+      "inner_rms_median_px": 0.02704940319757406,
+      "move_from_raw_median_px": 0.0682353675365448
+     },
+     "sb": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 6,
+      "corner_rms_median_px": 0.04424919931718406,
+      "corner_rms_p90_px": 0.09102442026659424,
+      "border_rms_median_px": 0.04470010510142119,
+      "inner_rms_median_px": 0.04293745545775343,
+      "move_from_raw_median_px": null
+     }
+    },
+    "5": {
+     "raw": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.44074651592125,
+      "corner_rms_p90_px": 0.5974968384707702,
+      "border_rms_median_px": 0.4479204825722656,
+      "inner_rms_median_px": 0.4446462124766116,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 80,
+      "unchanged_share": 0.9872685185185185,
+      "views_over_1px": 0,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.45027931496596113,
+      "corner_rms_p90_px": 0.5963347650605735,
+      "border_rms_median_px": 0.45131057529141017,
+      "inner_rms_median_px": 0.44861700966093115,
+      "move_from_raw_median_px": 0.6311387419700623
+     },
+     "win5": {
+      "read": 80,
+      "unchanged_share": 0.8863425925925926,
+      "views_over_1px": 0,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.5788198143789309,
+      "corner_rms_p90_px": 0.7704622408054023,
+      "border_rms_median_px": 0.5744315212361119,
+      "inner_rms_median_px": 0.5882847249731036,
+      "move_from_raw_median_px": 1.0800729990005493
+     },
+     "win7": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 44,
+      "corner_rms_median_px": 0.10069755743764765,
+      "corner_rms_p90_px": 0.11856558330999852,
+      "border_rms_median_px": 0.10240875242837408,
+      "inner_rms_median_px": 0.10011851159279837,
+      "move_from_raw_median_px": 0.3458392918109894
+     },
+     "win11": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03614209797048563,
+      "corner_rms_p90_px": 0.04005214492637675,
+      "border_rms_median_px": 0.03645892174356112,
+      "inner_rms_median_px": 0.03651948504624599,
+      "move_from_raw_median_px": 0.33878588676452637
+     },
+     "win15": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.025787709125126936,
+      "corner_rms_p90_px": 0.02822576825255142,
+      "border_rms_median_px": 0.02546721527741789,
+      "inner_rms_median_px": 0.0256913846318722,
+      "move_from_raw_median_px": 0.33697324991226196
+     },
+     "win21": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.020025786225687056,
+      "corner_rms_p90_px": 0.02220841230576574,
+      "border_rms_median_px": 0.020215276141139993,
+      "inner_rms_median_px": 0.019920902942641646,
+      "move_from_raw_median_px": 0.3375905156135559
+     },
+     "win31": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.01633440735021995,
+      "corner_rms_p90_px": 0.018083667343015537,
+      "border_rms_median_px": 0.016260557533860555,
+      "inner_rms_median_px": 0.016257583118457715,
+      "move_from_raw_median_px": 0.33767783641815186
+     },
+     "win41": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 1,
+      "corner_rms_median_px": 0.014640957217376297,
+      "corner_rms_p90_px": 0.01665831965428714,
+      "border_rms_median_px": 0.014676226127782088,
+      "inner_rms_median_px": 0.014467387931930423,
+      "move_from_raw_median_px": 0.33895719051361084
+     },
+     "win11-loose": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.038504983042390785,
+      "corner_rms_p90_px": 0.04159290113486958,
+      "border_rms_median_px": 0.03873084669747941,
+      "inner_rms_median_px": 0.03843396126547789,
+      "move_from_raw_median_px": 0.32514822483062744
+     },
+     "win11-zero1": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03493102412196292,
+      "corner_rms_p90_px": 0.03855784303296903,
+      "border_rms_median_px": 0.03493243283399874,
+      "inner_rms_median_px": 0.035109942477303334,
+      "move_from_raw_median_px": 0.33844512701034546
+     },
+     "sb": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.04925632013274111,
+      "corner_rms_p90_px": 0.09796537682488453,
+      "border_rms_median_px": 0.048982111673177973,
+      "inner_rms_median_px": 0.04880478743538441,
+      "move_from_raw_median_px": null
+     }
+    },
+    "10": {
+     "raw": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 5,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.648026270226161,
+      "corner_rms_p90_px": 0.8948844414812287,
+      "border_rms_median_px": 0.6302660231192876,
+      "inner_rms_median_px": 0.6475762767566552,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 80,
+      "unchanged_share": 0.9925925925925926,
+      "views_over_1px": 5,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.648026270226161,
+      "corner_rms_p90_px": 0.8948844414812287,
+      "border_rms_median_px": 0.6310077598121886,
+      "inner_rms_median_px": 0.6550059522270653,
+      "move_from_raw_median_px": 0.846909761428833
+     },
+     "win5": {
+      "read": 80,
+      "unchanged_share": 0.9895833333333334,
+      "views_over_1px": 6,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.6576729262071392,
+      "corner_rms_p90_px": 0.8996591828728182,
+      "border_rms_median_px": 0.6453388768075872,
+      "inner_rms_median_px": 0.6560133218913068,
+      "move_from_raw_median_px": 1.4473998546600342
+     },
+     "win7": {
+      "read": 80,
+      "unchanged_share": 0.9909722222222223,
+      "views_over_1px": 6,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.6747484366001307,
+      "corner_rms_p90_px": 0.9700896645473281,
+      "border_rms_median_px": 0.6539112353321466,
+      "inner_rms_median_px": 0.6858741583385994,
+      "move_from_raw_median_px": 1.9415733814239502
+     },
+     "win11": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 1,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.32792986200202623,
+      "corner_rms_p90_px": 0.5621691126424995,
+      "border_rms_median_px": 0.3350797822347841,
+      "inner_rms_median_px": 0.33808554112350464,
+      "move_from_raw_median_px": 0.5281470417976379
+     },
+     "win15": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.06527462263872949,
+      "corner_rms_p90_px": 0.0719867989803991,
+      "border_rms_median_px": 0.06458110819018888,
+      "inner_rms_median_px": 0.06590609305056433,
+      "move_from_raw_median_px": 0.3909391462802887
+     },
+     "win21": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03612032998313437,
+      "corner_rms_p90_px": 0.03932547200257102,
+      "border_rms_median_px": 0.03644458704023118,
+      "inner_rms_median_px": 0.03608670096854759,
+      "move_from_raw_median_px": 0.38691118359565735
+     },
+     "win31": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02479766022568048,
+      "corner_rms_p90_px": 0.027121292410375527,
+      "border_rms_median_px": 0.02518339401145283,
+      "inner_rms_median_px": 0.024476816058203767,
+      "move_from_raw_median_px": 0.3848620057106018
+     },
+     "win41": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 1,
+      "views_over_0p1px": 3,
+      "corner_rms_median_px": 0.020836709060092246,
+      "corner_rms_p90_px": 0.023125636449125762,
+      "border_rms_median_px": 0.0206924532727919,
+      "inner_rms_median_px": 0.021009014932734032,
+      "move_from_raw_median_px": 0.39009883999824524
+     },
+     "win11-loose": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.32871856635696817,
+      "corner_rms_p90_px": 0.4139084218434619,
+      "border_rms_median_px": 0.32941065950171866,
+      "inner_rms_median_px": 0.3216939583900533,
+      "move_from_raw_median_px": 0.09380003809928894
+     },
+     "win11-zero1": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.301145060290123,
+      "corner_rms_p90_px": 0.49589398465143497,
+      "border_rms_median_px": 0.3020165205233719,
+      "inner_rms_median_px": 0.30940985258062037,
+      "move_from_raw_median_px": 0.5087875127792358
+     },
+     "sb": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 14,
+      "corner_rms_median_px": 0.06245210226880077,
+      "corner_rms_p90_px": 0.1297376252726567,
+      "border_rms_median_px": 0.060704921755739424,
+      "inner_rms_median_px": 0.06150388713097318,
+      "move_from_raw_median_px": null
+     }
+    },
+    "14": {
+     "raw": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 15,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7522194656872883,
+      "corner_rms_p90_px": 1.1218494585139038,
+      "border_rms_median_px": 0.7448866837901705,
+      "inner_rms_median_px": 0.719487323029973,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 80,
+      "unchanged_share": 0.9942129629629629,
+      "views_over_1px": 15,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7522194656872883,
+      "corner_rms_p90_px": 1.1218494585139038,
+      "border_rms_median_px": 0.7472099933744191,
+      "inner_rms_median_px": 0.7245695639199502,
+      "move_from_raw_median_px": 0.6588168740272522
+     },
+     "win5": {
+      "read": 80,
+      "unchanged_share": 0.9949074074074075,
+      "views_over_1px": 15,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7806322706137279,
+      "corner_rms_p90_px": 1.1218494585139038,
+      "border_rms_median_px": 0.7448866837901705,
+      "inner_rms_median_px": 0.7245695639199502,
+      "move_from_raw_median_px": 1.3617150783538818
+     },
+     "win7": {
+      "read": 80,
+      "unchanged_share": 0.9958333333333333,
+      "views_over_1px": 16,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7522194656872883,
+      "corner_rms_p90_px": 1.1401917804419714,
+      "border_rms_median_px": 0.7514592897693284,
+      "inner_rms_median_px": 0.7420247431250819,
+      "move_from_raw_median_px": 2.25913667678833
+     },
+     "win11": {
+      "read": 80,
+      "unchanged_share": 0.9997685185185186,
+      "views_over_1px": 15,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7644673395688597,
+      "corner_rms_p90_px": 1.1218494585139038,
+      "border_rms_median_px": 0.7448866837901705,
+      "inner_rms_median_px": 0.7245695639199502,
+      "move_from_raw_median_px": 4.558822154998779
+     },
+     "win15": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 8,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.4508098034022542,
+      "corner_rms_p90_px": 0.9904377397076003,
+      "border_rms_median_px": 0.4683769205058439,
+      "inner_rms_median_px": 0.44558066246864825,
+      "move_from_raw_median_px": 0.6940023899078369
+     },
+     "win21": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.06706105862034815,
+      "corner_rms_p90_px": 0.0713176072430402,
+      "border_rms_median_px": 0.0658215889426556,
+      "inner_rms_median_px": 0.06661622227137884,
+      "move_from_raw_median_px": 0.46629661321640015
+     },
+     "win31": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.036465720064163654,
+      "corner_rms_p90_px": 0.03914956185076638,
+      "border_rms_median_px": 0.03609232758661033,
+      "inner_rms_median_px": 0.03674884448381868,
+      "move_from_raw_median_px": 0.46237581968307495
+     },
+     "win41": {
+      "read": 80,
+      "unchanged_share": 0.0,
+      "views_over_1px": 1,
+      "views_over_0p1px": 5,
+      "corner_rms_median_px": 0.028542424709232076,
+      "corner_rms_p90_px": 0.03146767825799773,
+      "border_rms_median_px": 0.028248425011339312,
+      "inner_rms_median_px": 0.028650341071063817,
+      "move_from_raw_median_px": 0.46800196170806885
+     },
+     "win11-loose": {
+      "read": 80,
+      "unchanged_share": 0.8925925925925926,
+      "views_over_1px": 18,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.830958215447527,
+      "corner_rms_p90_px": 1.216987951996945,
+      "border_rms_median_px": 0.8524333186900344,
+      "inner_rms_median_px": 0.8038850070422401,
+      "move_from_raw_median_px": 0.07176895439624786
+     },
+     "win11-zero1": {
+      "read": 80,
+      "unchanged_share": 0.9983796296296297,
+      "views_over_1px": 18,
+      "views_over_0p1px": 80,
+      "corner_rms_median_px": 0.7644673395688597,
+      "corner_rms_p90_px": 1.1401917804419714,
+      "border_rms_median_px": 0.7448866837901705,
+      "inner_rms_median_px": 0.748371717450976,
+      "move_from_raw_median_px": 3.642754077911377
+     },
+     "sb": {
+      "read": 80,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 39,
+      "corner_rms_median_px": 0.09389086551055567,
+      "corner_rms_p90_px": 0.17993259091039215,
+      "border_rms_median_px": 0.09526251596435957,
+      "inner_rms_median_px": 0.09784810524954518,
+      "move_from_raw_median_px": null
+     }
+    }
+   }
+  },
+  "near-450-650": {
+   "square_px_median": 73.19151740773307,
+   "discs": {
+    "0": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 25,
+      "corner_rms_median_px": 0.09826798383372592,
+      "corner_rms_p90_px": 0.11370844723911613,
+      "border_rms_median_px": 0.10005452439017719,
+      "inner_rms_median_px": 0.09881532769280288,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9737654320987654,
+      "views_over_1px": 0,
+      "views_over_0p1px": 51,
+      "corner_rms_median_px": 0.13633165082662901,
+      "corner_rms_p90_px": 0.1952538511758597,
+      "border_rms_median_px": 0.11887283803038903,
+      "inner_rms_median_px": 0.11638590638053176,
+      "move_from_raw_median_px": 0.6613151431083679
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.06653018742874475,
+      "corner_rms_p90_px": 0.07432110340310723,
+      "border_rms_median_px": 0.06648310988114786,
+      "inner_rms_median_px": 0.06640977943932114,
+      "move_from_raw_median_px": 0.07884419709444046
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03929722259512908,
+      "corner_rms_p90_px": 0.04290062880446136,
+      "border_rms_median_px": 0.038947581744380344,
+      "inner_rms_median_px": 0.038811629549994245,
+      "move_from_raw_median_px": 0.07980458438396454
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.028090243053104827,
+      "corner_rms_p90_px": 0.03067095622640723,
+      "border_rms_median_px": 0.027788290706614035,
+      "inner_rms_median_px": 0.027585902704100867,
+      "move_from_raw_median_px": 0.08134908229112625
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.024204408800262287,
+      "corner_rms_p90_px": 0.02654372797212998,
+      "border_rms_median_px": 0.023675505489116466,
+      "inner_rms_median_px": 0.024321790011292137,
+      "move_from_raw_median_px": 0.08207006007432938
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02188864676470781,
+      "corner_rms_p90_px": 0.023762332968378912,
+      "border_rms_median_px": 0.021645890650767143,
+      "inner_rms_median_px": 0.022076458384685888,
+      "move_from_raw_median_px": 0.0826510339975357
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.020565331896265682,
+      "corner_rms_p90_px": 0.02235138672940248,
+      "border_rms_median_px": 0.020358138234484728,
+      "inner_rms_median_px": 0.020303185416335412,
+      "move_from_raw_median_px": 0.08385303616523743
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02010590452485291,
+      "corner_rms_p90_px": 0.021618765387541112,
+      "border_rms_median_px": 0.01998623288563532,
+      "inner_rms_median_px": 0.020044693016506507,
+      "move_from_raw_median_px": 0.08399128913879395
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.027942109892107343,
+      "corner_rms_p90_px": 0.0300534232479355,
+      "border_rms_median_px": 0.027746683870345505,
+      "inner_rms_median_px": 0.027628574868580592,
+      "move_from_raw_median_px": 0.07615283876657486
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.025574554275021942,
+      "corner_rms_p90_px": 0.027919795543529517,
+      "border_rms_median_px": 0.025545301911641855,
+      "inner_rms_median_px": 0.025452626957414334,
+      "move_from_raw_median_px": 0.0830790176987648
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 2,
+      "corner_rms_median_px": 0.04235580102091974,
+      "corner_rms_p90_px": 0.07353472347450271,
+      "border_rms_median_px": 0.04432599822394445,
+      "inner_rms_median_px": 0.04140119940262823,
+      "move_from_raw_median_px": null
+     }
+    },
+    "10": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 2,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.6315661389255656,
+      "corner_rms_p90_px": 0.8880778842546537,
+      "border_rms_median_px": 0.6433542050115917,
+      "inner_rms_median_px": 0.6251715269828626,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9895061728395061,
+      "views_over_1px": 2,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.636117357567567,
+      "corner_rms_p90_px": 0.8782568443749962,
+      "border_rms_median_px": 0.6599408929080404,
+      "inner_rms_median_px": 0.6262721434978336,
+      "move_from_raw_median_px": 0.7123693227767944
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.9888888888888889,
+      "views_over_1px": 4,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.6515625589874512,
+      "corner_rms_p90_px": 0.8896552740753988,
+      "border_rms_median_px": 0.6599408929080404,
+      "inner_rms_median_px": 0.6362768766101063,
+      "move_from_raw_median_px": 1.2353641986846924
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.9932098765432099,
+      "views_over_1px": 3,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.6657848156778681,
+      "corner_rms_p90_px": 0.8921619038950075,
+      "border_rms_median_px": 0.6654435317166244,
+      "inner_rms_median_px": 0.6328316648018648,
+      "move_from_raw_median_px": 1.9083179235458374
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.3418400182617221,
+      "corner_rms_p90_px": 0.494026650495983,
+      "border_rms_median_px": 0.3622797705593899,
+      "inner_rms_median_px": 0.3283337633272134,
+      "move_from_raw_median_px": 0.5029730200767517
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.06616781602942322,
+      "corner_rms_p90_px": 0.07210359849123534,
+      "border_rms_median_px": 0.06507222992326975,
+      "inner_rms_median_px": 0.06692453145574948,
+      "move_from_raw_median_px": 0.38421913981437683
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.03673763967903321,
+      "corner_rms_p90_px": 0.040240869661828986,
+      "border_rms_median_px": 0.03608772924729025,
+      "inner_rms_median_px": 0.036886933994645266,
+      "move_from_raw_median_px": 0.3833639323711395
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02509582505892069,
+      "corner_rms_p90_px": 0.027397085602605956,
+      "border_rms_median_px": 0.024951983460043795,
+      "inner_rms_median_px": 0.02519757459898358,
+      "move_from_raw_median_px": 0.3832154870033264
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.02064674068595205,
+      "corner_rms_p90_px": 0.02229676830949996,
+      "border_rms_median_px": 0.02086670109783202,
+      "inner_rms_median_px": 0.020557284816405216,
+      "move_from_raw_median_px": 0.3813878893852234
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.33145375360302276,
+      "corner_rms_p90_px": 0.3817320859751258,
+      "border_rms_median_px": 0.3345670280073027,
+      "inner_rms_median_px": 0.32388442783632376,
+      "move_from_raw_median_px": 0.09092094749212265
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.3126390521590519,
+      "corner_rms_p90_px": 0.445563804229064,
+      "border_rms_median_px": 0.33209803983297215,
+      "inner_rms_median_px": 0.30142670147528217,
+      "move_from_raw_median_px": 0.483428955078125
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 5,
+      "corner_rms_median_px": 0.06614661151039508,
+      "corner_rms_p90_px": 0.09665037744063218,
+      "border_rms_median_px": 0.06376591656158373,
+      "inner_rms_median_px": 0.06549087192811907,
+      "move_from_raw_median_px": null
+     }
+    },
+    "20": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9453268857254606,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9842592592592593,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9470484026702978,
+      "corner_rms_p90_px": 1.5058219875091556,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.940116666642459,
+      "move_from_raw_median_px": 0.713370680809021
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.9990740740740741,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9453268857254606,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": 0.4633534252643585
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.9996913580246913,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.945326599384203,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": 0.00043373627704568207
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 1.0,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9453268857254606,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": null
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 1.0,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9453268857254606,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": null
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.000925925925925926,
+      "views_over_1px": 15,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.7046270109927417,
+      "corner_rms_p90_px": 1.6207340178019471,
+      "border_rms_median_px": 0.7332550202689572,
+      "inner_rms_median_px": 0.6404440299650664,
+      "move_from_raw_median_px": 0.9171996712684631
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.065734096177289,
+      "corner_rms_p90_px": 0.0724117686024383,
+      "border_rms_median_px": 0.06644490184484166,
+      "inner_rms_median_px": 0.06549961178739541,
+      "move_from_raw_median_px": 0.5743125081062317
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 0,
+      "corner_rms_median_px": 0.04351506257971288,
+      "corner_rms_p90_px": 0.047448036646174724,
+      "border_rms_median_px": 0.04387350636283576,
+      "inner_rms_median_px": 0.04285030545183537,
+      "move_from_raw_median_px": 0.5750247240066528
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.9645061728395061,
+      "views_over_1px": 30,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9999677221731369,
+      "corner_rms_p90_px": 1.5015580155930357,
+      "border_rms_median_px": 0.996268040311592,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": 0.07583789527416229
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 1.0,
+      "views_over_1px": 28,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.9453268857254606,
+      "corner_rms_p90_px": 1.5010550313182667,
+      "border_rms_median_px": 0.9783954365723021,
+      "inner_rms_median_px": 0.9233411804075902,
+      "move_from_raw_median_px": null
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 60,
+      "corner_rms_median_px": 0.23636392806156103,
+      "corner_rms_p90_px": 0.31173680797325437,
+      "border_rms_median_px": 0.24875326024233008,
+      "inner_rms_median_px": 0.23444571450814627,
+      "move_from_raw_median_px": null
+     }
+    }
+   }
+  },
+  "wide-350-650": {
+   "square_px_median": 39.996244281257276,
+   "discs": {
+    "0": {
+     "raw": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 14,
+      "corner_rms_median_px": 0.09140782080240882,
+      "corner_rms_p90_px": 0.12547786540634,
+      "border_rms_median_px": 0.09457658372309215,
+      "inner_rms_median_px": 0.09015381363420208,
+      "move_from_raw_median_px": null
+     },
+     "win3": {
+      "read": 60,
+      "unchanged_share": 0.9660493827160493,
+      "views_over_1px": 0,
+      "views_over_0p1px": 48,
+      "corner_rms_median_px": 0.14869260960257458,
+      "corner_rms_p90_px": 0.2232220813274655,
+      "border_rms_median_px": 0.14120123078627986,
+      "inner_rms_median_px": 0.12804493130287328,
+      "move_from_raw_median_px": 0.6739401817321777
+     },
+     "win5": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 8,
+      "corner_rms_median_px": 0.07166223096829914,
+      "corner_rms_p90_px": 0.11278437383982332,
+      "border_rms_median_px": 0.0728988612967626,
+      "inner_rms_median_px": 0.07034858637489802,
+      "move_from_raw_median_px": 0.06310029327869415
+     },
+     "win7": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.045222425977305206,
+      "corner_rms_p90_px": 0.10289254442936074,
+      "border_rms_median_px": 0.04697428497691762,
+      "inner_rms_median_px": 0.04425187201187686,
+      "move_from_raw_median_px": 0.06394759565591812
+     },
+     "win11": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.032770806189656346,
+      "corner_rms_p90_px": 0.10315871340141265,
+      "border_rms_median_px": 0.033195649165168914,
+      "inner_rms_median_px": 0.03132253219880456,
+      "move_from_raw_median_px": 0.06693310290575027
+     },
+     "win15": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.029175101041493838,
+      "corner_rms_p90_px": 0.10419915875132965,
+      "border_rms_median_px": 0.029361942428486325,
+      "inner_rms_median_px": 0.027836666836635948,
+      "move_from_raw_median_px": 0.06793305277824402
+     },
+     "win21": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.02689759765155434,
+      "corner_rms_p90_px": 0.10383833705161576,
+      "border_rms_median_px": 0.02703779753187055,
+      "inner_rms_median_px": 0.025949049471656008,
+      "move_from_raw_median_px": 0.0689823180437088
+     },
+     "win31": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 3,
+      "views_over_0p1px": 11,
+      "corner_rms_median_px": 0.027759681861945152,
+      "corner_rms_p90_px": 0.12112306913262655,
+      "border_rms_median_px": 0.029404222542584273,
+      "inner_rms_median_px": 0.026804897533872326,
+      "move_from_raw_median_px": 0.07090216130018234
+     },
+     "win41": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 10,
+      "views_over_0p1px": 18,
+      "corner_rms_median_px": 0.03374031882210416,
+      "corner_rms_p90_px": 2.1101697449102077,
+      "border_rms_median_px": 0.03677667883043817,
+      "inner_rms_median_px": 0.0313134903738606,
+      "move_from_raw_median_px": 0.07490618526935577
+     },
+     "win11-loose": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.03270645032305816,
+      "corner_rms_p90_px": 0.10220134797544322,
+      "border_rms_median_px": 0.033328281345215836,
+      "inner_rms_median_px": 0.031075405386094063,
+      "move_from_raw_median_px": 0.06271129846572876
+     },
+     "win11-zero1": {
+      "read": 60,
+      "unchanged_share": 0.0,
+      "views_over_1px": 0,
+      "views_over_0p1px": 7,
+      "corner_rms_median_px": 0.029968064003996993,
+      "corner_rms_p90_px": 0.1028717846161722,
+      "border_rms_median_px": 0.03098225101350638,
+      "inner_rms_median_px": 0.028599472452852832,
+      "move_from_raw_median_px": 0.06922531127929688
+     },
+     "sb": {
+      "read": 60,
+      "unchanged_share": null,
+      "views_over_1px": 0,
+      "views_over_0p1px": 15,
+      "corner_rms_median_px": 0.05724245297470823,
+      "corner_rms_p90_px": 0.16330338828262692,
+      "border_rms_median_px": 0.06716374901037872,
+      "inner_rms_median_px": 0.04857827000878512,
+      "move_from_raw_median_px": null
+     }
+    }
+   }
+  }
+ }
+}

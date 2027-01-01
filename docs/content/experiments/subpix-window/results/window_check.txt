@@ -1,0 +1,11 @@
+20 images, square pitch 29 to 60 px (median 44)
+window  wider than a square      unchanged corners  median move from raw  calib RMS  model change from previous
+ 5x5   no  (0.17 of the smallest)   98.9 %             0.97 px              0.713      
+11x11  no  (0.38 of the smallest)    0.0 %             0.53 px              0.395      0.59 px mean, 8.66 worst
+15x15  no  (0.52 of the smallest)    0.0 %             0.39 px              0.062      0.26 px mean, 2.68 worst
+21x21  no  (0.73 of the smallest)    0.0 %             0.39 px              0.035      0.15 px mean, 0.65 worst
+31x31  yes (1.08 of the smallest)    0.0 %             0.39 px              0.024      0.02 px mean, 0.20 worst
+41x41  yes (1.42 of the smallest)    0.0 %             0.39 px              0.038      0.13 px mean, 0.44 worst
+Read it this way: a window where corners come back unchanged is too small for the blur in these images; the first
+window after which the model stops changing by more than about 0.1 px is wide enough; a window wider than the
+smallest square can lock onto the wrong point, so stop before it.
