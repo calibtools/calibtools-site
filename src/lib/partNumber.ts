@@ -110,7 +110,8 @@ export const SIZE_FORMS: Partial<Record<Family, Array<'WH' | 'A' | 'D' | 'L'>>> 
 };
 
 /** Accessory types and service types (whitelists). */
-export const ACC_TYPES = ['FIX', 'PLT', 'STD', 'FLG', 'MAG', 'CSE'] as const;
+/** QRM = quick-release mount (owner decision 2027-01-01): QRM230 is the set, QRM230A the board shoe, QRM230B the receiver. */
+export const ACC_TYPES = ['FIX', 'PLT', 'STD', 'FLG', 'MAG', 'CSE', 'QRM'] as const;
 export const SVC_TYPES = /^(CERT-(ILAC|DAKKS)|RECAL|CUS-Q\d{5})$/;
 
 function sizeForm(size: string): 'WH' | 'A' | 'D' | 'L' | null {
